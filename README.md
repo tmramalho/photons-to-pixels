@@ -7,7 +7,11 @@ Follow light from a photon absorbed in silicon to the final photograph. The book
 
 ## Read the book
 
-[GitHub Releases](https://github.com/tmramalho/photons-to-pixels/releases) is the download location for the 200-page PDF, reflowable EPUB 3 and companion archives. For the EPUB, use a reader that supports MathML.
+**[Download the PDF · 200 pages](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/From-Photons-to-Pixels.epub)** · [Release v1.0.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0)
+
+[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/SHA256SUMS)
+
+For the reflowable EPUB, use a reader that supports MathML.
 
 The repository contains the [LaTeX manuscript](Photons.tex), [diagram generator](figures.py), [ten Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
 
