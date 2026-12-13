@@ -1,0 +1,43 @@
+\chapter{The cost of a square millimeter}
+
+A feature that is attractive in a one-micrometer mobile pixel may arrive much later in an interchangeable-lens camera. Bigger pixels provide room, but the whole system must be repeated over a much larger piece of defect-sensitive silicon.
+
+\section*{From diameter to candidate dies}
+
+For wafer diameter $D$ and die area $A$, a rough planning approximation subtracts an edge penalty from area divided by die area:
+
+\begin{equation}N_{\rm gross}\simeq\frac{\pi D^2}{4A}-\frac{\pi D}{\sqrt{2A}}.\end{equation}
+
+This treats the die shape only approximately. A real layout includes rectangular orientation, scribe streets, edge exclusion, testing structures and asymmetric periphery. For a large die count placements directly. Using 300 mm and active area alone gives about 157 sites at 369 square millimeters, 59 at 864 and 32 at 1,441. These are optimistic in neglecting periphery and are not factory production figures.
+
+\section*{From candidate to good die}
+
+Assume independent killer defects with density $D_0$ per square centimeter. The expected number in area $A$ expressed in the same units is $D_0A$. The zero-defect probability is $\exp(-D_0A)$. With an illustrative $D_0=0.05$ the corresponding probabilities for those three areas are 0.83, 0.65 and 0.49. A first estimate gives about 130, 38 and 16 good sites. At equal wafer cost the cost per good site rises much faster than the linear sensor dimensions.
+
+\plot{yield}{Illustrative gross placement and expected good dies for a 300 mm wafer. The exponential assumes spatially independent fatal defects. It deliberately excludes repair and packaging.}
+
+Not every defective pixel kills a sensor. A camera can mask isolated bad sites, interpolate or select a crop. A failed row decoder, timing network or reference can disable a large region. Some arrays include spare rows or columns. Spatial clustering produces different yields from a uniform Poisson model. A gamma-distributed local defect rate gives the negative-binomial expression $(1+D_0A/\alpha)^{-\alpha}$, approaching the simple Poisson yield as $\alpha$ grows.
+
+\section*{Reticle fields and stitching}
+
+A lithography tool projects a finite field during one exposure. A large array can exceed that field even when there is plenty of space on the wafer. Neighboring exposures may repeat a central pixel tile with dedicated edges and corners. The boundaries must maintain pitch, overlay and electrical connectivity. Tiny offsets can become visible as seams in a flat field. The size of the available field depends on the tool and process. It is unsafe to infer an exact fabrication flow from active dimensions alone.
+
+\section*{Bonding economics}
+
+If random wafer locations have imaging-tier yield 0.8, logic yield 0.9 and conditional bond yield 0.95, an unselected pair yields $0.8\cdot0.9\cdot0.95=0.684$ under independence. Both wafer costs have been spent. A die-to-wafer process can select tested components but pays for testing, handling, placement and alignment. A defective bond in a redundant digital link differs from one connecting the sole sense node of a pixel. Yield must be defined at a saleable specification.
+
+\study{A second calculation before blaming cost}{A 41 MP design at 15 fps and 14 bits emits 8.61 Gbit/s of active samples. At 60 fps it needs 34.44 Gbit/s. If a product requires only the first rate, a simpler column-parallel layout may already meet it. If the requirement also includes low rolling skew at 15 fps, the peak rate during the scan can still be much higher. Average file rate alone cannot decide the architecture.}
+
+\section*{Why might a dense Nikon-style APS-C body omit a feature?}
+
+Start with three hypotheses. The desired mode may exceed an area, noise, timing or heat budget. A technically possible design may require a new mask set, bonded process or calibration line that the forecast volume cannot amortize. A manufacturer may also choose to reuse an existing sensor or differentiate products. External evidence can narrow the possibilities but rarely establishes intent.
+
+Measure line time at full and reduced precision, look for gain discontinuities in paired RAWs, check crop and sustained burst behavior, and compare power or heat under prolonged operation. A fast low-bit mode suggests a conversion or transport constraint. A discontinuity in input noise suggests a mode change. Neither observation reveals a confidential purchase price. In particular, the absence of a user-selectable dual ISO setting cannot establish the absence of a conversion-gain switch.
+
+\section*{Choosing between a new die and an existing one}
+
+Suppose a vendor offers a monolithic sensor for 80 monetary units and a faster stacked part for 145. The stacked option needs 15 more for memory and thermal management. The intended model has an expected additional contribution of 110 per camera before those changes. The available margin for all extra fixed engineering cost is then 30 per unit. At 100,000 units the engineering allowance is 3 million. If higher power also requires a different battery, the answer changes. The calculation needs the whole camera bill of materials.
+
+Now suppose the device achieves the required scan only in a 12-bit mode. At a nominal 60,000-electron range the step is 14.65 electrons and the dithered quantization floor is 4.23. If the application usually works above 5,000 electrons, shot fluctuations of 70.7 dominate that cost. For a photographer who lifts a ten-electron shadow the compromise is substantial. The same hardware can pass a sports design review and fail a landscape review. A manufacturer's choice is therefore evidence about its assumed mix of uses as well as component economics.
+
+\problem{A custom design costs an additional 12 million monetary units before production and saves 30 per camera. What shipment volume recovers that development cost?}{Ignoring financing and yield differences, $12{,}000{,}000/30=400{,}000$ units. A much larger market can justify a complex process even when its individual products are cheaper.}

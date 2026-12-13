@@ -1,0 +1,39 @@
+\chapter{A circuit designer's notebook}
+
+The circuits in the main chapters are functional diagrams. Here we check what has to happen between the ideal states. Small errors in settling, sampling, reset history or clock coupling can dominate a subelectron specification.
+
+\section*{Charge conservation at a floating node}
+
+Write the charge of a node connected by capacitances $C_j$ to voltages $V_j$ as $Q=\sum_j C_j(V-V_j)$. Holding capacitances fixed during a small perturbation,
+
+\begin{equation}\Delta V=\frac{\Delta Q+\sum_j C_j\Delta V_j}{\sum_j C_j}.\end{equation}
+
+A nearby clock can move the measured voltage even if it injects no mobile signal electrons. A 20 aF coupling to a gate that swings 2 V on a total 2 fF node gives a 20 mV step. At 80 microvolts per electron this is equivalent to 250 electrons. A reproducible step can be removed by timing or calibration. A one percent fluctuation in that step would already equal 2.5 electrons.
+
+When a MOS switch opens, the channel's inversion charge must also go somewhere. Its partition depends on impedance, terminal voltage and edge shape. Clock feedthrough through capacitance and channel charge injection are distinct mechanisms. A dummy switch can partially compensate a predictable injection. Differential sampling helps only to the extent that the two samples experience matched disturbances.
+
+\section*{Noise and bandwidth belong together}
+
+If an amplifier has white input voltage density $e_n$ in V per square root Hz and a first-order low-pass response at $f_c$, its one-sided integrated noise is $e_n\sqrt{\pi f_c/2}$. At 10 nV per square root Hz and 5 MHz that is 28 microvolts rms. A first-order full step settles to fractional error $\epsilon$ after $-\ln(\epsilon)/(2\pi f_c)$. Lowering bandwidth reduces noise but increases required waiting time. The combined CDS result still depends on the sample spacing.
+
+For a follower loaded by a long column, available current can impose a slew limit before exponential settling begins. A 2 pF load changing by 0.6 V in 100 ns requires average current 12 microamps. Across 8,000 simultaneous columns that is 96 mA before other loads. Biasing every column for the fastest possible large step raises power even when most actual steps are small.
+
+\section*{Reading the triple-gain circuit twice}
+
+Return to Otani et al.~\cite{tc}. Their initial design comparison in Section 2 uses plausible noise numbers to choose a middle path. Later they measure a readout chip, refer its measured output noise to the input, and estimate performance using a pixel model. Reading these two stages as if they were a single sensor characterization would produce inconsistent results.
+
+The measured circuit noise referred to the stated voltage plane is 0.28, 1.39 and 0.75 mV rms for high, middle and low. Divide by the corresponding assumed pixel gains of 0.160, 0.160 and 0.010 mV per electron. The circuit contributions are about 1.75, 8.69 and 75 electrons rms. The middle circuit is noisier in volts than the low circuit yet quieter in electrons. It gets a much larger voltage from each electron.
+
+For the high branch, a sampled autozero term and the final amplifier error can share one reset realization. If feedback capacitance changes before the middle sample, the same charge disturbance may appear with a different coefficient. Let $Q_n$ be the amplifier reset charge. Subtracting a saved $Q_n/C_a$ from $Q_n/C_b$ leaves $Q_n(1/C_b-1/C_a)$. This is a toy expression for the mismatch, not a complete transistor model. The improved sequence establishes and samples an appropriate autozero state again for the middle conversion. The extra operation addresses an error that could not be removed by a static black map.
+
+\plot{paper}{Two stages of the readout comparison. Circles use the initial design estimates. Squares use circuit voltage measurements divided by assumed pixel conversion gains. Neither series alone includes the entire noise model.}
+
+The paper's final estimate combines circuit measurements with theoretical shot and reset contributions. It gives drops of 0.40 and 4.02 dB versus a 12.07 dB dual-path comparison, a largest-drop improvement of 8.05 dB. That is why Chapter 13's simpler early calculation should not reproduce that exact improvement. The experiment evaluates the readout block. Full optical performance of a complete array would require another measurement.
+
+\section*{Where references go wrong}
+
+Construct a matrix with a row for each saved voltage and a column for each independent random disturbance. Let $A$ be that coefficient matrix and $K$ the covariance of the primitive disturbances. For a digital difference vector $w$ the residual variance is $w^TAKA^Tw$. A disturbance cancels if its coefficient in $w^TA$ is zero. Applying this rule to the four voltage memories of Chapter 16 can reveal a missing reset sample before drawing a single transistor.
+
+For example, take two levels $R=u+b+n_R$ and $S=u+gN+b+n_S$. With $w=(-1,1)$, $u$ and $b$ cancel. Now let the signal path have a fractional gain change $\delta$ affecting its baseline too. The difference acquires $\delta(u+b)$. A one-percent error acting on a 100 mV offset leaves 1 mV. Referred through $100\uv$ per electron this is ten electrons of offset. Stable terms can be calibrated, while a random component remains.
+
+\problem{A switch adds the same charge error to two nodes of 1 and 8 fF. Do equal-weight voltage differences cancel it?}{No. The voltage steps differ by eight. Convert both samples to a common charge scale before testing for correlation. Even then verify that the physical charge disturbance really is shared.}

@@ -1,0 +1,71 @@
+\chapter{Time, shutters and focus}
+
+A photograph taken at 1/4000 s can show a leaning building during a pan. The exposure of any one row was short enough to freeze most motion. The top and bottom rows nevertheless saw the building at different times.
+
+\section*{Separate three clocks}
+
+Let row $j$ start integrating at $t_0+j\tau$ for duration $T$. The first-to-last row offset on an $H$-row sensor is $(H-1)\tau$. The frame period includes any blanking and can exceed this offset. It can also overlap integration of another frame. The time a file takes to reach a card is a fourth clock.
+
+For a vertical feature moving laterally at speed $v$, the center of its image on row $j$ is $x_0+v(t_0+j\tau+T/2)$. Its within-row smear is $|v|T$. The total lateral lean is $v(H-1)\tau$. At 2,000 pixels/s, 1/4000 s contributes 0.5 pixel of blur while a 20 ms scan contributes 40 pixels of skew.
+
+\plot{shutter}{Exposure windows plotted against row. Global reset starts every row together. If each row ends at a different time without another shutter, exposure varies with row.}
+
+\section*{A mechanical comparison}
+
+A focal-plane shutter moves a leading and trailing curtain across the frame. At short exposures a slit sweeps the sensor. Mechanical capture can also skew a moving subject. Below the usual flash synchronization speed there is a time when the entire frame is uncovered. A short flash then determines exposure timing for the flash-lit component. At higher speeds a single short pulse may illuminate only a band.
+
+Electronic first-curtain shutter starts integration by row reset and ends it mechanically. The electronic start lives at the sensor plane while the physical curtain casts a shadow from a different plane. With a fast cone and a narrow effective slit, rays from different pupil positions can receive different exposure times. Clipped blur discs and unevenness can result. An electronic global reset plus a physical shutter that stops illumination everywhere can also be useful for slowly read detectors.
+
+\section*{Charge-domain global shutter}
+
+Add a shielded memory node between PPD and FD. During exposure, keep the memory empty or complete the previous readout. At a common end time transfer every PPD into its local store through a first gate. Row by row reset FD, sample it, transfer from memory through a second gate and sample the signal. The stored packet carries the exposure time with it. The FD reads can remain sequential and still support CDS~\cite{h108}.
+
+\plot{global}{Two ways to freeze time. A charge memory delays conversion. Two voltage memories retain the levels needed for subtraction. Dotted boundaries indicate row-wise operations after the common sampling event.}
+
+The memory must accept the useful full well and transfer it almost completely twice. If a 30,000-electron diode feeds a 12,000-electron memory, the usable single-transfer shutter capacity is at most 12,000. Shielding must suppress light during the wait. Stray photons and diffusion into memory produce parasitic light sensitivity. Later rows can be affected more because they wait longer.
+
+\study{A small leakage ratio can be large}{Suppose the memory collects at $10^{-4}$ of the exposed diode's rate. For a 50 microsecond exposure followed by 10 ms storage in the same bright field, contamination relative to the intended signal is $10^{-4}(10\mathrm{\,ms}/50\mathrm{\,\mu s})=2\%$. A spatially moving light can leave a faint secondary trace. Check how the manufacturer defines the rejection ratio and wavelength.}
+
+\section*{Voltage-domain global shutter}
+
+Instead of retaining charge, convert the reset and signal to voltages around the common transfer and store them in local sample-and-hold capacitors. A later circuit subtracts or digitizes them. A logic tier can provide room for storage. Each switch adds sampling noise. The high input conversion gain is useful because sampling noise then corresponds to fewer electrons~\cite{h113}.
+
+For a 100 fF hold capacitor at 300 K the equilibrium rms is about 204 microvolts. If two independent samples each see that contribution, differencing gives 288 microvolts. A gain of 150 microvolts per electron at the storage plane makes this about 1.92 electrons. Amplifying before storage can help, subject to bright-end swing. A leakage current $I$ changes the held voltage by $I\Delta t/C$. Matched droop in both samples may cancel, but different initial voltages can make leakage unequal.
+
+\section*{Digital global storage}
+
+Put a comparator and memory under a pixel or a small tile. A voltage can be compared against a shared ramp. Each pixel latches a digital count at crossing. The array may then be scanned without analog hold droop on the stored words. All pixels must observe the intended time interval. A converter operating on a still-changing photodiode would encode different effective times. Pixel-parallel conversion and global exposure describe separate properties.
+
+Sakakibara and colleagues report a full-frame 25.2 MP, 120 fps design with 5.94 micrometer pitch and pixel-parallel 14-bit ADCs~\cite{px}. Its nominal active payload is about 42.3 Gbit/s at those figures. The silicon must supply uniform references to many comparators and handle simultaneous switching without banding. Counter coding that changes a single bit per increment can reduce ambiguity around a transition. Global timing distribution and local mismatch remain engineering challenges.
+
+\study{The 100 MP calculation}{At 30 fps and 14 bits, $100\times10^6\cdot30\cdot14=42$ Gbit/s or 5.25 GB/s. With 8,000 rows the row budget is 4.17 microseconds. With 12,500 columns each column must deliver 240,000 results/s. Two fully serialized conversions per row would have under 2.09 microseconds each including settling. An interface with 80\% payload efficiency needs at least 52.5 Gbit/s of gross link capacity.}
+
+\section*{How focus is encoded at the sensor}
+
+An in-focus point receives rays from all parts of the pupil at the same geometrical image location. Move the sensor away from that plane and rays from opposite pupil halves land at different positions. A split photodiode under a microlens samples two angular distributions. Across a patch, compare the two subimages to estimate the signed displacement and hence which way to focus. Ordinary contrast autofocus must infer direction by observing how sharpness changes with lens position.
+
+If the centroids of the two ray sets have slopes $u_L$ and $u_R$, a small axial error $\Delta z$ produces a disparity $\Delta x\simeq(u_R-u_L)\Delta z$. At a slope separation 0.12, 20 micrometers of defocus gives 2.4 micrometers of disparity, 0.6 pixel on a 4 micrometer grid. Correlating many samples permits fractional-pixel estimates. Lens pupil position, vignetting, microlens geometry and aberrations change the calibration.
+
+\plot{focus}{Separated pupil samples coincide at the focus plane and separate on either side. The sign changes across focus. The geometry shows the centroids of two angular bundles.}
+
+Horizontal disparity requires local variation along the horizontal axis. A uniformly lit wall or purely horizontal stripes give weak information. Orthogonal subdivisions and more elaborate photodiode geometries address directionality~\cite{af}. Masked phase sites sacrifice some light and may need interpolation. A dual-pixel design can add the halves for imaging, with noise depending on whether addition occurs before or after independent reads.
+
+\section*{Why low-light autofocus hunts}
+
+For two noisy subimages, displacement information grows roughly with the sum of squared local image gradients divided by noise variance. A fast lens may increase both the photons and the angular baseline, until the accepted pupil clips. Low texture, motion during integration, repeated patterns, low contrast or a dim lens can leave several correlation peaks plausible. A newer body can improve read cadence, prediction and recognition even at the same resolution. To diagnose a Z5-style low-light complaint, compare one static high-contrast target with a moving face under the same illumination. Record acquisition time separately from tracking hit rate. A faster readout helps the feedback loop but cannot supply a missing gradient.
+
+\section*{A different answer to the storage problem}
+
+Xhakoni~\cite{h113} describes a stacked voltage-domain global shutter implementation with 2.79 micrometer sites. It is worth working through because it obtains a bright and a dark observation without providing four independent local sample capacitors. The key is that a stored voltage can play a different role at different light levels. The bright branch also has a shorter effective integration window.
+
+Call the long window $T_0$ and the terminal short window $T_1$. During the early part of $T_0$ the diode integrates and the sense node is kept in reset. A controlled intermediate transfer-gate bias permits excess charge to escape. Overflow arriving before the short interval is discarded. Once reset is released, overflow during $T_1$ can accumulate on FD. At the end of that interval save the FD level on one capacitor. Then complete the transfer of the diode signal and save the resulting level on the other.
+
+\plot{twohold}{Two stored voltages can encode three illumination regimes. The bright interval is the final part of the long integration. A later reset during row readout provides a separate reference.}
+
+At low illumination there was no overflow. The first held level is the reference for the second, allowing correlated subtraction. At an intermediate level the diode begins to spill during the short window. The voltage difference still describes the retained part, while the first held value compared with a separate dark reference describes the overflow. Combining the calibrated contributions recovers the incident signal. At high illumination spill began before the short interval. The detector has deliberately thrown away earlier excess, so the surviving short measurement now carries the useful rate information.
+
+This scheme is easier to understand by asking which measurements are needed in mutually exclusive situations. A dark pixel needs a quiet baseline and one accurate signal. A bright pixel can tolerate a noisier independently reset reference because its signal is large. The same storage hardware serves both. The publication discusses how including a middle region relaxes control of the exact spill threshold, accepting a local noise penalty. It also describes techniques for reducing the disturbance from comparator switching on the shared ramp.
+
+Compare this with Chapter 13. Both can use charge crossing a barrier and both can deliver an HDR image. In the combined-store example the objective is to retain all integrated excess. Here discarding early overflow defines a shorter bright observation. Global timing across sites does not make the temporal weighting of the two branches identical. A moving bright feature that exists only during the first part of the integration exposes the difference.
+
+\problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}

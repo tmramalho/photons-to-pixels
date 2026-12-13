@@ -1,0 +1,97 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=150mm,paperheight=222mm,left=19mm,right=19mm,top=21mm,bottom=21mm,headheight=15pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{booktabs,microtype,graphicx,xcolor,titlesec,fancyhdr,caption,needspace,eso-pic}
+\definecolor{ink}{HTML}{112D40}
+\definecolor{teal}{HTML}{006E73}
+\definecolor{rust}{HTML}{AD4528}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels},bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setcounter{tocdepth}{0}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\um}{\,\mu\mathrm m}
+\newcommand{\el}{\,\mathrm e^-}
+\newcommand{\uv}{\,\mu\mathrm V}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\setlength\parindent{1em}
+\setlength\parskip{1.4pt}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.065}
+\raggedbottom
+\emergencystretch=2em
+\clubpenalty=9999\widowpenalty=9999
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\newcommand{\partnamehere}{FROM PHOTONS TO PIXELS}
+\fancyhead[L]{\color{teal}\sffamily\small\leftmark}
+\fancyfoot[L]{\sffamily\color{teal}\footnotesize\partnamehere}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhead{}}
+\titleformat{\chapter}[display]{\raggedright\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont}{\color{rust}\normalsize\MakeUppercase{\chaptername}\enspace\thechapter}{9pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\raggedright\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\captionsetup{font={sf,small},labelfont={bf,color=teal},justification=raggedright,singlelinecheck=false}
+\newcommand{\plot}[2]{\begin{figure}[!htb]\centering\IfFileExists{fig/#1.pdf}{\includegraphics[width=\linewidth]{fig/#1.pdf}}{\rule{1pt}{45mm}}\caption{#2}\end{figure}}
+\newcommand{\study}[2]{\par\needspace{5\baselineskip}\medskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\noindent #2\par}
+\newcommand{\problem}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\small\color{ink}\hrule\medskip{\sffamily\bfseries\color{teal}Check your reasoning}\quad #1\par\smallskip\textit{Solution.}\enspace #2\end{minipage}\par}
+\newcommand{\division}[4]{\clearpage\renewcommand{\partnamehere}{#1\quad / \quad #2}\phantomsection\addcontentsline{toc}{part}{#1 #2}\thispagestyle{empty}
+\vspace*{12mm}{\sffamily\color{rust}\large PART #1\par}\bigskip
+{\raggedright\color{ink}\sffamily\bfseries\fontsize{29}{33}\selectfont #2\par}\vspace{8mm}
+{\large #3\par}\vfill
+\noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
+\newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
+\begin{document}
+\frontmatter
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{fig/cover.pdf}}}
+\color{white}
+\vspace*{6mm}
+{\sffamily\bfseries\fontsize{39}{43}\selectfont\noindent From Photons\\to Pixels\par}
+\bigskip
+{\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
+\vfill
+{\noindent\sffamily FIRST EDITION\hfill DECEMBER 2026}
+\clearpage\color{ink}
+\chapter*{How to read this book}
+\markboth{How to read this book}{}
+A reflection of the sun and a face in shade can fall on the same frame. An engineer must choose a circuit that keeps the reflection from clipping while the face produces only a few electrons per pixel. A photographer can change exposure, aperture or the number of frames. Both are solving the same problem. Which information will survive until the image is viewed?
+ 
+Follow one patch of light through the book. At every boundary write down the quantity that crosses it, its units, and what has already been lost. An absorbed photon can fail to produce a collected carrier. A collected electron can spill. An intact packet can drive an amplifier beyond its range. An accurately measured voltage can describe a pattern that the lens blurred beyond recognition.
+
+\study{Three routes through the material}{For the circuit route, read Chapters 3--16 with a pencil and keep a charge ledger. For the optical route, read Chapters 1, 4 and 17--24. For the computational route, begin with Chapters 4, 8, 9, 14 and 23, then try the event and photon-counting experiments. The appendices give short derivations and a guide to the notebooks.}
+\study{Evidence and examples}{Numbers in design exercises are explicit assumptions. Named experiments have citations. A product announcement establishes a claim by its manufacturer. It seldom identifies all pixel transistors or the modes used by a camera app. The numerical examples use simplified models so you can reproduce and challenge them. All schematics and plots are original teaching figures.}
+\begingroup
+\makeatletter
+\renewcommand*{\l@chapter}{\@dottedtocline{0}{0em}{1.65em}}
+\makeatother
+\setlength{\parskip}{2.0pt}
+\tableofcontents
+\endgroup
+\mainmatter
+\division{I}{Detecting light}{A photon carries energy. The photograph records a count. To understand the difference, we need to follow what happens inside the first few micrometers of silicon.}{1}
+\chapters{1}{5}
+\division{II}{Reading charge}{A packet of ten thousand electrons is only 1.6 femtocoulombs. We need to move it, measure it and know how much uncertainty we introduced along the way.}{2}
+\chapters{5}{10}
+\division{III}{Modern sensor architectures}{Look at a pixel layout and ask three questions. Where can charge wait? Which nodes share a reset? How many independent observations reach the converter?}{3}
+\chapters{10}{17}
+\division{IV}{Lenses and spatial detail}{The lens delivers a continuous distribution of light. Each pixel integrates a small area of that distribution. Only then does the sampling grid enter the story.}{4}
+\chapters{17}{22}
+\division{V}{The complete camera}{Compare photographs at the same output size. Now change the exposure budget, the motion and the size of the lens. Watch which camera wins and why.}{5}
+\chapters{22}{26}
+\division{VI}{Beyond the frame}{A pixel might report that brightness changed, that a photon arrived or that a threshold was crossed. Each choice preserves different evidence about the scene.}{6}
+\chapters{26}{30}
+\appendix
+\renewcommand{\partnamehere}{TECHNICAL APPENDICES}
+\clearpage\phantomsection\addcontentsline{toc}{part}{Technical appendices}
+\input{chapters/extras1}\input{chapters/extras2}\input{chapters/extras3}\input{chapters/extras4}
+\input{chapters/extras5}\input{chapters/extras6}\input{chapters/extras7}\input{chapters/extras8}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{References}
+\renewcommand{\partnamehere}{REFERENCES}
+\input{references}
+\end{document}

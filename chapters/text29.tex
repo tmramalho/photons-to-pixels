@@ -1,0 +1,57 @@
+\chapter{Three cameras designed from constraints}
+
+Begin with a photograph that must succeed. State which variables can move and which must stay fixed. Then spend area, time and bandwidth on the measurement that is most likely to fail. The following designs are numerical exercises with deliberately exposed assumptions. They are not product forecasts.
+
+\section*{A pocket camera for evening walks}
+
+The target is a 28 mm-equivalent horizontal field, a static city background and people crossing the frame. Choose a 13.2 by 8.8 mm sensor, $6000\times4000$ sites and a 10.27 mm $f/2$ fixed lens. Pitch is 2.20 micrometers and entrance pupil is 5.13 mm. The green Airy diameter is 2.68 micrometers at full aperture. Nyquist is 227 cycles/mm and the diffraction cutoff 909 cycles/mm. A real compact wide-angle lens must control corner aberrations well before that ideal cutoff.
+
+Choose BSI, isolation, a high-gain 1.2-electron floor and a combined overflow ceiling of 60,000 electrons. The engineering target is 94 dB. Assume 1 V combined swing. Total storage requires 9.61 fF. With 4.84 square micrometers per site, use high-density storage and verify sensitivity at oblique angles. A 14-bit uniform representation would have 3.66 electrons per code. A piecewise mapping or a separate shadow plane is attractive.
+
+\study{A moving person}{At 120 pixels/s, a 1/120 s frame blurs one pixel. Suppose a shadow gives nine electrons per site. One frame has SNR $9/\sqrt{9+1.44}=2.79$. Eight aligned frames can reach 7.88 on the static building. If only two frames agree on a hand, that region reaches 3.94. The camera should accept grain there instead of importing a second hand from the background alignment.}
+
+At 30 frames/s and one packed 14-bit output plane, payload is 1.26 GB/s. Eight frames occupy 336 MB. If motion readout must be under 8 ms the peak acquisition rate is at least 5.25 GB/s. On-sensor merging of gain planes and fast local memory matter more than a higher still-shot headline rate. A prototype should test transient highlights and color shading at the image corners.
+
+\section*{A full-frame camera for unpredictable motion}
+
+Take 36 by 24 mm at $6000\times4000$, giving 6 micrometer sites. Use a 400 mm $f/4$ lens with a 100 mm pupil. A subject moving across the field at 10 m/s from 50 m subtends about 0.2 radians/s. The image moves about 80 mm/s or 13,333 pixels/s. For one pixel of blur we need at most 75 microseconds, approximately 1/13,300 s. A global shutter removes scan distortion but cannot meet that photon budget for us.
+
+At 1/4000 s, motion is 3.33 pixels. Tracking the subject with a pan can greatly reduce relative velocity at the focus point while increasing background blur. A 5 ms rolling scan would otherwise move a vertical feature through 67 pixels between first and last rows. The design prioritizes a global charge store, phase updates and low-latency tracking.
+
+Choose 50,000 electrons in both the photodiode and memory, 3 electrons rms total floor and a 14-bit converter. The target ratio is 84.4 dB. A full-span quantizer contributes about 0.88 electron, leaving 2.87 electrons rms for other sources. At 120 fps active payload is 5.04 GB/s. A two-second capture produces 10.08 GB before compression. If the body sustains 2 GB/s, at least 6.08 GB must be buffered for this burst.
+
+\plot{motion}{One-pixel exposure limits versus focal length at a 6 micrometer pitch. The speed is angular speed relative to the camera. Tracking changes the applicable curve.}
+
+The key failure test is a bright moving light after the common transfer. For 75 microseconds of intended exposure and 8 ms of memory hold, a leakage sensitivity of $10^{-4}$ contributes about 1.07\% under constant illumination. A tighter 0.1\% goal requires a ratio below $9.4\times10^{-6}$ under the same assumptions. Measure it by color because deeper-penetrating wavelengths may bypass shielding.
+
+\section*{A studio back for fine texture}
+
+Take 53.4 by 40 mm with $14{,}204\times10{,}652$ sampling. The dimensions echo a published large format~\cite{iq}. Choose a hypothetical 80 mm lens at $f/5.6$, a rigid support and controlled light. Image-plane Nyquist is about 133 cycles/mm. Green cutoff is 325 cycles/mm. The ideal pixel-inclusive axial MTF near Nyquist is about 31\%. Lens aberrations, subject depth, focus and vibration are now measurable pieces of the budget.
+
+A textile pattern with 5,000 cycles across the width projects to 93.6 cycles/mm. $u=0.288$ gives optical MTF about 0.64. Pixel integration contributes about 0.81. Their product is about 0.52. A 10\% scene modulation reaches the samples at about 5.2\%. At a mean of 10,000 electrons the signal modulation amplitude is 520 electrons against shot noise of 100. Several periods can be fitted jointly. A colored thread could be harder because of its sampling lattice.
+
+Choose a 70,000-electron ceiling, 2-electron floor in a slow mode and a 16-bit output. The target ratio is 90.9 dB or 15.1 engineering stops. Uniform quantization contributes 0.31 electron rms. A 1 V small-signal node storing the whole packet would require 11.2 fF and give about 14.3 microvolts per electron. For two electrons rms that allows only 28.6 microvolts of equivalent node noise before other terms. A selectable smaller capacitance for shadows or a dual-path read is therefore attractive.
+
+At five frames/s the active output is approximately 1.51 GB/s. A slower precision mode can spend additional time on multiple sampling, provided vibration and lighting are stable. Four controlled whole-pixel shifts can improve color sampling on static subjects. A separate subpixel sequence can address aliases. Before adding either, photograph a slanted edge and a fine textile at the chosen aperture, repeat focus and compare with a shorter flash duration. Optical motion can erase exactly the band the extra samples target.
+
+\section*{Review the three proposals}
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Quantity&Pocket&Motion&Studio\\\midrule Pitch ($\mu$m)&2.20&6.00&3.76\\Target floor (electrons)&1.2&3&2\\Ceiling (thousands)&60&50&70\\Rate (fps)&30&120&5\\Output (GB/s)&1.26&5.04&1.51\\\bottomrule\end{tabular}\end{center}
+
+The pocket camera spends silicon on preserving highlights and uses time selectively. The motion camera pays for a common instant. The studio back pays for area and stable, low-noise measurement. To test any proposed improvement, identify the physical quantity it preserves and follow that quantity through every later stage. An electron lost to a drain, a time interval never observed and a spatial frequency extinguished by the pupil are different kinds of missing evidence. The most useful camera specification is the one that tells you which loss will occur first in the photograph you intend to make.
+
+\section*{What you can infer from a technology label}
+
+A final diagnostic ties the examples together. Imagine two bodies with the same pitch, full well and headline speed. One shows substantially less geometric skew, while the other has a better low-ISO noise floor. The first measurement implies a shorter effective time difference between rows, but cannot distinguish faster column conversion from global storage without an additional observation. The second might result from a slower, higher-precision read, a smaller sense node or different RAW filtering.
+
+Measure scan time with a periodic source whose frequency you control. Then vary the camera's bit depth and capture mode while keeping photon exposure fixed. Repeat the photon transfer measurement and check the response of neighboring pixels. If the scan gets faster when precision falls and the input noise rises, conversion time is a plausible constraint. If row timing stays fixed but long bursts improve with a faster card, the bottleneck is farther downstream. If the RAW becomes smoother and neighbors more correlated at high ISO, a change in spatial processing deserves investigation.
+
+This approach also distinguishes an unanswered question from an unanswerable one. A carefully controlled experiment can reveal behavior under specified conditions. If two internal circuits yield the same joint distribution over all accessible observations, choosing between them needs additional evidence such as a die study, a circuit publication or a manufacturer's disclosure.
+
+\section*{One more design change}
+
+Suppose all three projects receive a new amplifier that halves their input read noise at unchanged full well. Each gains one engineering stop. Now put the studio design under a flash delivering 10,000 electrons per site. The SNR changes from $10000/\sqrt{10004}$ to $10000/\sqrt{10001}$, less than two hundredths of a percent. The same improvement can be obvious in a deep shadow. The specification is correct in both settings.
+
+The productive next question is which fraction of the intended photographs contains important information in that range. A camera for faint fluorescence, a camera for sport and a camera for copying a painting will answer differently. Engineering judgment begins with the intended photograph and ends by looking at it again.
+
+\problem{Which design gains the most from doubling frame rate at fixed per-frame performance?}{There is no unique answer without a task. In the motion camera it halves the interval between poses but leaves within-frame blur unchanged. In the pocket camera it shortens the burst if integration still fits. In the studio design it may only fill storage sooner.}

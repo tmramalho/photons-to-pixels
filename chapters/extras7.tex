@@ -1,0 +1,39 @@
+\chapter{Laboratory guide}
+
+The ten accompanying notebooks are independent. Run their cells in order. Each includes a worked numerical check or simulation, an interpretation and at least one parameter to vary. Use a fresh kernel when comparing modified versions. Plots and checks are included for the default parameters. Only the optional section in Lab 03 needs external files.
+
+\section*{Experiments in charge and time}
+
+\study{01 / Photons and detection}{Reproduce Chapter 1's daylight equivalent. Replace the efficiency curve by a constant and compare two equal-power spectra. Before running, predict which signal increases if the spectrum shifts to longer wavelengths. Then introduce spectral selectivity. Check that the sum of the one-nanometer bins equals the intended irradiance.}
+
+\study{02 / Readout}{Trace the 4 fF packet in Chapter 6. Compare two samples that share the same reset with two independent resets. The former removes the large common fluctuation. Add a delay-dependent drift of one microvolt per microsecond and plot the residual as spacing grows. Decide when an additional averaging interval becomes counterproductive.}
+
+\study{03 / Photon transfer}{Estimate gain and dark noise. On synthetic data, compare the recovered quantities with hidden ground truth. On a camera, record basic metadata and black levels. Plot the relation separately by channel and by readout region. Record any dependence on shutter mode. Reject saturated and clipped-black pairs before fitting.}
+
+\study{04 / Multiple gain}{Verify conservation in the two-reservoir model. Replace the early design estimates with the voltage-derived circuit terms in Appendix D. Add a separate reset-noise term in quadrature to the low path and inspect how the transition moves. Explain why the endpoints cannot describe a seam.}
+
+\study{05 / Temporal sampling}{Hold shutter time fixed and vary the scan period. Fit the apparent angle of the bars. Then hold scan fixed and vary integration time. Verify the different roles of lean and blur. Sweep a pulsed illumination phase. For the bandwidth cell distinguish average transport, peak readout and storage.}
+
+\section*{Experiments in spatial reconstruction}
+
+\study{06 / Diffraction}{Compare all 42 combinations of pitch and aperture. The synthetic target uses a common physical patch. To simulate equal framing, define the scene in normalized image coordinates and scale every spatial frequency by the inverse active width. For equal pupil experiments scale the f-number by width too. Report both contrast at a shared scene frequency and near each sampling limit.}
+
+\study{07 / Slanted edge}{Recover the MTF of a known Gaussian blur and finite site area. First check the noiseless fit. Add shot noise, repeat with different random draws and report confidence intervals for MTF50. A strong sharpening filter can move the crossing. Use the flat-field spectrum to explain how much of the apparent improvement represents enhanced visibility.}
+
+\study{08 / Bursts}{Compare an ideal motion-aware mask, simple averaging and a long integration. The oracle uses the known support of the moving feature. A deployable estimator would have to infer that support. Evaluate errors separately on the moving region and the background, including any newly uncovered pixels.}
+
+\study{09 / Events}{Check the ideal staircase reconstruction, remove a fraction of events and restore the DC level with a frame. Look for drift within a frame even though the reconstructed mean is constrained. A second experiment changes the assumed contrast threshold. These failure modes require different calibration.}
+
+\study{10 / Counting}{Inspect false positives, binary pileup and dead time. Compare the predicted first-arrival distribution with a full histogram. If all bins are occupied, record a lower bound or saturation flag. Inserting an arbitrary finite count biases downstream estimates.}
+
+\section*{A real-camera worksheet}
+
+Record the body and firmware, lens and focal length, focus distance, crop, aperture, integration, ISO, shutter type, bit depth, compression, lighting spectrum if known, temperature proxy and processing version. For every region save its pixel coordinates and color phase. Maintain a table of net mean, spatial variance, pair variance, clipping fraction and row correlation. Keep processing scripts with the original files.
+
+For each claim state a null explanation. A noise drop might be a conversion-gain switch or hidden smoothing. A softer high-resolution crop might reflect extra enlargement. A stripe might come from a lamp or column reference. Change one condition at a time. Rotating the target while keeping the sensor fixed, changing the lamp frequency or inserting a second shutter speed can distinguish explanations that are identical in a single frame.
+
+\section*{A report that can be checked}
+
+Choose a baseline frame and keep it even if a later version looks better. For the sensor estimate attach the plot of variance versus mean with rejected points visible. For spatial results attach the unprocessed edge, the measured slope and the output units. For a time-dependent test state which object supplied the clock and whether it was synchronized. Include one observation that the model did not predict. A persistent discrepancy at one readout speed can teach more about the circuit than a highly accurate fit at a single gain.
+
+\study{Suggested final project}{Choose one of the three cameras in Chapter 29 and replace its assumptions with measurements from a real camera. Predict SNR for a neutral patch at two exposures and MTF at a stated image frequency. Collect new held-out frames and compare predictions with uncertainty. Explain the largest discrepancy in terms of a missing physical mechanism or an inadequately controlled variable.}

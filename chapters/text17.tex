@@ -1,0 +1,43 @@
+\chapter{How a lens makes an image}
+
+A tiny bright point on the other side of a room radiates into many directions. A pinhole admits a narrow bundle and makes a dim picture. A lens admits a much wider bundle and arranges for its paths to meet again. The organizing principle is phase.
+
+\section*{Rays from a wave}
+
+At a flat boundary the tangential phase variation must match on both sides. With wave number $2\pi n/\lambda_0$ in a medium of refractive index $n$, this gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The angles are measured from the normal. A curved surface presents a different normal at every height. It can turn an incoming plane wave toward a common focus.
+
+In a paraxial calculation represent a ray by height $y$ and small angle $\theta$ in air. A distance $d$ changes its height by $d\theta$. A thin converging lens of focal length $f$ changes its angle by $-y/f$. The corresponding matrices act from right to left:
+
+\begin{equation}P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.\end{equation}
+
+Start at an object plane a positive distance $u$ before the lens. Travel to the lens and another positive distance $v$ beyond. The upper-right element of $P(v)L(f)P(u)$ is $u+v-uv/f$. When this vanishes the final height no longer depends on which initial slope left an object point. That is the imaging condition:
+
+\begin{equation}\frac1u+\frac1v=\frac1f,\qquad m=-\frac vu.\end{equation}
+
+The minus sign identifies inversion. At infinity $v=f$. At $u=2f$ the image is life size. A 50 mm thin lens focused at 1 m places the image at 52.63 mm, giving magnification magnitude 0.0526. The distance moved from infinity is only 2.63 mm. Real internal-focus designs move groups and may change effective focal length at close range.
+
+\plot{rays}{Two object points, each contributing a bundle. At the correct image plane all rays from one point meet at one height in the paraxial model. The dashed line samples defocus.}
+
+\section*{Why a lens can be shorter than its focal length}
+
+A thick system has principal planes. Object and image distances in the Gaussian equation are measured from the corresponding principal planes. These can lie outside the glass. Multiplying two thin-lens matrices separated by $d$ gives effective power
+
+\begin{equation}\frac1{f_{\rm eff}}=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\end{equation}
+
+For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm. The parallel beam has shrunk to one quarter of its initial height before the second element. Its final slope is $-y_0/400$, so it focuses 100 mm behind that element. The front-to-focus length totals 250 mm. This ideal telephoto arrangement saves length. It does not shrink the entrance pupil required at a given f-number.
+
+A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
+
+\section*{Stops, pupils and mechanical size}
+
+The aperture stop limits the cone from an axial object. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
+
+A mirror telephoto folds a long path into a short tube. The secondary mirror blocks the center of the pupil. An out-of-focus point then projects a ring. Even at best focus the central obstruction redistributes light into diffraction rings and changes intermediate-frequency contrast. The physical aperture is often fixed. A light 500 mm $f/8$ on a smaller body can give a narrow field without delivering the autofocus flexibility or throughput of a larger refractive prime.
+
+\section*{The image circle and the edge}
+
+A rectilinear lens maps a field angle $\theta$ approximately to $y=f\tan\theta$. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
+
+An image-space telecentric lens places its exit pupil effectively at infinity so chief rays approach parallel to the optical axis. It can help an angle-sensitive pixel stack. Object-space telecentricity instead makes magnification insensitive to small object-depth changes. It is useful in measurement and typically requires a large front aperture. Both describe chief rays. Marginal rays must still converge to form the image.
+
+\problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}

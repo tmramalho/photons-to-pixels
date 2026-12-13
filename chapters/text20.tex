@@ -1,0 +1,53 @@
+\chapter{Where contrast disappears}
+
+A lens can separate black and white bars and still reproduce them as pale gray stripes. We need to track the strength and phase of each spatial frequency, rather than award a single pass or fail.
+
+\section*{From a blurred point to a sine wave}
+
+In a small field patch assume linearity and shift invariance. Let $h(x,y)$ be the intensity PSF normalized to unit integral. The image of an object $o$ is $o*h$. A complex sinusoid is an eigenfunction of convolution, with eigenvalue $H(f_x,f_y)$, the Fourier transform of $h$. This optical transfer function (OTF) has magnitude MTF and an argument called phase transfer. At DC $H(0)=1$ after normalization.
+
+For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=m$. After imaging it becomes $m|H(f)|$ and the wave shifts in phase. A square-wave bar target contains odd harmonics. Its measured contrast is a combination of several transfers~\cite{m4,m5}.
+
+\section*{The overlap construction}
+
+The coherent field from a point is the pupil transform. Its intensity is that transform times its complex conjugate. Fourier-transforming the product gives a correlation of the pupil with a shifted copy. For a perfect clear circular pupil, normalized overlap of two discs separated by a fraction $u$ of a diameter yields
+
+\begin{equation}M_{\rm opt}(u)=\frac2\pi\left[\arccos u-u\sqrt{1-u^2}\right],\quad 0\le u\le1.\end{equation}
+
+The two circular segments are sectors less triangles. The shift in pupil coordinates is $\lambda f_{\rm lens}f_s$ for image spatial frequency $f_s$. It equals the diameter at $f_c=1/(\lambda N)$. Above $f_c$ the incoherent optical transfer is zero. The coherent amplitude passband for on-axis plane-wave illumination has half that radius and obeys a different imaging law~\cite{go}.
+
+\plot{overlap}{Pupil overlap at three normalized spatial frequencies. For a clear aberration-free pupil the shared area divided by one disc's area is the incoherent MTF.}
+
+\section*{Pixels are finite apertures}
+
+Before sampling, a uniformly sensitive rectangular pixel averages intensity over its active width $a_x$ and height $a_y$. Its frequency response is
+
+\begin{equation}H_{\rm pix}=\sinc(a_x f_x)\sinc(a_y f_y).\end{equation}
+
+With full width $a_x=p$, at axial Nyquist $f_N=1/(2p)$ the response is $2/\pi=0.637$. The first zero is at $1/p$, twice Nyquist. The pixel itself is a weak antialiasing filter. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
+
+A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at Nyquist along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
+
+\plot{combined}{At $f/8$, 550 nm and 3 micrometer sites, diffraction and pixel integration multiply. A two-micrometer uniform smear adds another sinc. The vertical line marks the limit of unique axial sampling.}
+
+\section*{Combining motion, aberrations and blur}
+
+A constant-speed translation by $b$ during a rectangular exposure convolves the image along the travel direction with a box of width $b$. Its centered response is $\sinc(bf)$ for frequencies parallel to travel. Gaussian position jitter with standard deviation $\sigma$ gives $\exp(-2\pi^2\sigma^2 f^2)$. Multiply OTFs for successive independent linear shift-invariant blurs. Take their magnitude for total modulation. Do not convolve an already diffraction-inclusive measured lens PSF with a second diffraction PSF.
+
+\study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Product about 0.368. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
+
+For aberrations use the pupil $P=A\exp(i2\pi W/\lambda)$ where $W$ is optical path error. Defocus is predominantly quadratic in pupil radius. Spherical aberration introduces higher radial powers. Coma produces an asymmetric point off axis. Astigmatism separates best focus by orientation. Field curvature changes best focus across the image. Lateral chromatic aberration changes magnification by wavelength. Longitudinal color changes best focus with wavelength.
+
+Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Deconvolution with $1/H$ becomes unstable as $H$ approaches zero. Regularization trades bias for noise and is necessarily scene dependent.
+
+\section*{Reading a manufacturer's chart}
+
+First determine the horizontal axis. A common chart shows distance from image center in millimeters with several fixed frequencies, often 10 and 30 line pairs/mm. Another plots frequency for a single field location. Check whether the curves are calculated or measured, at which aperture, at which focus, with which wavelengths and whether diffraction is included. Sagittal and tangential traces compare radial and circumferential structures under the stated convention. A separation signals orientation dependence. It cannot by itself diagnose one aberration.
+
+For a 3 micrometer grid Nyquist is about 167 cycles/mm. High contrast at 30 cycles/mm tells you something useful about broad texture, but is a poor constraint at 150. Comparing two format charts at the same cycles/mm can also mislead. Multiply by image height to compare cycles per picture height. Distortion correction and resampling then change the local scale again.
+
+\section*{Looking at the same projected pattern}
+
+\plot{tiles}{Lab 06 projects the same field in green light on both grids. Where the bars narrow, false broad bands appear on the coarser grid. Stopping down suppresses both aliases and real detail.}
+
+\problem{Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}

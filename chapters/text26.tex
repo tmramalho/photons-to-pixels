@@ -1,0 +1,51 @@
+\chapter{The camera that reports change}
+
+Leave a conventional camera looking at a stationary, well-lit wall. Every frame transmits nearly the same information. A contrast event sensor ideally sends nothing until something changes. Place a small, fast object against the wall and the sensor spends most of its output bandwidth on the moving edges.
+
+\section*{What the retina actually does}
+
+Absorption of a photon by a visual pigment changes the configuration of its retinal chromophore. The activated pigment initiates a biochemical cascade involving transducin and phosphodiesterase. The concentration of cyclic GMP falls, closing cation channels. A vertebrate rod hyperpolarizes and changes its release of glutamate. The voltage response is graded. Single-photon responses have been measured in rods~\cite{ret}. This does not mean each photon creates an action potential in the optic nerve.
+
+Cones provide several overlapping spectral sensitivities and operate over different adaptation regimes. Bipolar circuits can preserve or invert the sign of a photoreceptor's change. Horizontal and amacrine cells participate in spatial and temporal processing. Retinal ganglion cells transmit spike trains influenced by local contrast, adaptation and pooling. Convergence boosts sensitivity in dim conditions at a spatial cost. An event pixel captures one interesting part of this strategy, temporal contrast coding, with a different physical mechanism.
+
+\section*{Turning current into a logarithm}
+
+Consider a feedback transistor carrying photocurrent $I$. In weak inversion a useful approximation is $I=I_0\exp[(V_{GS}-V_T)/(nU_T)]$ with $U_T=k_BT/q$. Inverting this gives a voltage proportional to $\ln I$. A factor of two change produces nearly the same voltage increment at several different background levels while the circuit remains in range.
+
+A continuous photoreceptor feeds a change amplifier. A sampled local reference stores the previous baseline. Positive and negative comparators watch the amplified difference. On crossing, the circuit requests a read, communicates its address and polarity, and updates the reference. Implementations differ in reset, acknowledgment, timestamp assignment and refractory behavior~\cite{ev,e8,evs}.
+
+\plot{eventc}{A simplified change detector. The level reference is local. Address arbitration and timestamps can be shared. A burst of requests can therefore delay delivery.}
+
+\section*{The ideal event equation}
+
+Write $L(t)=\ln I(t)$ and $L_r$ for the last stored reference. Emit polarity $p=+1$ when $L-L_r\ge C_+$ and $p=-1$ when $L-L_r\le-C_-$. With equal thresholds $C$ and ideal incremental update $L_r\leftarrow L_r+pC$, an event stream represents a staircase approximation:
+
+\begin{equation}L(t)\simeq L(t_0)+C\sum_{t_0<t_i\le t}p_i.\end{equation}
+
+The ideal residual is bounded by a threshold if the detector keeps up and starts aligned. A brightening threshold of 0.2 natural-log units corresponds to 22.1\% more light. A darkening threshold of the same magnitude corresponds to 18.1\% less. A doubling from the stored baseline gives three events plus residual $\ln 2-0.6=0.093$. A slow change below threshold may remain invisible over a particular recording window.
+
+\plot{events}{A log-brightness trajectory, its quantized reference and the signed events. The reference carries an unknown starting level if only the events are saved.}
+
+\section*{When does sparsity fail?}
+
+For a translating pattern $L(x-vt)$ the temporal derivative is $-v\cdot\nabla L$. The expected ideal rate is approximately $|v\cdot\nabla L|/C$ during a monotone passage. A long edge traveling parallel to itself may barely trigger. A fine checkerboard shaken across the array can flood the bus. A global lighting change can demand an event from every site at once.
+
+A one-megapixel array with 2\% of sites active at 500 events/s emits ten million events/s. At eight bytes per event the stream is 80 MB/s. If every site does this, it becomes 4 GB/s. The actual coding may compress addresses and timestamps. Even with compression one needs a policy for simultaneous requests, overload and lost events. Timestamp increment, photoreceptor latency and maximum sustainable output rate are distinct quantities.
+
+\section*{Noise and the missing DC level}
+
+In dim light the current is small and fast, precise contrast estimates become difficult. A crude count model with $N$ events of photon origin in a response interval gives relative uncertainty $1/\sqrt N$. Estimating log intensity from two independent intervals costs about $\sqrt{2/N}$ rms at equal counts. For a 0.2 threshold to exceed three such standard deviations, $N$ should exceed about 450 in each interval. This is an intuition for the speed-sensitivity trade, not a noise specification for a continuous logarithmic circuit.
+
+Device mismatch gives different thresholds per site. Dark currents, leakage, parasitic photocurrent and temperature shift the operating point~\cite{e15}. A constant scene can produce background events. Dead time can omit multiple crossings. Reconstructing intensity by summing polarities then drifts. A stationary scene at two different brightness levels can give identical empty streams. No event-only algorithm can determine the missing absolute value uniquely.
+
+\section*{Combining frames and events}
+
+A hybrid sensor can obtain an intensity anchor periodically and report changes between anchors~\cite{e7,x}. Some systems share a detector, others interleave functions or synchronize separate cameras. A common detector improves correspondence but shares area and circuit constraints. Separate devices can have parallax, unequal spectral response and time offsets. An RGB frame supplies three color constraints over a finite integration. A monochrome event can be caused by many different spectral changes.
+
+If an exposure of duration $T$ yields a linear mean $B$ and events imply $I(t)=I_0\exp(C E(t))$ with cumulative signed count $E$, solve
+
+\begin{equation}I_0=\frac{BT}{\int_0^T\exp(C E(t))\dd t}.\end{equation}
+
+This is a simple deblurring model at one pixel. Missing events, clipping, different spectral responses and unknown thresholds alter the result. A rolling-shutter image needs row-specific integration intervals. The formula explains why an intensity frame can supply the integration constant missing from events~\cite{e12,e18}.
+
+\problem{A light increases fourfold with $C=0.2$ and no losses. Starting exactly at the reference, how many ON events occur?}{Six. The log change is 1.386 and the reference advances 1.2. A further log increment of about 0.014 is enough for the next event.}

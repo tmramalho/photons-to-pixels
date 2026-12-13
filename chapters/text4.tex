@@ -1,0 +1,47 @@
+\chapter{Noise and the limits of a photograph}
+
+Imagine an ideal counter that reports the exact number of collected electrons in a shadow. The count is four. Is the shadow twice as bright as a neighboring region that returned two? A single observation gives surprisingly weak evidence.
+
+\section*{The rate hidden behind the count}
+
+Divide an exposure into $M$ short intervals. In each, suppose an independent event occurs with probability $\mu/M$. In the limit of large $M$ the binomial law becomes
+
+\begin{equation}P(K=k\mid\mu)=\e^{-\mu}\frac{\mu^k}{k!},\qquad \mathbb E K=\operatorname{var}K=\mu .\end{equation}
+
+The standard deviation is $\sqrt{\mu}$. Doubling the rate doubles the variance and improves relative precision by $\sqrt2$. For the two independent patches above a plug-in estimate of the uncertainty in their difference is $\sqrt{4+2}=2.45$, larger than the observed difference. At such small counts use an exact interval or likelihood comparison for inference.
+
+A photon produces a collected carrier with probability $\eta$. Conditional on $K$ photons, the electron count is binomial. Averaging over a Poisson photon source gives a Poisson count of mean $\eta\mu$. Multiplying every realized photon count by $\eta$ would instead give variance $\eta^2\mu$ and incorrectly remove the randomness of detection. Appendix B works the conditional variance out explicitly.
+
+\section*{A noise budget in electrons}
+
+Refer every source back to the input. Let $S$ be the expected signal, $B$ the mean unwanted optical background, $D$ the mean dark count and $r$ rms read noise. Assume independent Poisson arrivals, independent additive read noise and exact knowledge of the mean background and dark level. Then
+
+\begin{equation}\mathrm{SNR}=\frac{S}{\sqrt{S+B+D+r^2}}.\end{equation}
+
+Subtracting a known mean removes the pedestal but leaves its variance. If the reference itself is noisy, include that variance too. Quantization can often be included in $r$ when enough analog noise or signal variation crosses code boundaries. At very low levels exact thresholds matter.
+
+\plot{noise}{At low signal the slope in log coordinates approaches one. At high signal it approaches one half. The bends locate the approximate read-to-shot crossover $S=r^2$ with no background.}
+
+\study{Why an impressive read-noise improvement can vanish}{At $S=4$, lowering $r$ from 4 to 1 changes SNR from 0.89 to 1.79. At $S=10{,}000$ it changes SNR from 99.92 to 100. In the second case improving optical transmission by one percent would do more. In the first, removing even a few electrons of background can be valuable.}
+
+\section*{Dynamic range has several definitions}
+
+Let $F$ be the largest usable linear signal before clipping. A common engineering ratio is $F/r$. In stops it is $\log_2(F/r)$, in decibels $20\log_{10}(F/r)$. For $F=40{,}000$ and $r=2$, that is 14.29 stops or 86.0 dB. These are amplitude ratios. Do not use $10\log_{10}$ on the same amplitude ratio.
+
+For a required SNR of $s$, solve the quadratic with $V=B+D+r^2$:
+
+\begin{equation}S_{\min}=\frac{s^2+\sqrt{s^4+4s^2 V}}{2}.\end{equation}
+
+With $s=10$, no dark or background and $r=2$, the minimum is 103.85 electrons. Only 8.59 stops remain between that threshold and 40,000. Even the maximum single-pixel SNR is about 200, or 46 dB, because the highlight has its own shot noise. These three numbers answer three different questions. Standards specify their thresholds and treatment of saturation carefully~\cite{em,pt}.
+
+\section*{Dividing the same area}
+
+Split one site into four smaller ones with the same total efficiency. For a flat scene summing them restores the original mean $S$ and shot variance $S$. Four independent reads contribute $4r_s^2$. A single large site contributes $r_L^2$. If $r_s=r_L/2$, the two match in this model. Small sites can have lower capacitance and hence lower input read noise, although more boundaries can hurt efficiency.
+
+Correlation changes the sum. A shared row offset of rms $b$ contributes $16b^2$ when all four samples have the same offset. Flat-field errors can instead scale with signal. A one percent uncorrected pixel response variation produces a spatial standard deviation of 100 at a mean of 10,000, equal to shot noise there. Repeating a static exposure averages temporal noise but leaves that fixed map.
+
+\section*{What would perfection buy?}
+
+An ideal integrating camera would detect every incident photon, add no read noise and preserve timing, position and wavelength to the precision needed by the task. Even then the incident light is a finite sample of the scene. Gathering four times as many independent photons doubles shot-limited SNR. A longer exposure can buy those photons only if the scene tolerates blur. A wider aperture can buy them only if the depth of field and aberrations are acceptable.
+
+\problem{What exposure multiplier doubles SNR from a starting signal of 4 electrons with $r=4$ and negligible background?}{Initial SNR is $4/\sqrt{20}$. Set $s=8/\sqrt{20}$ in the threshold equation. The target signal is about 8.93 electrons, a factor of 2.23. The answer lies between the read-limited factor two and shot-limited factor four.}

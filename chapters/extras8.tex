@@ -1,0 +1,43 @@
+\chapter{Research guide and timeline}
+
+The bibliography is organized by research lineage followed by supporting sources. Click a title to open its DOI, publisher, standard or technical document. Bibliographic records use short author lists. The reading paths below identify the question each source is best suited to answer. An early demonstration need not be the first commercial deployment.
+
+\section*{From transferred charge to active pixels}
+
+\study{1970 / Boyle and Smith~\cite{cc}}{Read the original charge-coupling argument alongside the gate sequence in Chapter 5. Identify which voltages create wells and which move the boundaries. Then read Fossum and Hondongwa~\cite{e2} for how the pinned photodiode entered CCD and CMOS systems. The history explains why the detector and the readout should be considered separately.}
+
+\study{1990s onward / Active arrays~\cite{h105,h7,e3}}{Start with the integration argument in the camera-on-chip paper. Compare the utility of addressing selected regions in a star tracker with the bandwidth problem in a modern full-frame body. The important change is where a packet first becomes a buffered measurement.}
+
+\study{2000s / Dynamic range~\cite{h8,h9,h10,h16}}{Draw every exposure on a common time axis. Mark the maximum signal at each physical node. Compare multi-exposure capture with conditional or adaptive integration and readout. A single number in dB rarely specifies the light history.}
+
+\section*{Storage, conversion and stacking}
+
+\study{2005 onward / Overflow~\cite{lo,h34,h37,h35,h45}}{Begin with the lateral overflow principle. Move to the full-well and conversion-gain optimization, then the BSI demonstration and two-stage storage. Make a table of capacitance, allowable swing, noise and pixel pitch. Distinguish electron capacity from the count at which a separate amplifier clips.}
+
+\study{Noise engineering~\cite{ph,h86,h92,h98}}{Compare techniques that raise the signal voltage with techniques that lower sampled noise. Track source follower area, sense capacitance and sample bandwidth. A lower rms value at a slower line rate may be the right choice for microscopy and the wrong one for sports.}
+
+\study{Vertical integration~\cite{oik,cx,h112}}{Separate wafer-level partitioning from moving transistors relative to the photodiode. Examine the cross-sections for the materials at each interface and the density of crossing signals. Compare the charge-storage~\cite{h108} and voltage-storage~\cite{h113} global shutter approaches.}
+
+\study{2025--26 / Three close readings~\cite{tc,px,mi,sim}}{Work through the triple-gain voltages before examining the reported SNR. Estimate the active bandwidth of the full-frame global shutter paper. Then use the two reviews to compare competing HDR approaches under common timing and flicker requirements. For commercial context compare the L910 announcement~\cite{ly} with the independent circuit papers. Its figures refer to a different device.}
+
+\section*{Optical and computational measurements}
+
+\study{Silicon and Fourier optics~\cite{si,sz,go}}{Use wavelength-dependent optical constants for the absorption integral. The imaginary part of refractive index gives $\alpha=4\pi\kappa/\lambda$ for a plane wave with intensity decay. Read the pupil correlation derivation before interpreting diffraction-limited charts.}
+
+\study{Pixel size and image quality~\cite{op,m5,m23,m31}}{The pixel-size question is a system optimization. Repeat it with a fixed print size and a fixed incident photon budget. The edge-measurement papers provide tests for target quality, sampling and normalization. A standard protocol~\cite{em} is the starting point for comparable sensor measurements.}
+
+\study{Computational photography~\cite{e4,br,hm}}{Read the original burst method, then the later bracketing account. Identify where motion estimates change which samples are used. In multi-frame reconstruction, write the operator that converts a proposed output back into each actual observation.}
+
+\section*{Alternative measurements}
+
+\study{Biology and events~\cite{ret,ev,e8,x}}{Compare a single rod response with a thresholded log-intensity event. The first records a transduction process under controlled conditions. The second reports a change relative to local state. The hybrid review surveys ways of restoring absolute brightness and color.}
+
+\study{Photon counting~\cite{h102,qs,h101}}{Count the independent time bins and ask how many arrivals can share one output. Compare false positives of an amplitude threshold against avalanche dark events and dead time. A front end described as single photon sensitive still needs a complete statistical model.}
+
+\study{Calibration before comparison~\cite{pt,no,em}}{Start with the rawest accessible observations. Fit the predicted variance as a function of signal. Inspect residuals against time, row index and distance from clipping. If the noise model fails there, a higher-level image quality comparison may depend on processing rather than the sensor architecture.}
+
+\study{New optical stacks~\cite{qd,ps,meta}}{For each prototype identify whether the innovation changes absorption, readout or propagation. Then ask how spectrum, field angle, device lifetime and calibration were tested. A compelling reconstructed image is a starting point for a measurement program.}
+
+\section*{Following a new result}
+
+For a new paper first copy the pixel diagram and identify the light-sensitive node. Draw a separate arrow for charge and for voltage. Add the signal and reference samples in time order. Convert each gain to volts per electron at a stated boundary. Recompute the largest linear charge, input floor and transition SNR. Finally mark which values were measured optically, inferred from electrical tests, simulated or stated as design targets. That single exercise makes most new architecture papers comparable to the examples in this book.

@@ -1,0 +1,43 @@
+\chapter{Probability and uncertainty}
+
+This appendix uses expected counts and measured samples separately. A label such as 100 electrons can mean either the realized packet or the ensemble mean. Shot noise belongs to the distribution of packets about that mean.
+
+\section*{Thinning and splitting}
+
+Let $K$ be incident count and $N|K$ binomial with success probability $\eta$. The law of total variance gives
+
+\begin{equation}\operatorname{var}N=\eta(1-\eta)\mathbb E K+\eta^2\operatorname{var}K.\end{equation}
+
+For a Poisson source with mean $\mu$, this reduces to $\eta\mu$. For exactly $K$ incident photons it is $\eta(1-\eta)K$. Fixed optical energy and Poisson light correspond to different ensembles. If a Poisson stream is independently assigned to two disjoint detectors with probabilities $p_1,p_2$, conditional covariance is $-Kp_1p_2$. Covariance of the conditional means adds $p_1p_2\operatorname{var}K$. They cancel for a Poisson source. Shared illumination fluctuations can restore positive covariance.
+
+\section*{Dark subtraction and finite calibration}
+
+Suppose $X$ is one exposure of a signal $S$ plus dark $D$, and $\bar Y$ averages $M$ independent matching dark frames. Neglect fixed offsets after correction. The variance of $X-\bar Y$ is
+
+\begin{equation}S+D+r^2+\frac{D+r^2}{M}.\end{equation}
+
+If the same master dark is reused for a sequence, this last term is shared across corrected frames. Averaging those frames cannot remove it. A small self-consistency check is to compute the covariance of two corrected independent lights. The shared negative reference enters twice with the same sign and produces positive covariance.
+
+A flat-field correction is a division. Let $\widehat S=X/F$ with random flat estimate $F$ near one. Linearizing at the means gives
+
+\begin{equation}\operatorname{var}\widehat S\simeq\frac{\sigma_X^2}{\bar F^2}+\frac{\bar X^2\sigma_F^2}{\bar F^4}-\frac{2\bar X\operatorname{cov}(X,F)}{\bar F^3}.\end{equation}
+
+An independent 0.2\% flat uncertainty contributes 20 electrons rms at a mean of 10,000. At 250,000 it contributes 500, equal to the ideal shot noise. A high-capacity sensor requires better multiplicative calibration to realize its theoretical highlight precision.
+
+\section*{A better question than detection at one sigma}
+
+If an empty site has Gaussian read noise of standard deviation $r$, the probability of exceeding $kr$ is $\tfrac12\operatorname{erfc}(k/\sqrt2)$. A one-sided five-sigma tail is about $2.87\times10^{-7}$. Across 100 million tests expect nearly 29 false positives. Independence is unnecessary for the expected count, though dependence changes clustering. Real sensors also have non-Gaussian tails. A reliable astronomical detection often combines spatial shape and repeated observations.
+
+\section*{How many frames are enough?}
+
+For $M$ independent Gaussian samples the unbiased variance estimator has relative standard deviation $\sqrt{2/(M-1)}$. Its square root has approximate relative error $1/\sqrt{2(M-1)}$. One hundred frames give about 7\% fractional uncertainty in the per-pixel rms. Pooling thousands of independent pixels improves an array-average estimate, but can conceal outliers. Spatial correlation lowers the effective number of samples. Use blocks or rows as resampling units when estimating uncertainty from a patterned image.
+
+\section*{Fisher information for a position}
+
+For independent Poisson samples with means $\lambda_i(x_0)$ depending on the position $x_0$ of a known point shape, differentiating the log likelihood and taking its expected squared derivative yields
+
+\begin{equation}\mathcal I(x_0)=\sum_i\frac{(\partial\lambda_i/\partial x_0)^2}{\lambda_i}.\end{equation}
+
+An unbiased estimator has variance at least $1/\mathcal I$ under regularity conditions. For an ideal continuous Gaussian point of width $\sigma$ with $N$ independent detected positions and no background, this gives variance $\sigma^2/N$. A feature two pixels wide can be localized much more precisely than two pixels. Distinguishing two unknown nearby emitters is a different estimation problem, with additional nuisance parameters.
+
+\problem{How many independent calibration electrons are needed for 0.1\% relative shot uncertainty on a flat?}{$1/\sqrt N=0.001$ requires a million electrons. At 25,000 per exposure this is 40 exposures before read noise, gradients and source fluctuations.}

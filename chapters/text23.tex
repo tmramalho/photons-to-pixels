@@ -1,0 +1,63 @@
+\chapter{Computational photography}
+
+A sensor gives us incomplete, noisy measurements. A finished photograph incorporates assumptions about color, edges, motion and the brightness of the display. The best way to analyze an imaging pipeline is to identify where those assumptions enter.
+
+\section*{Three samples of a spectrum}
+
+At a position with channel response $s_c(\lambda)$, the expected output is an integral of illumination $E(\lambda)$, reflectance $R(\lambda)$ and response. In photon units,
+
+\begin{equation}y_c=\int E(\lambda)R(\lambda)s_c(\lambda)\dd\lambda .\end{equation}
+
+Even three co-located measurements cannot generally recover a continuous spectrum. Different spectra can have the same three outputs, a phenomenon called metamerism. White balance scales the channels to render a chosen neutral surface neutral. A color matrix then maps camera coordinates toward a standard space under a calibration illuminant. A single universal linear matrix is exact for arbitrary spectra only under a restrictive span condition relating sensor sensitivities to the target color matching functions.
+
+Suppose a neutral target yields 1,200 red, 2,000 green and 800 blue electrons. Scaling red by 1.67 and blue by 2.5 equalizes means. Blue shot noise becomes roughly $2.5\sqrt{800}=70.7$ in the scaled units while green is 44.7. This does not imply more blue photons. A subsequent color matrix $M$ transforms a covariance $\Sigma$ to $M\Sigma M^T$, generally producing correlated color noise.
+
+\section*{The first missing samples}
+
+In a Bayer $2\times2$ tile there are two green sites, a red and a blue~\cite{bf}. At a red site one simple green estimate averages the four nearest green neighbors. Near a vertical edge, averaging horizontally imports values from across the edge. An edge-aware method compares local directional gradients and favors interpolation along the edge. Linear filters can also correct the estimate with high-frequency information from the known color~\cite{dm}. Fine saturated color patterns are difficult precisely because cross-channel similarity fails.
+
+\plot{cfa}{Bayer and grouped mosaics. The third panel shows four shifted exposures sampling one scene point through different filter positions. Accurate registration is part of the measurement.}
+
+A grouped Quad Bayer or Tetracell-style layout repeats a color over a block of neighboring sites. In dim light the same-color group is easy to sum. At high resolution a remosaic algorithm estimates values on a more conventional mosaic or reconstructs RGB directly. Examine the spatial sampling of the actual filters before interpreting the mode's nominal pixel count.
+
+\section*{What order should operations follow?}
+
+A useful starting sequence is black and defect correction, linearization, lens shading compensation, registration, merge, demosaicing, color conversion, denoising, tone mapping, sharpening and encoding. Several steps are frequently combined. Shading correction multiplies noise toward the corners. Interpolation correlates noise and can create false colors. Tone curves destroy proportionality to photons. Consequently an estimator derived for independent linear Poisson counts cannot be applied unchanged after arbitrary rendering.
+
+On a linear image a weighted least squares fit can use variance $K m+b$ in DN units. A variance-stabilizing transformation such as $2\sqrt{y+3/8}$ for ideal Poisson counts approximately equalizes variance at moderate signal. It needs a careful inverse at low counts and modification for read noise. Another approach gives a neural denoiser a calibrated noise map. If the input has already been sharpened, clipped or temporally filtered, its assumed likelihood must change.
+
+\section*{Why a burst improves shadows}
+
+The original HDR+ paper describes a burst of similarly exposed RAW frames, alignment and a robust frequency-domain merge~\cite{e4}. Underexposing each frame enough to protect bright regions preserves highlights. Combining many weak observations improves the precision of shadows. Later bracketing variants can add longer exposures where motion permits~\cite{br}. The name of an app setting alone does not identify the capture sequence.
+
+For $M$ equal short exposures each with mean $S$ and read variance $r^2$, a sum has SNR $MS/\sqrt{M(S+r^2)}$. One exposure $M$ times as long has SNR $MS/\sqrt{MS+r^2}$ if it remains linear. With eight frames of four electrons each and $r=2$, the burst yields 4.0 and the long frame 5.33. With strong motion or clipping the long frame may fail entirely. The burst trades extra reads for selectable evidence about time.
+
+\plot{burst}{Eight short observations compared with a single exposure of equal total duration. The deficit is largest in the read-limited regime. The long-frame curve assumes no clipping or motion.}
+
+\section*{Registering noisy evidence}
+
+Choose a sharp reference frame. Estimate coarse motion on reduced-resolution images, then refine local translations or other warps in tiles. A simple local estimator minimizes $\sum_x w_x[I_1(x)-I_2(x+d)]^2$. Linearizing in a small displacement produces a normal matrix $\sum w_x\nabla I\,\nabla I^T$. A flat patch gives two tiny eigenvalues. A single straight edge gives one. The latter is the aperture problem: motion along the edge is poorly determined. Neighboring tiles, an image pyramid and inertial measurements can help.
+
+For a candidate aligned sample, compare the difference against combined shot and read variance plus an alignment term. If registration uncertainty has covariance $\Sigma_d$, first-order residual variance includes $\nabla I^T\Sigma_d\nabla I$. Even a tenth of a pixel matters on a steep edge. Reject or downweight inconsistent observations. Robust rejection tends to leave moving areas noisier because their effective frame count is smaller.
+
+\study{An illustrative Pixel 9 Pro experiment}{Lock composition on a window with a moving hand. Imagine a reference RAW short enough to retain the sky, seven similar frames and a longer exposure for static shadows. Subtract plane-specific black offsets, convert to a common exposure scale, align and reject the long hand region. Reconstruct color, compress broad luminance differences, restore local contrast and encode. Compare with a third-party bracket obtained through an app such as HedgeCam. Inspect time, ISO, crop and the moving edge. This is a testable pipeline model. It does not identify a proprietary sensor mode from the name of a handset.}
+
+\section*{Super-resolution as an inverse problem}
+
+Write one frame as $y_k=D_kB_kW_kx+n_k$. $W_k$ warps a latent scene, $B_k$ blurs it and $D_k$ integrates, filters by color and samples. Repeated equal positions improve precision. Distinct subpixel phases can supply new spatial constraints. The joint problem can be written
+
+\begin{equation}\min_x\sum_k\|y_k-D_kB_kW_kx\|_{\Sigma_k^{-1}}^2+\lambda R(x).\end{equation}
+
+The penalty $R$ favors a class of images when evidence is weak. Google researchers describe using natural hand motion and adaptive reconstruction for handheld multi-frame super-resolution~\cite{hm}. A controlled pixel-shift mode can deliberately sample missing colors with whole-pixel shifts. Half-pixel shifts can additionally improve sampling density. Neither restores a frequency absent from every optical transfer. Leaves, water and changing specular highlights violate a single static latent image.
+
+A generative model can choose a plausible completion among many solutions. For a documentary task test the forward projections against held-out RAW frames. If two textures both reproduce every observation within noise, the data cannot certify which one was present. A photograph of a sign is a good reminder that legibility and truth are different evaluation criteria.
+
+\section*{Why averaging can lose texture even after alignment}
+
+Suppose the residual alignment error after correcting each frame is a Gaussian displacement with standard deviation $\sigma_d$ pixels along one axis. Averaging many registered frames is then equivalent in expectation to convolving with that distribution. At frequency $f$ cycles/pixel the attenuation is $\exp(-2\pi^2\sigma_d^2 f^2)$. With $\sigma_d=0.3$ and $f=0.45$ the factor is about 0.70. The low-frequency noise improvement can be excellent while fine weave loses almost a third of its contrast.
+
+Use a frequency-selective merge to keep reference detail when the candidate frames disagree at high frequencies. An elementary two-frame example takes a local Fourier difference $D=Y_2-Y_1$. Under identical content, expected squared magnitude is the sum of the two noise powers for independent errors with consistent transform normalization. A much larger difference suggests motion or misregistration. Blend more strongly where the difference is compatible with noise and favor the reference elsewhere. Window overlapping patches before transforming and normalize the summed weights when reconstructing. This describes the design rationale behind robust local burst processing~\cite{e4}. An actual method also controls block boundaries and how much noise is reintroduced by rejection.
+
+To test it, photograph a static fine pattern beside a slowly moving fan. Compare a single short frame, an unweighted aligned average and the robust merge. Look at the blade boundary and the texture separately. If a sharper output has a second faint blade, the merge has preserved a high-frequency component at the wrong time. A static resolution chart alone would never catch it.
+
+\problem{Averaging eight aligned frames uses weights proportional to $(1,1,1,1,0,0,0,0)$. How many equally noisy observations contribute?}{For independent equal noise $M_{\rm eff}=(\sum w_i)^2/\sum w_i^2=4$. SNR doubles over one frame. Counting files would predict $\sqrt8$.}

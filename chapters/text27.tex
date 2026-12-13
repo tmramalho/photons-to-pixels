@@ -1,0 +1,65 @@
+\chapter{Counting individual photons}
+
+At low light two improvements sound similar. A sensor might measure whether exactly one electron was stored, or it might provide the arrival time of a single avalanche. The first measures an amplitude. The second records an event. Their failure modes differ.
+
+\section*{Resolving a charge histogram}
+
+Suppose an integrating site has Gaussian read noise $\sigma$ measured in electrons. In very dim illumination the output distribution is a mixture of peaks centered on zero, one, two and higher integer counts. Adjacent centers are one electron apart. For a threshold at 0.5 the conditional probability of falsely declaring at least one when zero arrived is
+
+\begin{equation}P_{\rm false}=\tfrac12\operatorname{erfc}\left(\frac{0.5}{\sqrt2\sigma}\right).\end{equation}
+
+At $\sigma=0.25$ this is about 2.28\%. At 0.1 it is $2.87\times10^{-7}$. One million empty sites would produce about 22,750 vs 0.29 false positives per read under these assumptions. The tail of the pixel noise distribution matters as much as the median. At unequal priors an optimal classification threshold need not lie at the midpoint.
+
+\plot{peaks}{Poisson-weighted Gaussian peaks for mean occupancy 0.7. Reducing read noise separates integer populations. Photon shot noise still spreads the number of populated peaks.}
+
+\section*{A quanta image sensor}
+
+A QIS can use very small charge-collecting sites called jots, very high conversion gain and rapid repeated sampling. With sufficiently quiet electronics it can resolve a few electrons without avalanche multiplication~\cite{h84,h102,qs}. A binary jot reports whether at least one was detected in a time bin. A multi-bit jot resolves a small range before saturation. Space-time aggregation can later trade temporal resolution for SNR.
+
+If the expected number of detections per binary exposure is $\lambda$, then $p=1-\e^{-\lambda}$ is the probability of a one. In $M$ independent bins the number of ones is binomial. The maximum likelihood estimate for $k<M$ is
+
+\begin{equation}\widehat\lambda=-\ln(1-k/M).\end{equation}
+
+At 80 ones in 100 bins the estimate is 1.609 per bin, about 161 total despite only 80 reported ones. Multiple arrivals in a bin have been statistically inferred. The actual lost count is unknown. If all bins fire, the unconstrained estimate diverges. Shorten the bins, resolve more levels or add prior information.
+
+\plot{occupancy}{The binary response approaches one and loses sensitivity to additional events. The dashed tangent is the low-occupancy approximation. The variance expression in the text quantifies the uncertainty.}
+
+Linearizing the estimator about the true probability gives $\operatorname{var}\widehat\lambda\simeq(\e^\lambda-1)/M$. An ideal full counter gives variance $\lambda/M$ for mean occupancy. The penalty ratio is close to one at low occupancy and rises rapidly at high occupancy. This is the cost of saturation within individual time bins, even if the reconstructed image has a very wide range.
+
+\section*{Avalanche detection}
+
+A single-photon avalanche diode is reverse biased above its breakdown voltage. A carrier generated in the active region can trigger impact ionization. New carriers gain energy and trigger more ionization, producing a macroscopic pulse. A quenching circuit drops the bias below breakdown to stop the avalanche and then rearms the detector. A passive resistor provides a simple recharge. Active circuitry can control pulse width, hold-off and reset more precisely~\cite{h101}.
+
+The amplitude of a Geiger-mode pulse is a poor measure of how many photons arrived together. The photon detection probability includes absorption, collection and avalanche triggering. Array efficiency also depends on active fill, optical routing and time spent ready. Dark events are indistinguishable from true events by pulse amplitude. Trapped carriers can trigger afterpulses during recovery. Light emitted in an avalanche can trigger another site, creating spatial correlation.
+
+\section*{Dead time and saturation}
+
+For an ideal nonparalyzable detector with attempted Poisson rate $r$ and fixed dead time $\tau$, each accepted event consumes its dead time plus an expected wait $1/r$. The observed rate is
+
+\begin{equation}m=\frac{r}{1+r\tau},\qquad r=\frac m{1-m\tau}.\end{equation}
+
+At $\tau=20$ ns and an input of 25 million attempted events/s the observed rate is 16.7 million/s. As $m\tau$ approaches one, tiny calibration errors explode on inversion. A paralyzable detector whose dead time restarts after each attempted event instead has response $r\e^{-r\tau}$ under ideal assumptions. Specifying the recovery model is essential.
+
+\section*{Time of flight}
+
+For a pulsed source and co-located receiver, a delay $\Delta t$ to a reflecting surface gives distance $c\Delta t/2$ in air to a good approximation. A time bin of 100 ps spans about 15 mm in range. Bin width is not the same as precision. Detector jitter, laser pulse width, multipath and background broaden the histogram. Many independent photons can locate the center more precisely than a bin if the instrument response is known and samples span bins.
+
+A histogrammer retaining only the first arrival per pulse favors earlier bins. For bin means $\lambda_j$ the probability of a first event in bin $j$ is $\exp(-\sum_{i<j}\lambda_i)(1-\exp(-\lambda_j))$. This pileup can move the apparent peak toward the camera. A higher signal can then bias an estimator trained at low flux. Calibrate the return process and account for ambient detections before interpreting fine depth differences.
+
+\study{Choose the observable}{If a task needs arrival time within a short gate, a SPAD's timing electronics are central. If it needs accurate integrated counts under modest rates, a multi-bit QIS can avoid some coincidence losses. If abundant light is available and a large area is needed, conventional integration already performs well. Compare detection efficiency, false events, storage, temporal resolution and power at a common scene flux.}
+
+\section*{What makes a low-count image look clean?}
+
+A detector with a small median noise can still have a significant fraction of sites that cross the counting threshold in darkness. Suppose 99.9\% of sites have 0.1 electron rms noise but the remaining 0.1\% have 0.5. Apply the same half-electron threshold everywhere. In a million empty sites the first group contributes about 0.29 false hits. The thousand noisier sites contribute $1000\cdot0.1587$, nearly 159. A median specification predicts the wrong order of magnitude for this application.
+
+Calibration can mark those sites, apply individual likelihoods or combine their neighbors. A permanently masked site is a hole in a sampling lattice. In a repeating high-speed sequence one can estimate a dark-event probability per site and carry it into the binary likelihood. If a false event occurs independently with probability $d$, the probability of observing zero becomes $(1-d)\exp(-\lambda)$. Solving yields $\lambda=-\ln[(1-p)/(1-d)]$ for observed occupancy $p\ge d$. At lower observed occupancies a nonnegative rate estimate sits on the boundary.
+
+This independence model fails for afterpulsing. A simple diagnostic is to condition the waiting-time histogram on a previous event. A Poisson process with fixed nonparalyzable dead time gives an exponential tail after the exclusion interval. Excess detections just after recovery suggest a memory mechanism. Vary the hold-off time and temperature. A reduction in false events at longer hold-off is useful only if the accompanying loss of live time is included in the efficiency comparison.
+
+\section*{Timing information can be worth more than another bit}
+
+Suppose a conventional camera sees a short flash in a long exposure. A dark background contributes 10,000 electrons of ambient light during that interval and the flash adds 100. Neglecting electronic noise, signal against the fluctuating background has SNR near one. A synchronized gate covering one hundredth of the time retains the same flash if its duration and timing permit, but admits only 100 background electrons. SNR becomes $100/\sqrt{200}=7.07$.
+
+That improvement came from excluding irrelevant arrivals before integration. Increasing ADC precision on the original exposure could not supply it. A timing detector can also discard known background intervals after recording their arrival times, provided those detections did not prevent the desired ones through dead time. This is why detection efficiency, jitter, timing window and live fraction must be evaluated as a group.
+
+\problem{In 2,000 binary frames, 100 report a one. How large is the coincidence correction?}{The estimate is $-2000\ln(0.95)=102.59$ detections. About 2.6 more than the raw occupancy sum, neglecting dark events, false positives and finite-sample bias.}

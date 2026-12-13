@@ -1,0 +1,51 @@
+\chapter{How many pixels are useful?}
+
+A 3 micrometer grid can record a sharp photograph at $f/8$ while the green Airy diameter is almost 11 micrometers. The apparent paradox comes from treating the diameter of a point response as the spacing of independent samples. Instead, compare the spatial frequencies passed by the optics with the frequencies the grid can distinguish.
+
+\section*{What sampling does to a spectrum}
+
+Sampling on a one-dimensional grid multiplies the continuous image by impulses spaced by $p$. Fourier transformation repeats its spectrum every $1/p$. If the spectrum fits strictly inside $[-1/(2p),1/(2p)]$, the copies do not overlap and ideal interpolation is possible. Above that limit, a sampled sinusoid can be identical to another sinusoid at lower frequency. At exactly Nyquist its observed amplitude also depends on phase. A sine sampled at every zero is invisible.
+
+At $p=4\um$ the sampling rate is 250 samples/mm and Nyquist is 125 cycles/mm. A pattern of 160 cycles/mm appears as 90 cycles/mm with an appropriate phase. Sharpening the false 90-cycle pattern makes the artifact more persuasive. A 3 micrometer pitch raises Nyquist to 166.7 cycles/mm and can distinguish the original pattern in a monochrome axial measurement.
+
+\plot{alias}{A high and a low frequency give identical values on the coarse grid. Between those samples their predictions diverge. A second shifted observation can break the ambiguity if the scene is stable.}
+
+\section*{Two different aperture questions}
+
+At fixed aperture, for a perfect incoherent monochromatic lens, optical cutoff lies below axial Nyquist if
+
+\begin{equation}\frac1{\lambda N}\le\frac1{2p},\qquad N\ge\frac{2p}{\lambda}.\end{equation}
+
+For $p=3\um$ at 550 nm this means $f/10.91$ or slower. Contrast at the grid limit is then zero, but frequencies below the cutoff remain. Compare this with $f/4.47$ for an Airy diameter two pitches wide. The answers differ because the questions differ.
+
+At $f/8$ the optical cutoff is 227.3 cycles/mm. A 3 micrometer grid samples up to 166.7 cycles/mm. At that limit the ideal lens retains about 15.9\% modulation, and the ideal pixel box reduces it to about 10.1\%. At 80 cycles/mm the combined response is around one half. Many photographs have useful texture in this lower band. No cliff appears when the Airy disc crosses a chosen diameter.
+
+\section*{Seven grids and six apertures}
+
+The following calculation uses rounded representative pitches, 550 nm light, a perfect pupil, full-width square pixels and an axial sine wave approaching each grid's own Nyquist from below. Entries are percentage modulation remaining before sampling. The notebook recomputes the curves. The 41 and 180 MP examples are design scenarios. No undisclosed camera specification is needed.
+
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule Format and nominal count&Pitch in micrometers\\\midrule Full frame, 24 MP&6.00\\Full frame, 45 MP&4.40\\Full frame, 100 MP&2.94\\APS-C, 41 MP&3.00\\$43.8\times32.9$ mm, 102 MP&3.76\\$43.8\times32.9$ mm, 180 MP&2.83\\$53.4\times40$ mm, 151 MP&3.76\\\bottomrule\end{tabular}\end{center}
+
+\begin{center}\small\begin{tabular}{@{}rrrrrrr@{}}\toprule Pitch&2.8&4&5.6&8&11&16\\\midrule 6.00&53.3&48.9&43.1&34.6&24.6&10.1\\4.40&49.5&43.6&35.9&24.9&12.7&0\\2.94&42.7&34.1&23.2&9.3&0&0\\3.00&43.1&34.6&24.0&10.1&0&0\\3.76&47.2&40.3&31.4&19.1&6.4&0\\2.83&41.9&33.0&21.8&7.8&0&0\\3.76&47.2&40.3&31.4&19.1&6.4&0\\\bottomrule\end{tabular}\end{center}
+
+A high value in the first row does not make that sensor sharper. Its test is much easier. The 6 micrometer sensor is asked about 83.3 cycles/mm. The 3 micrometer sensor is asked about twice that frequency. At the same 83.3 cycles/mm the smaller site gives a pixel factor of 0.900 against 0.637. The lens is common and the smaller grid still has room above that frequency. For the same scene area it collects fewer photons at each site, so compare after matched filtering and resizing~\cite{op}.
+
+\plot{grids}{The same $f/8$ lens, holding cycles per millimeter fixed. Solid lines stop at axial Nyquist. Finer grids can retain more contrast over the shared band even as their own Nyquist contrast declines.}
+
+\section*{Why a larger sensor can win at the same pitch}
+
+A $14{,}204\times10{,}652$ file contains about 151.3 million samples. Across 53.4 mm the implied horizontal pitch is $3.76\um$. A 43.8 mm wide grid with that pitch has about 11,650 columns. Both sample the image plane at the same density. Given equal framing, a texture with 4,000 cycles across the width needs 74.9 cycles/mm on the first and 91.3 on the second. The same f-number and wavelength favor the larger image. Matching entrance pupil by stopping down the longer lens reduces that advantage.
+
+On the 180 MP grid, $p=\sqrt{43.8\cdot32.9/180000000}$ mm, about 2.83 micrometers. Its axial Nyquist is 177 cycles/mm. At $f/11$ in green, cutoff is 165.3 cycles/mm. It oversamples the ideal optical image in that direction. A 3.76 micrometer grid ends at 133 cycles/mm. The additional band is narrow and weak, yet better antialiasing and reduced box averaging below 133 can still matter.
+
+\section*{Color changes the sampling lattice}
+
+In a Bayer mosaic the red and blue sites repeat every two pitches in both axes. Each of those subgrids has half the full axial Nyquist. The two green phases form a quincunx grid with a diamond-shaped region of uniquely sampled frequencies. A neutral pattern can use correlations across the channels. A saturated red textile may supply little evidence to the green samples. Demosaicing algorithms exploit assumptions about edge alignment and smooth color differences. The same chart can yield different results for luminance and color.
+
+A four-site group under one filter can be summed before digitization, after conversion or after reconstruction. Summing four independent digitized values includes four read variances. Combining four packets on one node may use one read but requires capacity and suitable routing. A remosaiced file with the full sample count cannot turn four same-color neighbors into four independent spectra.
+
+\section*{What to compare in a photograph}
+
+Use a static, finely textured target and repeat focus several times. Preserve a raw mosaic and process through one documented pipeline. At each aperture inspect a fixed physical patch, then compare images at the same print size using an antialiased resampler. Record texture contrast, aliases and noise. A 100\% crop enlarges the higher-count file more, changing the question. A full-size comparison can favor high count for alias control even when per-site contrast looks weak. The check should include a moving subject if the slower frame or smaller exposure budget is relevant.
+
+\problem{At $f/16$ and 550 nm, will a 45 MP full-frame sensor and a 100 MP one be identical because both reach zero at their grid limits?}{No. Their pixel aperture responses, sampling of different colors, noise, motion sensitivity and processing differ. Pure optical detail above about 114 cycles/mm is absent in this model. The remaining differences lie in how well the lower band is measured.}

@@ -1,0 +1,35 @@
+\chapter{CCD and CMOS}
+
+Suppose every pixel has finished collecting light. Somewhere outside the sensor sits a processor waiting for a stream of numbers. One way to reach it is to pass each packet from neighbor to neighbor until it arrives at a common amplifier. Another is to measure charge locally and route the resulting voltage. The location of this first measurement shaped decades of camera design.
+
+\section*{Moving a potential minimum}
+
+Place an insulated gate over silicon. A positive voltage can draw electrons toward the region beneath the gate. Now place three independently controlled gates beside one another. Deepen the second well while the first is still deep. Raise the electron energy under the first gate so the packet ends up under the second. Repeat for the third. Overlapping clocks keep the path open during a handoff. Channel implants can bury the packet below the interface, reducing contact with traps.
+
+This is the principle of the charge-coupled device (CCD)~\cite{cc}. A two-dimensional array can shift one row at a time into a horizontal register. The register shifts its packets in sequence to an output sense node. Read the output, reset it and repeat. The column clocks act across the array in parallel. The individual output tap still has to accommodate many pixels per frame.
+
+\plot{ccd}{A three-phase handoff. Each row is a successive instant. Lower electron energy attracts the packet. Actual gates shape a continuous potential rather than square steps.}
+
+\section*{An error that remembers the previous pixel}
+
+If a fraction $\eta_t$ transfers on each shift, an isolated packet retains a fraction $\eta_t^n$ after $n$ shifts in a simple loss model. At 0.99999 transfer efficiency, 4,000 transfers leave 96.08\% in the intended packet. Some of the remainder may be released later. A point then grows a trail in the readout direction. The time constants of the traps, temperature and clock period determine the pattern. A scalar efficiency is only a first diagnostic.
+
+A full-frame CCD uses the image area for transfer and usually needs illumination blocked during readout to avoid smear. A frame-transfer device rapidly shifts the image into an adjacent shielded store. Interline designs interleave masked vertical registers with photosensitive sites. Each spends a different resource to keep new light out of old packets. The frame store costs area. Interline registers take space from collection. Microlenses can recover some of the lost optical fill.
+
+\section*{Why local amplification changed the trade}
+
+In an early passive pixel a selection switch connects the detector to a long column. A small signal charge must contend with the capacitance and noise of the line and its amplifier. An active pixel buffers the change at a small local node. A row decoder can address that buffer without transporting a fragile packet through thousands of intermediate sites. Many columns can measure in parallel~\cite{h105,h106,e3}.
+
+One low-noise output amplifier is easier to match to itself than a million different transistors are to each other. Early active arrays suffered offsets, low fill factor, incomplete reset cancellation and high dark current. Pinned photodiodes, sample subtraction, column circuits, microlenses and backside illumination attacked different pieces of that problem. CMOS manufacturing also allowed decoders, timing logic and converters to be integrated closely with the detector.
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Function&Typical CCD&4T CMOS\\\midrule Long transport&Charge shifts&Buffered voltage\\Conversion&Output tap&Local sense node\\Access&Clock sequence&Addressed row\\Typical mismatch&Tap gain&Pixel and column\\Parallelism&Multiple taps&Many columns\\\bottomrule\end{tabular}\end{center}
+
+The distinction is architectural. A modern CMOS pixel can still use a miniature charge-transfer device between its photodiode and floating diffusion. Both families can share a pinned photodiode~\cite{e2}. Neither label alone determines whether every row observed the same instant.
+
+\study{Readout at 24 megapixels}{At ten frames per second the active stream is 240 million samples/s. Four output taps must each deliver 60 million samples/s before overhead. With 6,000 columns and 4,000 rows each column instead needs 40,000 row results/s. That is 25 microseconds per row, enough to contemplate slower, quieter circuits repeated many times. Each must fit a narrow pitch and share references without creating stripes.}
+
+\section*{Electron multiplication}
+
+An EMCCD uses high fields in a multiplication register to cause occasional impact ionization. Tiny probabilities compound across many transfers. Gain $G$ reduces downstream amplifier noise referred to the input by a factor $G$. The avalanche process itself varies. In the high-gain analog regime a common model gives an excess noise factor near $\sqrt2$ in rms terms. At sufficiently low occupancy, thresholding events can avoid much of this amplitude uncertainty at the cost of coincidence losses. Clock-induced charge can masquerade as a real photoelectron. Chapter 27 develops the counting argument with a different detector.
+
+\problem{How high must per-transfer efficiency be to retain 99\% after 8,000 shifts?}{Require $\eta_t\geq 0.99^{1/8000}\simeq0.999998744$. The allowed loss is about 1.26 parts per million per transfer in this model.}

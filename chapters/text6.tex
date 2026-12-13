@@ -1,0 +1,71 @@
+\chapter{Inside a four-transistor pixel}
+
+The easiest way to misread a CMOS diagram is to imagine that the photogenerated electrons travel down the column wire. In a standard active pixel they stay near the photodiode. The supply provides the current that drives the column. An insulated transistor gate couples the two.
+
+\section*{The transistor as a controlled channel}
+
+A metal-oxide-semiconductor field-effect transistor (MOSFET) has a gate separated from silicon by an insulator. In an n-channel device a sufficiently positive gate relative to the source attracts electrons and forms a conducting path between source and drain. The gate draws very little steady current but requires charge to change voltage.
+
+In a useful long-channel approximation for strong inversion and saturation,
+
+\begin{equation}I_D\simeq \tfrac12\mu_n C_{\rm ox}(W/L)(V_{GS}-V_T)^2.\end{equation}
+
+Here $C_{\rm ox}$ is oxide capacitance per area, $W/L$ the channel aspect ratio, $V_T$ threshold and $\mu_n$ mobility. The slope $g_m=\partial I_D/\partial V_{GS}$ is transconductance. Small changes in gate voltage can control a much larger amount of current over a readout interval. Modern short devices depart from the square law, and some pixels operate in weak inversion. We use the equation to reason about signs, gain and area.
+
+\section*{A three-transistor starting point}
+
+Connect the photodiode node to a reset switch, the gate of a source follower and its junction capacitance. Put a row-select switch in series with the follower output. Those are the three transistors. Turn on reset to establish the initial voltage. Release reset, wait while photocharge lowers that voltage, select the row and measure the final value. The diode is both collector and sense node.
+
+This economy couples area to gain. A large junction can intercept more light but generally adds capacitance. Also, sampling a new reset after the signal measures a different random reset realization from the one that began the exposure. Saving the original reset for the entire integration is possible, at a storage and drift cost.
+
+\plot{pixel}{Functional 4T schematic. TX, RST and SEL are controlled MOS switches. SF is a source follower. The sense capacitance includes the follower gate. The column current sink is shared.}
+
+\section*{Separate collection from measurement}
+
+Insert a transfer gate TX between a pinned photodiode and a small n-type floating diffusion (FD). Move the reset and follower gate connections to FD. The four devices are TX, reset RST, source follower SF and select SEL. The PPD can now be designed for collection and storage while FD can be designed for voltage sensitivity.
+
+To begin an exposure, establish a clear path through TX and RST and empty the PPD. Close TX. During integration the charge that matters is isolated from FD. Near the end, reset FD with TX closed. Release RST and measure the actual voltage on FD. Pulse TX so the PPD empties into FD. Close TX and measure FD again. Finally reset or reuse the node. We can now compare two closely spaced voltage levels that share the same reset history.
+
+The word \emph{floating} means that, while the switches are off, the node has no intended low-impedance connection to a supply. Its voltage is still affected by capacitance to every nearby conductor. Coupling to the transfer gate makes clock edges visible at the sense node. Gate overlap, junction depletion, interconnect, reset diffusion and amplifier input all consume part of a budget measured in femtofarads.
+
+\section*{How an electron becomes a voltage}
+
+Let $q$ be the positive elementary charge. Adding $N$ electrons changes free charge by $-Nq$. With approximately constant effective capacitance,
+
+\begin{equation}V_S-V_R=-\frac{Nq}{C_{\rm FD}},\qquad G_{\rm FD}=\frac{q}{C_{\rm FD}}.\end{equation}
+
+$G_{\rm FD}$ is the magnitude in volts per electron. If the capacitance changes appreciably with voltage, replace $C\Delta V$ by $\int C(V)\dd V$. A calibrated gain at small signal may then misestimate the highlight charge. The output gain also includes the source follower, any column amplification and the ADC scale.
+
+\study{A complete packet of 10,000 electrons}{Take $C_{\rm FD}=4\unit{fF}$. Each electron moves the node by $40.05\uv$. A reset at 2.400 V becomes 1.9995 V after transfer. For a follower gain of 0.85 the column drop is 340.46 mV. A differential stage of gain two presents 680.9 mV to a 1 V, 14-bit ADC. Ignoring black offset and endpoint convention, the code difference is about 11,156. The scale is 1.116 digital numbers per electron. A 12,000-electron packet would still fit. A 16,000-electron packet would overdrive this ADC even if FD remained linear.}
+
+\section*{Why the follower gain is below one}
+
+Hold the column current approximately fixed. When the gate rises, $V_{GS}$ briefly increases. The channel supplies more current, charging the column until the source rises enough to restore the bias current. In the small-signal limit an approximate voltage gain is
+
+\begin{equation}A_{\rm SF}\simeq\frac{g_m}{g_m+g_{mb}+g_{ds}+g_L}.\end{equation}
+
+Body effect contributes $g_{mb}$, the finite output resistance contributes $g_{ds}$ and the load has conductance $g_L$. The source follows only part of the gate swing. A fixed gate-to-source offset largely cancels in a difference. Pixel-to-pixel variation of the slope survives as gain variation.
+
+There is also feedback through the gate-source capacitance. As the source follows the gate, the voltage across $C_{gs}$ changes by only $(1-A_{\rm SF})\Delta V_g$. Its effective contribution can be smaller than the bare capacitance. During settling the source may not yet follow, so the dynamic load can differ from the static one. These details matter when a designer tries to squeeze tens of microvolts more from a single electron~\cite{ph,h86}.
+
+\section*{Where charge can get stuck}
+
+As electrons enter FD its voltage falls. The receiving well becomes less attractive. If its final potential is too low relative to the empty diode and transfer channel, part of the packet can stay behind. Implant gradients can leave a local minimum even at small signals. Interface traps can capture electrons and release them after the TX pulse. These failure modes give lag with different dependence on exposure, temperature and transfer time.
+
+A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary TX width if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
+
+\section*{Shared pixels}
+
+Four PPDs can have four separate transfer gates feeding one FD, reset, follower and select. This is seven transistors for four detectors, or 1.75 per site in this simplified count. Reset and sample between transfers for full resolution. Transfer several packets before measuring for charge-domain binning. The latter saves reads if the node accepts the combined charge. Extra junctions and routes enlarge FD capacitance. Shared geometry can produce a repeating sensitivity map.
+
+\section*{From a charge packet to a settled column}
+
+A useful distinction in a pixel schematic is between the conversion capacitance and the capacitance that must be driven. Suppose a column route contributes 2 pF and FD contributes 2 fF. If the signal charge were simply shared across these capacitors, a thousand electrons would give about 80 microvolts. Isolate the same packet on FD and the step is 80 millivolts. A source follower of gain 0.85 can present 68 mV to the much larger column. The charge required there, 136 femtocoulombs, exceeds the original packet charge by a factor of about 850. The bias circuit provides it. This is a useful sanity check on the purpose of the active pixel.
+
+A large follower is attractive for noise and drive. To see why an optimum size can exist, let gate area be $A$, assume follower voltage noise proportional to $1/\sqrt A$, and write effective sense capacitance $C_0+cA$. The input-referred electron noise then scales as
+
+\begin{equation}r(A)\propto C_0 A^{-1/2}+cA^{1/2}.\end{equation}
+
+Differentiation puts the minimum at $A=C_0/c$. In this toy model the gate contribution at the optimum equals the remaining capacitance. A smaller fixed capacitance moves the optimum toward a smaller transistor. This result relies on a single noise scaling law. Real source followers have thermal, flicker and discrete trap terms with different bias and geometry dependencies~\cite{ph}. Still, it shows why an engineer designing a new tier must optimize signal gain and noise together.
+
+\problem{What would adding 1 fF of routing to a 2 fF node do to a 100 microvolt rms noise source referred to the node?}{Conversion gain falls from 80.1 to 53.4 microvolts per electron. The same voltage noise rises from 1.25 to 1.87 electrons. Reducing node area can be as important as reducing amplifier voltage noise.}

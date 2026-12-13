@@ -1,0 +1,47 @@
+\chapter{Beyond the silicon photodiode}
+
+A designer can change the absorber, the way wavelengths are routed or the information sent off the chip. These are independent decisions. A new absorber can sit above ordinary CMOS electronics. An unconventional optic can still feed a silicon photodiode.
+
+\section*{Using depth as a color filter}
+
+Because short wavelengths tend to be absorbed more shallowly than long wavelengths, vertically separated junctions can produce different spectral responses at one lateral position. Foveon-type approaches exploit this. For ideal collection in a slab from depth $z_1$ to $z_2$, the absorbed fraction is $\e^{-\alpha z_1}-\e^{-\alpha z_2}$. Multiply by actual collection probabilities and account for diffusion to predict the effective response. The slabs do not deliver pure red, green and blue.
+
+Take two broad channels $y_1=0.6B+0.4R$ and $y_2=0.4B+0.6R$. Their sum measures $B+R$ accurately. Their difference measures $0.2(B-R)$. Recovering the color difference multiplies the measured difference noise by five. Three co-located samples can eliminate one spatial interpolation problem while leaving a poorly conditioned spectral inverse. A good design measures the singular values of the response matrix and the covariance after color correction.
+
+\plot{spectra}{An ideal layered absorber with three collection depths. Horizontal position is absorption length, a proxy for how far light penetrates. Broad overlaps explain why color separation can amplify noise.}
+
+\section*{Place the absorber on top}
+
+An organic photoconductive or photodiode film can collect light above the transistor layer. Electrode geometry and vertical transport can separate the photosensitive area from the lateral electronics. A bias-dependent response may offer a way to gate sensitivity. The crucial question is what happens when the bias changes. Trapped carriers, capacitive transients or slow extraction can give residual signal even with the light switched off.
+
+A film's impressive absorption coefficient does not settle the camera question. Measure external efficiency under a defined spectrum, dark current at operating field, image lag after saturation, spatial uniformity, lifetime and process compatibility. If carriers traverse thickness $d$ with mobility $\mu$ in a uniform field $V/d$, the drift time is roughly $d^2/(\mu V)$. Doubling thickness at fixed voltage quadruples this time even as more photons are absorbed.
+
+\section*{Colloidal quantum dots}
+
+Quantum confinement changes the available transition energies in a nanocrystal. Smaller dimensions generally raise the confinement energy for a fixed material. Composition and size distribution tune spectral response. Solution-processed films can be deposited on readout arrays, extending detection beyond the ordinary silicon band edge. A published near-infrared imager integrates colloidal quantum-dot photodiodes with readout circuitry~\cite{qd}.
+
+Transport through a film includes interfaces and coupling between particles. Surface passivation, ligand chemistry and blocking layers influence dark current and lifetime. A lower gap that admits longer wavelengths also increases the challenge of suppressing thermally generated carriers. Compare a SWIR imager with a silicon camera only in a band both can detect, or state the new scene information made available by the longer wavelengths.
+
+\section*{Perovskite detectors}
+
+Metal-halide perovskites offer strong absorption and tunable spectral behavior. A reported $640\times512$ integrated demonstration~\cite{ps} is evidence of array integration. For quantitative imaging one must also characterize ion migration, bias history, thermal stability and encapsulation. A slowly changing electric field can produce hysteresis. Illuminate a gray step after prolonged darkness and again after bright saturation. A difference at the same irradiance reveals history dependence that a static response curve hides.
+
+\section*{Route colors instead of absorbing them}
+
+A conventional color mosaic discards out-of-band photons at each site. A nanophotonic router attempts to redirect wavelengths toward different neighbors by controlling phase and scattering. The relevant performance is a transfer matrix over angle, wavelength, position and polarization. A high fraction reaching the desired site under one plane wave can coexist with poor behavior over a fast lens cone. Fabrication errors can shift the spectral response of subwavelength structures.
+
+A metasurface imaging lens can also encode an unusual PSF that a computational reconstruction knows how to invert. Tseng and colleagues demonstrate joint optical and algorithmic design~\cite{meta}. For a credible comparison examine raw efficiency, field dependence, chromatic range, conditioning and noise amplification. A thin optical element can shift cost from glass to computation. The end-to-end optical path, packaging, stop and required reconstruction time still matter.
+
+\section*{Compute at the point of collection}
+
+A stacked logic tier can reduce data movement by selecting regions, forming histograms, computing motion or extracting features. A sparse readout can be useful when the task is stable. A reduction from 100 million 12-bit samples to a thousand feature values discards many distinctions. A downstream model cannot revisit an omitted exposure after the fact. If $X$ is the scene, $Y$ the measured data and $Z$ a deterministic feature of $Y$, the data processing inequality gives $I(X;Z)\le I(X;Y)$. Feedback that changes the \emph{next} exposure can improve future measurements, a different situation.
+
+\section*{A test for computational optics}
+
+An experimental optic may produce a colored PSF whose shape varies with field position. To test a reconstruction system, measure small isolated sources at a grid of positions and narrow wavelength bands. Normalize each by the calibrated incident photon count before constructing the forward operator. Unit-normalizing every PSF independently is useful for shape, but it would erase the throughput penalty of the optic.
+
+Start with a scene whose spectral bands are known, vary exposure over several stops and predict the distribution of the raw data. Then hold out a wavelength between calibration samples and a scene with thin repetitive structures. A network that succeeds on familiar textures yet fails this measurement may be relying on a learned prior to replace a poorly conditioned color or spatial mode. Report residuals in units of predicted sensor noise. A one-code error in a smooth dark region and the same one-code error near saturation are not equally informative.
+
+One can probe identifiability more directly. Find two candidate objects that differ in a small singular-vector direction of the forward operator while remaining physically nonnegative. If the predicted data differ by less than the noise, the optical system cannot reliably distinguish that pair in one capture. Improving training data might make one object more probable. Improving the pupil, adding another exposure or changing spectral illumination could make the measurement itself distinguish the pair.
+
+\problem{Two spectral channels become identical as a coating ages. Can a larger training set recover the original two independent color variables from those channels alone?}{The response matrix has rank one. A predictor can exploit correlations from training, but the measurements alone leave a whole family of possible color pairs.}

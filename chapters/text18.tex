@@ -1,0 +1,57 @@
+\chapter{Aperture, perspective and format}
+
+Set an 85 mm lens and a 135 mm lens to $f/1.8$. The second has a much larger entrance pupil. If the face fills the same fraction of the frame in both photographs, which has less depth of field? The answer near the face and the answer for a distant background are different.
+
+\section*{Fix the viewpoint first}
+
+For rectilinear projection the horizontal field is $2\arctan(w/2f)$ for sensor width $w$ at infinity. With a fixed entrance-pupil position, relative sizes of objects at different distances follow projection geometry. Cropping a wider view can reproduce that perspective. Moving the camera changes the ratios of distances to nose, ears and background. The common impression of compression with a long lens usually includes the move backward to restore framing.
+
+Suppose two features are separated by 0.15 m along the line of sight. At distances 1.0 and 1.15 m their projected sizes for equal physical height differ by a factor 1.15. At 3.0 and 3.15 m the ratio is only 1.05. A new focal length can restore the front feature's size but cannot restore the old ratio after moving.
+
+\section*{From aperture to irradiance}
+
+For an on-axis distant uniform patch of radiance $L$, the image point receives a cone of rays. In air, lossless optics preserve radiance. Include transmission $\tau$ and integrate $L\tau\cos\theta$ over solid angle to a half-angle $\alpha$:
+
+\begin{equation}E=2\pi L\tau\int_0^\alpha\cos\theta\sin\theta\dd\theta=\pi L\tau\sin^2\alpha.\end{equation}
+
+For a modest aperture at infinity $\sin\alpha\simeq1/(2N)$. Thus $E\simeq\pi L\tau/(4N^2)$. The same geometry applies to luminance and illuminance if the transmission is spectrally weighted appropriately. Doubling focal length at constant f-number doubles the pupil diameter. The same scene detail occupies four times the image area and the pupil collects four times the power, leaving irradiance about unchanged.
+
+An effective transmission stop is $T=N/\sqrt{\tau}$. At $N=2$ and $\tau=0.8$ this is $T=2.24$. A calibrated T-stop helps match exposures, while the physical f-number remains relevant to the geometry and diffraction. Off axis, projected area, distance and angular factors can give an approximate $\cos^4\theta$ falloff in a simple lens. Pupil aberrations, clipping and pixel acceptance modify it.
+
+\section*{Defocus as a diameter on the detector}
+
+Focus a thin lens at distance $s$. A background point at distance $z$ comes to focus at $v_z=fz/(z-f)$. At the sensor plane $v_s$, similar triangles give a blur diameter
+
+\begin{equation}b=D\left|1-\frac{v_s}{v_z}\right|=\frac{f^2|z-s|}{Nz(s-f)}.\end{equation}
+
+Put $m=f/(s-f)$ for positive reproduction magnitude. For $z\to\infty$, $b_\infty=mD$. For a small displacement $\Delta$ near focus, $b\simeq m^2|\Delta|/[N(1+m)]$. Thus at equal magnification and f-number the near-focus blur grows at almost the same rate, while distant blur scales with pupil diameter. This derivation assumes unity pupil magnification, negligible aberrations and a common format.
+
+\plot{defocus}{Equal subject magnification of 0.05. The slopes at the subject agree for the three $f/1.8$ lenses. Farther behind the subject the curves separate.}
+
+\study{A portrait comparison}{Frame a 480 mm tall subject area across 24 mm of sensor height, so $m=0.05$. Then $s=21f$. Use millimeters throughout. The distances are from the ideal principal plane. The last column is the geometric blur for a point two meters behind the subject.}
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Lens&Pupil&Focus distance&Blur at $s+2$ m\\\midrule 50/1.8&27.8&1,050&0.91\\85/1.8&47.2&1,785&1.25\\135/1.8&75.0&2,835&1.55\\50/1.2&41.7&1,050&1.37\\85/1.2&70.8&1,785&1.87\\\bottomrule\end{tabular}\end{center}
+
+For the 135 mm $f/1.8$ Plena geometry the infinite-background limit is 3.75 mm. The 85 mm $f/1.2$ approaches 3.54 mm but blurs the two-meter background more. Their order can reverse as the background recedes. A real comparison also depends on internal focusing, pupil magnification and off-axis clipping. The diameter alone says little about bright rims, onion rings, longitudinal color or the shapes of highlights near the corners.
+
+\section*{Depth of field is a viewing decision}
+
+Choose an acceptable sensor blur $c$ from output enlargement, final viewing distance and task. Solve $b=c$ for the near and far object distances. Defining $H=f^2/(Nc)+f$ gives
+
+\begin{equation}s_n=\frac{s(H-f)}{H+s-2f},\qquad s_f=\frac{s(H-f)}{H-s}.\end{equation}
+
+For $s\ge H$ the far limit extends to infinity. At $m=0.05$, $N=1.8$, $c=0.02$ mm, the first-order total depth is $2Nc(1+m)/m^2=30.2$ mm. At $f/1.2$ it is 20.2 mm. Choosing $c=0.004$ mm for a close inspection reduces these geometric values fivefold. Diffraction, aberration and motion still contribute to the total blur.
+
+\section*{Equivalence across formats}
+
+Scale every linear sensor dimension by $k$ and keep aspect ratio. For distant subjects at fixed viewpoint use $kf$ for equal framing. Equal f-number gives similar irradiance. The larger sensor collects $k^2$ times as many photons at equal time and transmission. To keep entrance pupil diameter fixed use $kN$. Irradiance then falls by $k^2$ and the total photons match. Geometric blur and diffraction relative to the frame also approximately match. To render the same output brightness with less irradiance the larger format may need a higher nominal ISO or a corresponding digital scale.
+
+For a 43.8 mm wide format against 36 mm, the horizontal ratio is 1.217. A 50 mm full-frame horizontal view calls for about 61 mm on the larger format. Matching diagonal view instead gives about 63 mm because the shapes differ. A studio zoom covering those focal lengths allows the framing to be refined without moving the camera. State what final crop the client will receive before choosing the equivalence factor.
+
+\section*{Matching the final print}
+
+A 36 mm frame enlarged to 360 mm width has an enlargement of ten. A 0.02 mm blur circle becomes 0.20 mm. At a viewing distance of 600 mm it subtends about $0.20/600$ radians, or 1.15 arcminutes. The same file displayed across a wall and inspected from the same distance requires a much stricter sensor-plane criterion. A viewer who steps back in proportion to print width restores nearly the original angle.
+
+This is one reason depth-of-field scales engraved for a historical print convention can seem optimistic on a high-resolution monitor. Before declaring an aperture unacceptable, establish whether the output is a crop for close examination, a full photograph on a tablet or a large print viewed from across a room.
+
+\problem{If a 50 mm $f/2$ lens and a 100 mm $f/4$ lens have the same entrance pupil, do they produce the same photograph on one body?}{No. At fixed viewpoint their framing differs. At fixed framing the viewpoint changes. The pupil comparison becomes especially useful when the sensor dimensions scale with focal length too.}

@@ -1,0 +1,63 @@
+\chapter{A working glossary}
+
+\section*{Detector and readout}
+
+\study{ADC, analog-to-digital converter}{Assigns analog levels to discrete codes. Nominal bits count the possible codes. Effective precision also depends on noise, timing and nonlinearity. See Chapter 8.}
+
+\study{Anti-blooming}{Controlled disposal of excess charge to protect neighboring sites. Overflow integration instead preserves the excess for a later measurement. See Chapters 3 and 13.}
+
+\study{BSI and FSI}{Backside and front-side illumination. These refer to where light enters relative to the device and wiring side. A BSI sensor may be monolithic. See Chapter 10.}
+
+\study{CCD}{Charge-coupled device. Potential wells move packets between sites through controlled clock phases. See Chapter 5.}
+
+\study{CDS and CMS}{Correlated double sampling removes shared terms from two observations. Correlated multiple sampling uses additional observations to shape the noise response. See Chapter 7.}
+
+\study{CMOS APS}{Complementary metal-oxide-semiconductor active pixel sensor. A local active circuit buffers or amplifies the detector signal. See Chapters 5 and 6.}
+
+\study{Conversion gain}{Voltage step per collected electron at a stated node. A gain given in digital numbers per electron additionally includes the remaining measurement chain.}
+
+\study{DCG and TCG}{Dual and triple conversion gain. Depending on the paper, three output gains can result from two pixel capacitances and additional circuit gains. Confirm which quantities change.}
+
+\study{FD, floating diffusion}{A small isolated sense node that converts charge to voltage. Effective capacitance includes parasitic and transistor contributions.}
+
+\study{Full well}{Maximum usable stored or measured signal under a specified criterion. Distinguish photodiode, transfer, storage and output ceilings.}
+
+\study{LOFIC}{Lateral overflow integration capacitor. Stores excess photocharge through a controlled path. A combined signal can include the ordinary diode packet too.}
+
+\study{PPD}{Pinned photodiode. A buried charge storage region with surface potential control, designed for low dark current and complete transfer.}
+
+\study{SF, SEL, TX, RST}{Source follower, row selection, transfer and reset. These four functions constitute the canonical 4T active pixel.}
+
+\study{TSV and hybrid bond}{A through-silicon via passes through silicon. A hybrid bond joins dielectric and metal contacts across a prepared interface. The methods may appear in the same assembly.}
+
+\section*{Measurement}
+
+\study{DN and LSB}{A digital number represents an output code. A least significant bit corresponds to one nominal increment. Report whether an error is in codes, volts or electrons.}
+
+\study{DSNU and PRNU}{Dark signal nonuniformity describes spatial variation in the dark response. Photoresponse nonuniformity describes relative response variation under illumination.}
+
+\study{Input-referred noise}{An output fluctuation divided by the gain from a chosen input. Always specify the reference plane and bandwidth.}
+
+\study{NEQ and NPS}{Noise-equivalent quanta express frequency-dependent signal quality under stated conventions. The noise power spectrum describes the distribution of variance over frequency.}
+
+\study{Quantum efficiency}{Expected collected electrons per photon at a defined boundary. External values include losses between that boundary and the collecting region.}
+
+\study{RTS}{Random telegraph signal. Discrete transitions in a device state, often due to a trap, can create unusually noisy pixels.}
+
+\section*{Imaging and time}
+
+\study{Bayer mosaic}{A repeating color filter pattern with two green sites, one red and one blue per conventional four-site tile. Demosaicing estimates the missing channel values.}
+
+\study{Chief ray}{The ray from a field point through the center of the aperture stop. Its direction affects microlens registration.}
+
+\study{EVS}{Event-based vision sensor. Reports thresholded changes, often in log intensity. A static level is generally unobserved without another measurement.}
+
+\study{Entrance pupil}{Image of the aperture stop viewed from object space. Diameter sets the nominal f-number with the focal length.}
+
+\study{MTF, OTF, PSF}{The point spread function describes an image of a point. Its normalized Fourier transform is the optical transfer function. Modulus gives modulation transfer.}
+
+\study{PDAF}{Phase-detection autofocus. Compares views through different pupil regions to estimate signed defocus.}
+
+\study{QIS and SPAD}{A quanta image sensor resolves low counts using small sites and repeated observations. A single-photon avalanche diode produces a macroscopic event when a carrier triggers avalanche.}
+
+\study{Rolling and global shutter}{Whether the effective integration window shifts across rows or is common across the array. A global exposure can still be read sequentially.}

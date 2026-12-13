@@ -1,0 +1,63 @@
+\chapter{Stacking silicon}
+
+At 100 megapixels and 30 frames per second a sensor performs three billion site measurements each second. The photodiodes can integrate at the same time. The hard part is providing quiet amplifiers, conversion, memory and communication without sacrificing the collecting area.
+
+\section*{Four different floor plans}
+
+A monolithic BSI die can carry the array and peripheral readout on the same processed device layer. Its illumination side has changed, but peripheral circuits still consume die area and must fit a compatible fabrication process.
+
+A stacked BSI design bonds an imaging die to a logic die. The upper tier may optimize photodiodes and low-leakage transfer devices. The lower tier can use a logic process suited to dense digital processing, converters and memory. Two full-area dies can occupy one package footprint. They still consume two sets of wafer area and require alignment, interconnect and testing~\cite{h112,oik}.
+
+A partially stacked implementation places high-speed circuit regions near selected parts of the array. That label alone does not specify the bonded area, connection density or which operation is accelerated. Read the block diagram. An array feeding column ADCs at its edge and an array connecting every pixel to a converter face different bottlenecks even if both use vertical integration.
+
+A memory tier decouples acquisition from output. A short burst can write into local DRAM faster than the body interface can drain it. The camera eventually reaches the sustained limit unless the average output meets the average input. Memory cannot shorten a slow transfer gate or an ADC ramp upstream.
+
+\section*{Why contact pitch matters}
+
+A through-silicon via (TSV) is a lined, conductive passage through silicon. It needs room for etching, insulation, fill and a surrounding area that tolerates stress. Relatively sparse links naturally support buses and peripheral interconnects. Fine-pitch hybrid bonding joins prepared dielectric surfaces and aligned metal contacts, often copper, across a bond plane. It enables a denser distribution of signals into the array. Real assemblies can use both.
+
+\plot{bonds}{One crossing per column, one per block and one per site require very different connection densities. The dots indicate logical crossings, excluding power, references and return paths.}
+
+A square array of pitch $p$ with one connection per $k\times k$ tile gives the optimistic contact density $1/(kp)^2$. At $p=1\um$, one per site needs a million contacts per square millimeter. One per $4\times4$ tile needs 62,500. The tiled choice frees interconnect area but needs local multiplexing. If all 16 sites share one analog output, the lower circuit must settle 16 times or store signals internally.
+
+A vertical connection attached directly to a tiny sense node can add enough capacitance to spoil conversion gain. Sending a buffered follower output tolerates more capacitance but costs current and settling time. Sending a code after conversion removes analog sensitivity at the crossing but requires conversion hardware above it. This is one reason a cross-section should label \emph{which signal} crosses each bond.
+
+\section*{Two-layer transistor pixels}
+
+In an ordinary stacked layout the photodiode may still share its plane with the reset, follower and row-select devices. A two-layer pixel approach separates some pixel transistors from the photodiode plane itself. The 2021 sequential-integration work describes deep contacts and thermally stable bonding, with more room for the amplifier~\cite{cx}. In a conceptual three-function stack we can identify a detector plane, a pixel transistor plane and system logic. A manufacturer's layer count may group them differently.
+
+The improvement is geometric. A larger buried storage region can raise charge capacity. A larger follower can reduce sensitivity to individual traps. A simple flicker-noise model gives a gate-referred spectrum proportional to $1/(WLf)$ with other process variables fixed. Doubling gate area then cuts that contribution's power roughly in half. But the larger gate can add capacitance, reducing $q/C$. The relevant product for input noise is $\sigma_V C_{\rm FD}/q$. Reducing $\sigma_V$ by 20\% while increasing effective capacitance by 30\% slightly worsens that product.
+
+Sequential processing has a thermal budget. An anneal appropriate for a new layer might diffuse an implant, change a contact or degrade a previously formed interface. Wafer flatness, alignment, mechanical stress and contamination all matter. A device that works on a tiny test tile may still suffer poor array yield or spatial nonuniformity at full scale.
+
+\section*{Bandwidth is a chain}
+
+Consider a 50 MP sensor producing 14-bit results at 120 fps. Ignoring overhead, that is 84 Gbit/s or 10.5 GB/s. Suppose a link drains 4 GB/s while 1 GB of embedded memory fills. The time to overflow an initially empty buffer is
+
+\begin{equation}t_{\rm burst}=\frac{M}{R_{\rm in}-R_{\rm out}}=\frac{1}{10.5-4}=0.154\unit{s}.\end{equation}
+
+This is about 18 whole frames of continuous operation. If three gain planes are transferred separately into the buffer, the incoming stream triples. Combining them before memory reduces traffic but commits to a particular correction and fusion method. Firmware may expose only the composite.
+
+\plot{buffer}{A 1 GB buffer receiving 10.5 GB/s. The first intersection with capacity ends a continuous burst. Actual cameras reserve space and may reduce frame rate before overflow.}
+
+\section*{Power can undo a noise improvement}
+
+Dynamic switching power scales approximately as $\alpha C_LV^2f$, where $\alpha$ is activity, $C_L$ switched load and $f$ clock frequency. Short interconnects save energy. Replicating ADCs increases the number of active circuits. Analog bias and leakage remain even where a pure switching model predicts little consumption. At 6 billion conversions/s, a hypothetical 100 pJ per conversion alone costs 0.6 W. A rise in die temperature increases dark signal during long exposures. Digital edges can couple into the analog reference and appear as patterned noise synchronized to readout.
+
+\study{A diagnostic for product comparisons}{Ask for line time in each RAW precision mode, supported image area, maximum continuous duration and any change in noise after warm-up. A sensor with a large burst cache can have the same full-frame scan time as a slower-selling camera. A faster scan can coexist with a slow card interface. These measurements locate the constraint more reliably than the package label.}
+
+\section*{From line current to power density}
+
+Assume a logic die consumes 1 W underneath an active area of 50 square millimeters. The average flux is 20 mW per square millimeter. Concentrating half that power in one tenth of the area raises local density to 100 mW per square millimeter. A single die temperature reading can miss a local hot stripe. An offset correction collected at idle may not describe the array during rapid bursts.
+
+Now suppose dark generation follows an illustrative activation model $I(T)=K T^2\exp[-E_a/(k_BT)]$. The ratio at 310 K relative to 300 K for $E_a=0.55$ eV is about 2.12, using $k_B=8.6173\times10^{-5}$ eV/K. The result is a sensitivity calculation. Actual pixels may be governed by different trap populations, diffusion currents or leakage paths. A log plot of $I/T^2$ against $1/T$ can expose changes in slope, provided integration time and pedestal subtraction are controlled.
+
+A practical camera test alternates short dark exposures that measure read offsets with longer dark exposures that also accumulate thermal signal. Repeat before and after a sustained high-frame-rate sequence. A changed short-frame pedestal suggests electronics or black calibration. A change proportional to integration time implicates accumulated dark current. Comparing both maps with the direction of readout can reveal localized heating or column circuitry. The test cannot determine the exact tier that generated the heat, but it can locate the visible effect.
+
+\section*{Where a readout pipeline stalls}
+
+Consider an array divided into tiles that each feed a local converter. Transfer consumes 0.5 microsecond per selection, conversion 2 microseconds, and serialization 1.2 microseconds. If one storage element serves all three operations, 16 selections take $16(0.5+2+1.2)=59.2$ microseconds. With independent buffers the first answer still takes 3.7 microseconds, but a new one can emerge every 2 microseconds once the pipeline fills. Sixteen then take $3.7+15(2)=33.7$ microseconds.
+
+Now double the link speed. The serial design saves 9.6 microseconds, whereas the pipelined design saves only 0.6 because conversion still sets its steady cadence. Changing vertical connection density could have the same disappointing effect if the destination circuit cannot use the extra parallel signals. Throughput analysis should therefore list the service time and storage requirements at each stage, including whether the old result can leave while the next one is acquired.
+
+\problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half a 14-bit LSB?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}

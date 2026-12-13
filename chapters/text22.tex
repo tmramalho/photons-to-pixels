@@ -1,0 +1,37 @@
+\chapter{Why cameras differ in size}
+
+A shirt-pocket compact, a phone module and a digital back are answers to different engineering constraints. Begin with the final field of view and the amount of glass allowed in front. Only then decide how much silicon is useful.
+
+\section*{How much sensor fits behind this lens?}
+
+For a fixed horizontal angle, focal length scales with image width. At a given f-number so does entrance pupil diameter. Compare five hypothetical lenses with the view of a 28 mm full-frame lens. Ignore distortion, close focus and differences in aspect ratio. All work at $f/2.8$.
+
+\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Image width (mm)&Focal length (mm)&Pupil (mm)\\\midrule 6.2&4.82&1.72\\13.2&10.27&3.67\\23.5&18.28&6.53\\36.0&28.00&10.00\\43.8&34.07&12.17\\\bottomrule\end{tabular}\end{center}
+
+The 6.2 mm example needs a clear path for rays over a much shorter distance than the full-frame example. At the long end of a fivefold zoom, preserving $f/2.8$ would multiply those pupil diameters by five. A retractable pocket zoom often lets its maximum aperture narrow toward the long end. Even a folded path still needs physical cross-section for the beam. A larger detector also needs a larger image circle, shutter opening, stabilization travel envelope and a package around its edges.
+
+A one-inch-type sensor does not have a 25.4 mm active diagonal. The naming convention descends from video tube sizes. A common active area is around 13.2 by 8.8 mm. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
+
+\plot{formats}{Representative active rectangles at common scale. The diagonal naming convention is deliberately omitted. Small variations in aspect ratio change equivalent focal lengths.}
+
+\section*{The old compact and the modern phone}
+
+A small Lumix FS10-style camera has a useful engineering advantage over a phone: a barrel can extend outward when the camera wakes. That provides room for a variable focal length while the stored body stays thin. A phone usually solves the problem with several fixed modules, sometimes with a folded telephoto path. Multiple modules avoid moving an entire zoom group through the phone's depth. They require relative calibration, aperture matching and a policy for choosing a lens.
+
+When two cameras have different optical centers, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
+
+A fixed-lens APS-C compact in the Ricoh GR class trades zoom flexibility for a lens optimized for a known sensor stack, field and short folded or retractable envelope. A compact full-frame body can also exist, especially with a fixed prime. Preserving the old pocket zoom's range, brightness, collapsed size and weight while scaling every linear image dimension severalfold is the harder request. Market demand determines whether a feasible compromise is manufactured.
+
+\section*{Area, throughput and noise}
+
+Two sensors of the same pitch and generation can deliver similar per-site counts at equal irradiance. The larger one samples more of the image. At equal field of view this normally means a longer lens and larger entrance pupil at equal f-number. More total light explains much of the benefit after equal-size resizing. It is easy to count that benefit twice by separately awarding points for aperture diameter and sensor area.
+
+For a studio comparison, the GFX100S II's stated active dimensions are 43.8 by 32.9 mm and the IQ4 150 specification gives 53.4 by 40 mm~\cite{gfx,iq}. Their areas are about 1,441 and 2,136 square millimeters. The ratio is 1.48, or 0.57 stop of total incident photons at equal irradiance. The corresponding shot-limited SNR factor is $\sqrt{1.48}=1.22$. Matching depth of field by adjusting aperture changes the result. Changing studio flash energy changes it again.
+
+\study{A scan-time penalty}{Assume both formats use the same pitch and the same line time. More rows take proportionally longer to scan even though horizontal conversion is parallel. If the output port is the constraint, total pixel count instead sets a lower bound on time. One nominal 151 MP, 16-bit payload occupies about 302 MB uncompressed. Ten exposures need about 3 GB before previews or metadata. That can make tethering and storage more visible than sensor readout in a studio.}
+
+\section*{Hand motion and stabilization}
+
+A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Both need motion estimates, sufficient travel and control bandwidth. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
+
+\problem{A phone crops the middle half of the image width and height for a digital zoom. What is the photon cost for the retained image?}{One quarter of the original area remains. Under uniform illumination the retained signal is down two stops in total, and shot-limited SNR after matching output size halves. Interpolation cannot replace the discarded photons.}

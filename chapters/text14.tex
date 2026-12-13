@@ -1,0 +1,61 @@
+\chapter{Capturing a wide range of light}
+
+Imagine a camera pointed out of a train window. The carriage is dim, the sky bright, trees move across the frame, and a sign outside uses pulsed LEDs. A single dynamic-range number predicts very little about which HDR strategy will preserve this scene.
+
+\section*{Describe the observation before the merge}
+
+At one site let $r(t)$ be the rate in electrons per second that the full pixel would collect. Path $i$ sees a fraction $a_i$ and a shutter weighting $w_i(t)$. Ignoring dark signal for clarity, the expected charge is
+
+\begin{equation}\mu_i=a_i\int w_i(t)r(t)\dd t.\end{equation}
+
+A staggered exposure changes $w_i$. Splitting a photosite changes $a_i$ and possibly the accepted ray directions. Alternate conversion gains can measure the same realized charge with different noise and saturation. An overflow store changes what happens as charge accumulates. Even when all paths yield a brighter-looking final image, their samples have different physical meanings~\cite{sim,mi,h117}.
+
+\section*{Long and short integration}
+
+Use a 16 ms exposure for the carriage and 0.25 ms for the sky. In the ideal static case, the ratio of durations is 64 or six stops. If full well is 32,000 electrons and read noise 2 electrons, the nominal span from long-exposure floor to short-exposure ceiling is $64(32000/2)$, about 20 stops. The long exposure saturates where the short one has only 500 electrons. The short branch SNR is then $500/\sqrt{504}=22.3$, or 27 dB. It drops from roughly 45 dB on the nearly full long branch. More range can mean a more obvious seam.
+
+For independent, unclipped observations of a static rate $r$, each estimate $N_i/t_i$ has variance $(rt_i+r_i^2)/t_i^2$ where $r_i$ denotes rms read noise. Weight by inverse variance, estimate the unknown rate iteratively if needed, and taper off well before saturation. Avoid deriving weights directly from near-black noisy counts without analyzing the resulting bias~\cite{h8,h9,h13}.
+
+\plot{hdr}{With matched ceilings and a 64 to 1 time ratio, the short exposure enters the composite with far fewer photons at the crossover. The vertical difference is a loss of local precision.}
+
+\section*{Overlapping readout is not simultaneous light capture}
+
+In a staggered or digital-overlap mode, a sensor schedules several integrations and interleaves output lines. The next long integration can overlap readout of previous rows. A line buffer or receiver reconstructs separate planes. Diagrams should distinguish reset times, light-sensitive intervals and data transmission. A time overlap on the output bus says little about the distance between exposure centroids.
+
+For a point moving at $v$ pixels per second the centroid mismatch is $v|\bar t_1-\bar t_2|$ where $\bar t_i=\int tw_i(t)\dd t/\int w_i(t)\dd t$. The blur width for a rectangular exposure is $|v|t_i$. A short exposure centered inside a long one can match the centroid but still contain different spatial detail. An occluded background may never have been measured in one of the frames.
+
+\section*{Split sites and interleaved exposures}
+
+A large and a small photodiode can integrate over the same interval. If the small one receives one sixteenth the signal and has equal storage, it saturates four stops later in irradiance. But if its storage is also one sixteenth, there is no gain in saturation irradiance. The relevant ratio is $F_i/(a_i t_i)$. Filters, separate storage or different conversion capacitance can change it. Different optical footprints can introduce color or angular mismatch.
+
+An alternative gives alternate rows or members of a color tile different exposures. The two planes then sample different locations. Near a highlight boundary, reconstructing one plane may require estimating unknown spatial detail. Patterns aligned with the exposure mosaic can produce artifacts even when there is no motion. Compare the spatial lattice of each exposure with the target resolution before adding their reported megapixels.
+
+\section*{When the light itself is moving in time}
+
+A pulse-width modulated sign might be lit for only 0.2 ms every 5 ms. A 0.1 ms exposure at a random phase overlaps some light with probability approximately $(0.2+0.1)/5=6\%$. Most short exposures see darkness. A 10 ms integration covers two full cycles regardless of phase if the period is stable. A long exposure that preserves bright charge through an overflow path can retain the sign where short bracketing fails. Repeated short windows spaced across the interval can also help. Synchronization to the same dark phase defeats the latter approach.
+
+\plot{flicker}{The normalized signal of a pulsed light versus start phase. For an integer number of periods the mean is phase independent. A short sample can miss the light entirely.}
+
+\section*{Other ways to encode a large range}
+
+A transistor operating in weak inversion has approximately exponential current as a function of gate voltage. A feedback pixel that balances photocurrent against such a device can yield a voltage logarithmic in illumination. Threshold mismatch becomes a large fixed offset. At low currents the effective resistance rises and response slows. Calibration and hybrid linear-log responses address some of these limits~\cite{h59,h61,h68,h74}.
+
+A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
+
+\study{Choose for the failure you can tolerate}{For an interior on a tripod, exposure bracketing spends time efficiently and can capture very deep shadows. For a moving specular object, a single common integration protects correspondence. For a pulsed sign, examine the temporal window in addition to saturation. For a quantitative experiment, access to the separate linear branches can matter more than an attractive merged preview.}
+
+\section*{Estimating a highlight without a visible knee}
+
+Assume two independent brackets with exposure multipliers $t_1=1$ and $t_2=8$, and $r=3$ electrons in both. At a scene rate of 50 electrons per short exposure, rate estimates have variances $50+9=59$ and $(400+9)/64=6.39$. Inverse-variance weighting gives the long estimate about 90.2\% of the weight. If the long exposure clips at 500 electrons, this advantage disappears only a little farther up the scale. A hard switch at the observed 500 gives a biased estimate immediately below the threshold.
+
+To see the selection effect, consider a long measurement whose true mean equals the ceiling. Realizations below the mean survive while positive deviations are censored. If the surviving values alone are averaged they underestimate the rate. In a Gaussian approximation the conditional mean below the true mean is shifted by $-\sigma\sqrt{2/\pi}$. Here $\sigma\simeq\sqrt{509}$ gives a shift near 18 electrons. Division by eight still leaves about 2.25 short-exposure electrons of bias for the retained long values.
+
+A principled likelihood treats the maximum code as a tail probability. For an ideal photon counter clipping all $K\ge F$ to $F$, its likelihood contribution at that code is $1-\sum_{k=0}^{F-1}P(K=k\mid rt)$. A nonclipped sample contributes its ordinary mass. One can add read noise by integrating the analog distribution over the appropriate code intervals. In a real-time camera a calibrated taper well before the shoulder is usually easier. Use an independent short-path predictor or a jointly fitted rate when evaluating selection bias.
+
+\section*{Distinguish scene range from display range}
+
+Imagine measuring a linear ratio of 100,000 between a specular highlight and a dark garment. A display in a bright room may deliver only a small fraction of that contrast to the viewer once ambient reflections are included. A global tone curve can compress the logarithmic span. A local operator instead separates broad illumination from finer texture and compresses them differently. Two equally bright scene patches in different surroundings may then receive different display codes.
+
+A hardware test must therefore state which signal it compares. A pleasing shadow in the rendered JPEG can come from large local gain applied to a noisy estimate. A perfectly linear RAW can look washed out when shown without a rendering transform. To test the transition between sensor branches, use a calibrated ramp, estimate the mean and variance before rendering, and then separately inspect whether the tone map makes a small residual seam visible. An HDR screen does not tell us how many integrations the camera used.
+
+\problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}

@@ -1,0 +1,103 @@
+\chapter{LOFIC and the fate of excess electrons}
+
+A bright window can fill a photodiode long before a face in the room has collected enough light. Lowering gain downstream cannot help once excess carriers have gone to a drain. A lateral overflow integration capacitor, or LOFIC, provides a destination for them while the shutter is still open~\cite{lo,h34,h37}.
+
+\section*{The barrier is part of the circuit}
+
+Think in terms of electron energy. An initially empty buried photodiode offers a deep region for electrons. As the packet accumulates, its electric field changes the well. If a controlled lateral path presents the lowest available escape barrier, new carriers begin spilling along it into a storage network. This can occur under a deliberately biased transfer structure. The overflow network must remain sufficiently attractive throughout integration. A parasitic path to a neighbor or substrate can compete.
+
+A conventional antiblooming drain also limits spill into neighboring sites but disposes of charge~\cite{h116}. The LOFIC approach retains overflow as a measurable quantity. Its capacitor is an electrical store, with electrodes and dielectric, and can exploit structures above the active silicon or trench area. The capacitor is not another optical detector. Its purpose is to accommodate many electrons without forcing a large voltage excursion.
+
+\plot{lofic}{Conceptual charge ledger. First fill the PPD, then route excess toward the additional store. The low-gain measurement in this example senses the total after reconnection.}
+
+\section*{Write a conservation equation first}
+
+Let $N$ be the number of collected electrons, $P$ the effective spill threshold and $O$ the usable auxiliary capacity, all in electrons. A deliberately sharp model is
+
+\begin{equation}N_P=\min(N,P),\quad N_X=\min((N-P)_+,O),\end{equation}
+
+\begin{equation}N_{\rm lost}=(N-P-O)_+,\quad N=N_P+N_X+N_{\rm lost}.\end{equation}
+
+Here $(x)_+=\max(x,0)$. Real spill is gradual, thresholds vary across pixels and capacity can be shared by FD and the auxiliary. The model is useful because it forbids counting the same charge twice.
+
+For $P=7{,}000$ and $O=123{,}000$, a dim 300-electron site has $(N_P,N_X)=(300,0)$. A bright 42,000-electron site has $(7{,}000,35{,}000)$. An intense 160,000-electron site loses 30,000. If the combined low-gain observation already measures 42,000, adding the 7,000 high-gain value would return 49,000, violating conservation. A circuit that senses \emph{only} excess requires a different estimator.
+
+\section*{A representative signal order}
+
+The following steps describe the logic of a common combined-node readout. Gate polarities, sample storage and the path holding overflow vary between designs. Trace the exact schematic before translating this into clock levels.
+
+\study{1. Clear all stores}{Open the appropriate gates to reset the diode, sense node and overflow network. During integration set the lateral barrier and storage connection so excess charge is preserved. A full reset of that network at the end of integration would erase the highlight information.}
+
+\study{2. Isolate the small sense node}{Prepare the small-capacitance measurement without discarding the stored overflow. Sample the FD level before transferring the retained diode packet. Depending on the topology this level includes part of the earlier state. It must be a valid reference for the subsequent difference.}
+
+\study{3. Measure the diode contribution}{Pulse TX and read the voltage step on small FD. A common initial level cancels by CDS. The high-sensitivity result is useful for shadows and midtones. It can run out of output range before the diode reaches spill.}
+
+\study{4. Reunite the stored signal}{Connect the larger capacitance so the relevant stored and transferred charges are sensed together. Ensure that any remaining diode charge can transfer. Save the low-gain signal level. Only after preserving this level may the joint node be reset to obtain a fresh baseline.}
+
+\study{5. Subtract and calibrate}{The combined signal can precede its reset reference, reversing the polarity relative to a reset-first path. A fresh reset has different thermal noise from the original one. Correct the sign and pedestal separately. A fixed gain ratio cannot repair random reset noise.}
+
+\plot{loseq}{Logical operations in a combined-node LOFIC read. The two high-sensitivity samples straddle TX. The total signal precedes a new reset. This is a state diagram, not a universal clock waveform.}
+
+\section*{Why the transition can look noisy}
+
+If the combined capacitance is 16 fF, one equilibrium reset contributes about 51 electrons rms at 300 K. Two independent equal reset samples would differ by about 72 electrons rms. Actual residuals depend on the circuit's effective capacitances, correlations and filtering. This simple estimate explains why the low-gain floor can be orders of magnitude larger than the CDS floor. High capacity alone does not ensure smooth shadow-to-highlight rendering.
+
+With equal total collected signal $N$ and read floors $r_H,r_L$, the drop in total SNR at a sharp switch is
+
+\begin{equation}\Delta_{\rm dB}=10\log_{10}\frac{N+r_L^2}{N+r_H^2}.\end{equation}
+
+It becomes small when $N$ is large compared with both read variances. Put $r_H=1$, $r_L=50$, $N=700$. The penalty is 6.59 dB. Delay the handoff to 7,000 and it drops to 1.33 dB. Both systems could advertise exactly the same endpoint dynamic range.
+
+\section*{A paper worked through from the voltages}
+
+Otani and colleagues~\cite{tc} examined this problem using an existing two-state pixel and a shared readout circuit. Their design analysis uses a nominal 0.80 V output window, high pixel gain $160\uv$ per electron and low pixel gain $10\uv$ per electron. The circuit gains below include the follower. These are the authors' design estimates in their gain comparison, distinct from measurements of the fabricated readout block.
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Path&Pixel $\mu$V/e&Chain factor&Usable electrons\\\midrule High&160&6.80&735\\Middle&160&0.71&7,000\\Low&10&0.61&about 130,000\\\bottomrule\end{tabular}\end{center}
+
+Multiply $160\uv$ by 6.8 and divide 0.80 V by the result. The high branch clips at about 735 electrons even though the assumed diode holds 7,000. Its limit is the scaled output. At gain 0.71 the same diode step fills the converter just around 7,000 electrons. The authors also considered the alternative of amplifying the low pixel gain by a larger factor. Its noisier input at the first handoff made the high-pixel-gain alternative attractive.
+
+The high and middle readings can use the same FD step. In a switched-capacitor amplifier the charge delivered by sampling capacitance $C_s$ over a voltage difference $\Delta V$ is $C_s\Delta V$. A feedback capacitor $C_f$ must accept the opposite change, so the ideal closed-loop output step is $-C_s\Delta V/C_f$. Select a different effective feedback capacitor to change the ratio. Sharing a sampling network and amplifier avoids triplicating a full channel. An amplifier reset disturbance stored under one ratio may be scaled differently under another. The paper analyzes this residual and additional sampling to control it.
+
+\plot{seam}{Total shot plus read SNR from the illustrative design estimates in Otani et al.~\cite{tc}. The dashed continuation shows the early high-to-low switch. The plotted quantity includes photon noise.}
+
+\section*{Reproducing a number without changing its meaning}
+
+In the initial comparison the estimated input floors are 0.96, 2.85 and 53.3 electrons rms. At the first switch the low branch has a signal-to-read-floor ratio of $735/53.3$, about 22.8 dB. Include shot noise and it becomes $20\log_{10}(735/\sqrt{735+53.3^2})=21.8$ dB. The middle path gives about 28.6 dB including shot noise. Even an ideal readout at 735 electrons tops out at 28.7 dB under Poisson illumination. When reading a paper, check whether a quoted transition number includes the photons' own variance.
+
+At the later 7,000-electron handoff, total SNR on the low path is about 37.0 dB. Its endpoint ratio, $20\log_{10}(130000/0.96)$, is about 102.6 dB. The important improvement is in the middle of that span. The paper reports an 8.05 dB improvement in its SNR-drop comparison and 7.6\% area overhead for the readout comparison. Those results concern a fabricated circuit and the paper's evaluation procedure. The simplified total-noise curve here is a separate calculation. The reported conversion period increases from 32 to 40 microseconds~\cite{tc}.
+
+\section*{What limits further scaling?}
+
+For 120,000 electrons of additional capacity in a 1.2 V swing, the ideal capacitance is $120000q/1.2=16.0$ fF. With areal density 5 fF per square micrometer this takes $3.2\um^2$, before contacts and spacing. That is larger than a square $1.4\um$ pixel. A folded dielectric or trench exploits vertical surface. Increasing dielectric constant and reducing thickness improve density but complicate leakage, voltage dependence and process reliability.
+
+A leakage current of only 1 fA over 10 ms corresponds to 62.4 electrons. If stable and predictable its mean can be corrected. A stochastic leakage current still contributes noise. Dielectric relaxation can release part of a bright exposure into the next dark one. Measure a dark sequence after saturation, sweep hold time and temperature, and compare the low branch against the high branch.
+
+Published examples include a 2.8 micrometer BSI pixel reporting 120,000-electron capacity and high conversion gain of 160 microvolts per electron~\cite{h35}, and a two-stage trench approach extending storage further~\cite{h45}. A June 2026 Sony announcement describes a roughly 50 MP LYTIA L910 with a claimed 100 dB range~\cite{ly}. That claim establishes a product target. It does not establish that the phone delivers a 100 dB linear RAW in every mode.
+
+\section*{A complete five-device example}
+
+Takayanagi and colleagues~\cite{h35} describe a useful concrete sequence for a 2.8 micrometer backside-illuminated pixel. Starting with the usual four functions, insert a storage gate SG between FD and a storage node with an extra capacitor $C_S$. Put reset beyond that storage node. During integration the designed barriers provide a route from PPD through TX to FD, and onward across SG to the additional store. This cascade matters. In bright light FD itself may already contain part of the signal before the first scheduled transfer.
+
+\plot{five}{Functional topology of a lateral overflow pixel after Takayanagi et al.~\cite{h35}. The three controlled barriers and the two storage capacitances are shown explicitly. The sense input observes FD at high impedance.}
+
+At initialization TX, SG and reset establish the cleared state. During integration the nominally closed gates can still permit overflow through engineered buried paths. Think of a gate voltage selecting a barrier height. A completely digital open-or-closed switch would miss the most important part of the operation. In a weak exposure no excess arrives on FD. At the end the stored initial FD level is then a useful reset reference. Pulsing TX moves the packet onto FD, and differencing against that initial sample gives the high-conversion-gain estimate.
+
+At high light the first FD level may include overflow. The first pulse may also fail to move every electron out of the diode because the small receiving node has insufficient remaining headroom. Opening SG increases the available capacitance and merges the stored charge. A second TX pulse now retrieves charge left behind in the diode. The combined signal is observed before the final reset. This explains how a second transfer can be useful even though reading a fully emptied PPD twice would produce no second packet.
+
+\study{A ledger for an intentionally incomplete first transfer}{Use illustrative capacities. Suppose the diode retains 7,000 electrons, FD has accepted 1,000 of overflow and a further 34,000 have reached the auxiliary store. If the first transfer moves 4,000, the inventories are now 3,000, 5,000 and 34,000. Joining the stores gives 39,000 outside the diode. The second pulse brings that to 42,000. The high-branch step of 4,000 alone has no useful linear relation to the total in this example. The combined reading remains correct if the entire path was lossless.}
+
+The same paper reports linear full wells of about 7,000 and 120,000 electrons for the two paths. A high conversion gain of 160 microvolts per electron implies about 1 fF and a nominal 1.12 V change at the upper end of the high path. Holding 120,000 on that capacitance would require roughly 19.2 V. That absurdity is an immediate check against accidentally applying the small-node conversion gain to the combined well.
+
+\section*{Using the third dimension twice}
+
+The authors describe a deep n region extending below the capacitor footprint and graded doping to support collection. With backside entry the optical collection area can extend beneath structures that would obstruct illumination from the interconnect side. They report a peak efficiency of about 70\% through a cover transmitting about 93\%. Dividing gives a first-order estimate of 75.3\% without that cover, assuming other optical effects stay fixed. This is a boundary correction, not a second measured detector efficiency.
+
+A spill path into a neighbor would contaminate the neighboring color. Comparing normalized spectral curves before and after the spill threshold can therefore be more informative than measuring total signal from a broad monochrome field. Check horizontal and vertical angle sweeps too. A spatially uniform scene can hide symmetric leakage, while asymmetry between the two green phases can reveal it.
+
+\section*{Reading a commercial mode table}
+
+Sony's June 2026 L910 announcement~\cite{ly} lists a 1.22 micrometer unit cell, a grouped color array, about 50 million effective sites and a diagonal of 12.49 mm. For a four-by-three rectangle, width and height estimated from this diagonal are 9.99 and 7.49 mm. Dividing by the pitch gives roughly 8,190 by 6,140 sites, consistent with the headline count after rounding.
+
+The table separates a full-resolution 30 fps entry from 12.5 MP operation including 60 fps triple-gain HDR with overflow, and identifies two-by-two binning for the 4K HDR entries. The same disclosure discusses a distinct ultra-high-gain circuit and a relative noise reduction. The nominal 100 dB figure describes an HDR capability. Combining the largest resolution, fastest listed mode and widest range into one imagined capture mode would exceed what this document establishes. Nor does the public description alone identify the exact combination of in-pixel capacitances and column gain used in that part.
+
+\problem{At what signal is the handoff penalty below 1 dB for 1 and 50 electrons rms?}{Solve $(N+2500)/(N+1)<10^{0.1}$. The crossing is approximately 9,650 electrons. A diode limited to 7,000 needs a quieter low path, another overlap strategy or a relaxed specification.}

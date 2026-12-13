@@ -1,0 +1,49 @@
+\chapter{Diffraction from first principles}
+
+Imagine an aberration-free lens focused on a distant star. Geometrical optics predicts a point. Yet the lens admits only a finite patch of the incident plane wave. Waves leaving different parts of that patch interfere, giving the star a structure even at perfect focus.
+
+\section*{From a path difference to a Fourier transform}
+
+Take two small regions of a pupil separated by $u$. At a far-field angle $\theta$ their optical paths differ by approximately $u\sin\theta$. Their phase difference is $2\pi u\sin\theta/\lambda$. A focusing lens adds the phase needed to bring the on-axis plane wave to a common focus. At a nearby focal coordinate $x$, $\sin\theta\simeq x/f$. Sum the complex contributions of every pupil point $(u,v)$:
+
+\begin{equation}U(x,y)\propto\iint P(u,v)\exp\!\left[-i2\pi\frac{ux+vy}{\lambda f}\right]\dd u\dd v .\end{equation}
+
+This is a scaled Fourier transform of the complex pupil $P$, under scalar paraxial assumptions. It is the focal-plane counterpart of Fraunhofer propagation. A defocus or an aberration appears as an additional phase in $P$. The detector sees intensity proportional to $|U|^2$~\cite{go}.
+
+A rectangular slit of width $D$ makes the integral elementary in one axis. Integrating a complex exponential across $[-D/2,D/2]$ gives normalized amplitude $\sinc(Dx/\lambda f)$ with $\sinc t=\sin(\pi t)/(\pi t)$. The first zero is $x=\lambda f/D$. A larger pupil narrows the central lobe because phase cancellation occurs at a smaller observation angle.
+
+\section*{A circular pupil}
+
+Let radius be $a=D/2$ and image-plane radius $r$. Orient the polar axis along the image point. The azimuthal integral of $\exp(-i b\rho\cos\phi)$ is $2\pi J_0(b\rho)$ where $b=2\pi r/(\lambda f)$. This identity defines the Bessel function needed here. The remaining integral is
+
+\begin{equation}2\pi\int_0^a \rho J_0(b\rho)\dd\rho=\frac{2\pi aJ_1(ba)}b.\end{equation}
+
+Divide by the zero-frequency pupil area $\pi a^2$ and square. With $x=\pi r/(\lambda N)$ the normalized point spread function is
+
+\begin{equation}\frac{I(r)}{I(0)}=\left[\frac{2J_1(x)}{x}\right]^2.\end{equation}
+
+The ratio tends to one at the origin. The first positive zero of $J_1$ is approximately 3.8317. Hence the radius is $1.22\lambda N$ and the first-dark-ring diameter is $2.44\lambda N$. A point has light beyond that ring. Encircled energy inside radius $r$ is $1-J_0(x)^2-J_1(x)^2$, about 83.8\% at the first zero.
+
+\plot{airy}{The Airy pattern on a compressed intensity scale and a radial profile. The rings look prominent in the image because the display lifts faint values.}
+
+\section*{Three meanings of resolution}
+
+Rayleigh's criterion places the maximum of one equally bright incoherent point at the first zero of the other. The separation is the radius above, not the diameter. The modulation cutoff asks when an extended sine pattern produces zero contrast. A third problem is localization. Given a known isolated point shape and many photons, fitting its center can yield a position much more precise than its width. None of these alone specifies the number of pixels a photographer should buy.
+
+For two independent emitters add the shifted intensities. For coherent illumination add complex amplitudes before squaring. Their relative phase can radically change the valley between peaks. Ordinary photographs of extended diffuse objects are often modeled as spatially incoherent. A laser experiment with a resolution chart may not reproduce that model.
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Aperture&450 nm&550 nm&650 nm\\\midrule $f/2.8$&3.07&3.76&4.44\\$f/4$&4.39&5.37&6.34\\$f/5.6$&6.15&7.52&8.88\\$f/8$&8.78&10.74&12.69\\$f/11$&12.08&14.76&17.45\\$f/16$&17.57&21.47&25.38\\\bottomrule\end{tabular}\end{center}
+
+All entries are diameters in micrometers. At $f/8$, the green central disc spans about 3.6 pixels of 3 micrometers. An edge can still be located to a fraction of a pixel, and many spatial frequencies still transmit strongly. The next chapter calculates exactly which ones.
+
+\section*{Real pupils and close distances}
+
+For a central obstruction of fractional radius $\epsilon$, subtract the inner pupil transform from the outer and renormalize. The relative amplitude becomes $2[J_1(x)-\epsilon J_1(\epsilon x)]/[x(1-\epsilon^2)]$. The central core can narrow while more energy moves to rings. A narrow central spot alone can therefore be a misleading measure of perceived contrast.
+
+For a thin symmetric lens at reproduction magnitude $m$, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
+
+\section*{What polychromatic light changes}
+
+Each wavelength has its own PSF, focal shift, filter transmission and detector efficiency. In incoherent light form a weighted sum of intensity PSFs for the spectrum of interest. Convert it to a transfer function after allowing for any centroid shifts. Averaging the diameters loses the structure of the rings. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
+
+\problem{At 550 nm what f-number makes the first-dark-ring diameter equal to two 3 micrometer pitches?}{$N=6/(2.44\cdot0.55)=4.47$. This is a geometric coincidence between two chosen scales. No discontinuous loss takes place at that aperture.}

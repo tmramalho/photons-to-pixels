@@ -1,0 +1,41 @@
+\chapter{The energy in an exposure}
+
+A streetlight casts a steady patch of light on a wall. Lock the camera on a tripod, disable its automatic adjustments and expose twice. Compare corresponding RAW values. Even an ideal camera in a perfectly steady scene would usually give different answers. To understand why, we first need a unit for what the camera is trying to measure.
+
+\section*{The wave and the counting experiment}
+
+An electromagnetic wave in vacuum has coupled electric and magnetic fields. For a plane wave traveling along $z$, one component of its electric field can be written $E_0\cos(kz-\omega t)$. Here $k=2\pi/\lambda$ is the spatial angular frequency, $\omega=2\pi\nu$ the temporal angular frequency and $\lambda\nu=c$. The time-averaged power per unit area is proportional to $E_0^2$. When two coherent fields overlap, we add their amplitudes before squaring. The cross term can produce dark regions where each field alone would deliver light. This is why we need waves to understand a lens.
+
+Quantizing a field mode makes its allowed energies $(n+1/2)h\nu$, with integer occupation $n$. A one-step downward transition releases $h\nu$. The detector can absorb that quantum in a transition of its own. The half-quantum term cancels when we take an energy difference. A camera in darkness cannot draw a steady photocurrent from the ground state.
+
+\begin{equation}E_\gamma=h\nu=\frac{hc}{\lambda}.\end{equation}
+
+Use vacuum wavelength throughout. A 550 nm photon carries $3.61\times10^{-19}$ J or 2.25 eV. An electron volt is the energy a charge of magnitude $q$ gains through one volt. A blue photon carries more energy than a red one. In ordinary visible-light silicon imaging either absorbed photon typically contributes at most one collected signal electron. The difference in energy is largely dissipated as the excited carriers relax. A single collected electron therefore gives poor evidence of the photon's color.
+
+\plot{photon}{At fixed incident energy, red light supplies more photons. A real sensor weights this curve by its spectral response.}
+
+\section*{From watts to electrons}
+
+Power arriving per unit area at the image plane is \emph{irradiance}. Spectral irradiance $E_\lambda$ tells us how that power is distributed with wavelength. Let $\eta(\lambda)$ be external quantum efficiency, the expected number of collected signal electrons per incident photon, including any filters inside our stated measurement boundary. A uniformly illuminated site of area $A$ exposed for time $t$ has expected signal
+
+\begin{equation}\mu_e=At\int E_\lambda(\lambda)\frac{\lambda}{hc}\eta(\lambda)\dd\lambda.\end{equation}
+
+Units are a useful safeguard. If spectral density is per nanometer, integrate over nanometers but put wavelength in meters in $\lambda/(hc)$ when using SI constants. If the irradiance was measured behind the lens, applying lens transmission again would count the same losses twice. When illumination varies, integrate over area and time too.
+
+A light meter reports a different weighting. Under photopic conditions illuminance in lux is $683\int V(\lambda)E_\lambda\dd\lambda$ with the conventional luminous efficiency function $V$. A watt of deep red and a watt of green can yield dramatically different lux readings. Two scenes at the same lux need not deliver the same rate of electrons. A conversion between lux and electrons per second needs at least a spectrum and a response model.
+
+\study{A daylight exposure with a defined spectrum}{Take a sunlit surface of luminance $4{,}000\unit{cd/m^2}$ imaged on axis at $f/8$ with transmission 0.8. The distant-object approximation derived in Chapter 18 gives about $\pi(0.8)(4000)/(4\cdot64)=39.3$ lux at the focal plane. To make the count definite, replace the spectrum by 555 nm light of the same illuminance. The irradiance is $0.0575\unit{W/m^2}$. A $4\um$ square site exposed for 1/250 s receives $3.68\times10^{-15}$ J, or about 10,300 photons. At 60\% external efficiency expect 6,170 electrons. This is a monochromatic equivalent. Daylight through a red filter calls for the integral.}
+
+\section*{Why the count wanders}
+
+For a coherent state the photon number distribution is Poisson. Thermal light in a single mode is more variable because photons bunch. A camera looking at a diffusely illuminated scene usually integrates over many independent temporal and spatial modes. For $M$ equally populated independent thermal modes with total mean $\mu$, variance is $\mu+\mu^2/M$. When the occupancy per mode is small, the Poisson approximation is excellent. A flickering lamp, laser speckle or moving scene may violate the steady-source model by much more than this correction.
+
+Do not confuse uncertainty about a measured brightness with uncertainty about how many electrons arrived. An ideal counter can tell you that exactly 61 arrived. You still have to estimate the rate of the source that produced those 61 events. Chapter 4 quantifies this distinction.
+
+\section*{A source that looks steady}
+
+For a useful counterexample take a lamp whose instantaneous emission follows $I_0[1+0.5\cos(2\pi f t)]$. Integrating over a rectangular exposure $T$ centered at $t_c$ multiplies the fluctuating term by $\sinc(fT)$, where $\sinc x=\sin(\pi x)/(\pi x)$. With $f=100$ Hz and $T=10$ ms the variation averages to zero. At 1 ms most of the variation remains. Successive exposures at different phases can therefore have a variance much larger than the photon model predicts.
+
+A simple experiment separates the two. Measure a large uniform patch in each frame. Independent fluctuations average down with the number of sites. A coherent change in illumination appears strongly in the patch mean. Compare the time series of two separated patches. If their deviations track each other, a shared source or electronic fluctuation deserves investigation before invoking unusual photon statistics. In a rolling shutter the time series can even be written across a single picture as horizontal bands.
+
+\problem{Which supplies more photons, 1 mW at 450 nm or 0.8 mW at 650 nm?}{The red beam supplies $0.8(650)/450=1.156$ times as many per second. Its collected signal can be smaller if the efficiency ratio is below $1/1.156$.}

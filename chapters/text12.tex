@@ -1,0 +1,77 @@
+\chapter{One exposure, several gains}
+
+The phrase dual ISO has been used for different operations. A camera may choose one of two paths for an exposure. It may measure a single charge packet at two scales. It may even interleave rows with different gains. To distinguish them, start by counting the charge packets and then the observations of each packet.
+
+\section*{What is actually switchable?}
+
+An isolated capacitor obeys $Q=CV$. Its physical area is fixed. Put a MOS switch between that node and an auxiliary capacitor. With the switch open a small change sees effective capacitance $C_H$. With it closed and the auxiliary plate referenced to a stable voltage, the same change sees approximately $C_L=C_H+C_X$. Gate overlap and junction capacitance modify both numbers. The switch changes which capacitors participate.
+
+\plot{dcg}{Switchable conversion gain. The same reset network can initialize both nodes. Charge sharing requires control of the auxiliary capacitor's initial voltage. A second column amplifier alone would leave FD capacitance unchanged.}
+
+The high-gain configuration is the smaller capacitance. It produces a large signal per electron and reaches the voltage limit early. The low-gain configuration accommodates more charge for the same allowed swing. Increasing the capacitance does not directly make the PPD store more electrons during integration.
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Effective $C$&$\mu$V/electron&Ceiling at 1 V&Noise at 100 $\mu$V\\\midrule 2 fF&80.11&12,483&1.25\\6 fF&26.70&37,449&3.74\\20 fF&8.01&124,830&12.48\\\bottomrule\end{tabular}\end{center}
+
+The final column is in rms electrons for a fixed node-referred voltage noise. All values are idealized. Each path by itself has a voltage span to noise ratio of 10,000. The 20 fF setting extends bright-end capacity and raises the floor by the same factor. Combining the best floor and largest ceiling would give 100,000, or 100 dB, if all the charge could be retained, both measurements were made, and the two branches met cleanly.
+
+\section*{One setting chosen before transfer}
+
+In a selectable design the controller decides the switch state, resets, samples the reference, transfers the packet and samples the signal with that state held fixed. Only one difference reaches the file. In bright light the larger capacitance protects headroom. In dim light the smaller capacitance improves the electron scale. In a plot of input read noise against ISO there may be a sudden drop as the state changes. That plot does not prove that both states were measured for one frame.
+
+Dual native ISO may also refer to distinct analog chains calibrated for different operating points. Look for a circuit diagram or measured transfer curve. Gain before digitization can change the usable noise even when the physical conversion gain remains constant.
+
+\section*{Two gains from a buffered voltage}
+
+Suppose FD remains at 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Fan out the follower output to two channels with effective gains one and eight into identical 0.8 V converters. The latter clips at about 2,496 electrons and finely resolves the shadows. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
+
+The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. Parallel capture saves time. Sequential digitization of stored levels saves converter area at the cost of settling and hold accuracy.
+
+\section*{Two measurements by charge sharing}
+
+Now consider a deliberately idealized switched circuit. Prepare FD and an auxiliary capacitor together at a reset voltage $V_0$. Save a low-gain reset reference. Open the switch and save the high-gain reset reference after the edge. Transfer a small packet to FD. Read its high-gain voltage without resetting it. Reconnect the auxiliary capacitor, wait for equilibrium and read the combined voltage. In the absence of losses the charge that left the diode is still on the pair.
+
+If the auxiliary capacitor starts at $V_X$ and the FD signal is $V_H$, conservation gives
+
+\begin{equation}V_L=\frac{C_H V_H+C_X V_X+Q_{\rm inj}}{C_H+C_X}.\end{equation}
+
+$Q_{\rm inj}$ is signed switch injection including any net coupled charge. For $V_X=V_0$, $Q_{\rm inj}=0$ and $V_H=V_0-Nq/C_H$, this becomes $V_0-Nq/(C_H+C_X)$. With 8,000 electrons on 2 fF, the drop is 641 mV. Reconnecting a 6 fF auxiliary reduces it to 160 mV. The observation changed. The packet did not multiply.
+
+\plot{dualread}{One illustrative charge-sharing sequence. Low and high references must match their own switch states. A saved reference is a voltage sample. The charge packet stays in the pixel until reset.}
+
+\study{A hidden failure at large signal}{Suppose a 40,000-electron packet is forced onto a 2 fF node before the auxiliary is connected. It would require 3.2 V. If the receiving well can only swing 1 V, the premise of complete lossless transfer has failed. An amplifier clipping downstream can be harmless to the other path. Electrons lost to a drain cannot be recovered. Some designs retain residual charge in the PPD and pulse TX again after increasing capacitance. Others steer overflow to another reservoir during integration. Check the barrier diagram and clock order for each design.}
+
+\section*{Noise in a switched measurement}
+
+Changing the switch state can introduce a new random charge term. A reset sample taken while nodes are joined tracks the initial common state. It cannot predict a later independent disturbance unless the signal contains the same disturbance with the same coefficient. Write both observations as linear combinations of the primitive disturbances and subtract the coefficient vectors. A switch opening that merely redistributes equal and opposite charge between isolated nodes can cancel after recombination. Charge injected from the clock into the pair need not cancel.
+
+A 1 mV uncorrected shift on a 6 fF auxiliary corresponds to roughly 37 electrons. In the preceding 8 fF combined configuration it appears as 0.75 mV. An apparently tiny reference error can exceed the read floor. Repeated dark and flat captures at several temperatures are needed to map offsets and gain ratios.
+
+\section*{Three paths and their handoffs}
+
+A hypothetical triple-capacitance pixel could connect 4 fF and then a further 14 fF to the initial 2 fF node. The table gives the resulting gains. One can instead combine two pixel settings and two amplifier ratios, keeping only three useful pairs. The latter approach is important in a published LOFIC readout~\cite{tc}.
+
+After black subtraction and calibration each valid branch yields an electron estimate $z_i=(y_i-b_i)/K_i$. Estimate gains from linear overlap, reject saturated samples with a safety margin, and allow for residual curvature. If the estimates describe one shared shot realization plus independent read errors, inverse read-variance weighting minimizes conditional error. Generalizing to a read covariance matrix $\Sigma$ gives
+
+\begin{equation}w=\frac{\Sigma^{-1}{\bf 1}}{{\bf 1}^{T}\Sigma^{-1}{\bf 1}},\qquad \widehat N=w^Tz.\end{equation}
+
+The common photon variance remains. Near saturation the error distribution is censored. Choosing a branch based on a noisy value near a hard cutoff can bias the result. Fit the overlap well below clipping, taper weights while both estimates remain linear, and inspect a smooth brightness ramp for a kink in variance as well as in mean.
+
+\section*{Calibrating an overlap without fooling yourself}
+
+Suppose the same packet gives two codes $H=b_H+K_HN+n_H$ and $L=b_L+K_LN+n_L$. After offset correction, fitting $H$ against $L$ by ordinary least squares assumes a noiseless horizontal coordinate. Independent noise in $L$ inflates the denominator of the fitted slope. If the packet variation has variance $s_N^2$, the population slope in this simple model is
+
+\begin{equation}\frac{K_H}{K_L}\frac{K_L^2s_N^2}{K_L^2s_N^2+\sigma_L^2}.\end{equation}
+
+At a single flat level, most of the variation across repeated captures may be shot noise. A large low-gain read term makes the bias severe. Instead collect a series of stable, spaced illumination levels, average many observations in each path, inspect curvature and fit both measurements against a common level variable. If both axes retain substantial errors, use a likelihood fit with their estimated covariance.
+
+For a concrete example take $K_H=4$, $K_L=0.25$ DN/electron, $s_N=20$ electrons and low-path noise 5 DN. The true ratio is 16. The expected naive slope is only 8 because signal and read contributions to horizontal variance are equal. Spread the calibration across levels with $s_N=200$ and the same expression gives 15.84. Broad overlap and averaging are measurement resources. Neither rescues saturated samples.
+
+After fitting, subtract the two calibrated estimates per exposure. Shared shot noise cancels in their difference, leaving read terms, mismatch and any charge lost between reads. Plot the difference against signal, position and temperature. A smooth tilt suggests a gain ratio error. A discontinuity near full well suggests nonlinearity or conditional transfer. A spatial tile pattern suggests shared readout or a calibration table boundary. These are hypotheses to test, not unique diagnoses.
+
+\section*{How much overlap should a design reserve?}
+
+An incoming signal can be below the nominal clip point while some realizations saturate. With shot noise near 10,000 electrons, the expected fluctuation is about 100 electrons. A handoff three standard deviations below a hard 10,000-electron limit starts around 9,700. A gain error of two percent can consume another 200 electrons of headroom. Nonlinearity and temperature may demand more. Treating the final code as the handoff point makes a smooth exposure ramp particularly vulnerable to a visible band.
+
+Suppose the noisier branch has a 40-electron floor. At 9,500 electrons its total rms is $\sqrt{9500+1600}=105.4$ compared with 97.5 from photons alone. The SNR penalty is only about 0.68 dB. At 950 electrons the same change costs 4.29 dB. A gain designer can move the crossover, reduce the second floor or add an intermediate path. Which option wins depends on available voltage swing and the number of samples the row budget can support.
+
+\problem{Two estimates each have 5 electrons rms read noise, with correlation 0.8. What does their equal-weight mean achieve?}{The read variance is $25(1+0.8)/2=22.5$, or 4.74 electrons rms. Both estimates also contain exactly the same shot fluctuations. A second exposure would have different statistics and a different time budget.}

@@ -1,0 +1,84 @@
+"""Build both editions and the downloadable lab and source archives."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import sys, os, subprocess, io, contextlib, base64, shutil, hashlib
+import fitz, nbformat, epubcheck
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
+
+root = Path(__file__).resolve().parent
+os.chdir(root)
+dist = Path("dist")
+dist.mkdir(exist_ok=True)
+base = "From-Photons-to-Pixels"
+
+def run(*args):
+    subprocess.run(args, check=True)
+
+def execute(path):
+    """Run the documented numerical examples offline using the Agg backend."""
+    n = nbformat.read(path, 4)
+    scope = {}
+    idx = 0
+    plt.close("all")
+    for cell in n.cells:
+        if cell.cell_type != "code":
+            continue
+        idx += 1
+        cell.execution_count = idx
+        cell.outputs = []
+        buf = io.StringIO()
+        def flush():
+            if buf.tell():
+                cell.outputs.append(nbformat.v4.new_output("stream", name="stdout", text=buf.getvalue()))
+                buf.seek(0)
+                buf.truncate()
+        def show():
+            flush()
+            output = io.BytesIO()
+            plt.savefig(output, format="png", dpi=105, bbox_inches="tight")
+            data = {"image/png":base64.b64encode(output.getvalue()).decode(), "text/plain":"Matplotlib figure"}
+            cell.outputs.append(nbformat.v4.new_output("display_data", data=data))
+            plt.close()
+        plt.show = show
+        with contextlib.redirect_stdout(buf):
+            exec(cell.source.replace("%matplotlib inline", ""), scope)
+        flush()
+    nbformat.validate(n)
+    return nbformat.writes(n)
+
+run(sys.executable, "figures.py")
+for _ in range(3):
+    run("pdflatex", "-interaction=nonstopmode", "-halt-on-error", "Photons.tex")
+if "undefined" in Path("Photons.log").read_text(errors="replace"):
+    raise RuntimeError("Unresolved LaTeX reference")
+with fitz.open("Photons.pdf") as pdf:
+    urls = {l["uri"] for page in pdf for l in page.get_links() if "uri" in l}
+    assert len(urls)==92 and len(pdf)>=180
+    print(len(pdf), "pages,", len(urls), "reference URLs")
+shutil.copyfile("Photons.pdf",base+".pdf")
+run(sys.executable, "build_epub.py")
+run("java", "-jar", str(Path(epubcheck.__file__).with_name("epubcheck.jar")),base+".epub")
+with ZipFile(base+".epub") as z:
+    data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
+    assert data.count(b"<figure>")==49 and data.count(b"<math ")==946
+assets = [base+".pdf",base+".epub","Sensor-References.bib"]
+for name in assets:
+    shutil.copyfile(name,dist/name)
+labs = sorted(Path("labs").glob("*.ipynb"))
+assert len(labs)==10
+with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:
+    for p in labs:
+        print("Checking",p)
+        z.writestr(str(p),execute(p))
+    for name in ["labs/README.md","labs/requirements.txt"]:
+        z.write(name)
+with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
+    for name in ["README.md","Photons.tex","references.tex","Sensor-References.bib","figures.py","build_epub.py","build.py","requirements.txt",".gitignore"]:
+        z.write(name)
+    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt","fig/*.pdf"]:
+        for p in sorted(Path().glob(pattern)):
+            z.write(p)
+assets += ["Camera-Sensor-Labs.zip","Photons-to-Pixels-Source.zip"]
+(dist/"SHA256SUMS").write_text("".join(hashlib.sha256((dist/x).read_bytes()).hexdigest()+"  "+x+"\n" for x in assets))
