@@ -1,20 +1,34 @@
 \chapter{Reset, transfer and correlated sampling}
 
-Reset is a physical measurement problem. A transistor connected to a supply has thermal noise. When it opens, a random sample of that noise remains stored on the capacitance. The useful trick is to measure the actual starting voltage before adding the signal.
+Imagine weighing flour in a bowl whose weight you have forgotten. You put the empty bowl on the scale, record the reading, add flour and weigh it again. The bowl could be light or extremely heavy. As long as it is the same bowl, the difference gives the weight of the flour. Now imagine having to weigh the full bowl first, tip out its contents and then pick a clean bowl at random for the second weighing. Even two bowls from the same set may differ by more than the amount of flour you were trying to measure.
 
-\section*{The origin of reset noise}
+The difficulty with a pixel is that every reset supplies a slightly different empty bowl. To see how much this matters we will calculate the uncertainty left on a freshly reset floating diffusion, then follow it through the two readings of Chapter 6. Finally we will ask what happens when the scale itself moves between weighings.
 
-Model an on-switch as resistance $R$ feeding capacitance $C$ at temperature $T$. In the classical limit its one-sided thermal voltage noise density is $4k_BTR$. The RC filter attenuates high frequencies:
+\topic{Why a switch leaves a random voltage}
+
+In a circuit diagram a closed switch is a solid connection. In silicon it is a channel containing carriers in thermal motion. Even when the average current through the switch has fallen to zero, the instantaneous current fluctuates. Those fluctuations move small amounts of charge onto and off the capacitance of the floating diffusion. When we open the switch, we trap whatever deviation happens to be present at that instant.
+
+A simple physical estimate comes from the energy associated with a voltage fluctuation $v$ on capacitance $C$. It is $Cv^2/2$. In the classical equilibrium model the average energy for this quadratic degree of freedom is $k_BT/2$. Equating the two averages gives $\mathbb E[v^2]=k_BT/C$. Engineers often refer to this as reset noise or $kTC$ noise, the latter name coming from the same calculation expressed in charge.
+
+We can reach the result from the rate at which a circuit responds. Represent the conducting switch by resistance $R$. The quantity $4k_BTR$ gives its mean-square voltage noise per hertz in a one-sided frequency description. The capacitor follows slow changes and increasingly rejects fluctuations too fast for charge to move through $R$. Weighting each frequency by the squared response of this resistor-capacitor circuit and adding the contributions gives
 
 \begin{equation}\sigma_V^2=\int_0^\infty\frac{4k_BTR}{1+(2\pi fRC)^2}\dd f=\frac{k_BT}{C}.\end{equation}
 
 A smaller resistance improves settling but widens the noise bandwidth by the same factor. In the ideal equilibrium model the final variance is unchanged. In charge units $\sigma_Q=\sqrt{k_BTC}$. At 300 K and 2 fF the rms voltage is 1.44 mV, corresponding to roughly 18 electrons. Published read noise can be far smaller because it describes the result after subtraction.
 
+Notice the different effects of reducing $C$. The random voltage increases, but the voltage due to one signal electron increases faster. If we quote noise in electrons, a small node helps. Even so, 18 electrons would be an uncomfortable uncertainty for a pixel that just collected 12. The timing of the measurement gives us a much stronger remedy.
+
+\topic{Subtracting the same fluctuation}
+
+Suppose we intend to reset a node to 2.4000 volts, and on this particular occasion it comes to rest at 2.4012 volts. A packet of twelve electrons then lowers the level by 0.0006 volt at our illustrative gain of 50 microvolts per electron. We measure 2.4006 volts. Comparing this with the intended reset voltage would suggest a change in precisely the wrong direction.
+
+The four-transistor pixel lets us save 2.4012 while the packet is still in the photodiode. Subtracting 2.4006 from that actual starting level gives the desired 0.0006 volt. The reset error was twice the signal, yet it cancels. We could change its value arbitrarily in this example, provided both observations carry the same error and the circuit stays in its linear range.
+
 \plot{timing}{During the FD reset, TX stays closed and the PPD retains its packet. Sampling windows sit away from clock transients. The cartoon exaggerates voltage changes.}
 
-\section*{Follow a single reset realization}
+To read the timing drawing, start when the reset connection opens. Allow the follower and column to recover from that switching edge. Take the first reading before raising TX. After TX has risen and fallen, wait for the column again and take the second reading. Moving either sampling window onto a switching edge would include some voltage caused by the controls themselves.
 
-Let $b$ be the follower offset, $A$ its gain and $u$ the random FD reset error. Let $n_R$ and $n_S$ describe added sample noise. Referring offsets to the output,
+Write $R$ and $S$ for the reset and signal samples in the following equations, with $R$ now denoting a reading. Let $V_0$ be the intended reset voltage, $u$ its random deviation, $A$ the follower gain and $b$ a steady output offset. The two samples also acquire their own errors $n_R$ and $n_S$ as we measure them.
 
 \begin{equation}R=A(V_0+u)+b+n_R,\end{equation}
 
@@ -22,11 +36,19 @@ Let $b$ be the follower offset, $A$ its gain and $u$ the random FD reset error. 
 
 The difference $R-S$ contains $AG_{\rm FD}N+n_R-n_S$. The same $u$ disappeared algebraically. If we reset FD between these measurements we would have two independent reset errors. Subtracting them would add their variances. In a 4T pixel the earlier clearing of the PPD is a separate event. Complete depletion gives a defined empty state. Random residual charge from incomplete transfer would survive the subtraction.
 
-This procedure is correlated double sampling (CDS). Its name tells us what to check in a new design. Identify the physical random variable shared by the samples. Two samples of the same circuit do not automatically share its random state~\cite{e2,a11,h99}.
+The procedure is called correlated double sampling (CDS). In a new design we check for the correlation by identifying the random fluctuation that both samples carry. A pair of samples from the same transistor can still come from two independent resets~\cite{e2,a11,h99}.
 
-\section*{What CDS does to an amplifier}
+\topic{Which other errors will cancel?}
 
-For a disturbance sampled twice at spacing $\Delta t$, differencing has frequency response
+Suppose two errors each have standard deviation $\sigma$. Let $\rho$ be their correlation coefficient, which measures how much the two tend to move together. A value of one means equal deviations in our equal-variance example. Zero means no linear tendency to move together, and minus one means opposite deviations. Expanding the square of the difference gives
+
+\begin{equation}\operatorname{var}(n_R-n_S)=2\sigma^2(1-\rho).\end{equation}
+
+With $\rho=0.99$ the rms difference is only 0.141 times one sample's rms. With independent samples it is 1.414 times. Both can occur in the same pair of measurements for different noise components.
+
+For a concrete example, put an unwanted sinusoidal ripple on the supply. If the period is a hundred times the separation of the samples, the two see almost the same ripple. If the period is twice the separation, a crest at the first sample is a trough at the second. Subtraction can make that disturbance twice as large. A full period between samples brings us back to the same place on the oscillation and cancellation is exact again.
+
+The frequency response expresses all these cases in one line. A delay of $\Delta t$ changes the phase of a sinusoid of frequency $f$ by $2\pi f\Delta t$. Subtract the delayed wave from the original and square the magnitude to find the factor multiplying noise power.
 
 \begin{equation}|H(f)|^2=|1-\exp(-i2\pi f\Delta t)|^2=4\sin^2(\pi f\Delta t).\end{equation}
 
@@ -34,26 +56,34 @@ Slow offset drift changes little between samples and is strongly rejected. Noise
 
 \plot{cds}{Normalized power weighting for a pair of instantaneous samples and for two rectangular averages of duration $0.4\Delta t$. The latter adds a squared sinc envelope.}
 
-If sample variance is $\sigma^2$ and correlation is $\rho$, the difference variance is $2\sigma^2(1-\rho)$. With $\rho=0.99$ the rms difference is only 0.141 times one sample's rms. With independent samples it is 1.414 times. Both can occur in the same pair of measurements for different noise components.
+\topic{What repeated readings can improve}
 
-\section*{Multiple samples and rare outliers}
+We can use part of the available row time to take several readings on each plateau in the timing plot. Suppose our unwanted amplifier fluctuations change quickly enough that the individual readings are independent. Taking four measurements of each level and averaging before subtraction halves the amplifier's standard deviation in the result.
 
 Average $M$ reset reads and $M$ signal reads. For independent equal-variance white noise, variance falls to $2\sigma^2/M$. A slow common drift, the photon's own randomness and any transfer error are shared. They will not follow that law. Correlated multiple sampling also spends line time and power. Conditional designs can spend extra effort on low signals where read noise matters most~\cite{h92,h98,h100}.
+
+Consider what the four signal samples actually observe. If a hundred photons happened to produce 58 collected electrons this time, each sample sees the voltage due to those same 58 electrons. However accurately we determine that particular count, the photographic uncertainty about the light level persists. Taking four separate exposures would test the light four times, with a corresponding change in time or total illumination.
 
 Small MOS channels can contain a trap whose occupancy changes the current measurably. A time trace jumps between levels, the signature of random telegraph noise. A trap that stays fixed during both samples cancels approximately. One switching between them produces a large outlier. Many traps with different time constants can produce an approximate $1/f$ spectrum. Reporting only the median rms read noise conceals a long tail of visibly unstable sites.
 
 \study{A detector test that separates mechanisms}{Collect 200 dark frames at a fixed gain. Subtract each pixel's temporal mean before estimating its temporal standard deviation. Plot the median and 99.9th percentile. Then average across columns for each row and frame. Independent noise falls in the row mean. A shared row disturbance remains. Inspect traces of the worst pixels for switching levels, slow drift and isolated transients. A single spatial standard deviation cannot make these distinctions.}
 
-\section*{Is readout destructive?}
+\topic{Why the transfer pulse can resemble light}
 
-Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. One can also fan a buffered voltage out to two amplifiers. A later connection to another capacitor redistributes charge. Reset drains it. These operations differ physically even when all are called a read. Chapters 12 and 13 keep a separate ledger for each.
-
-\section*{When a reset behaves like a signal}
+There is an awkward interval between the two measurements when we deliberately disturb the circuit. The transfer gate must change voltage to admit the electrons. Because it is so close to FD, it also forms one plate of a small unintended capacitor. It is worth asking what the two samples would show if we went through the motions with no light at all.
 
 Take a pulse that raises TX, moves charge and returns TX low. Even with the PPD empty, capacitive feedthrough can make FD jump. If the rising and falling edges coupled through constant capacitances to the same floating node, the two shifts could cancel. During one edge, however, a channel forms and connects another charge reservoir. During the other, that channel disappears and its remaining mobile charge partitions. The effective network is different at the two times. A small residual step is therefore unsurprising.
 
 Run a dark clock experiment in a simulation. Begin with a dark pixel, include the full TX pulse and wait for a settled signal. Repeat with TX held low. The difference measures the combined effects of transfer clocking, any residual dark packet and changed electrical history. Change the pulse amplitude while keeping the reference and signal sample windows fixed. An approximately linear trend suggests capacitive coupling. A sharp transition may indicate the opening of a charge path. Repeat after a bright frame to distinguish a history-dependent trap contribution.
 
+\topic{Can we read the same pixel again?}
+
+Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. One can also fan a buffered voltage out to two amplifiers. A later connection to another capacitor redistributes charge. Reset drains it. These operations differ physically even when all are called a read. Chapters 12 and 13 keep a separate ledger for each.
+
+Take the example of two reset pulses, one before the exposure and another just before the first sample. Suppose the first clears the photodiode completely and the second establishes a new FD voltage. Only the second FD fluctuation is present in our saved pair. If a separate storage capacitor had saved a copy of the first voltage, however, the old error could still enter the result through that copy.
+
 A common oversimplification is to add every reset pulse in a timing diagram as an independent $k_BT/C$ term. For a capacitor repeatedly reconnected to the same source and allowed to equilibrate, each new equilibration replaces the previous voltage state. The measured result depends on which realizations appear in the saved samples. Sampling onto another capacitor may preserve an old realization even after FD loses it. Appendix D gives a matrix method for keeping these states straight.
+
+We now have two samples with a well-defined difference. We can subtract them as voltages and convert the difference into a number, or convert both to numbers first. For an infinitely precise measuring device these procedures would agree. A real converter rounds every measurement and takes time to make it, which is why the next chapter considers both arrangements.
 
 \problem{A bias drifts at 2 mV/ms. The sample spacing is 5 microseconds. What survives subtraction at 50 microvolts per electron?}{The residual is 10 microvolts or 0.2 electron in the corresponding voltage domain. Longer spacing may improve settling while increasing this residual.}

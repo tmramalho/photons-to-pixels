@@ -1,24 +1,40 @@
 \chapter{The camera that reports change}
 
-Leave a conventional camera looking at a stationary, well-lit wall. Every frame transmits nearly the same information. A contrast event sensor ideally sends nothing until something changes. Place a small, fast object against the wall and the sensor spends most of its output bandwidth on the moving edges.
+Mount a camera at one end of a quiet corridor and wait for somebody to open a door. A video camera recording sixty frames a second will deliver 36,000 pictures during ten uneventful minutes. Even if the video compressor eventually notices that very little changed, the sensor may have read every pixel in every one of those pictures. When the door finally opens, its first movement may fall between the frames.
 
-\section*{What the retina actually does}
+Imagine giving each site a different instruction. Keep watching the light continuously and report whenever it changes enough to matter. Send the location, the time and whether it got brighter or darker. A list of such reports is the output of a contrast event camera. We will build a detector that can produce this list, find out what we can reconstruct from it and see why a single ordinary picture can supply something the entire list lacks.
+
+\topic{What an eye has to do with this idea}
+
+The analogy with the retina is a useful starting point if we keep the different stages of vision separate. A rod in the eye can respond to a very small change in illumination. Its immediate output is a graded change in voltage. By the time information travels down the optic nerve, several layers of cells have had a chance to compare and combine these responses.
 
 Absorption of a photon by a visual pigment changes the configuration of its retinal chromophore. The activated pigment initiates a biochemical cascade involving transducin and phosphodiesterase. The concentration of cyclic GMP falls, closing cation channels. A vertebrate rod hyperpolarizes and changes its release of glutamate. The voltage response is graded. Single-photon responses have been measured in rods~\cite{ret}. This does not mean each photon creates an action potential in the optic nerve.
 
 Cones provide several overlapping spectral sensitivities and operate over different adaptation regimes. Bipolar circuits can preserve or invert the sign of a photoreceptor's change. Horizontal and amacrine cells participate in spatial and temporal processing. Retinal ganglion cells transmit spike trains influenced by local contrast, adaptation and pooling. Convergence boosts sensitivity in dim conditions at a spatial cost. An event pixel captures one interesting part of this strategy, temporal contrast coding, with a different physical mechanism.
 
-\section*{Turning current into a logarithm}
+Consider the wall beside our door. A patch might receive twice as much light when the door opens, whether the corridor began very bright or very dim. We would like a detector that responds to that proportional change over a wide range of starting levels. A fixed threshold in electrons per second would make a doubling easy to detect at one end of the range and almost invisible at the other.
+
+\topic{Turning a ratio of light levels into a voltage step}
+
+A logarithm has just the property we want. Subtract the logarithms of the new intensity and the old one and we obtain the logarithm of their ratio. The difference between 10 and 20 after taking logarithms is exactly the difference between 1,000 and 2,000. If we can produce a voltage proportional to the logarithm of photocurrent, a comparator with a fixed voltage threshold can respond to a relative change.
+
+In Chapter 6 we used a transistor well above threshold to drive the column. A transistor operated with comparatively few mobile carriers in its channel behaves differently. In this regime, called weak inversion, the current changes approximately exponentially with the gate-to-source voltage.
 
 Consider a feedback transistor carrying photocurrent $I$. In weak inversion a useful approximation is $I=I_0\exp[(V_{GS}-V_T)/(nU_T)]$ with $U_T=k_BT/q$. Inverting this gives a voltage proportional to $\ln I$. A factor of two change produces nearly the same voltage increment at several different background levels while the circuit remains in range.
 
-A continuous photoreceptor feeds a change amplifier. A sampled local reference stores the previous baseline. Positive and negative comparators watch the amplified difference. On crossing, the circuit requests a read, communicates its address and polarity, and updates the reference. Implementations differ in reset, acknowledgment, timestamp assignment and refractory behavior~\cite{ev,e8,evs}.
+Solving for that voltage gives $V_{GS}=V_T+nU_T\ln(I/I_0)$. Here $n$ describes the slope of the particular device. In a feedback circuit the incoming photocurrent can set the current the transistor has to carry. A doubling then produces a voltage change of about $nU_T\ln 2$. The approximation breaks down when other leakage currents become comparable with the photocurrent or the transistor leaves this operating region.
+
+\topic{Following the first report from the door}
 
 \plot{eventc}{A simplified change detector. The level reference is local. Address arbitration and timestamps can be shared. A burst of requests can therefore delay delivery.}
 
-\section*{The ideal event equation}
+Suppose our site is looking at the shadow along the doorframe. A capacitor remembers the previous local voltage. A change amplifier senses how far the current photoreceptor voltage has moved from it. Two comparators watch that difference, one for a rise and one for a fall. As light appears through the crack, the positive comparator crosses its threshold. The pixel asks the readout circuit to transmit its location and the positive sign.
 
-Write $L(t)=\ln I(t)$ and $L_r$ for the last stored reference. Emit polarity $p=+1$ when $L-L_r\ge C_+$ and $p=-1$ when $L-L_r\le-C_-$. With equal thresholds $C$ and ideal incremental update $L_r\leftarrow L_r+pC$, an event stream represents a staircase approximation:
+Many pixels can make this request at once. A circuit called an arbiter decides which gets to use a shared output next. The sensor must also decide when to assign a time to the request and when to let the pixel update its local reference. During some part of this process the same site may be unable to report again. Designs differ in how they acknowledge a request, reset the detector and control that interval~\cite{ev,e8,evs}.
+
+\topic{Reading a list of positive and negative events}
+
+Write $L(t)=\ln I(t)$ and $L_r$ for the last stored reference. Emit polarity $p=+1$ when $L-L_r\ge C_+$ and $p=-1$ when $L-L_r\le-C_-$. With equal thresholds $C$ and ideal incremental update $L_r\leftarrow L_r+pC$, an event stream gives the following staircase approximation.
 
 \begin{equation}L(t)\simeq L(t_0)+C\sum_{t_0<t_i\le t}p_i.\end{equation}
 
@@ -26,26 +42,42 @@ The ideal residual is bounded by a threshold if the detector keeps up and starts
 
 \plot{events}{A log-brightness trajectory, its quantized reference and the signed events. The reference carries an unknown starting level if only the events are saved.}
 
-\section*{When does sparsity fail?}
+For example, let a patch brighten from an arbitrary level of 100 to 200 and then stay there. In the ideal incremental model its first three positive events move the represented level from 100 to $100\exp(0.6)$, about 182. A little change remains unreported. If the patch then falls to 160, the log difference from 182 is only about minus 0.13, so a threshold of 0.2 produces no negative event yet. To predict the next report we need the stored reference, even if we happen to know the true peak was 200.
+
+\topic{Which motion does the camera see?}
+
+Imagine a long straight edge between a white door and a dark frame. Slide it parallel to itself. Except at its ends, a pixel sees the same brightness throughout. Move the edge across the corridor instead, and a line of sites changes in sequence. The camera reports that passage as a moving line of events. Once the door stops, even its sharp outline can disappear from the output.
 
 For a translating pattern $L(x-vt)$ the temporal derivative is $-v\cdot\nabla L$. The expected ideal rate is approximately $|v\cdot\nabla L|/C$ during a monotone passage. A long edge traveling parallel to itself may barely trigger. A fine checkerboard shaken across the array can flood the bus. A global lighting change can demand an event from every site at once.
 
 A one-megapixel array with 2\% of sites active at 500 events/s emits ten million events/s. At eight bytes per event the stream is 80 MB/s. If every site does this, it becomes 4 GB/s. The actual coding may compress addresses and timestamps. Even with compression one needs a policy for simultaneous requests, overload and lost events. Timestamp increment, photoreceptor latency and maximum sustainable output rate are distinct quantities.
 
-\section*{Noise and the missing DC level}
+A useful stress test is to switch on all the corridor lights together. Even if the previous hour produced very little data, the new illumination can make nearly every site request service at once. A timestamp expressed in microseconds tells us how finely time is encoded. It says little by itself about how late the last of those requests might be delivered.
 
-In dim light the current is small and fast, precise contrast estimates become difficult. A crude count model with $N$ events of photon origin in a response interval gives relative uncertainty $1/\sqrt N$. Estimating log intensity from two independent intervals costs about $\sqrt{2/N}$ rms at equal counts. For a 0.2 threshold to exceed three such standard deviations, $N$ should exceed about 450 in each interval. This is an intuition for the speed-sensitivity trade, not a noise specification for a continuous logarithmic circuit.
+\topic{Why the quiet corridor still produces events}
+
+At low illumination there may be so few photoelectrons in a short interval that normal fluctuations resemble the contrast we set out to detect. As a rough calculation, suppose we estimate intensity from $N$ expected arrivals during each of two independent short intervals. The fractional standard deviation of either estimate is about $1/\sqrt N$. For small fluctuations this is also approximately the uncertainty of the logarithm, so their log difference has standard deviation $\sqrt{2/N}$.
+
+To put a threshold of 0.2 more than three standard deviations from zero in this simple model, we would need more than 450 expected arrivals in each interval. Waiting longer helps the count and makes the detector less responsive to brief changes. The calculation illustrates that tension. An actual continuous feedback circuit has its own filtering, bandwidth and noise sources.
 
 Device mismatch gives different thresholds per site. Dark currents, leakage, parasitic photocurrent and temperature shift the operating point~\cite{e15}. A constant scene can produce background events. Dead time can omit multiple crossings. Reconstructing intensity by summing polarities then drifts. A stationary scene at two different brightness levels can give identical empty streams. No event-only algorithm can determine the missing absolute value uniquely.
 
-\section*{Combining frames and events}
+\topic{Giving the event stream a brightness scale}
+
+Double every intensity in the corridor, including both the starting and ending values. All the ideal log differences remain exactly the same. If somebody handed us the list of events alone we could reconstruct the sequence of changes for each site, yet the starting brightness of each would remain unknown. It takes surprisingly little additional information to resolve that ambiguity.
 
 A hybrid sensor can obtain an intensity anchor periodically and report changes between anchors~\cite{e7,x}. Some systems share a detector, others interleave functions or synchronize separate cameras. A common detector improves correspondence but shares area and circuit constraints. Separate devices can have parallax, unequal spectral response and time offsets. An RGB frame supplies three color constraints over a finite integration. A monochrome event can be caused by many different spectral changes.
+
+Suppose one pixel reports a single positive event halfway through an ordinary exposure. Take $C=\ln 2$ and approximate the intensity as constant on either side of the event. If the first half has intensity $I_0$, the second has intensity $2I_0$. The mean over the exposure is $1.5I_0$. An ordinary frame giving a mean of 90 therefore supplies the missing scale. We can assign 60 before the event and 120 after it.
 
 If an exposure of duration $T$ yields a linear mean $B$ and events imply $I(t)=I_0\exp(C E(t))$ with cumulative signed count $E$, solve
 
 \begin{equation}I_0=\frac{BT}{\int_0^T\exp(C E(t))\dd t}.\end{equation}
 
 This is a simple deblurring model at one pixel. Missing events, clipping, different spectral responses and unknown thresholds alter the result. A rolling-shutter image needs row-specific integration intervals. The formula explains why an intensity frame can supply the integration constant missing from events~\cite{e12,e18}.
+
+It is easy to confuse the dots in an event-camera display with the arrivals of individual photons. A single report here may represent the collective effect of hundreds of arrivals, and a steady bright wall may produce very few reports. We will now turn to devices whose aim really is to register individual detections.
+
+\study{A moving object on an empty event display}{Consider a rotating wheel painted a perfectly uniform gray, with a circular rim against a stationary dark background. If it spins about its center, the brightness at every position can remain constant even at high speed. Paint a single white dot on the rim and the display changes completely. The leading side of the dot brightens a sequence of sites and its trailing side darkens them. From the time between successive passages we could estimate the rotation rate using a very small fraction of the array.}
 
 \problem{A light increases fourfold with $C=0.2$ and no losses. Starting exactly at the reference, how many ON events occur?}{Six. The log change is 1.386 and the reference advances 1.2. A further log increment of about 0.014 is enough for the next event.}

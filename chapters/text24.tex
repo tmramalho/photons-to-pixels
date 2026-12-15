@@ -1,46 +1,62 @@
 \chapter{Measuring usable detail}
 
-A clean four-megapixel image can outrank a twelve-megapixel one in an image quality model even when the latter contains more recoverable lettering. The model may be judging local artifacts at native scale. The viewer may want a detailed two-thousand-pixel crop. We need a test matched to the decision.
+You have two photographs of the same shop. In the first the window frame looks crisp and the sky is beautifully smooth. In the second there is a little grain, but you can read a line of fine print that is barely visible in the first. An automatic quality evaluator prefers the first picture. How would you find out whether it is reacting to a genuine difference in useful detail?
 
-\section*{Measuring an edge}
+We will give the camera three increasingly demanding tests. A slanted edge will tell us how it reproduces contrast at different scales. A uniform field will show where the noise lies on the same frequency axis. Finally we will compare textured pictures with a known original to find out whether a sharp-looking result agrees with the scene. Each experiment answers a question the preceding one leaves open.
+
+\topic{Why a single edge contains so many frequencies}
+
+Imagine an ideal black card against an evenly illuminated gray background. Walk across its boundary in the image and the ideal signal jumps from one brightness to another in a single step. Our measured signal makes a gradual transition. The graph of brightness against perpendicular distance is called the edge spread function. A sharper system makes the transition over a shorter distance.
+
+There is a useful relationship between this graph and the point images of Chapter 19. Build up the bright side of the scene from many narrow lines parallel to the boundary. Each becomes a blurred line on the detector. As you move across the boundary you accumulate more of their contributions. Differentiating the resulting edge profile undoes that accumulation and tells us the response to a single line.
 
 An ideal straight edge is a step in radiance. Blur it with the imaging system. Differentiating perpendicular to the edge converts the step into the response to a line, the line spread function (LSF). Integrating a two-dimensional PSF along the edge direction gives the same LSF. Its one-dimensional Fourier transform is a slice through the two-dimensional OTF. Divide its magnitude by the DC magnitude for an estimate of the modulation transfer in that direction~\cite{m23,mt}.
+
+\topic{Why tilt the card?}
+
+Imagine an exactly vertical edge passing a quarter of the way between two columns. Every row samples the edge at the same fractional positions. Averaging rows reduces noise but gives us no new positions along the transition. Now tilt the edge so that it advances about a quarter of a pixel per row. The next row samples a different part of the transition. Four nearby rows between them can give readings roughly a quarter of a pixel apart.
 
 A slanted edge gives different subpixel phases on neighboring rows. For each pixel compute signed perpendicular distance to a fitted edge line. Bin the samples at, for example, quarter-pixel intervals and average. The oversampled edge spread function can then be differentiated. Use a sufficiently long edge and an angle that covers the bins without repeatedly visiting a small set of phases. Avoid clipping either plateau.
 
 \plot{edge}{A simulated slanted edge, its oversampled profile and the estimated transfer. Sampling many phases improves the estimate of a stable response. It does not give a general photograph the same extra samples.}
 
-\section*{Sources of measurement bias}
+To work through the numerical steps, suppose the dark plateau reads 100 DN and the bright one 900. Subtract 100 and divide by 800. The normalized edge now runs from zero to one. Take differences of adjacent profile bins divided by their separation to estimate the slope, or use a centered difference. A useful check is that the area under the slope curve should be close to one. If much of the transition falls outside the selected region, that check can fail.
+
+Next transform the slope curve and divide by its zero-frequency value. We want the response perpendicular to this edge. A second, roughly perpendicular edge tests the other direction. There is a reason to record the full profile before turning it into a single score. A bright fringe outside the transition can produce a strikingly high score even when that fringe is absent from the original target.
+
+\topic{Sources of measurement bias}
 
 Linearize the input. An uncorrected display gamma changes the shape of the edge. Estimate black and white levels and verify exposure independence. Window the LSF to reduce truncation ringing. If central differences with spacing $\Delta$ approximate the derivative, the response relative to an exact derivative is $\sin(2\pi f\Delta)/(2\pi f\Delta)$. Correct it only where stable. A finite-quality target contributes its own MTF. Dividing by a very small target response amplifies uncertainty~\cite{m26,m31}.
 
-MTF50 is the frequency where the normalized response first falls to 0.5 under a stated convention. MTF10 measures a weaker transfer near the limit. A sharpened edge can overshoot and exhibit values above one. Report the curve and the overshoot, not just the crossing. Repeat at several field positions and orientations and refocus between trials. Focus scatter is often larger than numerical uncertainty from the edge fit.
+A common summary, MTF50, is the frequency at which the normalized magnitude first falls to 0.5 under the chosen convention. MTF10 locates a much weaker response. Sharpening can push the curve above one and produce a strong overshoot at the edge. Keep the curve and the overshoot with the crossing frequency. Refocus between trials, since variation between focusing attempts can easily dominate numerical uncertainty in fitting a single edge.
 
 \study{A unit trap}{An MTF50 of 0.24 cycles/pixel at 4,000 pixels in height equals 960 cycles per picture height, or 1,920 line widths per picture height. At 6,000 pixels high a lower 0.20 cycles/pixel corresponds to 1,200 cycles per picture height. A native-scale sharpness metric can reverse the ranking for a common output.}
 
-\section*{Noise also has a spectrum}
+\topic{Where on the graph does the noise fall?}
+
+Suppose the two cameras reproduce the same modulation on the lettering, but one overlays a pattern of vertical stripes at almost the same spacing as the strokes. The stripes make the characters difficult to recognize. The other camera has equally large fluctuations concentrated at very fine scales. A small reduction in image size removes most of them. The overall pixel variance would have predicted a tie.
 
 Two images with the same pixel variance can look very different. Banding concentrates power near particular frequencies. Fine independent grain spreads power broadly. Subtract a mean or trend from flat-field patches, apply a known window, compute squared Fourier magnitudes, normalize by window energy and average many patches. Report frequency units and whether a frame difference was divided by $\sqrt2$. Verify by integrating the estimated noise power spectrum (NPS) back to variance under the chosen normalization.
 
-For a small relative modulation at frequency $f$, a useful measure of detectable signal scales as
+We can now ask how easily a weak sinusoidal variation stands out against fluctuations at its own frequency. Take the mean signal above black, $\bar y$, and multiply by the modulation transfer $|H(f)|$ to get the response per unit fractional modulation. Square it to compare with a noise power. The result is often expressed as a noise-equivalent number of quanta, abbreviated NEQ.
 
 \begin{equation}\mathrm{NEQ}(f)=\frac{\bar y^2 |H(f)|^2}{\mathrm{NPS}_y(f)} .\end{equation}
 
 Here $H$ is the normalized small-signal transfer, $\bar y$ the mean linear output above black and the units follow the NPS convention. In a discrete convention with white NPS equal to variance, an ideal Poisson detector with unity transfer gives NEQ equal to the mean count. With density per area the area normalization must be carried consistently. Dividing by incident quanta in corresponding units gives a detective efficiency measure.
 
-A linear sharpening filter $G$ multiplies the signal by $G$ and the noise power by $|G|^2$. Where $G$ is nonzero and there is no later noise or clipping, NEQ is unchanged. A visual boost in contrast can coexist with unchanged ability to detect a weak known signal. Nonlinear denoisers require more care because a flat patch may be treated differently from a textured one~\cite{m21}.
+Take a mean of 1,000 DN, a transfer of 0.4 and noise power of 100 in a discrete normalization. The result is $1000^2(0.4)^2/100=1600$. Now sharpen the image to double the transfer at that frequency. The same filter doubles the amplitude of the noise there, quadrupling its power to 400. Repeating the calculation still gives 1,600. The letters may be easier for a person to see on a particular display, but an ideal observer of the original data could have applied the same filter.
 
-\section*{How many bits of scene evidence?}
+This cancellation holds for a linear sharpening filter wherever its gain is nonzero, provided there is no subsequent noise or clipping. Nonlinear denoisers require more care because a flat patch may be treated differently from a textured one~\cite{m21}.
+
+\topic{How far can we take the information calculation?}
+
+To combine results across many frequencies we need a model of what the photographs contain. A set of portraits and a set of photographs of woven fabrics put very different amounts of signal into fine scales. If we specify a distribution of scenes, we can estimate how much observing an image reduces uncertainty about the scene that produced it.
 
 For a real stationary Gaussian scene, known linear blur and independent Gaussian noise, each independent real mode with signal power $S$ and noise power $N$ contributes $\tfrac12\log_2(1+S/N)$ bits of mutual information~\cite{sn}. To use Fourier modes count conjugate pairs consistently. Substituting the scene spectrum times $|H|^2$ for $S$ rewards frequencies that carry actual signal. This is a model for a specified scene ensemble. It does not predict semantic value, and optimizing input power under a constraint would pose a different channel-capacity problem.
 
-\section*{Building a photo ranking experiment}
+As a check, a mode with $S/N=3$ contributes one bit under these assumptions, while $S/N=15$ contributes two. Doubling the megapixel count can help if it supplies additional modes with appreciable signal. Adding many modes whose signal is far below the noise gives little improvement in this calculation. The particular strokes that distinguish two letters may nevertheless matter greatly to a reader, which brings us back to the shop.
 
-For a large mixed-resolution collection, store three separate measurements. First measure local noise, compression and edge behavior on native samples. Second measure retained texture over a fixed angular field or common output crop. Third evaluate usefulness for the task, such as reading a label or recognizing a face. Use a fixed saliency location or a set of corresponding regions across degradations. Allowing the model to move to a new patch changes the content under test.
-
-Create a calibration set by progressively blurring, downsampling, re-enlarging, compressing and adding noise to the same originals. Include already soft originals. A 64 by 64 patch enlarged for a neural evaluator has a different sampling history from a native crop. Keep that history as a feature. Fit a monotone resolution benefit conditional on recoverable detail, and validate on held-out scenes with human pair judgments at the intended viewing size. Report ranking reversals by degradation class. A permanent bonus per megapixel would reward a nearest-neighbor enlargement.
-
-\section*{Separating apparent detail from sampled evidence}
+\topic{Testing whether sharp detail agrees with the original}
 
 Build a three-way test using one high-quality source. In the first branch retain the original. In the second, low-pass and reduce each dimension by two, then return it to original size with a documented interpolator. In the third, sharpen the second branch until the average contrast across broad edges roughly matches the first. Any score that claims to measure recovered fine detail should be tested on all three.
 
@@ -48,14 +64,28 @@ An edge-sensitive estimator may rank the third high because the slope is steep. 
 
 \begin{equation}\widehat\gamma^2=\frac{|\sum_i X_i^*Y_i|^2}{\sum_i|X_i|^2\sum_i|Y_i|^2}.\end{equation}
 
-Here the star denotes complex conjugation. Use multiple independent patches or local spectral averaging. A single nonzero Fourier pair gives the uninformative value one. Shared structure can have high coherence even under contrast scaling. Unrelated synthetic texture can have high power but poor coherence. Combine this with a transfer magnitude estimate and a noise analysis. An identically zero output requires a separate missing-band flag instead of dividing by zero.
+Here the star denotes complex conjugation. Use multiple independent patches or local spectral averaging. A single nonzero Fourier pair gives the uninformative value one. Shared structure can have high coherence even under contrast scaling. Unrelated synthetic texture can have high power but poor coherence. Combine this with a transfer magnitude estimate and a noise analysis. An identically zero output requires a separate missing-band flag because the denominator vanishes.
 
-Reference information is unavailable for most real collections. Use paired synthetic degradations to calibrate the no-reference model rather than pretending the measurement is available at deployment. Split the data by original scene, not by crop, to prevent nearly identical content crossing validation boundaries.
+To interpret the sum, think about the phase of the fine weave in each patch. If the processed image contains the right weave in the right place, multiplying by the conjugate of the original removes the individual phases and the terms tend to add together. If a model invents a different weave of comparable strength each time, its power can be high while the phases of those products point in different directions. The sum in the numerator then grows much more slowly.
 
-\section*{Reporting a comparison others can reproduce}
+An alignment error also rotates phases. Before blaming an algorithm for inventing detail, register the pictures to the same geometry and test how a known fractional-pixel shift affects the statistic. If the experiment contains moving subjects, use regions for which correspondence is actually established.
+
+\topic{Ranking a collection with different image sizes}
+
+For a large mixed-resolution collection, store three separate measurements. First measure local noise, compression and edge behavior on native samples. Second measure retained texture over a fixed angular field or common output crop. Third evaluate usefulness for the task, such as reading a label or recognizing a face. Use a fixed saliency location or a set of corresponding regions across degradations. Allowing the model to move to a new patch changes the content under test.
+
+Create a calibration set by progressively blurring, downsampling, re-enlarging, compressing and adding noise to the same originals. Include already soft originals. A 64 by 64 patch enlarged for a neural evaluator has a different sampling history from a native crop. Keep that history as a feature. Fit a monotone resolution benefit conditional on recoverable detail, and validate on held-out scenes with human pair judgments at the intended viewing size. Report ranking reversals by degradation class. A permanent bonus per megapixel would reward a nearest-neighbor enlargement.
+
+For instance, take a 12-megapixel original and a four-megapixel version made by careful reduction. A quality model that inspects a patch 384 samples across sees different amounts of the scene at the two resolutions. The smaller file can legitimately look smoother in that test. Make a second comparison in which both patches contain exactly the same sign, displayed at the size at which someone will read it. If the ranking reverses, the two tests have identified different properties.
+
+For most real photographs we lack the original scene. Use the controlled pairs to calibrate a model that will have to run without a reference. Keep all crops and degradations of a given source in the same training or validation partition. Otherwise an evaluator can appear to generalize simply because it has seen nearly the same picture before.
+
+\topic{Reporting a comparison others can reproduce}
 
 State the size and orientation of the target in the scene, magnification on the sensor, the region used, exposure and processing. Preserve an edge profile, its transfer curve and the noise spectrum from a matching flat. Include a native crop and an equal-output comparison with a named resampling filter. Report the variation across several focus attempts. Show the best frame if the question is optical potential, and the distribution if the question is how often a handheld camera succeeds.
 
 As a check, halve the output resolution in software. The apparent noise per output site should change, the sampling limit should fall, and a correct physical conversion should preserve the frequency of a target that remains below the new limit. If measured scene detail rises dramatically after an enlargement alone, inspect the metric for a dependence on pixel units or sharpening.
+
+We can now say which of the two shop pictures preserves the lettering, how much its noise interferes and why a different photograph might make a better small print. It remains to explain why a manufacturer might decline to build a sensor that would improve all three measurements. To do that we have to back away from the picture and look at the wafer it came from.
 
 \problem{An unsharp mask doubles contrast at one frequency but also doubles noise amplitude there. How does ideal linear detectability change?}{The squared response and noise power are both multiplied by four. Their ratio stays the same. Display limitations or later quantization can change a viewer's result.}

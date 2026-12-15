@@ -2,7 +2,7 @@
 
 The ten accompanying notebooks are independent. Run their cells in order. Each includes a worked numerical check or simulation, an interpretation and at least one parameter to vary. Use a fresh kernel when comparing modified versions. Plots and checks are included for the default parameters. Only the optional section in Lab 03 needs external files.
 
-\section*{Experiments in charge and time}
+\topic{Experiments in charge and time}
 
 \study{01 / Photons and detection}{Reproduce Chapter 1's daylight equivalent. Replace the efficiency curve by a constant and compare two equal-power spectra. Before running, predict which signal increases if the spectrum shifts to longer wavelengths. Then introduce spectral selectivity. Check that the sum of the one-nanometer bins equals the intended irradiance.}
 
@@ -14,7 +14,7 @@ The ten accompanying notebooks are independent. Run their cells in order. Each i
 
 \study{05 / Temporal sampling}{Hold shutter time fixed and vary the scan period. Fit the apparent angle of the bars. Then hold scan fixed and vary integration time. Verify the different roles of lean and blur. Sweep a pulsed illumination phase. For the bandwidth cell distinguish average transport, peak readout and storage.}
 
-\section*{Experiments in spatial reconstruction}
+\topic{Experiments in spatial reconstruction}
 
 \study{06 / Diffraction}{Compare all 42 combinations of pitch and aperture. The synthetic target uses a common physical patch. To simulate equal framing, define the scene in normalized image coordinates and scale every spatial frequency by the inverse active width. For equal pupil experiments scale the f-number by width too. Report both contrast at a shared scene frequency and near each sampling limit.}
 
@@ -26,13 +26,13 @@ The ten accompanying notebooks are independent. Run their cells in order. Each i
 
 \study{10 / Counting}{Inspect false positives, binary pileup and dead time. Compare the predicted first-arrival distribution with a full histogram. If all bins are occupied, record a lower bound or saturation flag. Inserting an arbitrary finite count biases downstream estimates.}
 
-\section*{A real-camera worksheet}
+\topic{A real-camera worksheet}
 
 Record the body and firmware, lens and focal length, focus distance, crop, aperture, integration, ISO, shutter type, bit depth, compression, lighting spectrum if known, temperature proxy and processing version. For every region save its pixel coordinates and color phase. Maintain a table of net mean, spatial variance, pair variance, clipping fraction and row correlation. Keep processing scripts with the original files.
 
 For each claim state a null explanation. A noise drop might be a conversion-gain switch or hidden smoothing. A softer high-resolution crop might reflect extra enlargement. A stripe might come from a lamp or column reference. Change one condition at a time. Rotating the target while keeping the sensor fixed, changing the lamp frequency or inserting a second shutter speed can distinguish explanations that are identical in a single frame.
 
-\section*{A report that can be checked}
+\topic{A report that can be checked}
 
 Choose a baseline frame and keep it even if a later version looks better. For the sensor estimate attach the plot of variance versus mean with rejected points visible. For spatial results attach the unprocessed edge, the measured slope and the output units. For a time-dependent test state which object supplied the clock and whether it was synchronized. Include one observation that the model did not predict. A persistent discrepancy at one readout speed can teach more about the circuit than a highly accurate fit at a single gain.
 

@@ -1,47 +1,71 @@
 \chapter{Noise and the limits of a photograph}
 
-Imagine an ideal counter that reports the exact number of collected electrons in a shadow. The count is four. Is the shadow twice as bright as a neighboring region that returned two? A single observation gives surprisingly weak evidence.
+Two adjacent patches of a shadow give us four electrons and two electrons. A tempting description of the photograph is that the first patch is twice as bright as the second. Suppose a perfect instrument has counted both packets for us, so there is no possibility of a mistake in either number. How strong is the evidence that the patches differ at all?
 
-\section*{The rate hidden behind the count}
+This question will help us separate three kinds of uncertainty. There is the randomness of the light and its detection, the uncertainty introduced when the camera reads what it collected, and the uncertainty we are willing to accept for a particular purpose. A photographer trying to see a star and a photographer trying to reproduce two very similar shades of gray can reasonably have different requirements for the same camera.
 
-Divide an exposure into $M$ short intervals. In each, suppose an independent event occurs with probability $\mu/M$. In the limit of large $M$ the binomial law becomes
+\topic{Estimating brightness from a single count}
+
+A useful way to test our intuition is to assume the patches actually have equal brightness, equal area and the same detection efficiency. Suppose we know that six detections occurred between them. Each one then has an equal chance of landing on either side. We could simulate the assignment by tossing six coins. Of the 64 equally likely sequences, 20 put three on each side. The other 44 give a difference at least as large as the one we observed. A four-to-two split hardly calls for a difference in the illumination.
+
+Repeat the experiment in brighter light and suppose we see 400 and 200. Again the ratio is two to one. In six hundred tosses, though, an imbalance of two hundred is extraordinarily unlikely. What we want from our noise model is a way to express this difference in confidence without having to simulate every photograph.
+
+Let $\mu$ denote the average count we would get from many equal exposures of one patch, and $K$ the result in one exposure. We can imagine dividing the exposure into so many short intervals that a second event in any one interval becomes negligible. If the $M$ intervals are independent and each has probability $\mu/M$ of one event, the count has a binomial distribution. Taking the limit of very many intervals gives the Poisson law introduced in Chapter 1.
 
 \begin{equation}P(K=k\mid\mu)=\e^{-\mu}\frac{\mu^k}{k!},\qquad \mathbb E K=\operatorname{var}K=\mu .\end{equation}
 
-The standard deviation is $\sqrt{\mu}$. Doubling the rate doubles the variance and improves relative precision by $\sqrt2$. For the two independent patches above a plug-in estimate of the uncertainty in their difference is $\sqrt{4+2}=2.45$, larger than the observed difference. At such small counts use an exact interval or likelihood comparison for inference.
+On the left, $P(K=k\mid\mu)$ means the chance of observing exactly $k$ events if the mean is $\mu$. The factorial $k!$ is the product of the integers from one through $k$, with $0!=1$. At the right are the two most useful properties. The average count is $\mu$ and the variance is also $\mu$. Variance is the average of the squared deviations from the mean. Taking its square root gives the standard deviation in the same units as our original measurement.
+
+For two independent counts the variances add even when we subtract the counts. Either patch can fluctuate in a way that exaggerates their difference. Estimating the variance of each from its count gives a standard deviation for the difference of $\sqrt{4+2}=2.45$ in the first photograph and $\sqrt{400+200}=24.5$ in the second. The observed differences are about 0.82 and 8.2 of these respective standard deviations. With only six detections, the exact coin argument is more informative than a normal approximation.
+
+\topic{What if the detector misses half the photons?}
+
+Suppose exactly one hundred photons arrive and each independently has a one-half chance of producing a collected electron. We expect fifty electrons with a variance of 25, the same experiment as counting heads on a hundred coins. Now suppose the source sends a Poisson number of photons with a mean of one hundred. On a trial with 110 arrivals the conditional mean is 55, while on a trial with 90 it is 45. The moving mean contributes another variance of 25. Altogether the electron count has mean 50 and variance 50.
 
 A photon produces a collected carrier with probability $\eta$. Conditional on $K$ photons, the electron count is binomial. Averaging over a Poisson photon source gives a Poisson count of mean $\eta\mu$. Multiplying every realized photon count by $\eta$ would instead give variance $\eta^2\mu$ and incorrectly remove the randomness of detection. Appendix B works the conditional variance out explicitly.
 
-\section*{A noise budget in electrons}
+\topic{A noise budget for a photograph}
 
-Refer every source back to the input. Let $S$ be the expected signal, $B$ the mean unwanted optical background, $D$ the mean dark count and $r$ rms read noise. Assume independent Poisson arrivals, independent additive read noise and exact knowledge of the mean background and dark level. Then
+When you look at a dim object through a telescope, the pixel containing the object also receives light from the sky. Even with the lens cap on, the photodiode contributes dark charge. Finally, the electronics that estimate the packet size introduce some uncertainty. Suppose we present an identical packet to the measuring circuit many times and express each result in electrons. If these results have a standard deviation of two electrons, we say the input-referred read noise is two electrons rms. The abbreviation rms means root mean square, which equals the standard deviation for errors of zero mean. Describing an electrical uncertainty in equivalent electrons lets us compare all these effects on the same scale.
+
+Call the expected signal from the object $S$, the mean sky background $B$, the mean dark charge $D$ and the standard deviation of the read error $r$. Assume the first three counts are independent Poisson variables, the read error is independent of them, and we have excellent estimates of the two unwanted means. Subtracting those means leaves $S$ on average. The variance still includes contributions from all four sources. Dividing the expected useful signal by its standard deviation gives the signal-to-noise ratio, or SNR.
 
 \begin{equation}\mathrm{SNR}=\frac{S}{\sqrt{S+B+D+r^2}}.\end{equation}
 
-Subtracting a known mean removes the pedestal but leaves its variance. If the reference itself is noisy, include that variance too. Quantization can often be included in $r$ when enough analog noise or signal variation crosses code boundaries. At very low levels exact thresholds matter.
+Imagine receiving 25 electrons from a star, 64 from the sky and 7 from dark generation, with $r=2$. We expect to measure 96 before background correction. Subtracting 71 leaves 25 on average. The variance is $25+64+7+4=100$, so the SNR is only 2.5. If we took a single independent exposure of blank sky under identical conditions to estimate the unwanted terms, we would add a further variance of $64+7+4=75$. Averaging many suitable reference pixels helps because it reduces the uncertainty in the estimate we subtract.
+
+\topic{When a quieter camera makes a difference}
+
+Set aside background and dark charge for a moment. If $S$ is much smaller than $r^2$, the bottom of the fraction is nearly constant. Twice as much light gives almost twice the SNR. At high signal $S$ itself dominates the variance, so the SNR approaches $S/\sqrt S=\sqrt S$. We now need four times the light to double it. The crossover occurs where the two contributions to variance are equal. A read noise of three electrons places that crossover at nine electrons of signal.
 
 \plot{noise}{At low signal the slope in log coordinates approaches one. At high signal it approaches one half. The bends locate the approximate read-to-shot crossover $S=r^2$ with no background.}
 
 \study{Why an impressive read-noise improvement can vanish}{At $S=4$, lowering $r$ from 4 to 1 changes SNR from 0.89 to 1.79. At $S=10{,}000$ it changes SNR from 99.92 to 100. In the second case improving optical transmission by one percent would do more. In the first, removing even a few electrons of background can be valuable.}
 
-\section*{Dynamic range has several definitions}
+\topic{How many stops fit between shadow and highlight?}
 
-Let $F$ be the largest usable linear signal before clipping. A common engineering ratio is $F/r$. In stops it is $\log_2(F/r)$, in decibels $20\log_{10}(F/r)$. For $F=40{,}000$ and $r=2$, that is 14.29 stops or 86.0 dB. These are amplitude ratios. Do not use $10\log_{10}$ on the same amplitude ratio.
+One stop is a factor of two in exposure. If a camera can handle a thousand times more light in its brightest usable pixel than in its darkest usable one, the span is almost ten stops because $2^{10}=1024$. Most of the disagreement about a quoted dynamic range comes from what counts as usable at either end.
 
-For a required SNR of $s$, solve the quadratic with $V=B+D+r^2$:
+Let $F$ be the largest usable linear signal before clipping. When the camera clips, larger inputs all give the same limiting reading. A common engineering ratio is $F/r$. In stops it is $\log_2(F/r)$, in decibels $20\log_{10}(F/r)$. For $F=40{,}000$ and $r=2$, that is 14.29 stops or 86.0 dB. These are amplitude ratios. Do not use $10\log_{10}$ on the same amplitude ratio.
+
+The lower end of that definition is the size of the read uncertainty. We may want much better precision in a real shadow. Suppose we require a signal at least ten times its standard deviation. To find the corresponding signal, set the ratio above equal to a target $s$. Collect the terms independent of the useful signal into $V=B+D+r^2$. Squaring gives $S^2=s^2(S+V)$. Only the positive root can describe a useful exposure, so
 
 \begin{equation}S_{\min}=\frac{s^2+\sqrt{s^4+4s^2 V}}{2}.\end{equation}
 
 With $s=10$, no dark or background and $r=2$, the minimum is 103.85 electrons. Only 8.59 stops remain between that threshold and 40,000. Even the maximum single-pixel SNR is about 200, or 46 dB, because the highlight has its own shot noise. These three numbers answer three different questions. Standards specify their thresholds and treatment of saturation carefully~\cite{em,pt}.
 
-\section*{Dividing the same area}
+To interpret those figures, picture a gray staircase descending from the brightest unclipped step. The engineering figure tells us how far down we get before the signal is comparable to the read uncertainty. The stricter figure tells us how many steps retain ten-to-one precision. The final figure describes the smoothness of the brightest step itself. A large increase in storage capacity can extend the staircase while doing very little for the precision of a particular dark step at the same exposure.
 
-Split one site into four smaller ones with the same total efficiency. For a flat scene summing them restores the original mean $S$ and shot variance $S$. Four independent reads contribute $4r_s^2$. A single large site contributes $r_L^2$. If $r_s=r_L/2$, the two match in this model. Small sites can have lower capacitance and hence lower input read noise, although more boundaries can hurt efficiency.
+\topic{Does a larger pixel always give a cleaner print?}
+
+Take one patch of the image and decide in advance how big it will appear in the print. One sensor covers it with a single large site. Another divides the same area into four equal sites, whose readings we will add. If the large site receives 100 electrons, each smaller one gets 25 on average under uniform light. Viewed alone each small site has half the shot-limited SNR. Viewed together, they contribute a total variance of $4\times25=100$, exactly what the large site gives.
+
+The electronics can change the comparison. If the small sites each have independent read uncertainty $r_s$, their sum has read variance $4r_s^2$. To match a single large site with read uncertainty $r_L$, we need $r_s=r_L/2$. A smaller measuring node can sometimes achieve this. Alternatively a sensor might combine the charges physically before a single read. The two approaches can produce the same number of output pixels and different shadow quality.
 
 Correlation changes the sum. A shared row offset of rms $b$ contributes $16b^2$ when all four samples have the same offset. Flat-field errors can instead scale with signal. A one percent uncorrected pixel response variation produces a spatial standard deviation of 100 at a mean of 10,000, equal to shot noise there. Repeating a static exposure averages temporal noise but leaves that fixed map.
 
-\section*{What would perfection buy?}
+You can often see the distinction by comparing a single exposure with an average of several. If the grain retreats and a regular stripe emerges, the average has made a persistent difference between rows or columns easier to see. Chapter 9 will turn that observation into a measurement. To understand where a row or column could have acquired its own error, we first need to follow the electrical route from each pixel to the processor.
 
-An ideal integrating camera would detect every incident photon, add no read noise and preserve timing, position and wavelength to the precision needed by the task. Even then the incident light is a finite sample of the scene. Gathering four times as many independent photons doubles shot-limited SNR. A longer exposure can buy those photons only if the scene tolerates blur. A wider aperture can buy them only if the depth of field and aberrations are acceptable.
+\study{A choice between two improvements}{Suppose a patch contributes nine electrons and read noise is three electrons rms. We could double the light reaching the patch, or halve the read noise. Ignoring the background, doubling the light gives $18/\sqrt{18+9}=3.46$. Halving the noise gives $9/\sqrt{9+2.25}=2.68$. Now start with one electron. The corresponding values are $2/\sqrt{11}=0.60$ and $1/\sqrt{3.25}=0.55$. Even here an extra stop of real photons is valuable. Whether we can afford the longer exposure is a separate question about movement.}
 
 \problem{What exposure multiplier doubles SNR from a starting signal of 4 electrons with $r=4$ and negligible background?}{Initial SNR is $4/\sqrt{20}$. Set $s=8/\sqrt{20}$ in the threshold equation. The target signal is about 8.93 electrons, a factor of 2.23. The answer lies between the read-limited factor two and shot-limited factor four.}

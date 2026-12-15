@@ -1,16 +1,40 @@
 \chapter{How a lens makes an image}
 
-A tiny bright point on the other side of a room radiates into many directions. A pinhole admits a narrow bundle and makes a dim picture. A lens admits a much wider bundle and arranges for its paths to meet again. The organizing principle is phase.
+Choose a small white stitch on the runner's vest. Light scattered by that stitch travels toward many parts of the front of the lens. Meanwhile the dark cloth beside it also sends some light toward every one of those places. If we removed the lens and held a bare sensor up to the scene, the light from the stitch and the cloth would overlap almost everywhere. What allows us to tell where one ends and the other begins?
 
-\section*{Rays from a wave}
+Try placing an opaque card with a small hole in front of the sensor. The hole selects a narrow set of directions from each point. Follow a line from the stitch through the hole and it reaches one part of the sensor. A line from the cloth takes a slightly different direction and reaches a neighboring part. We have an image, but we have thrown away nearly all the light the vest sent our way.
 
-At a flat boundary the tangential phase variation must match on both sides. With wave number $2\pi n/\lambda_0$ in a medium of refractive index $n$, this gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The angles are measured from the normal. A curved surface presents a different normal at every height. It can turn an incoming plane wave toward a common focus.
+A lens admits a much wider bundle from the stitch and bends the rays so they arrive together. To understand how, we will first look at the bending of a single ray, then impose the requirement that all rays from the same point meet. That requirement will give us both the focusing distance and the size of the image.
 
-In a paraxial calculation represent a ray by height $y$ and small angle $\theta$ in air. A distance $d$ changes its height by $d\theta$. A thin converging lens of focal length $f$ changes its angle by $-y/f$. The corresponding matrices act from right to left:
+\topic{How a curved surface bends a wave}
+
+In Chapter 1 we described light by an oscillation that repeats after a wavelength. At any instant we can draw a surface joining all the places where the oscillation has reached the same peak. Such a surface is called a wavefront. A ray in an ordinary uniform material points perpendicular to the wavefront, in the direction the pattern advances.
+
+Let a tilted wavefront enter a piece of glass from air. The part reaching the glass first begins to travel more slowly while another part is still traveling at the old speed. The wavefront turns. The frequency has to match at the boundary, so the wavelength in a material of refractive index $n$ is the vacuum wavelength $\lambda_0$ divided by $n$. The spacing of peaks measured \emph{along} the boundary also has to agree on both sides. Otherwise the fields would disagree at some point on the surface.
+
+The component of the wave vector along the surface is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
+
+\topic{Two rules for tracing rays}
+
+Draw a horizontal line through the center of a thin lens. We will call it the optical axis. A ray at height $y$ traveling at a small angle $\theta$ to the axis moves up by about $d\theta$ when it travels a distance $d$. We have used $\tan\theta\simeq\theta$ with the angle in radians. Restricting the calculation to small angles and rays close to the axis is called the paraxial approximation.
+
+For the second rule, send a horizontal ray into a converging lens at height $y$. By definition a ray from a distant on-axis source comes to a focus a distance $f$ behind this ideal thin lens. To come down by $y$ over a distance $f$ its new slope must be $-y/f$. In our linear approximation the lens adds this same change to a ray arriving with a small initial angle. The new angle is $\theta-y/f$.
+
+The rest of the calculation uses only those two rules. If we write the height and angle as a column vector, free travel and passage through a thin lens become the following matrices. The upper row produces the new height and the lower row produces the new angle.
 
 \begin{equation}P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.\end{equation}
 
-Start at an object plane a positive distance $u$ before the lens. Travel to the lens and another positive distance $v$ beyond. The upper-right element of $P(v)L(f)P(u)$ is $u+v-uv/f$. When this vanishes the final height no longer depends on which initial slope left an object point. That is the imaging condition:
+Readers unfamiliar with matrices can follow the next calculation by tracking one height and one slope. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
+
+\topic{Where should the sensor go?}
+
+Let a ray leave our stitch at height $y_0$ and slope $\theta_0$. The lens is a distance $u$ away. By the time the ray reaches it, the height is $y_0+u\theta_0$. The lens changes the slope to $\theta_0-(y_0+u\theta_0)/f$. Travel another distance $v$ and collect the terms in the final height.
+
+\begin{equation}y_{\rm image}=(1-v/f)y_0+(u+v-uv/f)\theta_0.\end{equation}
+
+Consider two rays leaving the stitch in different directions. They have the same $y_0$ but different $\theta_0$. To meet on the detector their final height must be independent of $\theta_0$. We can achieve this by choosing $v$ so that the second bracket vanishes. This bracket is also the upper-right element of the matrix product $P(v)L(f)P(u)$, read from right to left in the order the ray encounters the components.
+
+Divide $u+v-uv/f=0$ by $uv$ and simplify the coefficient of $y_0$. We have obtained the thin-lens equation and the magnification $m=y_{\rm image}/y_0$.
 
 \begin{equation}\frac1u+\frac1v=\frac1f,\qquad m=-\frac vu.\end{equation}
 
@@ -18,9 +42,13 @@ The minus sign identifies inversion. At infinity $v=f$. At $u=2f$ the image is l
 
 \plot{rays}{Two object points, each contributing a bundle. At the correct image plane all rays from one point meet at one height in the paraxial model. The dashed line samples defocus.}
 
-\section*{Why a lens can be shorter than its focal length}
+If the stitch is a millimeter across in the one-meter example, its image is about 53 micrometers across, enough to span thirteen sites of four-micrometer pitch. That calculation predicts the geometrical size. It still leaves open whether the boundaries of the stitch will have enough contrast for us to see the individual threads.
 
-A thick system has principal planes. Object and image distances in the Gaussian equation are measured from the corresponding principal planes. These can lie outside the glass. Multiplying two thin-lens matrices separated by $d$ gives effective power
+\topic{Why a lens can be shorter than its focal length}
+
+Where would you place the thin lens in a photographic lens with a dozen elements? There may be no single physical position that makes both distance measurements work. In the paraxial description we use two reference planes called principal planes. Measure the object distance to the first and the image distance from the second. They are constructed from the effect of the entire optical system on rays and can lie outside the glass.
+
+Here is a way to see the consequence with just two thin lenses. Send in a parallel ray of height $y_0$. The first lens gives it slope $-y_0/f_1$. After traveling a separation $d$, its height is $y_0(1-d/f_1)$. The second lens changes the slope by minus this new height divided by $f_2$. Factoring out $-y_0$ from the final slope gives the effective power, or reciprocal focal length.
 
 \begin{equation}\frac1{f_{\rm eff}}=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\end{equation}
 
@@ -28,16 +56,22 @@ For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm
 
 A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
 
-\section*{Stops, pupils and mechanical size}
+\topic{Which opening limits the light?}
+
+Look through the front of a camera lens while changing the aperture. The opening you see may look larger than the physical hole between the diaphragm blades because you are looking at it through glass. The apparent size and position of that opening determine which rays from the subject can enter. Looking back through the rear elements generally gives a different view.
 
 The aperture stop limits the cone from an axial object. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
 
 A mirror telephoto folds a long path into a short tube. The secondary mirror blocks the center of the pupil. An out-of-focus point then projects a ring. Even at best focus the central obstruction redistributes light into diffraction rings and changes intermediate-frequency contrast. The physical aperture is often fixed. A light 500 mm $f/8$ on a smaller body can give a narrow field without delivering the autofocus flexibility or throughput of a larger refractive prime.
 
-\section*{The image circle and the edge}
+\topic{Will the lens cover the corners?}
 
 A rectilinear lens maps a field angle $\theta$ approximately to $y=f\tan\theta$. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
 
+There are two ways a corner can cause trouble. Parts of the barrel can cut off the bundle, making the corner darker. Or the bundle may reach the chip intact but at angles that the pixel stack accepts poorly. In Chapter 10 we saw that a sideways walk of less than a micrometer can matter. The position from which the opening appears to illuminate the image is therefore of practical interest.
+
 An image-space telecentric lens places its exit pupil effectively at infinity so chief rays approach parallel to the optical axis. It can help an angle-sensitive pixel stack. Object-space telecentricity instead makes magnification insensitive to small object-depth changes. It is useful in measurement and typically requires a large front aperture. Both describe chief rays. Marginal rays must still converge to form the image.
+
+The same geometry that determines whether the stitch is in focus tells us what happens to a light behind the runner. Its rays meet at a different distance. At the sensor they cover a disc whose size depends on both the opening of the lens and our position relative to the subject. That gives us a way to answer a familiar portrait question.
 
 \problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}

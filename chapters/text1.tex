@@ -1,41 +1,71 @@
 \chapter{The energy in an exposure}
 
-A streetlight casts a steady patch of light on a wall. Lock the camera on a tripod, disable its automatic adjustments and expose twice. Compare corresponding RAW values. Even an ideal camera in a perfectly steady scene would usually give different answers. To understand why, we first need a unit for what the camera is trying to measure.
+Take two photographs of a wall under a steady streetlight. Put the camera on a tripod and keep the exposure fixed. If you could see the numbers the sensor recorded before the camera adjusted the contrast or cleaned up the shadows, you would find that the same tiny patch of wall gave you a slightly different number each time. You might reasonably suspect that something inside the camera was misbehaving. How much variation should we expect even if every component works perfectly?
 
-\section*{The wave and the counting experiment}
+To answer that question we will look at one small collecting site on the sensor, a pixel. Later we will meet the RAW file, a record of the readings from those sites before most of the processing that produces the displayed picture. For now think of it as a square with a counter underneath. Each time the light produces an electron that the site manages to collect, the counter goes up by one. At the end of a timed exposure we read the counter. Chapters 2 and 3 will explain how silicon performs the collection, and Chapter 5 will take up the surprisingly difficult job of reading it. Here we want to predict how far the counter will advance.
 
-An electromagnetic wave in vacuum has coupled electric and magnetic fields. For a plane wave traveling along $z$, one component of its electric field can be written $E_0\cos(kz-\omega t)$. Here $k=2\pi/\lambda$ is the spatial angular frequency, $\omega=2\pi\nu$ the temporal angular frequency and $\lambda\nu=c$. The time-averaged power per unit area is proportional to $E_0^2$. When two coherent fields overlap, we add their amplitudes before squaring. The cross term can produce dark regions where each field alone would deliver light. This is why we need waves to understand a lens.
+\topic{How much light reaches one pixel?}
 
-Quantizing a field mode makes its allowed energies $(n+1/2)h\nu$, with integer occupation $n$. A one-step downward transition releases $h\nu$. The detector can absorb that quantum in a transition of its own. The half-quantum term cancels when we take an energy difference. A camera in darkness cannot draw a steady photocurrent from the ground state.
+Suppose a laboratory source delivers one trillionth of a watt to our square. Although this is an awkwardly small quantity in everyday life, the units are familiar. A watt means one joule of energy delivered every second. If we leave the shutter open for a hundredth of a second, the energy we expect to arrive is $10^{-12}\times 10^{-2}=10^{-14}$ joule. Twice as much power for half as long would deliver the same energy.
+
+What should we divide that energy by to obtain a count? It depends on the color of the light. Start with a source that emits in a very narrow range around green, so we can assign it a single wavelength. We can then get quite far with two properties of light, one that describes how it travels and another that describes how it exchanges energy with matter.
+
+\topic{The wave that reaches the camera}
+
+Imagine measuring the electric field at a point in a beam of light. Its direction and strength oscillate extremely rapidly. The number of complete cycles each second is the frequency, $\nu$, measured in hertz. Now freeze time and move along the beam. The distance over which the same pattern repeats is the wavelength, $\lambda$. In vacuum the pattern travels at the speed of light $c$, so in one second $\nu$ waves of length $\lambda$ pass the point. This gives $\lambda\nu=c$. Unless we say otherwise, wavelengths quoted in this book are vacuum wavelengths.
+
+There is a useful shorthand for this picture. For a simple wave traveling along the $z$ direction, one component of the electric field is $E_0\cos(kz-\omega t)$. A cosine repeats whenever its argument changes by $2\pi$. That is why $k=2\pi/\lambda$ describes how fast the oscillation progresses in space, and $\omega=2\pi\nu$ describes how fast it progresses in time. The letter $E_0$ gives the peak field strength.
+
+For this wave, doubling the field amplitude quadruples the average power reaching a given area. That square matters when two paths through a lens bring light to the same point. If both oscillations reach their peaks together, their fields add. If the peak of one always meets the trough of the other, equal fields cancel. Chapter 19 will use precisely this observation to work out why a lens spreads the light from a distant point over a small disc.
+
+\topic{What the silicon can absorb}
+
+So far nothing prevents us from turning the power down continuously. We can indeed make the average power as small as we please. The surprise comes when we watch individual transfers of energy to a detector. At a given frequency, making the beam very dim leads to long waits between transfers, while the energy exchanged in a single ordinary absorption stays the same.
+
+Quantum mechanics treats each independent pattern of oscillation of the field, called a \emph{mode}, much like a harmonic oscillator. An oscillator is a system that can vibrate, such as a mass on a spring. In its quantum description only certain energies are allowed. For the mode of frequency $\nu$ these form a ladder with values $(n+1/2)h\nu$, where $n$ can be zero, one, two and so on. Planck's constant $h$ is approximately $6.626\times10^{-34}$ joule seconds.
+
+If the field goes down one step and the detector takes up the energy, the amount available is the difference between two successive rungs. Subtract them and the half in each expression cancels. The quantum of light exchanged in this process is called a \emph{photon}. Its energy is
 
 \begin{equation}E_\gamma=h\nu=\frac{hc}{\lambda}.\end{equation}
 
-Use vacuum wavelength throughout. A 550 nm photon carries $3.61\times10^{-19}$ J or 2.25 eV. An electron volt is the energy a charge of magnitude $q$ gains through one volt. A blue photon carries more energy than a red one. In ordinary visible-light silicon imaging either absorbed photon typically contributes at most one collected signal electron. The difference in energy is largely dissipated as the excited carriers relax. A single collected electron therefore gives poor evidence of the photon's color.
+At 550 nanometers, putting $550\times10^{-9}$ meters into this formula gives $3.61\times10^{-19}$ joule per photon. For atomic processes it is convenient to measure energy in electron volts, abbreviated eV. One electron volt is the energy an electron gains moving through a potential difference of one volt in the favorable direction. It equals about $1.602\times10^{-19}$ joule. Our green photon supplies 2.25 eV.
+
+We can now finish the laboratory calculation. Dividing $10^{-14}$ joule by the energy per photon gives about 27,700 incident photons on average. Switching the light to 650 nm while keeping the power fixed increases this to about 32,700. Each red photon costs less of the available energy. If we had kept the photon rate fixed instead, the delivered power would have fallen. This is why an efficiency comparison needs to say what the experimenter held constant.
 
 \plot{photon}{At fixed incident energy, red light supplies more photons. A real sensor weights this curve by its spectral response.}
 
-\section*{From watts to electrons}
+\topic{From one color to a spectrum}
 
-Power arriving per unit area at the image plane is \emph{irradiance}. Spectral irradiance $E_\lambda$ tells us how that power is distributed with wavelength. Let $\eta(\lambda)$ be external quantum efficiency, the expected number of collected signal electrons per incident photon, including any filters inside our stated measurement boundary. A uniformly illuminated site of area $A$ exposed for time $t$ has expected signal
+Let our detector collect one electron for an incident photon with probability 0.60 at 550 nm. Some photons reflect, some pass straight through, and some create an excitation whose electron never reaches storage. The expected reading in the green experiment is about $0.60\times27{,}700=16{,}620$ electrons. This expectation is the average we would approach by repeating the experiment many times. We need a separate calculation to describe the spread around it.
+
+The expected number of collected electrons per incident photon is called the \emph{external quantum efficiency}, written $\eta$. External reminds us to count photons at a specified entrance surface. For example, we can include the losses in a color filter by counting photons just before that filter. Using the same efficiency with a photon count taken after the filter would charge the filter loss twice.
+
+Sunlight contains a wide range of wavelengths. Imagine breaking its spectrum into narrow bins. Within each bin we repeat exactly the green-light calculation, using the power, photon energy and efficiency appropriate to that bin, then add the expected electrons. We usually know the incident power per unit area, called \emph{irradiance}. Spectral irradiance $E_\lambda$ gives that quantity per unit interval of wavelength. For a uniformly illuminated pixel of area $A$ and exposure time $t$, the sum in the limit of narrow bins is
 
 \begin{equation}\mu_e=At\int E_\lambda(\lambda)\frac{\lambda}{hc}\eta(\lambda)\dd\lambda.\end{equation}
 
-Units are a useful safeguard. If spectral density is per nanometer, integrate over nanometers but put wavelength in meters in $\lambda/(hc)$ when using SI constants. If the irradiance was measured behind the lens, applying lens transmission again would count the same losses twice. When illumination varies, integrate over area and time too.
+The first two factors turn an irradiance into an energy after integration. The factor $\lambda/(hc)$ divides by the energy of one photon. Finally $\eta(\lambda)$ allows for the possibility of a different response to each color. If the spectral density is per nanometer, sum over nanometers, but use meters for the wavelength inside the photon energy when using SI constants.
 
-A light meter reports a different weighting. Under photopic conditions illuminance in lux is $683\int V(\lambda)E_\lambda\dd\lambda$ with the conventional luminous efficiency function $V$. A watt of deep red and a watt of green can yield dramatically different lux readings. Two scenes at the same lux need not deliver the same rate of electrons. A conversion between lux and electrons per second needs at least a spectrum and a response model.
+A light meter reports a different weighting. For daylight-adapted human vision, called photopic vision, the corresponding illuminance in lux is $683\int V(\lambda)E_\lambda\dd\lambda$ with the conventional luminous efficiency function $V$. A watt of deep red and a watt of green can yield dramatically different lux readings. Two scenes at the same lux need not deliver the same rate of electrons. A conversion between lux and electrons per second needs at least a spectrum and a response model.
 
 \study{A daylight exposure with a defined spectrum}{Take a sunlit surface of luminance $4{,}000\unit{cd/m^2}$ imaged on axis at $f/8$ with transmission 0.8. The distant-object approximation derived in Chapter 18 gives about $\pi(0.8)(4000)/(4\cdot64)=39.3$ lux at the focal plane. To make the count definite, replace the spectrum by 555 nm light of the same illuminance. The irradiance is $0.0575\unit{W/m^2}$. A $4\um$ square site exposed for 1/250 s receives $3.68\times10^{-15}$ J, or about 10,300 photons. At 60\% external efficiency expect 6,170 electrons. This is a monochromatic equivalent. Daylight through a red filter calls for the integral.}
 
-\section*{Why the count wanders}
+\topic{Why the two photographs differ}
 
-For a coherent state the photon number distribution is Poisson. Thermal light in a single mode is more variable because photons bunch. A camera looking at a diffusely illuminated scene usually integrates over many independent temporal and spatial modes. For $M$ equally populated independent thermal modes with total mean $\mu$, variance is $\mu+\mu^2/M$. When the occupancy per mode is small, the Poisson approximation is excellent. A flickering lamp, laser speckle or moving scene may violate the steady-source model by much more than this correction.
+Consider slowing the arrival rate until you expect only ten detections in a second. If you count in successive windows one second long, you might obtain eight, eleven, seven and fourteen. A constant rate means the same long-run average in equivalent windows. It gives no timetable for individual events. When events occur independently with a constant rate, their count follows a distribution called the \emph{Poisson distribution}. Its typical spread, measured by the standard deviation, is the square root of the expected count. This fluctuation is called shot noise.
 
-Do not confuse uncertainty about a measured brightness with uncertainty about how many electrons arrived. An ideal counter can tell you that exactly 61 arrived. You still have to estimate the rate of the source that produced those 61 events. Chapter 4 quantifies this distinction.
+For the green experiment, $\sqrt{16{,}620}$ is about 129 electrons. That sounds large until we compare it with the signal. It amounts to less than one percent. In a shadow receiving one hundredth as much light the fluctuation is only about 13 electrons, but it is now nearly eight percent of the signal. When we lighten the shadow to make it visible, we enlarge those variations along with it.
 
-\section*{A source that looks steady}
+Independence is a physical assumption worth checking. An ideal coherent state of light has Poisson counting statistics. Thermal radiation can arrive in bunches. A camera usually gathers many modes, each contributing its own fluctuations. For $M$ independent equally populated thermal modes with total mean $\mu$, the variance, or mean squared departure from the mean, is $\mu+\mu^2/M$. Dividing the extra term by the first gives $\mu/M$, the mean occupancy per mode. When this is small, independent counting is a useful approximation.
+
+\topic{A source that looks steady}
+
+There is a more ordinary way for our experiment to go wrong. A streetlight driven by a periodic electrical supply can brighten and fade too fast for us to notice. Then two exposures with identical settings might sample different parts of the lamp's cycle. Lengthening the exposure to include one complete cycle makes the starting point immaterial. We can calculate how quickly this averaging sets in.
 
 For a useful counterexample take a lamp whose instantaneous emission follows $I_0[1+0.5\cos(2\pi f t)]$. Integrating over a rectangular exposure $T$ centered at $t_c$ multiplies the fluctuating term by $\sinc(fT)$, where $\sinc x=\sin(\pi x)/(\pi x)$. With $f=100$ Hz and $T=10$ ms the variation averages to zero. At 1 ms most of the variation remains. Successive exposures at different phases can therefore have a variance much larger than the photon model predicts.
 
 A simple experiment separates the two. Measure a large uniform patch in each frame. Independent fluctuations average down with the number of sites. A coherent change in illumination appears strongly in the patch mean. Compare the time series of two separated patches. If their deviations track each other, a shared source or electronic fluctuation deserves investigation before invoking unusual photon statistics. In a rolling shutter the time series can even be written across a single picture as horizontal bands.
+
+We have described what the counter would report if it worked. To turn it into a physical device we need a material in which a few electron volts can leave a lasting electrical trace. The first puzzle is why light that traveled through several thick pieces of optical glass should so readily give up its energy in a thin layer of silicon.
 
 \problem{Which supplies more photons, 1 mW at 450 nm or 0.8 mW at 650 nm?}{The red beam supplies $0.8(650)/450=1.156$ times as many per second. Its collected signal can be smaller if the efficiency ratio is below $1/1.156$.}

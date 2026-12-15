@@ -51,18 +51,30 @@ def execute(path):
 run(sys.executable, "figures.py")
 for _ in range(3):
     run("pdflatex", "-interaction=nonstopmode", "-halt-on-error", "Photons.tex")
-if "undefined" in Path("Photons.log").read_text(errors="replace"):
+if "undefined references" in Path("Photons.log").read_text(errors="replace"):
     raise RuntimeError("Unresolved LaTeX reference")
 with fitz.open("Photons.pdf") as pdf:
     urls = {l["uri"] for page in pdf for l in page.get_links() if "uri" in l}
-    assert len(urls)==92 and len(pdf)>=180
+    assert len(urls)==93 and len(pdf)>=260
+    # Check each heading against text on its bookmark destination page.
+    import re, unicodedata
+    def normalized(s):
+        return re.sub('[^a-z0-9]', '', unicodedata.normalize("NFKC",s).lower())
+    page_text = [normalized(page.get_text()) for page in pdf]
+    topics = [(title,n) for level,title,n in pdf.get_toc() if level==3]
+    assert len(topics)==sum(p.read_text().count(r'\topic{') for p in Path("chapters").glob("*.tex"))
+    for title,n in topics:
+        assert n>0 and normalized(title) in page_text[n-1], (title,n)
     print(len(pdf), "pages,", len(urls), "reference URLs")
 shutil.copyfile("Photons.pdf",base+".pdf")
 run(sys.executable, "build_epub.py")
 run("java", "-jar", str(Path(epubcheck.__file__).with_name("epubcheck.jar")),base+".epub")
 with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
-    assert data.count(b"<figure>")==49 and data.count(b"<math ")==946
+    tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
+    assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
+    assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
+    assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)

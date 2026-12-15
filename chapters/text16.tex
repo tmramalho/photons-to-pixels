@@ -1,49 +1,81 @@
 \chapter{Designing a sensor that can be built}
 
-Can we combine backside illumination, two-layer pixels, triple gain, overflow storage, a global shutter, pixel-parallel converters and phase detection? The useful way to answer is to sketch the stores and buses for one proposed sensor. Then try to operate it during the worst frame.
+Imagine being asked to design a camera for a runner emerging from a dark tunnel into full sunlight. At the instant the runner crosses the threshold, the camera must track focus, preserve the texture of a white vest in sunlight, show the runner's face in shade and record the exact shape of the moving limbs. Almost every technique in the preceding chapters has a reason to be on the drawing.
 
-\section*{Specify the target}
+We can learn a great deal by attempting this design before worrying about cost. We will make a first proposal, trace a difficult exposure through it, and change the proposal wherever we discover two operations that need the same piece of silicon at the same time. The numbers in this chapter are design assumptions. They let us test an idea without attributing a circuit to a particular camera.
+
+\topic{Our first proposal}
 
 Take a hypothetical 36 by 24 mm array of $9000\times6000$ sites. Pitch is 4 micrometers. Require 60 global exposures/s, 100,000 electrons of bright capacity, 1.5 electrons of shadow noise and 14-bit output per branch. The desired engineering ratio is 96.5 dB. A single uniform 14-bit mapping across the entire 100,000-electron range has a 6.10-electron step. Its rms quantization contribution is 1.76 electrons. Even the specified output format needs reconsideration.
+
+Here is how to reproduce that last check. The 14-bit converter has 16,384 intervals. Evenly dividing 100,000 electrons among them gives the 6.10-electron step. For errors spread uniformly over a step, dividing by $\sqrt{12}$ gives the 1.76-electron rms uncertainty. Before we have built a single transistor, rounding alone would exceed the shadow allowance. We can still use 14 bits on each of several scales if a shadow uses only a small part of the available charge range on its own scale.
 
 Use two subdiodes under each microlens for horizontal phase. A separate transfer gate for each lets us read them individually for focus or jointly for imaging. Put reset, follower and switches on a closely connected transistor plane where possible. Route buffered samples to logic and memory beneath the imaging plane. Assume high conversion gain of $100\uv$ per electron and a linear 0.80 V swing. The small node handles 8,000 electrons. The desired combined store needs $100000q/0.8=20.0$ fF including the original node.
 
 \plot{design}{A design exercise with two subdiodes, a combined overflow path, sample storage and shared conversion. Every arrow needs a specific electrical interface and a time slot.}
 
-\section*{Conflict one. Which half owns overflow?}
+The diagram shows a shared overflow destination. The two subdiodes can have separate transfer controls, but in the proposed layout we have provided only one large store. If both halves are dim, we might read one half and then read the sum after adding the other. Subtracting the first result from the sum recovers the second half. It is worth following this exact sequence on the bright vest before relying on it.
+
+\topic{Can we recover focus after the halves spill?}
 
 Suppose the left subdiode collects 18,000 and the right 9,000 electrons. If each retains only 4,000 and both spill into a common store, their retained difference is zero. The shared store holds 19,000. The total of 27,000 is recoverable. The original disparity information from that saturated site is not. Two separate overflow networks preserve more phase data but double some switches and routes. A practical compromise is to use unsaturated features for phase and let the bright composite preserve total intensity.
 
-This is an example of an architectural impossibility under stated constraints. Many pairs of left and right signals give the same three stored numbers. No calibration can make the mapping one-to-one for those inputs. A recognition algorithm can infer a likely focus from nearby structure, a different source of information.
+Try a second input. Let the left half collect 13,500 and the right half 13,500. Again both retain 4,000 and the shared store contains 19,000. Even a perfect meter would give us precisely the three readings we got before. Yet the first illumination had a left-minus-right difference of 9,000 and the second has none. We have shown by construction that these three numbers cannot identify the original pair. Greater converter precision would leave the ambiguity intact.
 
-\section*{Conflict two. What must freeze globally?}
+For the runner, there may be ample texture at the shaded seam of the vest or near the eye. We decide to flag sites that have spilled and omit them from the direct phase measurement. Neighboring unsaturated features can still guide the lens. If the application required angular information from a very bright point on an otherwise featureless background, the cost of two overflow paths might be justified.
+
+\topic{Which signals must stop together?}
 
 At the end of integration we need a retained diode packet and preserved overflow. A global transfer of only the retained packet to a charge store is insufficient if the overflow node keeps collecting new light. The bright and dark estimates would describe different periods. One design freezes both reservoirs with isolation and shielding. Another simultaneously samples the needed voltages array-wide before clearing the stores.
 
-Choose voltage storage for this exercise. Save a small-node reference and signal, then the combined voltage and its reset reference. The high and middle paths can share the first pair and change column gain later. Four analog memories per site mean 216 million held levels. If each were 100 fF, the physical capacitance total would be $21.6\unit{\mu F}$ distributed across the die. At an illustrative 10 fF per square micrometer the four plates alone require 40 square micrometers per site against an available 16. A second tier is helpful but this particular capacitor assumption already exceeds one equivalent plane.
-
-Reduce the capacitance and $k_BT/C$ noise rises. Increase the preamplification and bright headroom falls. Move conversion earlier and digital storage grows. The actual decision needs a voltage noise budget for each branch. For example a 50 fF capacitor gives 288 microvolts rms per isolated equilibrium sample. Two independent samples divided by a preamplified $400\uv$ per electron cost about one electron rms, leaving only $\sqrt{1.5^2-1^2}=1.12$ electrons for other independent sources.
-
-\section*{Conflict three. How fast is simultaneous?}
+Imagine the foot entering a bright patch just as the shutter closes. If the dark reading has stopped and the overflow path remains active, the latter can include a bright outline from an instant that never contributed to the first. No calibration using a motionless wall would reveal this error. One practical design review is to mark the last moment at which every storage region can accept a photogenerated electron.
 
 The sequence of small and combined readings takes finite time. If no isolation freezes illumination, a 5 microsecond extra collection window during a nominal 100 microsecond exposure changes a steady signal by 5\%. Under a strobe it can change it by much more. A global instruction to all rows does not solve a mismatch between gain paths. Draw the final time at which each reservoir can accept new photocharge.
 
+\topic{How much room do the samples take?}
+
+Let us try voltage storage first. The two samples around the small-node transfer give us the quiet result for the face. We can amplify this difference at two gains later, as in Chapter 13. The bright vest requires a combined reading and a reference of its own. We will initially allocate four local sample capacitors, so that subsequent conversion can proceed a row at a time.
+
+There are 54 million sites, hence 216 million held voltages. At 100 fF each the total physical capacitance distributed across the die is $21.6\unit{\mu F}$. More useful than that formidable total is the layout of one site. Suppose our process provides 10 fF per square micrometer. We need ten square micrometers per capacitor, or forty altogether. A four-micrometer pitch gives only sixteen square micrometers. A whole extra plane of that area devoted to these capacitors would still be too small.
+
+What if we shrink them? At room temperature a single 50 fF capacitor has equilibrium noise $\sqrt{k_BT/C}$ of about 288 microvolts rms. Two independent samples give about 407 microvolts after differencing. A preamplified scale of 400 microvolts per electron turns that into about one electron. Our other independent sources could then contribute at most $\sqrt{1.5^2-1^2}=1.12$ electrons before quantization.
+
+That tempting result has two catches. Four of even these smaller capacitors occupy twenty square micrometers under our assumptions. And with 0.8 volt of swing, the amplified path clips at 2,000 electrons. We would need to keep a less amplified signal for the intermediate range or transition to a noisier path early. The gain we introduced to solve the sampling problem has changed our overlap calculation.
+
+\topic{Would digital memory fit more easily?}
+
 Suppose each of 54 million pixels instead has a local digital latch for two 14-bit samples. That is 1.512 Gbit or 189 MB before error correction, routing and an output buffer. A shared ramp may convert the whole array with relatively few ramp cycles per frame. It still needs comparator offset management, distributed counter lines and memory ports. Sharing one converter among 16 sites cuts comparator count but requires frozen analog storage or staggered sampling.
 
-\section*{Conflict four. What leaves the chip?}
+Two digital values also force a decision about which two values to retain. If we save just one reset and one signal we have no independent bright pair. We could compute the differences locally and save two calibrated results, but then we need arithmetic, temporary registers and an order of operations that keeps the analog inputs valid long enough. Storing results early often saves analog area by moving another operation into the pixel.
+
+The exercise so far has used optimistic area estimates. The metal needed to carry a common ramp, the return paths for switching currents and the local power connections are still missing. A proposed floor plan should allocate space to these before making claims about how many sites will fit on a die.
+
+\topic{What should the camera body receive?}
 
 Three 14-bit planes at 54 MP and 60 fps require 136.08 Gbit/s before overhead. A fused 16-bit output requires 51.84 Gbit/s. Its uniform step of 1.53 electrons contributes 0.44 electron rms in the dithered regime. If the 1.5-electron requirement includes quantization, the analog chain now has an allowance of $\sqrt{1.5^2-0.44^2}=1.43$ electrons. A segmented code with finer shadow steps can spend bits more efficiently, provided the decoder has a calibrated inverse.
 
-\study{A defensible revision}{Keep BSI, split-site phase, a separate transistor plane and shared overflow. Specify phase operation only below spill. For maximum HDR allow a rolling scan with row-local triple readout. For global motion mode isolate the ordinary packet in a shielded store and accept a lower highlight capacity. Share converters by tile and expose calibration metadata. A more expensive design could freeze both reservoirs and pay the storage bill. These are engineering proposals, not claims about a shipping camera.}
+We should combine this result with the capacitor calculation. If total uncertainty must stay below 1.5 electrons, and sampling and final rounding contribute approximately 1.02 and 0.44 electrons respectively, the rest of the electronics have $\sqrt{1.5^2-1.02^2-0.44^2}$, about one electron rms, left to spend. Assigning the full 1.5 to each stage separately would have made every block appear to pass.
 
-\section*{How to read a demonstration}
+There is a scientific cost to fusing early. If a strange line appears where white cloth enters sunlight, separate high, middle and bright codes allow us to examine which path departed from linearity. A single merged value may conceal the reason. It can be sensible to provide a diagnostic mode that reads a smaller region more slowly and exposes every intermediate result.
 
-Check the mode in which each result was measured. Does full well refer to a combined path while read noise comes from a slow narrow-bandwidth mode? Does the highest frame rate retain the stated bit depth? Does the reported global shutter include overflow? Papers on global storage, stacked readout and wide-range pixels show several compatible subsets~\cite{h108,h113,h112,h82,mi}. Combining their best individual numbers into one sensor would require this entire timing and area analysis again.
+\topic{A revised design for the runner}
 
-\section*{A tap-by-tap validation plan}
+We can keep the split photodiodes, backside illumination, a separate transistor plane and the shared overflow path. We will offer two timing arrangements. In a mode for static interiors we allow a rolling scan and perform the three gain measurements on one selected row at a time. The large sample capacitors can then be shared between rows. A rigid scene tolerates the time offset between its top and bottom.
+
+For fast motion we transfer the ordinary packet into a shielded store at a common instant and accept a lower highlight capacity. The camera would have to expose for the vest and accept more noise on the face. If both requirements are absolute for our customer, this revision fails the original brief. We would need to cost a denser storage process, another tier or a different pixel pitch, and find room to freeze the overflow too. Naming the missing photograph is more useful than quietly combining specifications from the two modes.
+
+\topic{Testing the design before committing to an array}
 
 Start with one column driving a realistic dummy line and sweep a known injected charge. Measure settling after the maximum step. Next operate a block of columns with a uniform input so many comparators change together, then repeat with random signals. A difference suggests a shared reference or supply limitation. Illuminate only one subdiode and sweep through spill to test the phase boundary. Finally run the whole array at its rated cadence until temperature stabilizes.
 
 For each step preserve the intermediate observations. A composite output alone can suppress evidence of a discontinuous gain or a saturating memory. A prototype that exposes separate high, middle and total signals is valuable even when the production interface will transmit only the merged file.
+
+For the shutter test, illuminate the array with a short flash and sweep the flash time across the intended end of exposure. Repeat with a dim field and a field bright enough to force overflow. Plot recorded signal against flash time for early and late rows. Matching cutoffs within each branch test the global timing. Matching cutoffs between branches test the agreement that the moving foot requires.
+
+Check the mode in which each result was measured. Does full well refer to a combined path while read noise comes from a slow narrow-bandwidth mode? Does the highest frame rate retain the stated bit depth? Does the reported global shutter include overflow? Papers on global storage, stacked readout and wide-range pixels show several compatible subsets~\cite{h108,h113,h112,h82,mi}. Combining their best individual numbers into one sensor would require this entire timing and area analysis again.
+
+So far we have largely taken for granted that a minute patch of cloth maps to a particular set of pixels. We should now ask what made it land there, and over how much of the array its light has spread before the electronics see it. We will begin by following the rays leaving just one point of the runner's vest.
+
+\study{Checking a claim about simultaneous exposure}{Suppose the shaded half of a test frame responds to a short flash at 98 microseconds but stops responding by 101. The bright half continues to respond until 105 microseconds, identically in all rows. Repeating the test with illumination exchanged makes the delayed cutoff move to the new bright region. This points to different timing in the two signal paths. A row scan alone would have kept the time difference in the same rows when the illumination moved.}
 
 \problem{A designer offers four 50 fF samples at 10 fF per square micrometer on one 4 micrometer pitch plane. Does it fit?}{The ideal plates alone occupy 20 square micrometers, above 16. A denser or vertical capacitor, fewer stored samples or another tier is required even before considering switches.}

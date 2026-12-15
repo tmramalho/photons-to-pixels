@@ -1,0 +1,55 @@
+name: Publish second edition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/second-edition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: second-edition
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install LaTeX, Pandoc and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended pandoc default-jre-headless
+          python -m pip install -r requirements.txt
+      - name: Build and validate both books and the lab examples
+        run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: second-edition
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: second-edition
+          path: dist
+      - name: Verify checksums and publish v2.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum --check SHA256SUMS
+          gh release create v2.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "From Photons to Pixels · Second edition" \
+            --notes "Rewritten and expanded throughout, with a six-pixel CCD and CMOS comparison, worked sensor designs, and a step-by-step account of diffraction and sampling. Includes the print PDF, reflowable EPUB 3 with MathML, ten executed Jupyter notebooks, BibTeX bibliography, editable source with rendered figures, and SHA-256 checksums." \
+            From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS

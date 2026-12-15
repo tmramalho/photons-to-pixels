@@ -1,41 +1,75 @@
 \chapter{Building a photodiode}
 
-Making an electron-hole pair is only the first step. Its electron must reach the intended site, wait there for the exposure to finish and leave when commanded. A photodiode is both a light detector and an engineered landscape for electric charge.
+Suppose the sensor absorbs a green photon exactly where we hoped. An electron is now free to move through the crystal, leaving a hole behind. In a uniform piece of silicon, nothing tells that electron which part of the camera it belongs to. It can wander, meet a hole and disappear from our count. Even if it survives, several neighboring pixels might have an equal claim on it.
 
-\section*{Setting the equilibrium}
+We would like to arrange a force that sends electrons one way and holes the other, then provide a place where the electrons can wait until the shutter closes. The first part can be accomplished with a junction between two kinds of silicon. The second will require us to modify that junction so that we can fill and empty it repeatedly.
 
-Substituting a phosphorus atom into silicon leaves a weakly bound donor electron. Boron introduces an acceptor state that can leave a mobile hole. We call the resulting regions n-type and p-type according to the majority mobile carrier. Away from junctions the charged dopants balance the carriers and the material is nearly neutral.
+\topic{Adding carriers without charging the whole chip}
 
-The Fermi level $E_F$ sets equilibrium occupancy $f(E)=[1+\exp((E-E_F)/k_BT)]^{-1}$. In a nondegenerate region the conduction band density satisfies $n\simeq N_C\exp[-(E_C-E_F)/k_BT]$. Adding donors moves $E_F$ closer to the conduction band in an isolated sample. When two regions meet and equilibrate, a common Fermi level requires the band edges to bend.
+Each silicon atom normally contributes four electrons to bonds with its neighbors. Replace one with a phosphorus atom, which has five outer electrons. The extra electron is weakly bound and can readily become mobile at room temperature. The phosphorus atom, called a \emph{donor}, is then a positively charged ion fixed into the lattice. Its charge balances that of the mobile electron. A region made this way is called n-type because the more numerous mobile carriers are negative.
 
-Electrons diffuse from n to p and holes from p to n. They leave fixed positive donors on the n side and negative acceptors on the p side. The field points toward the p side, opposing further majority-carrier diffusion. The region largely emptied of mobile carriers is the \emph{depletion region}.
+Boron has three outer electrons. When a boron impurity accepts an electron from a nearby bond, it leaves a mobile hole and becomes a fixed negative ion. Silicon containing an excess of these acceptors is p-type. The controlled introduction of impurities is called doping. Both regions can be electrically neutral in bulk. The distinction that will matter is that the mobile charges can cross from one region to the other while the ions stay behind.
+
+\topic{Why an electric field appears at the boundary}
+
+Imagine making the left part of a wafer n-type and the right part p-type. Electrons jostle randomly on both sides. Since there are far more mobile electrons on the left, more cross from left to right than from right to left. This net spreading from high to low concentration is called \emph{diffusion}. Holes diffuse in the opposite direction.
+
+Near the boundary on the left we have uncovered some of those positive donor ions. On the right we have exposed negative acceptors. The two strips of fixed charge produce an electric field pointing from the positive strip toward the negative one. An electron feels a force opposite to that field, back toward the n side. A hole feels a force toward the p side. Both forces oppose the original diffusion.
+
+As more carriers diffuse across, the field strengthens until motion driven by the field, called \emph{drift}, balances diffusion. Particles still move constantly in both directions. At thermal equilibrium the net current of each kind vanishes. The narrow zone from which most mobile carriers have departed is called the depletion region. It is depleted of mobile charges and still contains the very fixed charges responsible for the field.
 
 \plot{junction}{An abrupt junction in the depletion approximation. The area of each fixed-charge lobe has equal magnitude. The field is the spatial integral of charge density divided by permittivity.}
 
-\section*{Choosing a collection volume}
+Now let our photon be absorbed inside that region. The new electron and hole are an extra pair, above the equilibrium population. The existing field drives them apart. If we connect the sides through an external measuring circuit we can observe a photocurrent. If we isolate a suitable collecting region, we can let the electron change the charge stored there. This second arrangement is particularly useful in a camera because it adds up arrivals over the exposure.
 
-For fully ionized, uniformly doped, nondegenerate regions, integrating Poisson's equation gives the depletion width under reverse bias $V_R$:
+\topic{Reading the same story on an energy diagram}
 
-\begin{equation}W=\sqrt{\frac{2\epsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{\rm bi}+V_R)}.\end{equation}
+There is a compact way of describing equilibrium that explains why device drawings show bent bands. At temperature $T$, the probability that a single allowed electron state of energy $E$ is occupied is
 
-Appendix A derives this expression. Charge neutrality sets $N_Ax_p=N_Dx_n$. Most of the width lies on the lightly doped side. For a one-sided junction with light doping $10^{15}\unit{cm^{-3}}$ and total drop 2 V, using $\epsilon_s\simeq1.04\times10^{-12}\unit{F/cm}$ gives about $1.61\um$. Raising the drop to 4 V increases width by only $\sqrt2$. The same change lowers small-signal junction capacitance per area, approximately $\epsilon_s/W$.
+\begin{equation}f(E)=\frac{1}{1+\exp[(E-E_F)/(k_BT)]}.\end{equation}
 
-Light can also create pairs outside the depleted volume. There the minority carrier may reach the junction by diffusion. In one dimension a packet spreads with rms displacement $\sqrt{2Dt}$. With mean lifetime $\tau$, a useful collection scale is $L=\sqrt{D\tau}$. The different factors of two reflect different definitions. $L$ comes from the exponential solution of a steady diffusion equation with recombination. A long lifetime helps weakly absorbed red light reach a diode but can let it wander sideways to a neighbor.
+Here $k_B$ is Boltzmann's constant and $E_F$ is the Fermi level, the energy at which that probability would be one half. It is a reference for occupancy and can lie in the band gap where there is no actual state. At energies several $k_BT$ above it, the probability drops approximately exponentially. Moving the conduction band edge $E_C$ closer to $E_F$ therefore increases the electron population very effectively.
 
-\section*{The pinned photodiode}
-
-A conventional integrating junction can be reset to a reverse voltage and then allowed to discharge under illumination. If its depleted interface contains defects, carriers generated by those defects appear even with the lens cap on. They vary strongly across the array. A pinned photodiode (PPD) uses a shallow heavily doped p-type layer over a buried n region in a p-type body. The surface is supplied with holes and held near a defined potential. Signal electrons occupy a buried well, separated from many interface traps~\cite{e2}.
-
-The word \emph{pinned} describes the potential condition, especially when the buried region is fully depleted of mobile signal charge. It does not mean that the stored electron count is fixed. A transfer gate controls the barrier between the well and a separate sense node. With the gate low the packet integrates. With the gate pulsed appropriately, the empty well should become energetically accessible all the way to the receiving node with no residual pocket.
-
-\plot{ppd}{Section through a simplified pinned photodiode. The transfer gate controls a lateral channel toward a separate floating diffusion. Real implants have graded three-dimensional profiles.}
+For ordinary moderate doping the electron density is approximately $n=N_C\exp[-(E_C-E_F)/(k_BT)]$, where $N_C$ accounts for the available conduction states. At equilibrium $E_F$ is common to the connected material. To have many conduction electrons on the n side and few on the p side, $E_C$ must therefore lie lower on the n side. The change in band height across the junction represents the same electrical barrier we just deduced from diffusion.
 
 \study{Which direction is downhill?}{Electrostatic potential is $\phi$. An electron's potential energy is $-q\phi$. Higher electrostatic potential means lower electron energy. Device papers sometimes plot one and sometimes the other, occasionally with the vertical axis reversed. Before interpreting any transfer diagram, mark the direction an electron would move. All energy sketches here place lower electron energy lower on the page.}
 
-\section*{Darkness is still an exposure}
+\topic{How much silicon helps collect the light?}
 
-Thermal generation through defect states creates a mean dark charge $i_dt$ when $i_d$ is expressed in electrons per second. A dark frame can estimate the mean offset. It cannot predict the independent random events in the next frame. Temperature changes generation rates, and hot pixels can have very different activation energies. Measure a dark series at the intended exposure and temperature before adopting a universal doubling rule.
+We can widen the depleted region by connecting the n side to a more positive voltage relative to the p side. This arrangement, called reverse bias, pulls the abundant mobile carriers farther away from the junction. A larger volume now contains a field that promptly separates a photogenerated pair. How much extra volume do we get for another volt?
 
-Full well can be set by an overflow barrier long before the buried volume runs out of geometric space. As electrons accumulate they reshape their own potential. Engineers adjust implants and gate biases so excess carriers drain to a chosen node instead of blooming across the image. In Chapter 13 that excess becomes a second signal.
+Let $V_{\rm bi}$ be the voltage already established by the junction and $V_R$ the extra reverse voltage. Denote the concentrations of acceptors and donors by $N_A$ and $N_D$, the silicon permittivity by $\epsilon_s$ and the magnitude of the electron charge by $q$. For an abrupt change between uniform, fully ionized regions, approximating the depleted volume as empty of mobile carriers gives the width
+
+\begin{equation}W=\sqrt{\frac{2\epsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(V_{\rm bi}+V_R)}.\end{equation}
+
+One can understand the square root without solving a differential equation. Under fixed doping, extending the depleted width uncovers proportionally more charge. The peak field grows with that charge. The voltage drop is the area under the field curve, a triangle whose width and height have both increased. Doubling the width therefore takes four times the total voltage drop. Appendix A gives the derivation and shows why the more lightly doped side contributes most of the width.
+
+If the depletion region extends by $x_p$ and $x_n$ on its two sides, charge neutrality sets $N_Ax_p=N_Dx_n$. Most of the width lies on the lightly doped side. For a one-sided junction with light doping $10^{15}\unit{cm^{-3}}$ and total drop 2 V, using $\epsilon_s\simeq1.04\times10^{-12}\unit{F/cm}$ gives about $1.61\um$. Raising the drop to 4 V increases width by only $\sqrt2$. The two sheets of charge also behave like a capacitor. Capacitance tells us how much charge is needed for a given change in voltage. Separating the sheets reduces the capacitance per area for small signals, approximately $\epsilon_s/W$.
+
+There is no sharp optical boundary at the end of this width. A photon absorbed just beyond it can still help. Consider an electron generated on the p side, where it is a member of the relatively scarce population called minority carriers. If its random walk brings it to the field before it recombines, it can be swept across. The price of waiting for a random walk is that the electron can also wander sideways.
+
+In one dimension the root-mean-square displacement after time $t$ is $\sqrt{2Dt}$, where $D$ measures how rapidly the population spreads. When generation is continuous and the mean lifetime is $\tau$, the steady excess population away from a localized source falls on a length scale $L=\sqrt{D\tau}$. These expressions answer different questions about the same motion. A long lifetime can improve the response to red photons absorbed deep in the wafer while making the boundaries between neighboring pixels less distinct.
+
+\topic{The pinned photodiode in a camera}
+
+A simple way to use a junction as an integrator is to charge it to a reverse voltage, disconnect the supply and watch the photogenerated carriers gradually discharge it. There are two practical difficulties. We have to decide how to measure a small change on the same structure whose area we chose to catch light. We also have to contend with the places where the junction meets the surface. Imperfect bonds there introduce states in the gap that can generate carriers even in darkness.
+
+A widely used solution changes the vertical doping profile. Start with a p-type body, make a buried n-type region for the signal, and add a very shallow, heavily doped p-type layer at the surface. This last layer keeps the surface supplied with holes and holds its potential close to a defined value. The signal electrons collect below it, away from many of the troublesome interface states. This structure is the pinned photodiode, often abbreviated PPD~\cite{e2}.
+
+\plot{ppd}{Section through a simplified pinned photodiode. The transfer gate controls a lateral channel toward a separate floating diffusion. Real implants have graded three-dimensional profiles.}
+
+Trace one exposure across the drawing. First a receiving region beside the diode is prepared to accept electrons. An electrode called the transfer gate lowers a barrier long enough to empty the buried well. With suitable implants and voltages, the buried n region can be depleted of mobile signal electrons. The empty diode then returns to a reproducible potential set largely by its construction. This limiting potential and the fixed surface condition explain the word \emph{pinned}. The amount of signal stored during exposure is free to change.
+
+Raise the barrier again. As the exposure proceeds, electrons accumulate in the well and modify its potential. When it is time to read, the gate opens a route to the separate receiving region marked floating diffusion. Floating means that during measurement no supply fixes its voltage. The amount delivered can therefore change that voltage. Separating the collecting area from the measuring region will give us considerable freedom in Chapter 6.
+
+\topic{What happens at the two ends of an exposure?}
+
+A well has a finite capacity, called its full well. As electrons accumulate, the barrier to escape becomes smaller relative to the stored population. If the easiest route out leads into a neighboring pixel, a small bright light can grow a conspicuous streak, called blooming. Engineers often arrange an easier route to a drain. Chapter 13 explores a design that collects the overflow and measures it too.
+
+At the other extreme, try an exposure with the lens cap on. Suppose defects generate an average of 0.2 electrons per second at the operating temperature. In a minute the mean dark signal is 12 electrons. Even if every pixel has that rate, they will rarely contain exactly 12 at the end. Some defects produce much higher rates, making certain locations conspicuously bright. Temperature influences both the average and the distribution of these hot pixels.
+
+We could measure a long series of dark pictures and subtract the mean for each location. That would remove much of the visible pattern. But if a particular electron appears during the next exposure, we have no way to tell from its charge whether it came from the streetlight or a defect. The next chapter develops a way of putting an uncertainty on the brightness we infer when all these electrons arrive together.
+
+\study{A light pulse on the wrong side of the gate}{Try drawing two identical short flashes, one just before the diode is emptied and another just after the transfer gate has closed. Which one appears in the current reading? Provided the first transfer is complete, the first flash contributes to that reading. Charge from the second may appear in the next exposure or be cleared before it begins, depending on the reset schedule. Even a flawless photodiode needs a timing diagram before we can decide which picture a photon belongs to.}
 
 \problem{What changes if you double reverse bias on a junction with a 0.7 V built-in potential, from 1 to 2 V?}{Width scales by $\sqrt{2.7/1.7}=1.26$. The built-in potential matters. The approximate junction capacitance falls to 79\% of its original value.}

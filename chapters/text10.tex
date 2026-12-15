@@ -1,24 +1,36 @@
 \chapter{The optical stack above a pixel}
 
-A pixel pitch of $0.8\um$ is only about one and a half wavelengths of green light in air. A drawing of a ray passing through a little colored window and striking the center of the photodiode is useful at first. It soon stops being a reliable calculation.
+Imagine two sensors that give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
 
-\section*{Define efficiency at a boundary}
+There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
+
+\topic{Which photons enter the count?}
 
 Consider 100 photons incident over the footprint of one red-filtered site. Suppose 70 pass the filter and coatings, 60 enter active silicon under that site, 50 are absorbed there and 46 carriers reach the intended diode. The external efficiency for this site and wavelength is 46\%. The collection efficiency of the absorbed population in that volume is 92\%. If six of the other photons cause a neighboring response, summing the entire array counts useful energy but hides a spatial and color error.
 
+Imagine drawing a square around our pixel on a plan of the array. Its width is the pixel pitch, the distance from one site center to the next. Inside the square, the photodiode has to leave space for other structures. If the sensitive region covers only half the square, would that limit our efficiency to fifty percent? It would for straight, normally incident rays that simply stop when they encounter anything outside that region. A transparent curved surface above the square can change the answer.
+
 Geometric fill factor is the projected fraction of a cell occupied by its photosensitive region. Effective optical collection can exceed that fraction because a microlens redirects light. It can also fall below it for oblique incidence. In a camera, measure the response as a function of angle, wavelength, aperture and field position~\cite{h1,a15}.
 
-\section*{Illumination from the wiring side}
+\topic{The route through a front-illuminated pixel}
 
-In front-side illumination (FSI) the photon enters on the side containing transistors, contacts and metal routing. Metal is opaque at visible wavelengths. Designers keep apertures through the routing layers, add microlenses and sometimes create a high-index light guide in the dielectric. If an aperture is deep and narrow it can reject rays that would otherwise strike the diode. Dense wiring becomes both an electrical and optical constraint.
+The side of the wafer on which transistors and their connections are made is called the front. In a front-side illuminated sensor, or FSI sensor, light approaches from that side. Looking down from the camera lens, we may first encounter a tiny lens covering the site, then a color filter, then a stack of insulating material with several levels of metal lines embedded in it. Only after threading a way between those lines does light reach the silicon.
 
-In backside illumination (BSI), fabrication and bonding provide mechanical support while the substrate is thinned from the opposite face. Light now reaches processed silicon before the wiring stack. A clean backside, suitable electric field and passivation are essential because blue-generated carriers are close to that new surface. Thinning until the device looks transparent to near-infrared light would sacrifice signal. BSI changes the direction of illumination. It does not specify how many logic tiers, memory banks or gain settings exist~\cite{h112}.
+The microlens bends the incoming bundle toward an opening in the wiring. A transparent channel with a higher refractive index than its surroundings can help guide light down through the insulator. The difficulty is much like looking through a deep window recess from an angle. Even if the window looks wide open from straight ahead, one wall of the recess can hide much of it from the side. Adding another metal layer for electrical routing can make that problem worse.
+
+\topic{What changes when we illuminate the back}
+
+In backside illumination, abbreviated BSI, the wiring can stay where fabrication put it. The manufacturer supports the finished structures, thins the silicon from the opposite side and prepares that newly exposed surface to receive light. The color filters and microlenses now face a route into the silicon that avoids the front wiring. Looking from the camera lens, you encounter the absorbing material before the metal.
+
+Why go to the trouble of thinning? Chapter 2 gave us two reasons. An electron generated far from the collecting field can recombine or diffuse sideways. Many blue photons are absorbed very near the new surface, making its electrical quality particularly important. Treating the surface to reduce active defects is called passivation. The designer must also leave enough absorbing thickness for red and near-infrared photons, some of which would traverse a very thin film. Backside illumination specifies a direction of entry. A separate choice, discussed in Chapter 11, is whether to bond an additional wafer of electronics underneath~\cite{h112}.
 
 \plot{stack}{Sections from the incident-light side downward. In the two-layer pixel example, active pixel devices have moved to a dedicated plane. The photodiode plane can retain transfer structures.}
 
-\section*{Microlens alignment is field dependent}
+\topic{Why the corners of the sensor are different}
 
-The chief ray from an off-axis object passes through the center of the aperture stop. Near the edge of the array its direction may be far from normal. In a uniform optical layer of thickness $h$ and refractive index $n$, approximate the lateral walk by
+A lens whose opening is large in relation to its focal length is often called a fast lens because it admits enough light to allow a shorter exposure. The f-number expresses the focal length divided by the apparent diameter of that opening. Chapter 17 develops this geometry. For now consider one point near the corner of the scene. Rays from it can enter through different parts of the lens opening and converge on the same point of the image. A convenient representative is the chief ray, which passes through the center of the aperture stop, the opening limiting the bundle. At the sensor it can be appreciably tilted relative to the surface normal, the line perpendicular to the chip.
+
+Inside a transparent layer of refractive index $n$, Snell's law gives $\sin\theta_{\rm layer}=\sin\theta_{\rm air}/n$ for a flat boundary from air. Picture a right triangle with vertical side equal to the layer thickness $h$. Its horizontal side is the distance the ray travels sideways while crossing the layer. Thus
 
 \begin{equation}\Delta x=h\tan\!\left[\arcsin(\sin\theta_{\rm air}/n)\right].\end{equation}
 
@@ -26,29 +38,37 @@ For $h=2\um$, $n=1.5$ and $\theta_{\rm air}=30^\circ$, the walk is $0.707\um$, a
 
 A telecentric image-space design sends chief rays approximately normal across the image, simplifying this part of the problem. A filter stack still changes the focus of marginal rays. Replacing a camera's cover glass can therefore affect corner sharpness with certain lenses even after ordinary refocusing.
 
-\section*{Two kinds of crosstalk}
+Even a well-designed offset corrects only the intended bundle of incoming directions. Stopping the lens down cuts away some of the more oblique rays. If a corner color cast changes with aperture, angle-dependent transmission through the stack is worth investigating alongside the lens itself.
 
-Optical crosstalk occurs before absorption. The electromagnetic field deposits energy in the wrong volume. Electrical crosstalk occurs when a carrier generated in one volume reaches another collecting node. A focused spot scanned across a cell measures their combined effect. Comparing different wavelengths and bias settings helps separate them because absorption depth and transport respond differently.
+\topic{Two ways to give an electron the wrong address}
+
+Suppose a photon passes the red filter and then crosses the boundary into the silicon under a green-filtered neighbor. If that neighbor collects the electron, it reports a red photon as part of its green response. This is optical crosstalk. Alternatively, the photon might be absorbed squarely under red and the electron might diffuse across the boundary before collection. That is electrical crosstalk. Both processes can produce exactly the same wrong number in the file.
+
+A focused spot scanned across a cell measures their combined effect. Varying the wavelength changes the depth of generation, while changing the electrical bias can alter the subsequent drift. Together these measurements can help constrain a model of how much mixing happens at each stage. One intervention can influence both stages.
 
 A deep trench etched between sites can confine light by refractive-index contrast and impede carrier diffusion. A reflecting or absorptive fill changes the optical effect. Sidewall defects introduce generation centers unless passivated. Backside trenches may stop short of the front circuitry. Full-depth isolation can require additional routing and field engineering~\cite{dt}. At a fixed trench width $w$, the rough available area fraction $(1-w/p)^2$ falls rapidly with pitch $p$. At $w=0.10\um$ that estimate falls from 90.3\% at $2\um$ to 76.6\% at $0.8\um$.
 
-\plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. Redistribution conserves DC while reducing fine-pattern contrast.}
+\plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. The total signal stays fixed while the contrast of fine patterns falls.}
 
-\section*{Quantifying the loss}
+\topic{How much of the shirt pattern survives?}
 
-In one dimension let $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. Substituting a sampled complex sinusoid at frequency $f$ cycles per pixel gives
+Let the true signal alternate between 100 and zero along a row, one bright stripe and one dark stripe for every two pixels. Let each site give eight percent of its signal to the neighbor on each side and keep 84 percent. A bright site now records 84. A dark site receives eight from the left and eight from the right, giving 16. The mean remains 50, but the difference has fallen from 100 to 68. On the wall, where every site had the same neighbors as itself, there would have been no change at all.
+
+To predict the result for wider stripes, write the ideal values as $x_i$ and the measured values as $y_i$. With leakage $a$ to either side, $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. For a cosine that completes $f$ cycles per pixel, the two neighbors are shifted by opposite phases $2\pi f$. Adding them cancels the sine terms and gives $2\cos(2\pi f)$ times the original cosine. The ratio of measured to original amplitude is therefore
 
 \begin{equation}H(f)=1-4a\sin^2(\pi f).\end{equation}
 
-With 8\% leaking to each side the alternating pattern at Nyquist retains 68\% modulation. Inverting that response would amplify additive high-frequency noise by a factor of 1.47. If the neighbor carries another color filter, a single scalar kernel is inadequate. Calibration needs a matrix of spectral and spatial responses.
+At $f=0$ this gives one, as expected for the wall. At $f=1/2$, the fastest alternating pattern the grid can represent, it gives $1-4a$. This frequency is called the Nyquist frequency. Our answer of 0.68 means a software correction would need to multiply that component by 1.47. It would also amplify any noise added to that component after mixing. Where adjacent sites have different filters, the calculation must couple colors as well as positions.
 
-\section*{When rays are too simple}
+\topic{When a ray drawing is insufficient}
 
-Solve Maxwell's equations for a periodic cell or a larger repeating color tile with realistic complex refractive indices. For a harmonic field and a passive nonmagnetic material, time-averaged absorbed power density is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$ under the $\exp(-i\omega t)$ convention. Divide by photon energy for generation density. Feed this spatial source to a drift-diffusion model, or weight it by the probability of reaching each collecting node. Sweep angle, polarization and wavelength. A peak field in the wrong part of the structure may produce heat rather than signal.
+A pitch of $0.8\um$ is only about one and a half green wavelengths in air. At that scale the wave from Chapter 1 can spread at an opening and interfere with reflections from nearby structures. A practical calculation needs to determine where the electromagnetic field deposits energy and, separately, where the carriers generated at each location end up.
 
-This coupled calculation explains why improving a pixel calls for more than shrinking a mask. Better confinement can increase DC efficiency while worsening angular response. Stronger isolation can increase dark current. A sensor can improve a flat-field sensitivity specification and lose texture under an actual lens.
+One approach solves Maxwell's equations over a repeating color tile. In a passive nonmagnetic material represented by a complex relative permittivity $\epsilon_r$, the imaginary part describes absorption for the $\exp(-i\omega t)$ convention. With peak field amplitude $E$ and vacuum permittivity $\epsilon_0$, the local time-averaged absorbed power per volume is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$. Dividing by photon energy gives an absorption rate per volume. Weight it by the chance of reaching each diode, or use it as a source in a device calculation of drift and diffusion. High intensity in an electrically inaccessible region contributes little to a photograph.
 
-\section*{How a buried path can change autofocus}
+\topic{How a curved collection path helps autofocus}
+
+A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 15 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
 
 A split-pixel camera would ideally sense both horizontal and vertical phase without changing the electrical behavior of alternate sites. Rotating the entire pixel layout by 90 degrees sounds simple. It can change metal lengths, the neighborhood of a source follower and the coupling between TX and FD. A small periodic mismatch can then appear as a repeating texture in otherwise uniform RAW images.
 
@@ -56,12 +76,14 @@ Shirahige and colleagues~\cite{af} study a twisted photodiode structure that cha
 
 The authors use an optical simulation to determine where light deposits energy and device simulations to investigate whether carriers from those locations actually reach the intended storage node. This division of labor matters. A high simulated optical intensity in one half of a pixel establishes where pairs are generated. It says nothing by itself about whether an electron can pass the opening or becomes trapped near a potential saddle.
 
-An elementary measurement for such a pixel is the normalized angular difference
+Imagine illuminating this pixel from a sequence of directions $\theta$, recording the left and right signals $L$ and $R$. We would like to describe how strongly the pixel distinguishes directions even if the total intensity changes. Dividing the difference by the sum gives
 
 \begin{equation}D(\theta)=\frac{L(\theta)-R(\theta)}{L(\theta)+R(\theta)}.\end{equation}
 
 For matched halves illuminated by a symmetric cone we expect a zero near the intended chief-ray angle. A steeper local slope gives a larger change for a small angular perturbation. Suppose each half initially has 1,000 electrons. The difference has shot standard deviation $\sqrt{2000}$ and the normalized difference near balance has standard deviation about 0.0224. With a slope of 0.04 per degree, one pair would give about 0.56 degree uncertainty in this simplified angle experiment. The corresponding focus estimate across an image uses disparity and many samples. Do not substitute this angular number for focus motor precision.
 
 If ten percent of each half leaks symmetrically into the other, the sum stays fixed while the difference shrinks by a factor 0.8. The angular slope falls by the same factor. A conventional flat-field efficiency test could miss nearly the entire failure. An angle sweep on both sides of the array, repeated at several wavelengths, is a better diagnostic.
+
+We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
 
 \problem{At $a=0.25$ in the one-dimensional model, what happens to an alternating black and white test pattern?}{Every measured site becomes the same gray. The transfer function is zero at Nyquist. Exact calibration cannot recover that component from this single observation.}

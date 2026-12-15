@@ -132,7 +132,13 @@ for j,(u,v) in enumerate([(.34,0),(1,.39),(1,1)]):
  lab(x+.52,.18,'PD',size=8);lab(x+2,.18,'store',size=8);lab(x+1.5,3.65,['Below spill','Retained excess','At capacity'][j])
  if j>0:arr(x+.37,2.71,x+1.88,2.71)
 save('lofic')
-ledger('loseq',['Step','PPD','Extra store','Observation'],[['Integrate','retained','overflow','—'],['Isolate','retained','preserve','save reference'],['Transfer','empty','preserve','save PD step'],['Connect','empty','combined','save total'],['Reset','empty','clear','save new ref.']])
+ledger('loseq', ['Step', 'In diode', 'FD + store', 'Reading'], [
+ ['End exposure', '7,000', '1,000 + 34,000', 'save FD level'],
+ ['First TX', '3,000', '5,000 + 34,000', 'save FD level'],
+ ['Open SG', '3,000', '39,000', '—'],
+ ['Second TX', '0', '42,000', 'save total'],
+ ['Reset', '0', '0', 'save baseline']
+])
 axes('Collected electrons','SNR (dB)')
 for lo,hi,r,s in [(1,735,.96,'High'),(735,7000,2.85,'Middle'),(7000,130000,53.3,'Low'),(735,7000,53.3,'Early switch')]:
  x=np.geomspace(lo,hi,150);a.semilogx(x,20*np.log10(x/np.sqrt(x+r*r)),label=s,ls='--' if lo==735 and hi==7000 and r>10 else '-')
@@ -281,3 +287,44 @@ for j,p in enumerate([6,3]):
   a.imshow(out[int(len(out)*.25):int(len(out)*.75)],vmin=0,vmax=1,cmap='gray',interpolation='nearest')
   a.set_title(f'{p} µm     f/{N}',fontsize=9,pad=3);a.axis('off')
 save('tiles')
+
+# Same two rows of light, after one vertical CCD shift or one CMOS selection
+frame(5.65)
+for j,s in enumerate(['CCD','CMOS active pixels']):
+ x0=1.24+4.96*j
+ lab(x0+1.18,5.3,s,T,10,weight='bold')
+ for i,(top,lower) in enumerate(zip([7,60,25],[12,900,40])):
+  x=x0+1.18*i
+  if j==0:
+   box(x-.55,3.88,1.1,.77,'','#f0f4f4')
+   box(x-.55,2.74,1.1,.77,str(top))
+   box(x-.55,1.47,1.1,.83,str(lower),'#fce2ce')
+   arr(x,4.19,x,3.52,B);arr(x,2.72,x,2.3,B)
+   arr(x-.36,1.29,x-.92,1.29)
+  else:
+   box(x-.55,3.88,1.1,.77,str(top))
+   box(x-.55,2.74,1.1,.77,str(lower),'#fce2ce')
+   arr(x,2.72,x,1.6,T)
+   box(x-.54,.88,1.08,.71,['0.60','45','2.0'][i],T,'white',8.8)
+box(.04,1.04,.44,.5,'',R)
+lab(2.25,.61,'Register shifts left to output',R,8.3)
+lab(7.39,.47,'Three column readings (mV)',T,8.3)
+lab(7.39,3.67,'Selected row',R,6.3)
+line([4.83,4.83],[.23,5.48],L)
+save('readpaths')
+
+frame(4.4)
+lab(5,4,'Phase of the contribution from each strip',D,10,weight='bold')
+for i in range(10):
+ x=.77+i*.94;y=2.68
+ col=[T,R,B,'#825498','#835910'][i%5]
+ box(x-.46,y-.66,.92,1.32,'',L if i<5 else '#f6e9d8')
+ t=i*np.pi/5
+ a.arrow(x-.30*np.cos(t),y-.30*np.sin(t),.60*np.cos(t),.60*np.sin(t),
+         width=.033,head_width=.17,head_length=.14,color=col,length_includes_head=True)
+ lab(x,1.68,'ABCDE'[i%5],col,9,weight='bold')
+line([5,5],[1.42,3.52],D,.8)
+a.annotate('',(.77,.98),(5.47,.98),arrowprops=dict(arrowstyle='<->',color=T,lw=1.3))
+lab(3.12,.49,'Half the slit width',T,8.6)
+lab(7.69,.75,'A cancels A, B cancels B, …',D,8.4)
+save('slitpair')

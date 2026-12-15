@@ -1,43 +1,69 @@
 \chapter{The cost of a square millimeter}
 
-A feature that is attractive in a one-micrometer mobile pixel may arrive much later in an interchangeable-lens camera. Bigger pixels provide room, but the whole system must be repeated over a much larger piece of defect-sensitive silicon.
+A phone sensor manages to put sophisticated readout circuits under pixels barely a micrometer apart. Surely it should be easier to provide the same feature on a camera with four-micrometer pixels. There is sixteen times as much area per site. Why might a designer with all that extra space still leave it out?
 
-\section*{From diameter to candidate dies}
+The extra room really does help with some of the circuits in Chapter 16. The surprise is what happens when we step back from one pixel and look at the whole manufacturing process. We will estimate how many sensors an ideal wafer could supply, allow for the ones that fail testing and then add a second layer. The numbers will help separate a problem of physical feasibility from a decision about the camera a company can afford to make.
 
-For wafer diameter $D$ and die area $A$, a rough planning approximation subtracts an edge penalty from area divided by die area:
+\topic{Cutting rectangles from a circle}
+
+A silicon wafer is circular, but a camera sensor is usually rectangular. Start with a wafer 300 mm in diameter. Its area is about 70,686 square millimeters. A full-frame image area of 36 by 24 mm occupies 864 square millimeters. Dividing one area by the other suggests nearly 82 sensors. Try drawing those rectangles on a circle. Around the perimeter there are many places with room for most of a rectangle, yet no way to finish it.
+
+The number of such awkward positions grows roughly with the circumference divided by a typical linear die dimension. For die area $A$ that dimension scales as $\sqrt A$. One common planning estimate for a wafer of diameter $D$ subtracts an approximate edge term from the area ratio.
 
 \begin{equation}N_{\rm gross}\simeq\frac{\pi D^2}{4A}-\frac{\pi D}{\sqrt{2A}}.\end{equation}
 
 This treats the die shape only approximately. A real layout includes rectangular orientation, scribe streets, edge exclusion, testing structures and asymmetric periphery. For a large die count placements directly. Using 300 mm and active area alone gives about 157 sites at 369 square millimeters, 59 at 864 and 32 at 1,441. These are optimistic in neglecting periphery and are not factory production figures.
 
-\section*{From candidate to good die}
+For the full-frame example the second term costs about 23 of our nominal 82 sites. As a fraction of the ideal count this penalty grows with die size. It is one reason a small increase in both dimensions can have a surprisingly large effect on the number of finished sensors available from each wafer.
+
+\topic{Which of the rectangles pass?}
+
+Suppose a particular kind of manufacturing defect makes the whole die unusable. Make the simplifying assumption that these defects occur independently at a uniform rate per unit area. We met exactly this probability model when we counted photons. There we wanted the probability of finding a given number in an interval of time. Here the interval is an area and the number we hope to find is zero.
 
 Assume independent killer defects with density $D_0$ per square centimeter. The expected number in area $A$ expressed in the same units is $D_0A$. The zero-defect probability is $\exp(-D_0A)$. With an illustrative $D_0=0.05$ the corresponding probabilities for those three areas are 0.83, 0.65 and 0.49. A first estimate gives about 130, 38 and 16 good sites. At equal wafer cost the cost per good site rises much faster than the linear sensor dimensions.
 
 \plot{yield}{Illustrative gross placement and expected good dies for a 300 mm wafer. The exponential assumes spatially independent fatal defects. It deliberately excludes repair and packaging.}
 
-Not every defective pixel kills a sensor. A camera can mask isolated bad sites, interpolate or select a crop. A failed row decoder, timing network or reference can disable a large region. Some arrays include spare rows or columns. Spatial clustering produces different yields from a uniform Poisson model. A gamma-distributed local defect rate gives the negative-binomial expression $(1+D_0A/\alpha)^{-\alpha}$, approaching the simple Poisson yield as $\alpha$ grows.
+For the 864 square millimeter die, convert the area to 8.64 square centimeters before multiplying by the rate. The expected number of fatal defects is 0.432. The probability of zero is $\exp(-0.432)=0.649$. With 59 gross locations, we expect roughly 38 usable parts. The smaller example gives about 130. At the same wafer processing cost the larger part has already become about 3.4 times as expensive, before either chip has been mounted in a camera.
 
-\section*{Reticle fields and stitching}
+This probability of meeting the specification is called yield. The important word in the previous calculation is \emph{fatal}. If we treat every isolated hot pixel as a fatal defect, we may predict that an excellent sensor is impossible to make. An isolated bad location can often be identified during testing and reconstructed from neighboring samples. A break in a shared control line may leave an entire band unreadable.
 
-A lithography tool projects a finite field during one exposure. A large array can exceed that field even when there is plenty of space on the wafer. Neighboring exposures may repeat a central pixel tile with dedicated edges and corners. The boundaries must maintain pitch, overlay and electrical connectivity. Tiny offsets can become visible as seams in a flat field. The size of the available field depends on the tool and process. It is unsafe to infer an exact fabrication flow from active dimensions alone.
+Some layouts include spare rows or columns. Defects can also cluster, leaving large parts of a wafer relatively clean. If the local defect rate varies with a gamma distribution, averaging the conditional zero-defect probability over that rate gives $(1+D_0A/\alpha)^{-\alpha}$, a negative-binomial yield model. The shape parameter $\alpha$ controls the variation. As it grows large we recover the uniform Poisson model. Without factory data neither model gives us an actual camera manufacturer's costs.
 
-\section*{Bonding economics}
+\topic{Why a large die can require more than one exposure}
+
+The exposures in the next step refer to making the sensor. During photolithography a pattern on a reticle is projected onto a light-sensitive coating on the wafer. The projection system covers a finite field with the required accuracy. We can have plenty of space on the wafer for a large rectangle and still be unable to draw the entire circuit in one field.
+
+One solution is stitching. Divide the pattern into a repeated central tile, side regions and corners. Project adjacent fields so the wiring and cell pattern continue across their boundaries. An error in placement might slightly change a pixel width along the join, or a conducting line might fail to meet its continuation. A very small systematic sensitivity change can show up along a straight seam in a uniform exposure. Whether this method is needed depends on the particular lithography tool, process and full die layout. The advertised active dimensions tell only part of that story.
+
+\topic{Paying for a second layer}
 
 If random wafer locations have imaging-tier yield 0.8, logic yield 0.9 and conditional bond yield 0.95, an unselected pair yields $0.8\cdot0.9\cdot0.95=0.684$ under independence. Both wafer costs have been spent. A die-to-wafer process can select tested components but pays for testing, handling, placement and alignment. A defective bond in a redundant digital link differs from one connecting the sole sense node of a pixel. Yield must be defined at a saleable specification.
 
+It helps to do the arithmetic with one thousand potential pairs. On average about 800 imaging regions work and about 900 logic regions work. If we must join corresponding locations regardless of quality, about 720 pairs have two functioning members. Bonding leaves about 684. If perfectly tested pieces could be freely paired, we would begin with as many as 800 functioning pairs and expect about 760 after the same bond loss. Those extra 76 units have to pay for the handling and testing that made selection possible.
+
+The consequence of one bad connection also depends on where we cut the circuit in Chapter 11. A single failed route serving one pixel might be tolerable. A failed route shared by many columns might remove the entire die from the top grade. Increasing contact density can change failure severity as well as the probability of a fault.
+
+\topic{Does the camera need the expensive option?}
+
+Consider a hypothetical high-resolution APS-C body. Before explaining why it lacks a particular feature, estimate what it must do in the mode that matters. If it already meets its full-resolution scan target with converters along the edge, a second tier may bring other advantages without being necessary for that target.
+
 \study{A second calculation before blaming cost}{A 41 MP design at 15 fps and 14 bits emits 8.61 Gbit/s of active samples. At 60 fps it needs 34.44 Gbit/s. If a product requires only the first rate, a simpler column-parallel layout may already meet it. If the requirement also includes low rolling skew at 15 fps, the peak rate during the scan can still be much higher. Average file rate alone cannot decide the architecture.}
 
-\section*{Why might a dense Nikon-style APS-C body omit a feature?}
-
-Start with three hypotheses. The desired mode may exceed an area, noise, timing or heat budget. A technically possible design may require a new mask set, bonded process or calibration line that the forecast volume cannot amortize. A manufacturer may also choose to reuse an existing sensor or differentiate products. External evidence can narrow the possibilities but rarely establishes intent.
+Suppose the same camera takes 15 pictures per second but must scan each one in just 5 milliseconds to limit rolling distortion. While reading active samples it would have to process $41\times10^6\times14/0.005$, about 115 Gbit/s before overhead. Memory can smooth the outward flow. Somewhere upstream the circuitry still has to accept that instantaneous rate. The ordinary frame-rate specification conceals the difficult part.
 
 Measure line time at full and reduced precision, look for gain discontinuities in paired RAWs, check crop and sustained burst behavior, and compare power or heat under prolonged operation. A fast low-bit mode suggests a conversion or transport constraint. A discontinuity in input noise suggests a mode change. Neither observation reveals a confidential purchase price. In particular, the absence of a user-selectable dual ISO setting cannot establish the absence of a conversion-gain switch.
 
-\section*{Choosing between a new die and an existing one}
+\topic{When a new sensor earns back its development cost}
 
 Suppose a vendor offers a monolithic sensor for 80 monetary units and a faster stacked part for 145. The stacked option needs 15 more for memory and thermal management. The intended model has an expected additional contribution of 110 per camera before those changes. The available margin for all extra fixed engineering cost is then 30 per unit. At 100,000 units the engineering allowance is 3 million. If higher power also requires a different battery, the answer changes. The calculation needs the whole camera bill of materials.
 
 Now suppose the device achieves the required scan only in a 12-bit mode. At a nominal 60,000-electron range the step is 14.65 electrons and the dithered quantization floor is 4.23. If the application usually works above 5,000 electrons, shot fluctuations of 70.7 dominate that cost. For a photographer who lifts a ten-electron shadow the compromise is substantial. The same hardware can pass a sports design review and fail a landscape review. A manufacturer's choice is therefore evidence about its assumed mix of uses as well as component economics.
+
+This is why the success of a feature in a high-volume phone is useful evidence that a process can work and incomplete evidence that a particular camera will adopt it. A small change in predicted sales, a new calibration requirement or a difference in acceptable shooting modes can change the decision even when the device physics is agreed.
+
+So far our cost calculations assume the camera must deliver a number for every site at regular intervals. Imagine a fixed camera in a quiet hallway. It might spend hours reading the same empty floor, only to miss a very brief movement between two frames. A different kind of pixel can spend its time waiting for a local change. That choice will take us beyond the conventional photograph.
+
+\study{When the forecast is wrong}{Take the 30 monetary units of additional margin in the earlier example. Suppose the project actually spends the 3 million allowed by its original forecast and sells 60,000 cameras. The extra contribution totals 1.8 million, leaving 1.2 million uncovered. The stacked sensor might have met every electrical requirement. The shortfall came from the number of cameras over which the fixed cost was spread. Conversely, sharing a sensor between two models can change the decision without changing a transistor.}
 
 \problem{A custom design costs an additional 12 million monetary units before production and saves 30 per camera. What shipment volume recovers that development cost?}{Ignoring financing and yield differences, $12{,}000{,}000/30=400{,}000$ units. A much larger market can justify a complex process even when its individual products are cheaper.}

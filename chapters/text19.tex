@@ -1,24 +1,50 @@
 \chapter{Diffraction from first principles}
 
-Imagine an aberration-free lens focused on a distant star. Geometrical optics predicts a point. Yet the lens admits only a finite patch of the incident plane wave. Waves leaving different parts of that patch interfere, giving the star a structure even at perfect focus.
+Go outside at night and focus carefully on a bright star. It is so far away that for our purposes the wavefront reaching the lens is flat. If the lens is perfectly made and the sensor sits exactly at the focus, the last two chapters predict that every ray from the star will arrive at a single point. Yet even an ideal lens spreads its light into a bright center surrounded by faint rings. Closing the aperture makes the center wider.
 
-\section*{From a path difference to a Fourier transform}
+To see where this pattern comes from, we will temporarily replace the round aperture by a long narrow slit. We can locate the first dark region with a ruler and a little geometry. After that, the integral for the round lens will be easier to interpret. Our eventual aim is to understand what happens to a photograph when the bright center spans several pixels.
 
-Take two small regions of a pupil separated by $u$. At a far-field angle $\theta$ their optical paths differ by approximately $u\sin\theta$. Their phase difference is $2\pi u\sin\theta/\lambda$. A focusing lens adds the phase needed to bring the on-axis plane wave to a common focus. At a nearby focal coordinate $x$, $\sin\theta\simeq x/f$. Sum the complex contributions of every pupil point $(u,v)$:
+\topic{Adding the waves from two parts of the opening}
+
+Return to the electric field in Chapter 1. Two waves of the same frequency can reinforce or cancel each other depending on their phase, the position each has reached in its cycle. A difference of one wavelength in the distance traveled puts the waves back in step. Half a wavelength puts a peak on top of a trough. The amount of energy recorded where they overlap depends on the square of their combined field.
+
+We can keep track of this with arrows. Assign each wave an arrow whose length represents field amplitude and whose direction represents phase. For a path one quarter wavelength longer, turn the arrow through a quarter turn. Add the arrows tip to tail and measure the length of the result. Two equal arrows pointing the same way give twice the amplitude. Pointing in opposite directions they give zero.
+
+At the central image point an ideal lens has compensated for the differences in optical path from all parts of its opening. The arrows agree there. Move a little to the right on the sensor. A contribution from the right edge of the opening now has a small path advantage over one from the left. For two parts separated by $u$ the path difference in the far-field construction is $u\sin\theta$, where $\theta$ is the viewing angle from the axis. At a focal-plane distance $x$ from the center, $\sin\theta\simeq x/f$ in our small-angle model.
+
+\topic{Finding darkness with pairs of points}
+
+Let the slit have width $D$ and uniform illumination. Move away from the center until the total path difference from one edge to the other is one wavelength. The arrows at the two edges now point the same way. It is tempting to predict a bright spot. But we have left out everything between the edges.
+
+Divide the slit in half. Pair each point in the left half with the corresponding point half a slit width to its right. The separation of every pair is $D/2$. Since the whole slit spans one wavelength of path difference, the two members of every pair differ by exactly half a wavelength. Their amplitudes cancel. Every point has a partner and the total is zero.
+
+\plot{slitpair}{Five sample pairs across a uniformly illuminated slit. At the first dark position the phase turns through a full cycle across the opening. Members of a pair are half a turn apart. At the center all contributions would point the same way.}
+
+Set $Dx/f=\lambda$ and we get $x=\lambda f/D=\lambda N$ for the first zero. A wider slit achieves a whole wavelength of edge-to-edge path difference at a smaller displacement on the sensor. This is the physical reason a wide opening produces a narrow central peak. Conversely, stopping down removes the widely separated parts of the wave that would have canceled one another very close to the center.
+
+\topic{Writing the same addition as an integral}
+
+For a point at coordinate $u$ in the slit, the phase relative to the center changes by $2\pi ux/(\lambda f)$, up to a sign convention. A convenient way to write a unit arrow at angle $\phi$ is $\exp(i\phi)=\cos\phi+i\sin\phi$. Its real and imaginary parts are the horizontal and vertical components. Adding the contributions from all positions in a uniformly illuminated slit amounts to integrating these arrows and dividing by the width to normalize the central value.
+
+\begin{equation}\frac{1}{D}\int_{-D/2}^{D/2}\e^{-i2\pi ux/(\lambda f)}\dd u=\sinc\!\left(\frac{Dx}{\lambda f}\right).\end{equation}
+
+Here $\sinc t=\sin(\pi t)/(\pi t)$ with the limiting value one at zero. Its first zero occurs when the argument reaches one, precisely our pairing result. Squaring gives the intensity profile. Beyond the first zero the amplitudes cease to cancel exactly and a fainter band appears.
+
+A camera lens has an opening in two dimensions. Give each place $(u,v)$ in the opening a complex weight $P(u,v)$ to describe how much amplitude passes and whether the lens adds a local phase shift. Outside the opening this pupil function is zero. A point $(x,y)$ on the detector now receives the sum
 
 \begin{equation}U(x,y)\propto\iint P(u,v)\exp\!\left[-i2\pi\frac{ux+vy}{\lambda f}\right]\dd u\dd v .\end{equation}
 
-This is a scaled Fourier transform of the complex pupil $P$, under scalar paraxial assumptions. It is the focal-plane counterpart of Fraunhofer propagation. A defocus or an aberration appears as an additional phase in $P$. The detector sees intensity proportional to $|U|^2$~\cite{go}.
+This is the Fourier transform of the pupil with coordinates scaled by $\lambda f$. In this setting a Fourier transform has a very concrete meaning. At each point in the image we add the same set of contributions with a different rate of phase change across the pupil. A defect in the lens changes some of the starting angles of our arrows. Even at the center they may then fail to agree. This scalar, paraxial calculation is the focal-plane form of Fraunhofer diffraction~\cite{go}.
 
-A rectangular slit of width $D$ makes the integral elementary in one axis. Integrating a complex exponential across $[-D/2,D/2]$ gives normalized amplitude $\sinc(Dx/\lambda f)$ with $\sinc t=\sin(\pi t)/(\pi t)$. The first zero is $x=\lambda f/D$. A larger pupil narrows the central lobe because phase cancellation occurs at a smaller observation angle.
+\topic{What changes for a circular opening?}
 
-\section*{A circular pupil}
+The slit could be divided into two identical halves by a simple translation. In a circle the lengths of the vertical strips vary, so the previous pairing no longer gives exact cancellation at $x=\lambda N$. A more convenient way to add contributions is to take thin concentric rings inside the pupil. Symmetry tells us the answer will depend only on the distance $r$ from the image center.
 
-Let radius be $a=D/2$ and image-plane radius $r$. Orient the polar axis along the image point. The azimuthal integral of $\exp(-i b\rho\cos\phi)$ is $2\pi J_0(b\rho)$ where $b=2\pi r/(\lambda f)$. This identity defines the Bessel function needed here. The remaining integral is
+For a ring of radius $\rho$, a point at angle $\phi$ has projected coordinate $\rho\cos\phi$ in the direction of the image point. Write $b=2\pi r/(\lambda f)$. Averaging the arrow $\exp(-ib\rho\cos\phi)$ around the ring gives a function called $J_0(b\rho)$, a Bessel function. We can take this angular average as its definition for this calculation. Multiply by the ring area $2\pi\rho\dd\rho$ and add all the rings out to the aperture radius $a=D/2$.
 
 \begin{equation}2\pi\int_0^a \rho J_0(b\rho)\dd\rho=\frac{2\pi aJ_1(ba)}b.\end{equation}
 
-Divide by the zero-frequency pupil area $\pi a^2$ and square. With $x=\pi r/(\lambda N)$ the normalized point spread function is
+The last step uses the identity $\frac{\dd}{\dd t}[tJ_1(t)]=tJ_0(t)$ for the first-order Bessel function $J_1$. At the center all the arrows agree, so the total amplitude there is proportional to the area $\pi a^2$. Divide by that area and square the magnitude. With $x$ now denoting the dimensionless radius $\pi r/(\lambda N)$, the intensity pattern of a point, called the point spread function or PSF, is
 
 \begin{equation}\frac{I(r)}{I(0)}=\left[\frac{2J_1(x)}{x}\right]^2.\end{equation}
 
@@ -26,24 +52,32 @@ The ratio tends to one at the origin. The first positive zero of $J_1$ is approx
 
 \plot{airy}{The Airy pattern on a compressed intensity scale and a radial profile. The rings look prominent in the image because the display lifts faint values.}
 
-\section*{Three meanings of resolution}
-
-Rayleigh's criterion places the maximum of one equally bright incoherent point at the first zero of the other. The separation is the radius above, not the diameter. The modulation cutoff asks when an extended sine pattern produces zero contrast. A third problem is localization. Given a known isolated point shape and many photons, fitting its center can yield a position much more precise than its width. None of these alone specifies the number of pixels a photographer should buy.
-
-For two independent emitters add the shifted intensities. For coherent illumination add complex amplitudes before squaring. Their relative phase can radically change the valley between peaks. Ordinary photographs of extended diffuse objects are often modeled as spatially incoherent. A laser experiment with a resolution chart may not reproduce that model.
+The central region out to the first dark ring is often called the Airy disc. For convenience the table gives its \emph{diameter} in micrometers for several wavelengths. You can reproduce any entry by multiplying the wavelength in micrometers by 2.44 and the f-number.
 
 \begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Aperture&450 nm&550 nm&650 nm\\\midrule $f/2.8$&3.07&3.76&4.44\\$f/4$&4.39&5.37&6.34\\$f/5.6$&6.15&7.52&8.88\\$f/8$&8.78&10.74&12.69\\$f/11$&12.08&14.76&17.45\\$f/16$&17.57&21.47&25.38\\\bottomrule\end{tabular}\end{center}
 
-All entries are diameters in micrometers. At $f/8$, the green central disc spans about 3.6 pixels of 3 micrometers. An edge can still be located to a fraction of a pixel, and many spatial frequencies still transmit strongly. The next chapter calculates exactly which ones.
+\topic{Can a disc wider than a pixel still convey detail?}
 
-\section*{Real pupils and close distances}
+At $f/8$ in green light the diameter is 10.74 micrometers. On a three-micrometer grid it spans about 3.6 pixel pitches. Suppose we translate the star by half a pixel. The central disc still has exactly that diameter, but some sites now receive more of its light and others less. With enough photons those changes let us measure the displacement. Treating every pixel inside the disc as a redundant copy would discard real information.
+
+Now add a second equally bright star. If the two sources are independent, their relative phase fluctuates and the detector adds their time-averaged intensities. At small separations the two patterns form a single broad hill. As we increase the spacing, a valley emerges. Rayleigh's conventional criterion puts the center of one pattern at the first zero of the other. The separation for that criterion is the \emph{radius}, $1.22\lambda N$, about 5.37 micrometers in our green example.
+
+Determining the center of one known shape, distinguishing two point sources and recording the stripes on a shirt are three different measurements. Only the second motivated the Rayleigh comparison. For stripes we would like to know how much of their contrast survives the overlap of many point images. That will be the central calculation of Chapter 20.
+
+A laboratory experiment using a laser and a chart requires one more precaution. The light from neighboring openings can have a stable phase relationship. We then have to add their fields before squaring, just as we did for the two halves of the slit. The resulting valley between two peaks can depend strongly on their phase. Diffusely lit scenes are often well described by adding intensities instead.
+
+\topic{When the familiar diameter needs modification}
+
+Look through a mirror telephoto lens and you may see a second mirror obscuring the center of the circular pupil. In the arrow calculation we can first add the whole circle and then remove the contributions from the central disc before squaring.
 
 For a central obstruction of fractional radius $\epsilon$, subtract the inner pupil transform from the outer and renormalize. The relative amplitude becomes $2[J_1(x)-\epsilon J_1(\epsilon x)]/[x(1-\epsilon^2)]$. The central core can narrow while more energy moves to rings. A narrow central spot alone can therefore be a misleading measure of perceived contrast.
 
 For a thin symmetric lens at reproduction magnitude $m$, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
 
-\section*{What polychromatic light changes}
+\topic{What daylight does to the rings}
 
 Each wavelength has its own PSF, focal shift, filter transmission and detector efficiency. In incoherent light form a weighted sum of intensity PSFs for the spectrum of interest. Convert it to a transfer function after allowing for any centroid shifts. Averaging the diameters loses the structure of the rings. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
+
+Even the phrase first dark ring becomes approximate in white light. The radius where the green pattern vanishes is generally bright in the red and blue patterns. That is another reason to use a measurement that can describe a gradual reduction in contrast across the entire image, even where no completely dark ring remains.
 
 \problem{At 550 nm what f-number makes the first-dark-ring diameter equal to two 3 micrometer pitches?}{$N=6/(2.44\cdot0.55)=4.47$. This is a geometric coincidence between two chosen scales. No discontinuous loss takes place at that aperture.}

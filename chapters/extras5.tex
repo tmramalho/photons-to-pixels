@@ -4,7 +4,7 @@ Use the following as dimensional checks. A site count is dimensionless, a rate h
 
 \begin{center}\small\begin{tabular}{@{}ll@{}}\toprule Constant&Value\\\midrule $q$&$1.602176634\times10^{-19}$ C\\$h$&$6.62607015\times10^{-34}$ J s\\$c$&$299{,}792{,}458$ m/s\\$k_B$&$1.380649\times10^{-23}$ J/K\\$hc$&$1239.84$ eV nm\\$k_BT/q$ at 300 K&25.85 mV\\$\epsilon_{\rm Si}$ near ambient&approximately $11.7\epsilon_0$\\\bottomrule\end{tabular}\end{center}
 
-\section*{Quick calculations}
+\topic{Quick calculations}
 
 With $C$ in fF, $G$ in microvolts per electron is $160.218/C$. A one-volt excursion accommodates approximately $6241.5C$ electrons. A femtoampere sustained for one millisecond moves about 6.24 electrons. A femtojoule at wavelength $\lambda$ in nanometers contains $5.034\lambda$ photons. One square micrometer is $10^{-12}\unit{m^2}$ or $10^{-8}\unit{cm^2}$.
 
@@ -14,15 +14,15 @@ With pitch $p$ in micrometers, axial Nyquist is $500/p$ cycles/mm. With waveleng
 
 A stop of exposure doubles the expected count. In the shot-limited regime the SNR grows by $\sqrt2$, or 3.01 dB. The same exposure change in a read-limited regime doubles SNR, or 6.02 dB. In engineering dynamic range a doubling of the ratio of usable charge to noise is one stop by definition.
 
-\section*{RAW throughput}
+\topic{RAW throughput}
 
 For $M$ megapixels, $b$ bits per sample, $k$ planes and $f$ frames/s, the active decimal GB/s is $Mb k f/8000$. One 100 MP, 14-bit packed frame is 175 MB, about 167 MiB. A 16-bit uncompressed container would require 200 MB. A mosaic RAW usually has one value per site. Three full RGB planes at the same word width triple the storage. Allow for header data, alignment, blanking and link coding when sizing an interface.
 
-\section*{How to keep a radiometric calculation honest}
+\topic{How to keep a radiometric calculation honest}
 
 For one measurement, annotate each optical surface at which you know the power. A source may be specified in watts per steradian, a scene patch in watts per square meter per steradian, and the detector in watts per square meter. A pupil area divided by a squared distance supplies a small solid angle only when the geometry permits that approximation. A distant uniform extended surface keeps its radiance along rays in lossless air. Inverse-square loss for an isolated point and near-constant image irradiance for an extended surface can both hold because a fixed pixel sees a larger physical patch as distance increases.
 
-\section*{Typical notation conflicts}
+\topic{Typical notation conflicts}
 
 $N$ often means f-number in optics and realized electron count in electronics. $f$ can mean focal length or frequency. $K$ in DN per electron is reciprocal to the electrons-per-DN system gain used in some camera documentation. $P$ can mean a pupil function or probability. Identify the units before reusing a number across chapters.
 

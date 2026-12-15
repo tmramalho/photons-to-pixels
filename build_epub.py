@@ -61,12 +61,13 @@ for line in (R/'references.tex').read_text().splitlines():
     bib+=f'<li id="ref-{key}">{inline(author)} <a href="{html.escape(url)}">{inline(title)}</a>. <em>{inline(venue)}</em>.</li>'
 def render(s,num):
     result=''
-    eq=fig=0
+    eq=fig=topic=0
     for ln in s.splitlines():
         l=ln.strip()
         if not l:continue
-        if l.startswith(r'\section'):
-            result+='<h2>'+inline(args(l)[0])+'</h2>'
+        if l.startswith(r'\topic'):
+            topic+=1
+            result+=f'<h2 id="s{topic}">'+inline(args(l)[0])+'</h2>'
         elif l.startswith(r'\study'):
             a,b=args(l)
             result+=f'<h3>{inline(a)}</h3><p>{inline(b)}</p>'
@@ -94,8 +95,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. First edition."/></div>')
-page('intro','How to read this book','<p class="tag">First edition · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Second edition."/></div>')
+page('intro','How to read this book','<p class="tag">Second edition · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -106,7 +107,11 @@ def chapter(n,appendix=False):
     title=args(x[0])[0]
     body=f'<p class="tag">{prefix} {label}</p><h1>{inline(title)}</h1>'+render('\n'.join(x[1:]),label)
     page(code,title,body)
-    return link(code,label+'  '+title)
+    headings=[args(l)[0] for l in x if l.startswith(r'\topic')]
+    anchor=link(code,label+'  '+title)
+    if not headings:return anchor
+    sections=''.join(f'<li><a href="{code}.xhtml#s{i}">{inline(h)}</a></li>' for i,h in enumerate(headings,1))
+    return anchor[:-5]+'<ol hidden="hidden">'+sections+'</ol></li>'
 for line in book.splitlines():
     if line.startswith(r'\division{'):
         roman,title,desc,i=args(line)
@@ -134,14 +139,14 @@ for file,(data,mime,prop) in list(items.items()):
         put(file,data,mime,'mathml')
     ET.fromstring(data)
 put('style.css','''
-body{margin:4% 5%;font-family:serif;line-height:1.48}
+body{margin:4% 4%;font-family:serif;line-height:1.48}
 h1,h2,h3,.tag,figcaption,table,nav,.subtitle{font-family:sans-serif}
-h1,h2,h3{line-height:1.18;text-align:left;break-after:avoid;hyphens:none}
-h1{font-size:1.85em;margin:.35em 0 1.2em}
-h2{font-size:1.35em;margin:1.6em 0 .55em;color:#08797e}
+h1,h2,h3{line-height:1.18;text-align:left;break-after:avoid;page-break-after:avoid;hyphens:none}
+h1{font-size:1.75em;margin:.35em 0 1.2em}
+h2{font-size:1.24em;margin:1.6em 0 .55em;color:#08797e}
 h3,.tag{font-weight:bold;color:#ae492c;font-size:1.04em;margin:1.3em 0 .25em}
 .tag{font-size:.82em;letter-spacing:.09em;text-transform:uppercase;margin-top:2em}
-p{margin:.5em 0;orphans:2;widows:2}
+p{margin:.72em 0;orphans:2;widows:2}
 .subtitle{font-size:1.21em;line-height:1.38;margin-bottom:2em}
 a{color:#007477;text-decoration:underline}
 figure,aside{margin:1.6em 0;break-inside:avoid}
@@ -154,7 +159,7 @@ figcaption strong{color:#08797e}
 table{border-collapse:collapse;width:100%;font-size:.82em}
 th,td{border-bottom:1px solid #90adae;text-align:left;padding:.45em .28em}
 th{color:#007477}
-math{font-size:1em}
+math{font-size:1em} math[display="block"]{margin:.45em auto} aside p{margin:.5em 0}
 .equation{padding:.35em 0;text-align:center}
 .equation span{display:block;font-size:.82em;text-align:right}
 nav ol{list-style:none;padding-left:0}
@@ -171,10 +176,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:72feea06-c0b5-40f5-bdf7-79fb736ae0f0</dc:identifier>
-<dc:title>From Photons to Pixels</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. First edition.</dc:description>
-<dc:date>2026-12-13</dc:date><meta property="dcterms:modified">2026-12-13T03:30:00Z</meta>
+<dc:identifier id="uid">urn:uuid:d673826a-04b8-4799-bc45-a61adc3261a0</dc:identifier>
+<dc:title>From Photons to Pixels (Second Edition)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Second edition.</dc:description>
+<dc:date>2026-12-15</dc:date><meta property="dcterms:modified">2026-12-15T03:30:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)

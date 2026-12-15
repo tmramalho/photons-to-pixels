@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels},bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Second Edition)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -37,7 +37,7 @@
 \titleformat{\section}{\raggedright\sffamily\large\bfseries\color{teal}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{12pt}{4pt}
 \captionsetup{font={sf,small},labelfont={bf,color=teal},justification=raggedright,singlelinecheck=false}
-\newcommand{\plot}[2]{\begin{figure}[!htb]\centering\IfFileExists{fig/#1.pdf}{\includegraphics[width=\linewidth]{fig/#1.pdf}}{\rule{1pt}{45mm}}\caption{#2}\end{figure}}
+\newcommand{\plot}[2]{\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{fig/#1.pdf}\caption{#2}\end{figure}}
 \newcommand{\study}[2]{\par\needspace{5\baselineskip}\medskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\noindent #2\par}
 \newcommand{\problem}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\small\color{ink}\hrule\medskip{\sffamily\bfseries\color{teal}Check your reasoning}\quad #1\par\smallskip\textit{Solution.}\enspace #2\end{minipage}\par}
 \newcommand{\division}[4]{\clearpage\renewcommand{\partnamehere}{#1\quad / \quad #2}\phantomsection\addcontentsline{toc}{part}{#1 #2}\thispagestyle{empty}
@@ -46,6 +46,7 @@
 {\large #3\par}\vfill
 \noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
 \newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
+\newcommand{\topic}[1]{\par\needspace{5\baselineskip}\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
 \begin{document}
 \frontmatter
 \thispagestyle{empty}
@@ -56,16 +57,23 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily FIRST EDITION\hfill DECEMBER 2026}
+{\noindent\sffamily SECOND EDITION\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
-A reflection of the sun and a face in shade can fall on the same frame. An engineer must choose a circuit that keeps the reflection from clipping while the face produces only a few electrons per pixel. A photographer can change exposure, aperture or the number of frames. Both are solving the same problem. Which information will survive until the image is viewed?
- 
-Follow one patch of light through the book. At every boundary write down the quantity that crosses it, its units, and what has already been lost. An absorbed photon can fail to produce a collected carrier. A collected electron can spill. An intact packet can drive an amplifier beyond its range. An accurately measured voltage can describe a pattern that the lens blurred beyond recognition.
+If you have ever photographed a face beside a bright window, you have already encountered a problem that occupies a surprising number of sensor designers. A pixel in the shadow may collect only a few electrons. A pixel in the window can collect tens of thousands in the same time. How would you build one measuring instrument that could do justice to both?
 
-\study{Three routes through the material}{For the circuit route, read Chapters 3--16 with a pencil and keep a charge ledger. For the optical route, read Chapters 1, 4 and 17--24. For the computational route, begin with Chapters 4, 8, 9, 14 and 23, then try the event and photon-counting experiments. The appendices give short derivations and a guide to the notebooks.}
-\study{Evidence and examples}{Numbers in design exercises are explicit assumptions. Named experiments have citations. A product announcement establishes a claim by its manufacturer. It seldom identifies all pixel transistors or the modes used by a camera app. The numerical examples use simplified models so you can reproduce and challenge them. All schematics and plots are original teaching figures.}
+We will work toward an answer by following a photograph through the camera. At first we will treat each pixel as an imaginary counter. Then we will replace the counter with silicon, learn how to get a measurement out of it and discover why the order of two switch operations can matter more than the number of bits in the file. Later we will return to the light itself and ask what the lens allowed the sensor to see.
+
+\study{Where to begin}{If circuits are unfamiliar, read Chapters 3 through 7 in order. In Chapter 5 we will follow the same six pixels through two different cameras. It is worth drawing the six numbers on a piece of paper and moving them as you read. For a question about diffraction, begin with Chapters 17 through 21. Chapters 1 and 4 supply the background in light and noise.}
+
+\study{Working with the equations}{The argument usually begins with a picture or a numerical example. If a derivation is hard to follow, keep the example in mind and try the result with its numbers. Appendices A through D take several derivations further. Appendix E collects units and symbols, and Appendix F is a glossary. Each chapter ends with a question and a worked answer.}
+
+\study{Reading the drawings}{Look first for the direction in which light enters. In a cross section, the vertical dimension represents depth into the device. In a potential diagram the same direction on the page can represent energy. If you are unsure which way an electron should move, draw a downward arrow on a graph of its potential energy. In a circuit diagram a connecting line represents a common electrical potential, even if the physical wiring follows a complicated path through the chip.}
+
+\study{Keeping track of scale}{A camera chip three centimeters wide could fit ten thousand three-micrometer pixels across one row. A micrometer is a thousandth of a millimeter. A nanometer is a thousandth of a micrometer. We will use nanometers for visible wavelengths, micrometers for pixels and millimeters for lenses. When two appear in one formula, it is worth converting them to the same unit before doing anything else.}
+
+\study{Trying the experiments}{Appendix G introduces ten companion notebooks. You can run the simulations without camera files. Appendix H gives routes into the research literature. Numbered citations lead to the bibliography, where each title links to a paper, technical document or specification. The proposed cameras and illustrative circuit values are design exercises. When we examine published work, we distinguish the authors' measurements from calculations made here.}
 \begingroup
 \makeatletter
 \renewcommand*{\l@chapter}{\@dottedtocline{0}{0em}{1.65em}}
@@ -74,15 +82,15 @@ Follow one patch of light through the book. At every boundary write down the qua
 \tableofcontents
 \endgroup
 \mainmatter
-\division{I}{Detecting light}{A photon carries energy. The photograph records a count. To understand the difference, we need to follow what happens inside the first few micrometers of silicon.}{1}
+\division{I}{Detecting light}{Take two photographs of the same wall under steady light. To explain why their numbers differ, we will follow the light from an oscillating field to a population of electrons in silicon.}{1}
 \chapters{1}{5}
 \division{II}{Reading charge}{A packet of ten thousand electrons is only 1.6 femtocoulombs. We need to move it, measure it and know how much uncertainty we introduced along the way.}{2}
 \chapters{5}{10}
-\division{III}{Modern sensor architectures}{Look at a pixel layout and ask three questions. Where can charge wait? Which nodes share a reset? How many independent observations reach the converter?}{3}
+\division{III}{Modern sensor architectures}{Follow a dim face and a bright window through the same exposure. We will see how changing the route through the silicon lets a camera keep a quiet measurement of one and a much larger measurement of the other.}{3}
 \chapters{10}{17}
 \division{IV}{Lenses and spatial detail}{The lens delivers a continuous distribution of light. Each pixel integrates a small area of that distribution. Only then does the sampling grid enter the story.}{4}
 \chapters{17}{22}
-\division{V}{The complete camera}{Compare photographs at the same output size. Now change the exposure budget, the motion and the size of the lens. Watch which camera wins and why.}{5}
+\division{V}{The complete camera}{A photograph has to fit a particular camera, a particular moment and eventually a print or screen. We will compare the choices behind a pocket zoom, a phone and a studio camera on those terms.}{5}
 \chapters{22}{26}
 \division{VI}{Beyond the frame}{A pixel might report that brightness changed, that a photon arrived or that a threshold was crossed. Each choice preserves different evidence about the scene.}{6}
 \chapters{26}{30}

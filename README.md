@@ -1,17 +1,19 @@
 # From Photons to Pixels
 
 **The physics and engineering of digital image sensors**  
-First edition · December 2026
+Second edition · December 2026
 
 Follow light from a photon absorbed in silicon to the final photograph. The book works through charge transfer, readout noise, stacked CMOS, multiple conversion gain, LOFIC, global shutters, autofocus, lens diffraction, sampling, computational photography, event cameras and photon counting.
 
 ## Read the book
 
-**[Download the PDF · 200 pages](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/From-Photons-to-Pixels.epub)** · [Release v1.0.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0)
+**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/From-Photons-to-Pixels.epub)** · [Release v2.0.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0)
 
-[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v1.0.0/SHA256SUMS)
+[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v2.0.0/SHA256SUMS)
 
-For the reflowable EPUB, use a reader that supports MathML.
+This edition revises all 29 chapters. Chapter 5 traces one six-pixel exposure through a CCD and an active-pixel CMOS sensor. Chapters 12–15 follow the same shadow and highlight through gain switching, overflow, HDR and shutter storage. Chapters 17–21 work from image formation to a contrast calculation for a particular fabric and pixel pitch.
+
+The reflowable EPUB 3 uses MathML and has its own edition identifier. The [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remains available for readers with notes in that copy.
 
 The repository contains the [LaTeX manuscript](Photons.tex), [diagram generator](figures.py), [ten Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
 
@@ -49,7 +51,7 @@ The build renders the illustrations, runs pdfLaTeX three times, assembles the EP
 
 ## Editing
 
-Edit the master file `Photons.tex`, the 29 chapter files `chapters/text1.tex` to `chapters/text29.tex`, or the eight appendix files `chapters/extras1.tex` to `chapters/extras8.tex`. For a quick print preview run `python figures.py` once, then `pdflatex Photons.tex`. The EPUB builder supports the chapter macros used in this edition. When adding new macros, extend its renderer and update the validation counts as needed.
+Edit the master file `Photons.tex`, the 29 chapter files `chapters/text1.tex` to `chapters/text29.tex`, or the eight appendix files `chapters/extras1.tex` to `chapters/extras8.tex`. For a quick print preview run `python figures.py` once, then `pdflatex Photons.tex`. Use the topic macro for section headings so that they appear in the PDF bookmarks and EPUB navigation. The EPUB builder supports the chapter macros used in this edition. When adding new macros, extend its renderer and update the validation counts as needed.
 
 ## References
 

@@ -1,46 +1,72 @@
 \chapter{Inside a four-transistor pixel}
 
-The easiest way to misread a CMOS diagram is to imagine that the photogenerated electrons travel down the column wire. In a standard active pixel they stay near the photodiode. The supply provides the current that drives the column. An insulated transistor gate couples the two.
+Let us return to the middle pixel of the bottom row in Chapter 5. We wanted to collect 900 electrons, produce a voltage drop we could measure, and make the result available on a wire that other pixels also use. The previous chapter gave us three useful components. A switch prepares the measuring node, a buffer drives the wire, and another switch chooses which row may use it. Why, then, do camera engineers talk so often about a four-transistor pixel?
 
-\section*{The transistor as a controlled channel}
+We can answer that by building a working pixel with just three transistors and seeing which choices it forces on us. Once we have added the fourth, we will follow the voltage all the way to the column and calculate what happens if we make the measuring node smaller. There is a limit to how far we can take that improvement.
+
+\topic{One transistor, two jobs}
 
 A metal-oxide-semiconductor field-effect transistor (MOSFET) has a gate separated from silicon by an insulator. In an n-channel device a sufficiently positive gate relative to the source attracts electrons and forms a conducting path between source and drain. The gate draws very little steady current but requires charge to change voltage.
 
-In a useful long-channel approximation for strong inversion and saturation,
+It helps to picture the source and drain as two accessible ends of the channel. With the gate low, a barrier between them prevents much current from flowing. Raising the gate enough establishes a channel rich in mobile electrons. When we simply want a switch, we drive the gate between voltages chosen to make the connection very poor or very good. Reset and row selection mostly ask the transistor to do this job.
+
+For the buffer we deliberately operate between the extremes. We hold a current in the transistor and let the measured voltage make small adjustments to its ability to conduct. To see how a voltage can do that, write $V_{GS}$ for the gate voltage measured relative to the source. Above a threshold $V_T$, raising $V_{GS}$ attracts more mobile charge into the channel. In a simple regime called saturation the drain current depends strongly on that gate control and only weakly on the drain voltage. Saturation here describes a transistor operating regime. A pixel can be measuring a very faint signal while its buffer transistor operates in saturation.
+
+For a sufficiently long channel with plenty of mobile charge, the approximate current is
 
 \begin{equation}I_D\simeq \tfrac12\mu_n C_{\rm ox}(W/L)(V_{GS}-V_T)^2.\end{equation}
 
 Here $C_{\rm ox}$ is oxide capacitance per area, $W/L$ the channel aspect ratio, $V_T$ threshold and $\mu_n$ mobility. The slope $g_m=\partial I_D/\partial V_{GS}$ is transconductance. Small changes in gate voltage can control a much larger amount of current over a readout interval. Modern short devices depart from the square law, and some pixels operate in weak inversion. We use the equation to reason about signs, gain and area.
 
-\section*{A three-transistor starting point}
+For example, doubling the amount by which $V_{GS}$ exceeds threshold quadruples the predicted current. If we only change that excess by one percent, the current changes by about two percent. The small-change slope $g_m$ has units of amperes per volt. It will tell us how vigorously the buffer responds when a signal arrives.
 
-Connect the photodiode node to a reset switch, the gate of a source follower and its junction capacitance. Put a row-select switch in series with the follower output. Those are the three transistors. Turn on reset to establish the initial voltage. Release reset, wait while photocharge lowers that voltage, select the row and measure the final value. The diode is both collector and sense node.
+\topic{What three transistors can do}
 
-This economy couples area to gain. A large junction can intercept more light but generally adds capacitance. Also, sampling a new reset after the signal measures a different random reset realization from the one that began the exposure. Saving the original reset for the entire integration is possible, at a storage and drift cost.
+Draw a line from the photodiode to the gate of our buffer transistor. Call this line the measuring node. Add a switch from the node to a voltage supply so we can reset it. Finally put a switch between the buffer output and the column. The buffer is connected so that its source voltage follows its gate voltage, hence the name \emph{source follower}. Count the reset transistor, follower and row selector and we have a three-transistor, or 3T, pixel.
 
-\plot{pixel}{Functional 4T schematic. TX, RST and SEL are controlled MOS switches. SF is a source follower. The sense capacitance includes the follower gate. The column current sink is shared.}
+During reset the switch connects the diode to its starting voltage. When the switch opens, the diode is on its own. Over the next several milliseconds every collected electron lowers the voltage a little. At the end we select the row, give the column time to respond and record the level. The same region of silicon has intercepted the light, stored the signal and converted it to voltage.
 
-\section*{Separate collection from measurement}
+This is quite a sensible design if the area needed for collecting light happens to give us a suitable capacitance for measurement. Suppose instead that we want twice the area to collect faint light. If doubling the area also doubles the junction capacitance, twice the electrons give us exactly the old voltage swing. We have improved photon statistics but have made each individual electron harder to see.
+
+There is a second difficulty. The reset switch leaves a slightly different voltage each time it opens. We could record that voltage at the beginning of the exposure, but we would have to remember it accurately until the exposure ended. Resetting again after measuring the signal tells us where the next exposure would start. It cannot tell us exactly where the previous one started.
+
+\topic{What the fourth transistor changes}
 
 Insert a transfer gate TX between a pinned photodiode and a small n-type floating diffusion (FD). Move the reset and follower gate connections to FD. The four devices are TX, reset RST, source follower SF and select SEL. The PPD can now be designed for collection and storage while FD can be designed for voltage sensitivity.
 
-To begin an exposure, establish a clear path through TX and RST and empty the PPD. Close TX. During integration the charge that matters is isolated from FD. Near the end, reset FD with TX closed. Release RST and measure the actual voltage on FD. Pulse TX so the PPD empties into FD. Close TX and measure FD again. Finally reset or reuse the node. We can now compare two closely spaced voltage levels that share the same reset history.
+\plot{pixel}{Functional 4T schematic. TX, RST and SEL are controlled MOS switches. SF is a source follower. The sense capacitance includes the follower gate. The column current sink is shared.}
+
+There are two different sorts of line to follow in this drawing. RST, TX and SEL label commands generated elsewhere on the chip. They tell a device when to change state. The line leading to the gate of SF carries a quantity we want to measure. It can settle at any voltage within a useful range. A timing diagram can tell us in advance when SEL will change, but we need the photograph to know the final voltage at SF.
+
+Find the photodiode on the drawing and trace the route toward the right. Until you reach FD, you are following the motion of the original electrons. At FD the line also leads to the insulated gate of SF. This is the point at which to stop tracing the electrons. To follow the effect of their voltage, start again at the source of SF and go through SEL to the column.
+
+\topic{The sequence for a single exposure}
+
+To clear out the previous picture, turn on RST and open the transfer gate TX together. The stored electrons now have a path away from the diode. Close the transfer path to begin integration. While the 900 electrons are collecting behind that barrier, we can do almost anything we like to FD within its operating limits. In particular we can wait until the last moment to reset it.
+
+Select the row, hold TX shut and turn RST on briefly. After RST opens, wait for the column to settle and record the reset reading. Next pulse TX. Provided the energy profile falls toward FD, the 900 electrons move across. Shut TX, allow the column to settle again and record the signal reading. We can now release the column for another row.
+
+This time the two readings can be separated by microseconds even if the exposure took a full second. Both refer to the same initial condition on FD. That change of timing is as important for low noise as the freedom to choose the size of FD. It is the subject of the next chapter.
 
 The word \emph{floating} means that, while the switches are off, the node has no intended low-impedance connection to a supply. Its voltage is still affected by capacitance to every nearby conductor. Coupling to the transfer gate makes clock edges visible at the sense node. Gate overlap, junction depletion, interconnect, reset diffusion and amplifier input all consume part of a budget measured in femtofarads.
 
-\section*{How an electron becomes a voltage}
+\topic{How an electron becomes a voltage}
 
-Let $q$ be the positive elementary charge. Adding $N$ electrons changes free charge by $-Nq$. With approximately constant effective capacitance,
+Write $V_R$ for the reset level at FD and $V_S$ for its level after the transfer. Since each electron carries charge $-q$, adding $N$ electrons to an approximately constant capacitance gives
 
 \begin{equation}V_S-V_R=-\frac{Nq}{C_{\rm FD}},\qquad G_{\rm FD}=\frac{q}{C_{\rm FD}}.\end{equation}
 
-$G_{\rm FD}$ is the magnitude in volts per electron. If the capacitance changes appreciably with voltage, replace $C\Delta V$ by $\int C(V)\dd V$. A calibrated gain at small signal may then misestimate the highlight charge. The output gain also includes the source follower, any column amplification and the ADC scale.
+$G_{\rm FD}$ is the magnitude in volts per electron. If the capacitance changes appreciably with voltage, replace $C\Delta V$ by $\int C(V)\dd V$. A calibrated gain at small signal may then misestimate the highlight charge. The output gain also includes the source follower, any column amplification and the scale of the analog-to-digital converter (ADC).
 
-\study{A complete packet of 10,000 electrons}{Take $C_{\rm FD}=4\unit{fF}$. Each electron moves the node by $40.05\uv$. A reset at 2.400 V becomes 1.9995 V after transfer. For a follower gain of 0.85 the column drop is 340.46 mV. A differential stage of gain two presents 680.9 mV to a 1 V, 14-bit ADC. Ignoring black offset and endpoint convention, the code difference is about 11,156. The scale is 1.116 digital numbers per electron. A 12,000-electron packet would still fit. A 16,000-electron packet would overdrive this ADC even if FD remained linear.}
+To obtain the 50 microvolts per electron that we assumed in Chapter 5, FD needs a capacitance of $1.602\times10^{-19}/(50\times10^{-6})$ farad, or about 3.2 femtofarads. One femtofarad is $10^{-15}$ farad. On that node the packet of 900 moves the gate of the follower down by 45 millivolts. With a follower gain of 0.85 the column moves by 38.25 millivolts. This last value is what the next circuit actually receives.
 
-\section*{Why the follower gain is below one}
+Could we divide the capacitance by ten? The same packet would give a very convenient 450 millivolt swing. But if the node has just one volt of useful swing, it would reach its limit at 2,000 electrons. A photodiode able to store 20,000 electrons would be hard to exploit. Chapter 12 will revisit this problem with a switch that can change the capacitance partway through the read.
 
-Hold the column current approximately fixed. When the gate rises, $V_{GS}$ briefly increases. The channel supplies more current, charging the column until the source rises enough to restore the bias current. In the small-signal limit an approximate voltage gain is
+\topic{Why the follower gain is below one}
+
+Imagine a circuit at the foot of the column that continually draws a prescribed current. It is called a current sink. When the packet arrives, the follower gate voltage falls. For an instant the transistor supplies less current than the sink removes. The column then loses charge, lowering its voltage. Since that column is attached to the source through the select switch, lowering it restores some of the gate-to-source voltage and hence the current. The column comes to rest near the point where the two currents agree again.
+
+If only $V_{GS}$ mattered, the source would have to move exactly as far as the gate. Real devices have additional paths by which the source movement affects the current. Linearizing around the operating point gives an approximate gain
 
 \begin{equation}A_{\rm SF}\simeq\frac{g_m}{g_m+g_{mb}+g_{ds}+g_L}.\end{equation}
 
@@ -48,24 +74,34 @@ Body effect contributes $g_{mb}$, the finite output resistance contributes $g_{d
 
 There is also feedback through the gate-source capacitance. As the source follows the gate, the voltage across $C_{gs}$ changes by only $(1-A_{\rm SF})\Delta V_g$. Its effective contribution can be smaller than the bare capacitance. During settling the source may not yet follow, so the dynamic load can differ from the static one. These details matter when a designer tries to squeeze tens of microvolts more from a single electron~\cite{ph,h86}.
 
-\section*{Where charge can get stuck}
-
-As electrons enter FD its voltage falls. The receiving well becomes less attractive. If its final potential is too low relative to the empty diode and transfer channel, part of the packet can stay behind. Implant gradients can leave a local minimum even at small signals. Interface traps can capture electrons and release them after the TX pulse. These failure modes give lag with different dependence on exposure, temperature and transfer time.
-
-A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary TX width if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
-
-\section*{Shared pixels}
-
-Four PPDs can have four separate transfer gates feeding one FD, reset, follower and select. This is seven transistors for four detectors, or 1.75 per site in this simplified count. Reset and sample between transfers for full resolution. Transfer several packets before measuring for charge-domain binning. The latter saves reads if the node accepts the combined charge. Extra junctions and routes enlarge FD capacitance. Shared geometry can produce a repeating sensitivity map.
-
-\section*{From a charge packet to a settled column}
+\topic{How the column acquires its charge}
 
 A useful distinction in a pixel schematic is between the conversion capacitance and the capacitance that must be driven. Suppose a column route contributes 2 pF and FD contributes 2 fF. If the signal charge were simply shared across these capacitors, a thousand electrons would give about 80 microvolts. Isolate the same packet on FD and the step is 80 millivolts. A source follower of gain 0.85 can present 68 mV to the much larger column. The charge required there, 136 femtocoulombs, exceeds the original packet charge by a factor of about 850. The bias circuit provides it. This is a useful sanity check on the purpose of the active pixel.
+
+Even a well-buffered voltage takes time to reach a long column. Moving 136 femtocoulombs with a net current of one microampere takes 136 nanoseconds. That is a charge budget at constant current. As the column approaches its final voltage the current imbalance shrinks, so reaching very high accuracy can take appreciably longer. A measurement taken too early retains a little of the preceding row.
 
 A large follower is attractive for noise and drive. To see why an optimum size can exist, let gate area be $A$, assume follower voltage noise proportional to $1/\sqrt A$, and write effective sense capacitance $C_0+cA$. The input-referred electron noise then scales as
 
 \begin{equation}r(A)\propto C_0 A^{-1/2}+cA^{1/2}.\end{equation}
 
 Differentiation puts the minimum at $A=C_0/c$. In this toy model the gate contribution at the optimum equals the remaining capacitance. A smaller fixed capacitance moves the optimum toward a smaller transistor. This result relies on a single noise scaling law. Real source followers have thermal, flicker and discrete trap terms with different bias and geometry dependencies~\cite{ph}. Still, it shows why an engineer designing a new tier must optimize signal gain and noise together.
+
+\topic{Distinguishing two kinds of memory}
+
+If the dark row following our 900-electron pixel looks too bright, slow column settling is one possible cause. Another is that some electrons never reached FD. These errors have different remedies. Waiting longer after closing TX can help a column reach its final level, but it gives a stranded electron no new path across the closed gate.
+
+As electrons enter FD its voltage falls. The receiving well becomes less attractive. If its final potential is too low relative to the empty diode and transfer channel, part of the packet can stay behind. Implant gradients can leave a local minimum even at small signals. Interface traps can capture electrons and release them after the TX pulse. These failure modes give lag with different dependence on exposure, temperature and transfer time.
+
+A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary TX width if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
+
+\topic{When four detectors share a reader}
+
+Four PPDs can have four separate transfer gates feeding one FD, reset, follower and select. This is seven transistors for four detectors, or 1.75 per site in this simplified count. Reset and sample between transfers for full resolution. Transfer several packets before measuring for charge-domain binning. The latter saves reads if the node accepts the combined charge. Extra junctions and routes enlarge FD capacitance. Shared geometry can produce a repeating sensitivity map.
+
+Imagine putting four shades of gray on those four sites. If we reset between transfers we can recover all four shades. If we open all four gates together we get a measurement of their sum, and no amount of precision in reading the combined node will tell us which shade went where. A choice of timing has changed the spatial information the sensor preserves.
+
+For a preview of the next two chapters, here is the entire calculation with a larger packet and a different FD. The final amplifier in this example doubles the difference between the readings. The last step divides the available voltage span into $2^{14}$ numbered intervals. We will examine how accurately the electronics can do that after we understand the two levels being subtracted.
+
+\study{A complete packet of 10,000 electrons}{Take $C_{\rm FD}=4\unit{fF}$. Each electron moves the node by $40.05\uv$. A reset at 2.400 V becomes 1.9995 V after transfer. For a follower gain of 0.85 the column drop is 340.46 mV. A differential stage of gain two presents 680.9 mV to a 1 V, 14-bit ADC. Ignoring black offset and endpoint convention, the code difference is about 11,156. The scale is 1.116 digital numbers per electron. A 12,000-electron packet would still fit. A 16,000-electron packet would overdrive this ADC even if FD remained linear.}
 
 \problem{What would adding 1 fF of routing to a 2 fF node do to a 100 microvolt rms noise source referred to the node?}{Conversion gain falls from 80.1 to 53.4 microvolts per electron. The same voltage noise rises from 1.25 to 1.87 electrons. Reducing node area can be as important as reducing amplifier voltage noise.}

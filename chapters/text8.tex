@@ -1,40 +1,66 @@
 \chapter{From analog voltage to RAW}
 
-A RAW code of 2048 can mean a dark offset, a few dozen electrons or thousands. To interpret it, ask for the device mode and the mapping from charge to code. ISO alone does not specify this mapping.
+Open a RAW file and pick a pixel with the value 2048. We know how the camera might have produced two voltages from a packet of electrons. What would we need to know to work backward from this integer to the original packet? Depending on the camera settings, 2048 might indicate thousands of electrons or an ordinary reading in total darkness.
 
-\section*{A chain of gains}
+The missing information includes the number assigned to black, the size of the voltage change that advances the number by one, and the amount by which the sensor has amplified its signal. We will reconstruct that scale and then build three different circuits that could implement it. Their differences explain why a camera may offer one bit depth for still pictures and another for fast bursts.
 
-For a positive signal after subtraction, an idealized model is
+\topic{Putting a scale on a RAW number}
+
+Imagine a measuring instrument with a one-volt span and 4,096 equally spaced intervals. The instrument needs twelve binary digits, or bits, to label all its intervals because $2^{12}=4096$. The distance between successive marks is about 244 microvolts. A change of ten millivolts moves the reading by roughly 41 marks. Each mark is one digital number, abbreviated DN. The physical instrument that performs this assignment is an analog-to-digital converter, or ADC.
+
+Suppose our pixel gives 50 microvolts per electron, the follower passes 85 percent of that change and the column amplifier multiplies the result by two. Each electron then contributes 85 microvolts at the converter input. The 900-electron packet from Chapter 5 contributes 76.5 millivolts, about 313 DN. If the camera adds 512 DN to represent black, we should find a number near 825 in the file.
+
+We can write the steps in a form that works for other designs. Use the positive difference between reset and signal, multiply by the analog gains, scale to the available number of intervals, and round to the nearest code in this model.
 
 \begin{equation}Y=b+\operatorname{round}\left(\frac{2^n}{V_{\rm FS}}A_cA_{\rm SF}G_{\rm FD}N\right).\end{equation}
 
 Clip the result to the available code range. Here $b$ is black offset in digital numbers (DN), $A_c$ column gain and $V_{\rm FS}$ the converter span. $G_{\rm FD}$ has units V/electron. The product multiplying $N$ is the system gain $K$ in DN/electron. Some authors call its reciprocal, in electrons/DN, the gain. Always write the units.
 
+For the example above, $K=0.34816$ DN per electron. Given a code of 2048 in that particular mode, we subtract 512 and divide by 0.34816 to obtain about 4,412 electrons. We have estimated a packet size from a noisy, rounded observation. Adjacent packet sizes can easily give the same answer.
+
+Why spend 512 codes on the region below and around black? After subtraction we can measure a small negative difference on a dark pixel, for example because the second sample happened to fluctuate upward. Preserving those deviations is important if we intend to average photographs or measure noise.
+
 A black pedestal makes negative noise excursions representable by unsigned codes. If the camera clamps everything below its estimated black level, a dark-frame histogram looks quieter and its mean shifts upward. Saturation can also occur before the nominal maximum code. Read both black and white metadata and test for linearity.
 
-\section*{Three ways to digitize a voltage}
+\topic{The ramp converter measures a time}
 
-In a single-slope converter, a global ramp crosses a column voltage. A comparator changes state and latches the corresponding count. The shared ramp saves area. Column comparator offset and delay, ramp distribution and clock coupling can leave fixed structure. A slow ramp gives fine voltage steps at a time cost. A conventional $n$-bit full sweep may require $2^n$ clock intervals. At 500 MHz a 14-bit sweep takes 32.77 microseconds. A 4,000-row array at 30 fps has only 8.33 microseconds per row before overhead.
+Picture a voltage that starts at zero and climbs uniformly to one volt. Supply the same climbing reference, called a ramp, to every column. Each column has a comparator, a circuit that tells us which of two voltages is higher. At the instant the ramp passes the held pixel voltage, the comparator changes state. A counter that started with the ramp gives us a number proportional to the crossing voltage. We save its value for that column.
+
+For a 16-interval example and an input at 0.68 of full scale, the ramp crosses between ticks ten and eleven. If we label each bin by its lower boundary, the code is ten. An equally valid converter can have boundaries displaced by half a step to round to the nearest value. Endpoint conventions matter when comparing the last digit of two calculations.
+
+Sharing the ramp and counter saves space in a narrow column. The cost is the length of the sweep. A conventional 14-bit ramp with one tick per interval needs 16,384 ticks. Even at 500 million ticks per second that is 32.77 microseconds. A 4,000-row camera operating at 30 frames per second has only 8.33 microseconds per row before overhead. A single straightforward sweep already exceeds the budget, even before we consider a second reading for reset.
 
 \plot{adc}{A ramp measures a crossing time. A successive-approximation converter tests a sequence of trial voltages against the same held input. Four decisions select one of sixteen bins.}
 
-A successive-approximation register (SAR) instead proposes half scale. If the signal exceeds it, keep that bit. Test the midpoint of the surviving interval and repeat. One comparator and a local DAC can resolve $n$ bits in about $n$ decisions. The DAC capacitors must match and settle well enough for the lower bits. Switching thousands of arrays can disturb the reference. Charge redistribution and calibration become central design problems~\cite{h81}.
+\topic{The successive-approximation converter asks narrower questions}
 
-A cyclic converter resolves a coarse digit, subtracts the corresponding DAC value and amplifies the residue for the next cycle. For an ideal unipolar one-bit stage, $d_k$ tests whether $v_k\geq V_{\rm FS}/2$ and $v_{k+1}=2v_k-d_kV_{\rm FS}$. The same amplifier is reused. Gain error propagates into later digits. Redundant decision levels can accommodate comparator offsets at the cost of extra logic. Designers combine coarse and fine converters to balance area, precision and line time~\cite{h27,h79,h80}.
+Keep the input at 0.68. This time make a trial voltage of 0.5. The input is above it, so we have established the first binary digit as one. The midpoint of the remaining interval is 0.75. Our input is below this, giving zero for the second digit. The next midpoint is 0.625, which we exceed, and the last is 0.6875, which we fall short of. The answers are 1010 in binary, or ten. Four decisions have located exactly the bin we found with the ramp.
 
-\section*{Analog vs digital subtraction}
+The circuit that remembers those decisions is a successive-approximation register (SAR). To generate the trial voltages we also need a digital-to-analog converter (DAC), often built with accurately related capacitors. A decision that sets the most significant bit can move a large amount of charge. The resulting disturbance needs to die away before we can trust the next, finer comparison. With thousands of columns drawing on the same reference, arranging that settling can be harder than making a fast comparator~\cite{h81}.
+
+\topic{The cyclic converter reuses a small measuring range}
+
+There is another way to perform the same search. Whenever the input is in the upper half of the interval, subtract half scale. Double what remains so that the next comparison can take place against the original midpoint. Starting with 0.68 gives $2(0.68-0.5)=0.36$. That is below half, so the next residue is 0.72. Subtract and double to get 0.44. Comparing that with half scale gives the last zero. We have found 1010 again, with the same threshold at every step.
+
+A cyclic converter resolves a coarse digit, subtracts the corresponding DAC value and amplifies the residue for the next cycle. For an ideal unipolar one-bit stage, $d_k$ tests whether $v_k\geq V_{\rm FS}/2$ and $v_{k+1}=2v_k-d_kV_{\rm FS}$. Reusing the amplifier saves space, although a gain error in the residue propagates into later digits. Redundant decision levels can accommodate comparator offsets at the cost of extra logic. Designers combine coarse and fine converters to balance area, precision and line time~\cite{h27,h79,h80}.
+
+\topic{Where to subtract the reset}
 
 One architecture samples reset and signal onto capacitors, subtracts them in a switched-capacitor amplifier, then converts the difference. Another converts both and subtracts codes. Digital CDS can cancel stable converter offsets but pays for two conversions and must accommodate both absolute levels. Quantization errors of two independent conversions add. If codes are correlated, their difference can behave differently near a threshold. A differential analog circuit introduces its own sampling noise and capacitor mismatch.
 
-\section*{How many bits are useful?}
+Here is a case where rounding alone makes a visible difference. Express two levels as 100.6 and 100.4 converter steps. Rounding first gives 101 and 100, whose difference is one. Subtracting first gives 0.2, which rounds to zero. Now imagine a faint, nearly flat shadow spread across thousands of pixels whose offsets put them at slightly different positions relative to those boundaries. The resulting patterns can help identify where rounding took place.
 
-A uniform quantizer with step $\delta$ has mean squared error $\delta^2/12$ if the error is approximately uniform over a bin and uncorrelated with signal. Map 40,000 electrons over the full range, ignoring the pedestal.
+\topic{How many bits are useful?}
+
+For a signal that visits all positions inside a bin with roughly equal probability, rounding leaves an error between minus and plus half a step. Call the step $\delta$. Averaging the square of this error over that uniform interval gives $\delta^2/12$. Its square root is a useful noise estimate when the error is sufficiently independent of the signal. A perfectly steady input stuck on a single code is a poor fit for that assumption. Consider mapping 40,000 electrons across the full converter range, ignoring the black pedestal for this calculation.
 
 \begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Bits&Electrons per DN&Rms error in electrons\\\midrule 12&9.766&2.819\\14&2.441&0.705\\16&0.610&0.176\\\bottomrule\end{tabular}\end{center}
 
 For 2 electrons of analog noise the corresponding combined floors are 3.46, 2.12 and 2.01 electrons. A sensor with exactly 14 engineering stops has $F/r=2^{14}$. Matching it to a linear 14-bit converter gives a step of one read-noise rms, so the floor increases by a factor $\sqrt{1+1/12}=1.041$. Sixteen bits can help in careful averaging and calibration, but cannot create two additional stops of native sensor range. At the brightest levels the shot noise may already be hundreds of electrons.
 
-\section*{What ISO changes}
+\topic{What happens when you turn the ISO dial?}
+
+Photograph a stationary night scene twice with aperture and shutter speed locked. Increasing the ISO setting can change where the collected signal sits on the digital scale. To decide whether it will reveal more shadow detail, ask where the uncertainty enters. An error that was present before amplification grows along with the signal. An error added by electronics after amplification occupies a smaller fraction of the amplified result.
 
 Let $r_1$ represent input noise before a selectable amplifier of gain $A$ and $r_2$ the downstream noise in equivalent input units at unity gain. With a fixed front end,
 
@@ -44,16 +70,20 @@ Increasing analog gain suppresses the input-referred contribution of downstream 
 
 In a nearly ISO-invariant range, brightening an underexposed-looking RAW in software can resemble a higher ISO capture made with the same shutter and aperture. Keep those settings fixed for the experiment. Automatic exposure often changes photon count along with ISO. At a conversion-gain switch $G_{\rm FD}$ and possibly $r_1$ change. The simple fixed-front-end argument must be restarted.
 
-\section*{What survives the file}
+\topic{Tracing a vertical stripe to a converter}
 
-Lossless compression predicts neighboring codes and stores residuals reversibly. Other formats quantize residuals or use a nonlinear table. A square-root-like mapping spends fewer codes where shot noise is large. It can be visually efficient while altering variance measurements. A 16-bit file container may hold left-shifted 12-bit values. Examine code spacings, optical black regions and paired-frame differences before treating any file as unprocessed data.
-
-\section*{Why some ADC errors look like columns}
+Suppose the dark picture looks even but vertical stripes appear as we increase the exposure. We can start with the ramp design because there is a simple connection between timing error and voltage error. Any delay in recording the crossing lets the ramp travel beyond the correct voltage. Multiply the delay by the speed of the ramp to estimate how far.
 
 Assume a ramp slope of 0.1 V per microsecond and comparator delay variation of 2 ns between columns. The resulting crossing error is 0.2 mV. On a 1 V, 12-bit converter that amounts to 0.82 code. A constant delay can cancel if reset and signal both use the same ramp direction and slope. If their input common-mode voltages change the comparator delay, a residual depends on brightness. A black map corrects an offset. It cannot correct a gain error that grows as the image brightens.
 
 When a comparator switches, changes on internal nodes can couple back onto its input through parasitic capacitance. Many columns viewing a flat gray scene can switch almost together. A disturbance on a shared ramp then creates a signal-dependent error. A larger reference capacitor reduces the voltage kick for a given charge but takes space and current to drive. A local compensation circuit can inject an opposing disturbance. The stacked global shutter case in Chapter 15 gives one example~\cite{h113}.
 
 Distinguish two converter specifications. Differential nonlinearity compares the width of one actual code bin with an ideal step. Integral nonlinearity measures the accumulated departure of the transfer curve from a chosen straight line. A converter can have a smooth bow with almost uniform neighboring steps, or an alternating wide and narrow pattern with little long-range bow. A flat ramp sampled uniformly in voltage gives a code-density test. In a camera, source flicker and an unknown optical response can bias the inferred bin widths. Use a calibrated electrical input where possible.
+
+\topic{What the camera writes to the file}
+
+Lossless compression predicts neighboring codes and stores residuals reversibly. Other formats quantize residuals or use a nonlinear table. A square-root-like mapping spends fewer codes where shot noise is large. It can be visually efficient while altering variance measurements. A 16-bit file container may hold left-shifted 12-bit values. Examine code spacings, optical black regions and paired-frame differences before treating any file as unprocessed data.
+
+We started by decoding a value with a scale that someone supplied to us. Camera manufacturers seldom give all those gains for every operating mode. There is a way to measure their combined effect with a plain illuminated wall. It relies on the fact that when we multiply a measurement by a gain, its average and its variance change by different factors.
 
 \problem{A downstream stage contributes 6 electrons and the front end 2 at unity gain. What is the floor at $4\times$ analog gain?}{It falls from $\sqrt{40}=6.32$ to $\sqrt{4+2.25}=2.50$ electrons, provided the front end is unchanged. A fourfold digital push leaves the input floor at 6.32.}

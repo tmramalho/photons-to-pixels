@@ -1,36 +1,60 @@
 \chapter{Stacking silicon}
 
-At 100 megapixels and 30 frames per second a sensor performs three billion site measurements each second. The photodiodes can integrate at the same time. The hard part is providing quiet amplifiers, conversion, memory and communication without sacrificing the collecting area.
+Two camera specifications describe a sensor as stacked. One camera can scan the image quickly enough to photograph a swinging racket with little distortion. The other can record a short burst at an extraordinary frame rate before slowing almost to a stop. It is tempting to suppose that the same improvement explains both observations. To see why they might be quite different, follow a single row through the sensor.
 
-\section*{Four different floor plans}
+The photodiodes have to deliver their charge, the columns must measure it, the converters must assign numbers, and the numbers must reach a processor or memory. At 100 million sites and 30 frames per second, three billion results have to make that journey every second. A second piece of silicon might help at several points. To work out which, we need to know where the first piece ends and what crosses the boundary.
 
-A monolithic BSI die can carry the array and peripheral readout on the same processed device layer. Its illumination side has changed, but peripheral circuits still consume die area and must fit a compatible fabrication process.
+\topic{What is stacked on what?}
 
-A stacked BSI design bonds an imaging die to a logic die. The upper tier may optimize photodiodes and low-leakage transfer devices. The lower tier can use a logic process suited to dense digital processing, converters and memory. Two full-area dies can occupy one package footprint. They still consume two sets of wafer area and require alignment, interconnect and testing~\cite{h112,oik}.
+Silicon circuits are processed on a large round wafer that will eventually be divided into individual chips, called dies. Imagine taking the layout of a conventional sensor die and coloring the photodiodes green, the pixel transistors orange and the circuitry around the array blue. In a monolithic sensor these functions are fabricated together. We can illuminate the wafer from the back, as in Chapter 10, and still have all three colors in the same device layer.
 
-A partially stacked implementation places high-speed circuit regions near selected parts of the array. That label alone does not specify the bonded area, connection density or which operation is accelerated. Read the block diagram. An array feeding column ADCs at its edge and an array connecting every pixel to a converter face different bottlenecks even if both use vertical integration.
+Now move the blue circuits to a second die underneath the first. We have gained room for converters, timing logic and memory, and we can choose a manufacturing process suited to each job. The process that provides excellent control of leakage in a photodiode need not be the most economical way of making millions of small digital gates. Bonding the two dies lets them share a package footprint, at the cost of processing both areas and successfully joining them~\cite{h112,oik}.
 
-A memory tier decouples acquisition from output. A short burst can write into local DRAM faster than the body interface can drain it. The camera eventually reaches the sustained limit unless the average output meets the average input. Memory cannot shorten a slow transfer gate or an ADC ramp upstream.
+We could leave the orange transistors with the green photodiodes, or we could separate some of those as well. This second decision changes the pixel itself. A third possibility is to put rapid storage beside or below the readout circuitry. Its purpose is to hold data temporarily while the output connection catches up. These changes can be combined, which is why the number of layers by itself tells us relatively little.
 
-\section*{Why contact pitch matters}
+A partial stack is another possibility. High-speed circuitry may be confined to selected regions of the sensor. When reading a paper or a camera announcement, locate the blocks that have moved and check which rows or columns they serve. Moving circuits at the edge still leaves the task of getting every reading to that edge.
+
+\topic{How closely can the two layers communicate?}
+
+Suppose the extra die has room for a million measuring circuits, but the connection between dies consists of only a thousand analog wires. Without additional local storage or routing, we cannot present a million independent voltages to those circuits simultaneously. The spacing of the connections may matter as much as the area of the new die.
 
 A through-silicon via (TSV) is a lined, conductive passage through silicon. It needs room for etching, insulation, fill and a surrounding area that tolerates stress. Relatively sparse links naturally support buses and peripheral interconnects. Fine-pitch hybrid bonding joins prepared dielectric surfaces and aligned metal contacts, often copper, across a bond plane. It enables a denser distribution of signals into the array. Real assemblies can use both.
 
 \plot{bonds}{One crossing per column, one per block and one per site require very different connection densities. The dots indicate logical crossings, excluding power, references and return paths.}
 
+Read the drawing from the least dense scheme to the most dense. In the first case a whole column takes turns on the same route, just as in Chapter 5. In the middle case each small rectangular block can work independently of the other blocks. At the right, a signal from each pixel can in principle reach a circuit directly beneath it. Even there we still have to provide timing, references and power to make use of the available connections.
+
 A square array of pitch $p$ with one connection per $k\times k$ tile gives the optimistic contact density $1/(kp)^2$. At $p=1\um$, one per site needs a million contacts per square millimeter. One per $4\times4$ tile needs 62,500. The tiled choice frees interconnect area but needs local multiplexing. If all 16 sites share one analog output, the lower circuit must settle 16 times or store signals internally.
 
-A vertical connection attached directly to a tiny sense node can add enough capacitance to spoil conversion gain. Sending a buffered follower output tolerates more capacitance but costs current and settling time. Sending a code after conversion removes analog sensitivity at the crossing but requires conversion hardware above it. This is one reason a cross-section should label \emph{which signal} crosses each bond.
+\topic{Choosing which part of the circuit crosses the bond}
 
-\section*{Two-layer transistor pixels}
+Return to the four-transistor diagram. Try cutting it at three different places. If we separate the floating diffusion from the gate of its follower, the bond becomes part of the sensitive node. A single extra femtofarad on a two-femtofarad node changes the voltage per electron from about 80 to 53 microvolts. Eighty microvolts of voltage noise, formerly the equivalent of one electron, now corresponds to one and a half.
+
+Cut after the source follower and the additional capacitance now loads a driven output. We can often tolerate it if we have time and current to settle the signal. Cut after the converter and the bond carries digital information, which is less sensitive to a small voltage error. We then have to find room for the entire converter on the imaging side. These options all look much the same in a photograph of two bonded chips.
+
+\topic{Moving the transistors away from the photodiode}
 
 In an ordinary stacked layout the photodiode may still share its plane with the reset, follower and row-select devices. A two-layer pixel approach separates some pixel transistors from the photodiode plane itself. The 2021 sequential-integration work describes deep contacts and thermally stable bonding, with more room for the amplifier~\cite{cx}. In a conceptual three-function stack we can identify a detector plane, a pixel transistor plane and system logic. A manufacturer's layer count may group them differently.
 
-The improvement is geometric. A larger buried storage region can raise charge capacity. A larger follower can reduce sensitivity to individual traps. A simple flicker-noise model gives a gate-referred spectrum proportional to $1/(WLf)$ with other process variables fixed. Doubling gate area then cuts that contribution's power roughly in half. But the larger gate can add capacitance, reducing $q/C$. The relevant product for input noise is $\sigma_V C_{\rm FD}/q$. Reducing $\sigma_V$ by 20\% while increasing effective capacitance by 30\% slightly worsens that product.
+Imagine that moving the follower to its own layer lets us double its gate area. A small defect in a narrow channel may have affected a significant fraction of its current. In a larger device that same defect may have a smaller effect. In a common model the gate-referred low-frequency noise power per hertz scales as $1/(WLf)$, with $W$ and $L$ the channel dimensions and $f$ frequency. Doubling the area halves this contribution to noise power. Its root-mean-square amplitude falls by a factor of $\sqrt{2}$.
+
+To see the benefit in the final photograph we must refer the voltage noise back to electrons. The conversion is $\sigma_V C_{\rm FD}/q$. If all the voltage noise together falls by 20 percent but the larger gate and its connections increase the effective capacitance by 30 percent, the product becomes $0.8\times1.3=1.04$ times the original. A quieter transistor has given us slightly worse electron noise. Recovering more area for the buried photodiode can still improve the maximum storable packet, a distinct benefit that should be measured separately.
 
 Sequential processing has a thermal budget. An anneal appropriate for a new layer might diffuse an implant, change a contact or degrade a previously formed interface. Wafer flatness, alignment, mechanical stress and contamination all matter. A device that works on a tiny test tile may still suffer poor array yield or spatial nonuniformity at full scale.
 
-\section*{Bandwidth is a chain}
+\topic{How a stack can shorten the scan}
+
+Suppose we distribute converters underneath the image so that several regions can be read concurrently. To decide how much faster the camera can run, we need to know whether each measurement must finish its entire journey before the next can start. A pipeline lets a new input occupy the first stage while the previous one is still in a later stage. That requires somewhere to hold intermediate results.
+
+Consider an array divided into tiles that each feed a local converter. Transfer consumes 0.5 microsecond per selection, conversion 2 microseconds, and serialization 1.2 microseconds. If one storage element serves all three operations, 16 selections take $16(0.5+2+1.2)=59.2$ microseconds. With independent buffers the first answer still takes 3.7 microseconds, but a new one can emerge every 2 microseconds once the pipeline fills. Sixteen then take $3.7+15(2)=33.7$ microseconds.
+
+Now double the link speed. The serial design saves 9.6 microseconds, whereas the pipelined design saves only 0.6 because conversion still sets its steady cadence. Changing vertical connection density could have the same disappointing effect if the destination circuit cannot use the extra parallel signals. Throughput analysis should therefore list the service time and storage requirements at each stage, including whether the old result can leave while the next one is acquired.
+
+This difference between the time to get one result and the interval between successive results explains why adding memory deep inside a processing chain can help even if it holds only a few rows. It also explains why measuring the scan of a moving target can tell us something that timing a burst cannot. A shorter delay between the first and last rows reduces distortion within a frame. A large memory after the last stage can improve burst duration without changing that delay at all.
+
+\topic{How long can the camera sustain a burst?}
+
+A second type of memory is large enough to hold whole images. It lets the sensor finish a sequence even when the processor cannot absorb data at the acquisition rate. Suppose it starts empty. In each second it receives $R_{\rm in}$ bytes and releases $R_{\rm out}$. Only the difference occupies new space. If the input rate is the larger, dividing the available memory $M$ by the difference gives the time we have before the sensor must slow down.
 
 Consider a 50 MP sensor producing 14-bit results at 120 fps. Ignoring overhead, that is 84 Gbit/s or 10.5 GB/s. Suppose a link drains 4 GB/s while 1 GB of embedded memory fills. The time to overflow an initially empty buffer is
 
@@ -40,24 +64,26 @@ This is about 18 whole frames of continuous operation. If three gain planes are 
 
 \plot{buffer}{A 1 GB buffer receiving 10.5 GB/s. The first intersection with capacity ends a continuous burst. Actual cameras reserve space and may reduce frame rate before overflow.}
 
-\section*{Power can undo a noise improvement}
+What happens after you release the shutter? In this example a full buffer drains in a quarter of a second if no new data arrive. If you begin another burst after an eighth of a second, only half the memory has become available. Two tests that start from different states of that memory can report very different burst lengths for the same camera.
+
+\topic{When a faster sensor warms up}
+
+Every time a digital line changes voltage, a circuit has to move charge onto or off its capacitance. At a given voltage, doubling the number of transitions per second roughly doubles the energy spent per second. That gives us a first estimate of an important cost of parallel operation.
 
 Dynamic switching power scales approximately as $\alpha C_LV^2f$, where $\alpha$ is activity, $C_L$ switched load and $f$ clock frequency. Short interconnects save energy. Replicating ADCs increases the number of active circuits. Analog bias and leakage remain even where a pure switching model predicts little consumption. At 6 billion conversions/s, a hypothetical 100 pJ per conversion alone costs 0.6 W. A rise in die temperature increases dark signal during long exposures. Digital edges can couple into the analog reference and appear as patterned noise synchronized to readout.
 
-\study{A diagnostic for product comparisons}{Ask for line time in each RAW precision mode, supported image area, maximum continuous duration and any change in noise after warm-up. A sensor with a large burst cache can have the same full-frame scan time as a slower-selling camera. A faster scan can coexist with a slow card interface. These measurements locate the constraint more reliably than the package label.}
-
-\section*{From line current to power density}
-
 Assume a logic die consumes 1 W underneath an active area of 50 square millimeters. The average flux is 20 mW per square millimeter. Concentrating half that power in one tenth of the area raises local density to 100 mW per square millimeter. A single die temperature reading can miss a local hot stripe. An offset correction collected at idle may not describe the array during rapid bursts.
+
+A common way to model the temperature sensitivity is to associate a generation process with an activation energy $E_a$. Thermal fluctuations capable of supplying that energy become more frequent as the temperature rises. Because the dependence is exponential, a modest change in temperature can make a conspicuous change in the rate.
 
 Now suppose dark generation follows an illustrative activation model $I(T)=K T^2\exp[-E_a/(k_BT)]$. The ratio at 310 K relative to 300 K for $E_a=0.55$ eV is about 2.12, using $k_B=8.6173\times10^{-5}$ eV/K. The result is a sensitivity calculation. Actual pixels may be governed by different trap populations, diffusion currents or leakage paths. A log plot of $I/T^2$ against $1/T$ can expose changes in slope, provided integration time and pedestal subtraction are controlled.
 
 A practical camera test alternates short dark exposures that measure read offsets with longer dark exposures that also accumulate thermal signal. Repeat before and after a sustained high-frame-rate sequence. A changed short-frame pedestal suggests electronics or black calibration. A change proportional to integration time implicates accumulated dark current. Comparing both maps with the direction of readout can reveal localized heating or column circuitry. The test cannot determine the exact tier that generated the heat, but it can locate the visible effect.
 
-\section*{Where a readout pipeline stalls}
+\topic{Reading a specification for a particular photograph}
 
-Consider an array divided into tiles that each feed a local converter. Transfer consumes 0.5 microsecond per selection, conversion 2 microseconds, and serialization 1.2 microseconds. If one storage element serves all three operations, 16 selections take $16(0.5+2+1.2)=59.2$ microseconds. With independent buffers the first answer still takes 3.7 microseconds, but a new one can emerge every 2 microseconds once the pipeline fills. Sixteen then take $3.7+15(2)=33.7$ microseconds.
+For a moving racket, start with the time between the first and last rows in the intended resolution and precision mode. For a bird about to take flight, ask how many full-resolution pictures can be held before the frame rate falls and how quickly the buffer recovers. For repeated long exposures, compare dark maps before and after warm-up. Each observation tests a different promise that a more elaborate stack might help fulfill.
 
-Now double the link speed. The serial design saves 9.6 microseconds, whereas the pipelined design saves only 0.6 because conversion still sets its steady cadence. Changing vertical connection density could have the same disappointing effect if the destination circuit cannot use the extra parallel signals. Throughput analysis should therefore list the service time and storage requirements at each stage, including whether the old result can leave while the next one is acquired.
+One of the most interesting uses of extra circuitry is to make more than one measurement of each pixel before the next exposure. In the buffer calculation we allowed for three separate values per site. We will now work out what those values could contain, starting with a much simpler addition to the pixel, a switch and one extra capacitor.
 
-\problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half a 14-bit LSB?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}
+\problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half of one 14-bit converter step?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}

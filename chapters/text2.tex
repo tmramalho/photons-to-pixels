@@ -1,43 +1,75 @@
 \chapter{Why silicon can see}
 
-A photon can cross a pane of glass and stop inside a camera chip only a few micrometers thick. Both materials contain electrons. What matters is whether the electrons have accessible states into which the light can move them.
+Take the green photon from the last chapter. On its way to the sensor it has passed through the glass in a lens, perhaps through a protective window, and finally into silicon. All three materials contain enormous numbers of electrons. Why was the photon able to travel millimeters through the first material and quite likely to disappear within micrometers of entering the last?
 
-\section*{From orbitals to bands}
+The difference lies in what an electron can do with the 2.25 eV on offer. For the ordinary absorption process we are interested in, an electron needs somewhere to start, an available state in which to finish, and a way to make the transition while conserving energy and momentum. We will build a picture of these states first. Then we can ask what becomes of the excited electron and how thick a sensor needs to be.
 
-Begin with one allowed orbital on each of two identical atoms. Overlap couples the two states. The symmetric and antisymmetric combinations acquire different energies. Repeat the construction for a periodic chain of $N$ atoms. With nearest-neighbor coupling $J$, a wave whose phase advances by $ka$ per lattice spacing $a$ has energy
+\topic{Why a crystal has bands of energy}
+
+An electron bound to an isolated atom can occupy particular quantum states called orbitals. Each has a characteristic spatial pattern and energy. Imagine two identical atoms a long way apart. An electron in a particular orbital on the left atom has the same energy as one in the corresponding orbital on the right. Bring the atoms close enough for those spatial patterns to overlap and the situation changes. An electron can now be described by a wave spread over both atoms.
+
+There are two especially simple ways to combine the original waves. They can have the same sign where they meet, or opposite signs. The second combination has a node, a place where the waves cancel. Since the spatial shape of a quantum wave affects its energy, these two combinations generally have different energies. A level that had the same energy twice when the atoms were far apart has split into two levels.
+
+Now line up a very large number of atoms. There are many ways to distribute the signs and phases of the wave along the chain, each with a slightly different energy. The allowed energies become so closely spaced that we describe their range as a \emph{band}. Another set of orbitals can give a second band. If the ranges fail to meet, the interval between them is a band gap. In ordinary transparent optical glass, strong electronic absorption across the gap requires more energy than a green photon supplies. Silicon offers a much smaller gap.
+
+\topic{Working out one band}
+
+A short model will explain the horizontal axis that appears in almost every drawing of this subject. Give each isolated orbital energy $E_0$, space the atoms by $a$, and let an electron couple to either neighboring atom with strength $J$. Write $\psi_j$ for the wave amplitude at site $j$. In this model the energy equation at that site is
+
+\begin{equation}E\psi_j=E_0\psi_j-J(\psi_{j-1}+\psi_{j+1}).\end{equation}
+
+Try a wave whose phase advances by the same amount $ka$ at every step. In complex notation $\psi_j=\exp(ikja)$, so the amplitudes on the two neighbors are the central amplitude multiplied by $\exp(-ika)$ and $\exp(ika)$. The sum of those two factors is $2\cos(ka)$. Dividing out the central amplitude gives
 
 \begin{equation}E(k)=E_0-2J\cos(ka).\end{equation}
 
-This follows by substituting amplitudes $\psi_j=\exp(ikja)$ into $E\psi_j=E_0\psi_j-J(\psi_{j-1}+\psi_{j+1})$. There are now many closely spaced energies in a finite interval. In a three-dimensional crystal with multiple orbitals the band structure is richer. The simple chain explains how a band forms. It cannot predict the precise gap of silicon.
+At $ka=0$ all the sites oscillate together and the energy is $E_0-2J$. At $ka=\pi$ the signs alternate and the energy is $E_0+2J$. For positive $J$ the width is therefore $4J$. This simple example shows how plotting energy against wave vector $k$ distinguishes states with different spatial patterns. Real silicon has several relevant orbitals and three spatial dimensions. Its measured gap must come from a more complete description or an experiment.
 
-Silicon has four valence electrons per atom. In the bonding picture, at low temperature the available bonding states are filled. A full band carries no net current in equilibrium because states with opposite group velocities cancel. The next available band sits above a forbidden interval. Near room temperature the minimum gap is about 1.12 eV~\cite{sz,si}.
+\topic{What becomes mobile when light is absorbed?}
+
+Silicon contributes four outer, or valence, electrons per atom to the bonding network. In the low-temperature picture of a perfect crystal the bonding states fill a band called the valence band. Quantum mechanics limits how many electrons can occupy each state. In a completely filled band the currents associated with different states cancel, and there are no empty nearby states in that band into which the distribution can adjust to carry an ordinary current.
+
+Above it is a set of states called the conduction band. An electron promoted there has plenty of empty neighboring states and can respond to an electric field. The minimum energy difference between the bands in silicon near room temperature is about 1.12 eV~\cite{sz,si}. The 2.25 eV supplied by our photon is ample. The promotion leaves an empty state behind.
+
+The departure of an electron from the valence band leaves a vacancy. As neighboring electrons move to fill it, the vacancy behaves like a mobile positive charge, a hole. An electric field drives the two carriers in opposite directions. Their conventional currents can add even though their velocities have opposite signs.
+
+To see why the vacancy behaves this way, imagine an electron moving right to fill an empty place. The empty place has moved left. Repeat the process and many electrons making small individual moves transport the vacancy a considerable distance. Relative to the filled band, the vacancy represents a missing negative charge. We call the mobile electron and the hole together an electron-hole pair. The crystal as a whole has gained no net electric charge.
+
+\topic{Why exceeding the gap may still give weak absorption}
 
 \plot{bands}{Schematic energy against crystal wave vector. A visible photon supplies energy but little crystal momentum on this scale. The horizontal displacement requires lattice participation near the indirect edge.}
 
-\section*{What the lattice contributes}
+Look at the top of the lower band in the drawing and the bottom of the upper band. The vertical distance between their energies is the minimum price of promotion. There is also a horizontal separation. A wave in a periodic lattice has a quantity called crystal momentum, $\hbar k$, where $\hbar=h/(2\pi)$. A transition must account for the change in this quantity, with wave vectors that differ by a reciprocal lattice vector treated as equivalent because of the crystal's periodicity.
 
-Energy conservation requires the photon and any lattice excitation to cover the energy difference between the initial and final states. Crystal momentum is conserved up to a reciprocal lattice vector. In a direct-gap material a valence maximum and conduction minimum coincide in wave vector. The transition can be nearly vertical in an $E(k)$ plot. Silicon's minima are displaced. Near the absorption edge a phonon, a quantized lattice vibration, can supply or remove the missing momentum.
+A photon brings some momentum with it. To see whether it is enough, compare the phases of a green light wave at two neighboring atoms. A spacing of half a nanometer is only about one thousandth of its vacuum wavelength. The optical field is almost the same at the two sites, whereas the electron waves at the two band extrema may have quite different phase advances.
 
-At 550 nm the optical wave vector in vacuum is roughly $1.14\times10^7\unit{m^{-1}}$. A crystal with spacing about half a nanometer has a reciprocal length scale near $10^{10}\unit{m^{-1}}$. Refraction changes the optical number by a factor of a few. It cannot bridge three orders of magnitude. The need for a phonon makes absorption close to the indirect gap comparatively weak.
+At 550 nm the optical wave vector in vacuum is roughly $1.14\times10^7\unit{m^{-1}}$. A crystal with spacing about half a nanometer has a reciprocal length scale near $10^{10}\unit{m^{-1}}$. Refraction changes the optical number by a factor of a few. It cannot bridge three orders of magnitude. We therefore need a way for the lattice to take part in the transition.
+
+In a direct-gap semiconductor the two extrema line up horizontally and the photon can produce a nearly vertical transition. In silicon the gap is indirect. Near the edge the crystal can participate through a vibration of its atoms. A quantum of such vibration is a \emph{phonon}. Emitting or absorbing one can account for the missing crystal momentum, with its energy included on the appropriate side of the energy balance. Requiring this additional interaction makes a near-edge photon quite likely to travel a long way before being absorbed.
 
 The rough edge $\lambda_g=hc/E_g$ lies near $1.11\um$. Efficiency already falls before that wavelength in thin material because many photons traverse the active thickness. At longer wavelengths lattice-assisted effects and defects complicate the edge. A silicon camera can often see a near-IR remote control through a weak blocking filter. A conventional silicon photodiode is poorly suited to 1550 nm.
 
-\section*{Where the interaction takes place}
+\topic{How far a photon travels}
+
+Imagine a stack of identical thin layers, each absorbing one tenth of the photons that enter it. Out of a thousand, the first layer absorbs a hundred. The next absorbs ninety of the nine hundred survivors. After ten layers about 349 are still traveling. Even though each layer has identical properties, more interactions occur near the entrance. This simple observation will matter when we discuss surface damage, color filters and the risk of a carrier straying into a neighboring pixel.
 
 Suppose a surviving photon has absorption probability $\alpha\dd z$ in the next thin slice. If slices are homogeneous, $\dd I=-\alpha I\dd z$. Ignoring reflection and interference, survival to depth $z$ is $\exp(-\alpha z)$. The probability density of first absorption is $\alpha\exp(-\alpha z)$, so $1/\alpha$ is the mean depth in an infinite medium.
 
+A length $1/\alpha$ is often called an absorption length. About 37 percent of the original photons survive one such length and about 14 percent survive two. Wavelengths with different absorption lengths therefore sample different depths of the same piece of silicon. This gives engineers some information about color, even though the collected electrons themselves all carry the same charge.
+
+\topic{Which absorptions appear in the picture?}
+
+An excited electron can lose the energy above the band edge to vibrations of the crystal. It can also return to an empty state in the valence band. This second process, called \emph{recombination}, eliminates a mobile electron and a hole. If it occurs before collection, the pixel may have no electrical record of the absorption. A different loss occurs if the electron survives but wanders into the wrong pixel.
+
+Let $P_c(z)$ be the chance that a pair generated at depth $z$ contributes its electron to the pixel we are studying. For each thin slice, multiply the chance of reaching the slice by the chance of absorption there and by this collection probability. Add the contributions out to the active thickness $d$ and allow for a fraction $R$ reflected at the entrance. The external efficiency in this one-dimensional model becomes
+
 \begin{equation}\eta=(1-R)\int_0^d\alpha\e^{-\alpha z}P_c(z)\dd z.\end{equation}
 
-Here $R$ is front reflection, $d$ active thickness and $P_c$ the collection probability for a pair generated at depth $z$. The equation makes two losses separate. Light may leave unabsorbed. A pair that was generated may recombine or reach another pixel. In a real optical stack, replace the exponential by a local absorption calculation that includes reflections and interference.
+If collection is perfect everywhere, the integral reduces to $1-\exp(-\alpha d)$ before reflection losses. If collection fails right at the entrance, wavelengths absorbed very close to the surface can suffer badly even in extremely thick silicon. Improving the surface can then be worth more than adding material.
 
 \plot{depth}{Three illustrative absorption lengths in uniform material. Short lengths favor a clean illuminated surface. Long lengths reward thickness and optical confinement. Use Green~\cite{si} for wavelength-specific data.}
 
 \study{Thickness comes at a price}{With $d=3\um$ and absorption length $10\um$, only $1-\exp(-0.3)=25.9\%$ are absorbed on one pass. Doubling thickness raises this to 45.1\%. A perfect back reflector gives the same path length at normal incidence in this ray model. Real reflectors can send oblique light into adjacent sites. Thicker silicon also needs an electric field or sufficient lifetime to guide distant carriers home.}
 
-\section*{Electrons, holes and lost color}
-
-The departure of an electron from the valence band leaves a vacancy. As neighboring electrons move to fill it, the vacancy behaves like a mobile positive charge, a hole. An electric field drives the two carriers in opposite directions. Their conventional currents can add even though their velocities have opposite signs.
-
-After rapid relaxation, a photoelectron generated by blue light carries essentially the same charge as one generated by red. Color cameras typically encode wavelength statistically by placing different filters over neighboring sites. Chapter 28 returns to a subtler possibility. Depth itself is a noisy clue to wavelength because absorption lengths differ. Overlapping depth distributions make color separation an inverse problem.
+We can now explain why ordinary color cameras place different filters in front of neighboring sites. After relaxation, one electron left by a red photon is much like one left by a blue photon. The filter changes the probability of a detection before that information is lost. Chapter 28 considers the alternative of collecting electrons at several depths. First we need to give the electrons a reason to go to a particular place. We can do that by introducing a carefully chosen impurity into the silicon.
 
 \problem{A layer absorbs 63.2\% on one pass. What fraction survives three identical layers without reflections?}{The optical depth of each layer is about one. The surviving fraction is $\exp(-3)=4.98\%$. Adding three separate 63.2\% probabilities would count some photons more than once.}

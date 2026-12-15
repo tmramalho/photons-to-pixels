@@ -1,18 +1,26 @@
 \chapter{Measuring a real sensor}
 
-We can infer the electron scale without knowing the brightness of the light source. The source of our difficulty, photon noise, becomes the calibration reference.
+Suppose a patch of our wall produces a mean of 1,000 DN above black. One camera might have collected 1,000 electrons and assigned one DN to each. Another might have collected 4,000 and assigned a quarter of a DN to each. Looking only at the average gives us no way to choose between these explanations. Is a laboratory light meter the only way out?
 
-\section*{The photon transfer curve}
+Try taking the picture again. In the first camera, shot noise alone would cause variations of about $\sqrt{1000}=31.6$ electrons, which are also 31.6 DN. In the second the variation is about 63.2 electrons, but on its digital scale this is only 15.8 DN. The two cameras agree on the average and disagree by a factor of two on the typical fluctuation. This chapter turns that difference into a way to measure a camera.
 
-Illuminate a fixed region uniformly. For a linear mode let $Y=b+K(N+R)$ with $K$ in DN/electron, $N$ Poisson with mean $\mu$ and $R$ independent zero-mean read noise of variance $r^2$. Then $m=\mathbb E Y-b=K\mu$ and
+\topic{Why a slope reveals the gain}
+
+Keep the camera in one operating mode. Let $K$ be the number of DN per electron and $\mu$ the expected number of electrons from a uniform source. After removing the black offset $b$, the expected code is $m=K\mu$. The variance of the charge is $\mu$ in our Poisson model. Multiplying every observation by $K$ multiplies its squared deviations by $K^2$, so the variance in digital units is $K^2\mu$. Replacing one factor $K\mu$ by the measured mean $m$ leaves $Km$.
+
+Include an independent read error $R$ of zero mean and standard deviation $r$ electrons. Writing the observed code as $Y=b+K(N+R)$, with $N$ the random electron count, gives
 
 \begin{equation}\operatorname{var}Y=Km+K^2r^2.\end{equation}
 
 On a variance versus black-subtracted mean plot, the shot-dominated slope gives $K$. The intercept divided by $K^2$ gives read variance if other contributions are negligible. A log-log plot of \emph{standard deviation} against mean has slope one half in this region. Confusing these two plots is a frequent source of mistaken gains~\cite{pt,em,no}.
 
-\plot{ptc}{An example with 0.5 DN per electron and 3 electrons rms read noise. A spatial response variation creates a quadratic term in the single-frame curve. Pair differencing suppresses it.}
+The name \emph{photon transfer curve} refers to this family of measurements relating fluctuations to illumination. The gain inferred here includes the entire route from collected charge to decoded number. The experiment needs a source stable enough to repeat a level. We do not need to know the number of photons it sent.
 
-\section*{Why two frames help}
+\topic{Why a single photograph can give the wrong answer}
+
+Place a sheet of white paper in front of the camera. A corner may be slightly dimmer than the center. Dust may cast a faint shadow, and two adjacent detectors may give slightly different responses even under identical illumination. If we measure the spread of all the values in one photograph, these repeatable differences get counted along with the fluctuations we want.
+
+For instance, at 10,000 electrons a persistent two percent variation across the image has a standard deviation of 200 electrons. Shot noise contributes only 100. The spatial variance of a single frame could thus be five times the desired variance. Looking at the same location across many exposures would solve the problem, but we can use far fewer exposures if we exploit pairs.
 
 Write pixel $i$ in frame $j$ as $Y_{ij}=b_i+K_iN_{ij}+n_{ij}$. Across pixels, the fixed $b_i$ and $K_i$ contaminate a spatial variance estimate. Subtract two independently exposed frames of the same stable field. The fixed expectation cancels for each pixel. If their temporal variances match and there is no temporal correlation,
 
@@ -20,24 +28,52 @@ Write pixel $i$ in frame $j$ as $Y_{ij}=b_i+K_iN_{ij}+n_{ij}$. Across pixels, th
 
 Compute the mean from the average of the two frames. A slow gradient mostly cancels in the difference, though a changing gradient or lamp ripple will not. Spatially varying gain means the slope estimates a weighted effective gain. Use small uniform regions and compare them across the sensor.
 
-\study{A numerical fit}{Take two well-exposed points $(m,v)=(400,204)$ and $(2400,1204)$ in DN and squared DN. The slope is 0.5 DN/electron and intercept is 4 squared DN. The implied read noise is $2/0.5=4$ electrons. If the linear response ends 14,000 DN above black, the usable ceiling is 28,000 electrons. It may be an ADC limit. Calling it the intrinsic photodiode capacity would require an independent check.}
+Suppose one site reads 1,020 and then 1,006 DN, while its neighbor reads 948 and then 962. The sites have quite different averages. In the difference image we see 14 and minus 14. The persistent difference has gone. We need many such locations to estimate variance well, and the factor of one half is essential because both pictures contributed noise.
 
-\section*{A reproducible camera protocol}
+\plot{ptc}{An example with 0.5 DN per electron and 3 electrons rms read noise. A spatial response variation creates a quadratic term in the single-frame curve. Pair differencing suppresses it.}
+
+\topic{Making the measurements}
 
 Choose a lossless RAW still mode with fixed ISO, shutter type and bit depth. Disable long-exposure subtraction, spatial correction and automatic lighting adjustments where possible. Defocus on an evenly lit matte field. A diffuse daytime source or stabilized lamp avoids the beat patterns of dimmed LEDs. Keep aperture fixed and change integration time. At very short times shutter travel and flicker can spoil the assumption of uniform exposure.
 
+Think of a level as a pair of photographs with exactly the same settings. Change the exposure only between levels. A useful series might start at 1/4000 second and double the time until you approach clipping, with additional half stops near the top. Check that the light is steady on the shortest timescale. A screen or dimmed lamp that looks uniform to your eye can put a different pattern into each frame.
+
 Record at least two frames at each of 12--20 approximately logarithmic levels from near black through saturation. Repeat several pairs per level if feasible. Record matched darks at the same temperature. Note the camera firmware, mode, time and any mechanical shutter restrictions. Preserve the original mosaic. Extract a central region and one color plane before white balance, interpolation or tone mapping. Treat the two green phases separately until you verify that their gains agree.
+
+The mosaic is the array of readings before the camera fills in missing colors at each location. On a common red, green, green, blue repeating pattern, taking every other row and every other column with a fixed starting position isolates one of the four positions. Mixing red and green numbers from a colored source can make the fixed spread enormous. Interpolating the colors first introduces correlations between the noise in neighboring output pixels.
+
+For each pair, form the two images needed for the calculation in a signed or floating-point format. Subtracting one unsigned integer array from another can turn a small negative result into a very large positive one. From the average image record the patch mean minus the appropriate black level. From the difference image record half the sample variance in the same patch. You now have one point on the graph.
+
+\topic{Fitting and checking the answer}
 
 Plot mean against exposure first. Exclude levels that visibly deviate from linear response. Near clipping the variance turns down because upward fluctuations have nowhere to go. A straight-line fit through that region underestimates the gain. At the low end use repeated dark pairs for a direct estimate of the floor. Extrapolating a tiny intercept from large noisy variance values is ill-conditioned.
 
-\section*{Separating defects and structure}
+\study{A numerical fit}{Take two well-exposed points $(m,v)=(400,204)$ and $(2400,1204)$ in DN and squared DN. The slope is 0.5 DN/electron and intercept is 4 squared DN. The implied read noise is $2/0.5=4$ electrons. If the linear response ends 14,000 DN above black, the usable ceiling is 28,000 electrons. It may be an ADC limit. Calling it the intrinsic photodiode capacity would require an independent check.}
+
+For those two data points, imagine an additional exposure at 1,400 DN above black. The line predicts a variance of 704 squared DN. The difference image should have twice that variance, or a standard deviation of about 37.5 DN. This prediction lets us check a frame that played no part in the fit. A measured value near 26.5 DN would suggest looking first for a missing factor of two in the variance calculation.
+
+Repeat the fit in several patches and with different pairs. A small range of slopes gives an indication of reproducibility. A slope that changes systematically across the frame suggests an illumination, optical correction or gain issue worth investigating. Plot the difference between the observed variance and the fitted line against brightness. Curvature that was nearly invisible on the original graph often stands out in these residuals.
+
+\topic{What to do with the pattern we removed}
+
+A permanent bright spot in the dark and a site that responds too strongly to light can look similar in a single picture. Make a stack with the lens cap on and another stack with a uniform bright field. A defect that remains in darkness warrants investigation as an offset or a source of dark current. A defect that grows with illumination calls for a response measurement.
 
 Average $M$ dark frames. The spatial standard deviation of the resulting map contains dark signal nonuniformity (DSNU) and residual temporal noise. Subtract the estimated temporal variance divided by $M$ from the spatial variance before taking the square root. For response nonuniformity (PRNU), subtract a dark map from a bright average, remove a smooth illumination field, then normalize the spatial standard deviation by the mean. Again correct for finite averaging. A badly chosen smoothing scale can erase real broad sensor structure.
 
+As an example, suppose a single dark frame has three DN of temporal noise and an average of nine frames shows two DN of spatial spread. Each pixel in the average still carries one DN of temporal uncertainty. In the independent model the fixed spread is therefore $\sqrt{2^2-1^2}=1.73$ DN. If the estimated variance after correction is slightly negative, the data have failed to resolve the fixed contribution. Gather more frames or report a limit.
+
+\topic{When neighboring pixels cease to be independent}
+
+A useful warning sign is a variance lower than expected together with an oddly smooth difference image. Imagine software that replaces every pair of neighboring samples by two copies of their average. Each output has half the original variance. The two outputs are now perfectly correlated, and summing them gives exactly the original sum. A measurement of individual variances would miss half the fluctuation energy. The covariance, which measures the tendency of two locations to vary together, accounts for the other half.
+
 Split long exposures by duration to separate dark-current slope from electronic pedestal. Compare individual channels. Check covariance at one-pixel and two-pixel offsets. If the sensor redistributes charge between neighbors or the camera denoises, variance can be displaced into covariance. For stationary pixels, variance of a large sum divided by pixel count approaches a sum over spatial autocovariances. A variance-only estimate can then report the wrong conversion gain.
 
-\section*{How much can the result establish?}
+\topic{What you can infer about the silicon}
 
-A change in fitted gain plus a sudden read-noise drop suggests an operating-mode transition. Several internal circuits can produce similar observations. The RAW file usually cannot localize a switch to FD, the column or firmware by itself. Quantitative external efficiency additionally requires calibrated photon flux, spectrum, pixel area and optical geometry. The companion notebook implements the pair method on simulated data and includes an optional path for local RAW pairs. It is an instructional test, not a certification under EMVA 1288.
+A sudden drop in read noise at one ISO setting is interesting evidence of a mode change, particularly if it repeats across independent series. To locate a switch at the sense node, however, we would need to distinguish it from a change in column amplification, conversion or processing. The data constrain a circuit explanation without uniquely identifying a layout.
+
+The companion photon-transfer notebook lets you try the pair method on simulated exposures before using the optional camera-file import. Compare the slope you recover with the gain used to produce the artificial frames. Then repeat the experiment after introducing a fixed pattern. This exercise illustrates why the measurement works. Formal characterization requires the fuller control of test conditions described in EMVA 1288~\cite{em}.
+
+There is one quantity that the unknown lamp has kept from us. We have learned how many electrons correspond to a given digital value, yet we cannot tell whether obtaining a thousand electrons required 1,200 or 12,000 incident photons. To understand what sets that efficiency we will turn the sensor over and examine everything a ray encounters before reaching the photodiode.
 
 \problem{A temporal filter gives successive frames correlation 0.25. By how much will the ordinary pair estimate miss the rms noise?}{It measures $\sqrt{1-0.25}=0.866$ times the true rms, about 13.4\% low. Compare several frame separations and look for a variance plateau.}
