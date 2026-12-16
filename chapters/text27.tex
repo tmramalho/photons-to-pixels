@@ -4,6 +4,8 @@
 
 A company says its sensor can detect a single photon. Suppose two photons arrive almost together and both start a response. Will the file say two? Could it tell you which arrived first? Two cameras can both deserve the label \emph{photon counting} and give quite different answers.
 
+If you shoot the night sky you might hope that a single-photon detector would let you shorten a long exposure until the stars stop trailing. Try the most generous version of that idea. Suppose a faint star supplies an average of four detected photons in the time the camera can sit on an ordinary tripod. Even with zero read noise, the fluctuation is about two. The sky background adds its own noise. The star is still hard to see.
+
 \topic{Can we make an ordinary pixel quiet enough?}
 
 Imagine an exceptionally quiet version of the four-transistor pixel. Every electron lowers the voltage by one very well defined step. Read the same uniform dim scene many times. If the circuit adds very little uncertainty, the histogram of results begins to look like a row of small hills. The first hill consists mostly of empty exposures, the second mostly of ones, the next mostly of twos.
@@ -79,6 +81,10 @@ We can quantify that sensitivity. The measured fraction $k/M$ has variance $p(1-
 An ideal counter that retained every arrival would give variance $\lambda/M$ for the estimated mean. At low occupancy the two are close because $\exp(\lambda)$ begins as $1+\lambda$. At higher occupancy the exponential penalty grows quickly. A multi-bit jot postpones that loss by distinguishing several small packet sizes.
 
 Calibration can mark those sites, apply individual likelihoods or combine their neighbors. A permanently masked site is a hole in a sampling lattice. In a repeating high-speed sequence one can estimate a dark-event probability per site and carry it into the binary likelihood. If a false event occurs independently with probability $d$, the probability of observing zero becomes $(1-d)\exp(-\lambda)$. Solving yields $\lambda=-\ln[(1-p)/(1-d)]$ for observed occupancy $p\ge d$. At lower observed occupancies a nonnegative rate estimate sits on the boundary.
+
+So what does a photon counter buy the photographer? Suppose you can align sixteen short exposures on the stars. A total of 64 star electrons has shot noise of eight. Read noise of three electrons per exposure adds twelve electrons rms to the stack, giving about 14.4 combined before sky noise. A near-perfect counter could bring that back toward eight. That's a significant improvement over the noisy stack.
+
+A tracking mount gives you another option. A single long exposure with the original camera would pay the three-electron read penalty just once, giving about 8.5 in total. The foreground moves relative to the tracked sky, of course. The value of a very quiet short exposure depends on how much motion you're trying to freeze or correct.
 
 \topic{Making one carrier produce an electrical pulse}
 

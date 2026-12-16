@@ -40,6 +40,8 @@ On a 1,000-pixel-wide display the stripe's image is moving at one pixel per mill
 
 The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{15}{1}{Chapter 15} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
 
+You might reasonably ask whether buying a faster telephoto would solve the problem for less money. At a fixed focal length, moving from f/4 to f/2.8 lets you go from 1/2000 to 1/4000 at the same ISO and exposure. You'll cut the blur along each slice of the racket in half. The lean between slices is still set by the scan. A player whose racket looks sharp but bent is an excellent reason to check the readout speed before spending the money on glass.
+
 \topic{What is the second layer inside a pixel?}
 
 Leave the racket for a moment. Put the camera on a tripod and photograph a dim room with sunlight on the windowsill. Even if we were happy to spend a whole second reading this photograph, there would be a reason to stack silicon.
@@ -142,6 +144,8 @@ This is about 18 whole frames of continuous operation. If three gain planes are 
 
 What happens after you release the shutter? In this example a full buffer drains in a quarter of a second if no new data arrive. If you begin another burst after an eighth of a second, only half the memory has become available. Two tests that start from different states of that memory can report very different burst lengths for the same camera.
 
+Before a match I'd try two bursts with the card, RAW format and autofocus settings I intend to use. Shoot the serve, let go for a second and shoot the return. If the second burst slows down while the first holds its frame rate, some of the first sequence is probably still waiting to be written. Changing cards can help with that. To check for rolling shutter, compare the shape of a straight post during a pan in both bursts. A faster card has no reason to straighten the post.
+
 \topic{When a faster sensor warms up}
 
 Every time a digital line changes voltage, a circuit has to move charge onto or off its capacitance. At a given voltage, doubling the number of transitions per second roughly doubles the energy spent per second. That gives us a first estimate of an important cost of parallel operation.
@@ -166,10 +170,10 @@ One of the most interesting uses of extra circuitry is to make more than one mea
 
 \topic{Two ways to find a real two-layer pixel}
 
-Take the Sony Xperia 1 V and select its main 24 mm-equivalent camera. Sony identifies the sensor behind that particular lens as Exmor T for mobile and specifically describes its two-layer transistor pixels~\cite{xperiat}. The distinction between lenses matters on a phone with several independent cameras. Switching to a different module can change the sensor architecture as well as the angle of view.
+On the Xperia 1 V, select the main 24 mm-equivalent camera. Sony identifies the sensor behind that particular lens as Exmor T for mobile with two-layer transistor pixels~\cite{xperiat}. Switching to a different camera module on the phone can change the architecture along with the angle of view.
 
-Sony's sensor catalogue provides a second way to practice reading the label. Find LYTIA T808, about 52 megapixels at $1.12\um$, then find LYTIA 808, about 50 megapixels at the same pitch. Sony marks the T808 in the two-layer pixel column~\cite{lylist}. A pitch or a similar product number alone wouldn't have told us that. This comparison uses the catalogue directly and requires no guess about the part number inside the Xperia.
+Now compare two entries in Sony's catalogue. The 52 MP LYTIA T808 and the 50 MP LYTIA 808 both have a $1.12\um$ pitch. Only the T808 has a mark in the two-layer pixel column~\cite{lylist}. We can read that distinction directly without guessing the Xperia's part number.
 
 At $0.6\um$ pitch, Sony's experimental two-layer pixel has just $0.36\um^2$ to work with~\cite{tier}. Even on a tripod, you might appreciate being able to widen the amplifier transistor without shrinking the diode.
 
-For the tennis match, measure the scan time. For the quiet room, measure saturation and read noise. Each test reveals a different benefit of stacking.
+For the tennis match, measure scan time. For the quiet room, measure saturation and read noise.

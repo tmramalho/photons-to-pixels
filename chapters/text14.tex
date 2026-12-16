@@ -1,12 +1,18 @@
-\chapter{Capturing a wide range of light}
+\chapter{HDR photography, from capture to the finished image}
 
-\names{HDR, exposure bracketing, staggered HDR and LED flicker mitigation}
+\names{Exposure bracketing, HDR merge, staggered HDR, highlight recovery, tone mapping and HDR display}
 
-The LYTIA 901 gave us a reason to try a short exposure alongside the dual-gain one. Now we'll ask how to decide whether the two observations describe the same scene. A train window will let us separate the effects of motion and changing light.
+You have a portrait with a bright window behind the sitter. The camera offers an HDR mode. The RAW editor offers Merge to HDR. Further down the editing panel you find an HDR switch that works even if you've opened just one photograph. Which of these would have let you keep the view through the window?
+
+The camera has the first opportunity. While light is arriving, a pixel may be able to save charge that would otherwise overflow, as we saw in \revisit{13}{7}{Chapter 13}. The second opportunity is to have a shorter exposure available. If you made a bracket, your editor can borrow the view from that photograph. Finally you decide how bright the window should look in the finished portrait. You can make that decision even if you only have one file.
+
+\sketch{ex-chain}{Follow either route to the common edit. One pathway needs extra storage inside a pixel. The other needs a separate observation of the window. Both can lead to a print or an HDR screen.}
+
+We'll try both routes on the same interior photograph later in the chapter. First, consider a subject that might defeat either of them.
 
 Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
 
-\emph{HDR} means high dynamic range. A menu may use it for combining photographs, a sensor maker for a particular way of taking measurements, and a television maker for displaying a wider range of brightness. To diagnose the sign we need to know when the sensor looked at it.
+HDR stands for high dynamic range. Here we have the shadow detail and the highlight headroom we hoped for. To diagnose the missing letters we need one more piece of information. When did the sensor look at them?
 
 \topic{What makes a short exposure useful?}
 
@@ -114,13 +120,89 @@ Another approach is to empty a small store whenever it fills, keeping track of h
 
 A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
 
-\topic{What the passenger finally sees}
+\topic{The same hotel room at two shutter speeds}
 
-Imagine measuring a linear ratio of 100,000 between a specular highlight and a dark garment. A display in a bright room may deliver only a small fraction of that contrast to the viewer once ambient reflections are included. A global tone curve can compress the logarithmic span. A local operator instead separates broad illumination from finer texture and compresses them differently. Two equally bright scene patches in different surroundings may then receive different display codes.
+Imagine you've been asked to photograph a hotel room. The desk is nearly black. Sheer curtains cover the windows. The client wants the warmth of the room, a glimpse of the view outside and enough detail to tell what the curtains are made of. You can use a tripod but you have ten minutes before the room is occupied. How would you expose it?
 
-A hardware test must therefore state which signal it compares. A pleasing shadow in the rendered JPEG can come from large local gain applied to a noisy estimate. A perfectly linear RAW can look washed out when shown without a rendering transform. To test the transition between sensor branches, use a calibrated ramp, estimate the mean and variance before rendering, and then separately inspect whether the tone map makes a small residual seam visible. An HDR screen does not tell us how many integrations the camera used.
+Let's actually look at the choice. The source is part of Greg Zaal's HDR panorama of a hotel interior~\cite{room33}. It contains relative light levels well above the white of an ordinary screen. We'll use those values as the light entering a model camera. The room is a real photograph. The shutter settings, electron counts, noise and clipping are our experiment. They tell us nothing about which camera Zaal used.
 
-For this particular picture, a long common integration with overflow capacity would give the sign a chance to complete several cycles and keep the timing of bright and dark measurements together. It would still blur the trees. Shortening the common window would sharpen the branches and bring back the risk of missing the letters. The remaining choice involves how the camera opens and closes that window across the whole frame. Even two pixels set to exactly the same exposure time may start at very different moments.
+\sketch{room-bracket}{A is exposed for the room. In B we give up four stops to hold the view. Look first at the curtains, then at the front of the desk to the left of the yellow chair. Both previews use the same white point.}
+
+I'd be tempted to start with A. The chair is about the right brightness and the white bedding looks inviting. The blown window could easily pass for a deliberate high-key treatment. The problem comes when the client asks for the view. In B the view is there, but I wouldn't send anyone a photograph of the room that dark.
+
+Set f/4 and ISO 100 and change only shutter speed, from 1/125 to 1/2000. Keeping the aperture fixed also keeps the depth of field and the shape of out-of-focus highlights consistent. We'll use a 7,000-electron limit for each ordinary site, as in the \revisit{13}{7}{window calculation}. For this exercise we give every position separate red, green and blue responses so we can study noise without also trying to judge a demosaicing algorithm.
+
+What happens if we rescue B with the Exposure slider? Add four stops, then enlarge the darkest part of the desk. To make the comparison visible at book size I've opened up the shadows further by exactly the same amount in both crops.
+
+\sketch{room-black}{Both crops receive a further sevenfold lift after exposure matching. The simulated color speckle comes from independent channels. There is no denoising or sharpening.}
+
+One small patch at the desk supplies about 151 electrons per green sample in A. B gets about 9.4. Assume three electrons rms of read noise. A's typical error is about 13 electrons. The error in B starts at about 4.3, then we multiply it by sixteen along with the signal. On the scale of A that makes nearly 69 electrons. You can bring the brightness back to precisely the right place and still have an objectionable photograph.
+
+\topic{Which curtain folds did the sensor keep?}
+
+Now try the opposite edit. Take A and pull it down four stops. Compare that with a second version of A made with the \revisit{13}{8}{overflow circuit}. Give the second version the same exposure, the same photon arrivals and the very same edit. The extra store takes the total capacity to 130,000 electrons.
+
+\sketch{room-white}{Exactly the same light reached both model sensors. On the left the entire bright area has come down from white to a nearly uniform gray. On the right you can see vertical folds and the dark window frame.}
+
+Pick one fold on the right. It would deliver about 42,720 electrons to a green site in our long exposure. The ordinary diode holds the first 7,000. At the end of the exposure the overflow design has kept the other 35,720 as well. Its high-gain reading is already at the ceiling, but the combined low-gain reading can still tell us how bright that fold was.
+
+\sketch{ex-fold}{Follow a green sample from the curtain. The high-gain value has reached its ceiling. The low-gain path reads the total. Adding the two readings would count the first 7,000 electrons twice.}
+
+Look for that same fold in the short bracket. It gives us an expected 2,670 electrons. Multiply by sixteen and we get the same estimate of 42,720, with a little more uncertainty. That's how two photographs can give us much the same highlight information as a more elaborate pixel in one photograph. The desk comes from the long exposure in either case.
+
+What lands in the RAW file? A readout circuit could supply two streams with different black levels and gains, the camera could combine them into a single linear estimate, or the camera could save a compressed representation of that estimate. The 42,720 here is a quantity we inferred in electrons. You should have no expectation of finding the integer 42,720 under the cursor in a RAW editor. Once converted to a common scale the numbers still express relative amounts of light. We call this a \emph{scene-referred} image.
+
+If the camera saves only a processed image, the rendering baked into that file matters just as much. A very contrasty picture style could send every curtain fold to white after a flawless HDR capture. There would be no way to undo that decision from the flattened white area alone. By contrast a white preview backed by a file that still contains those differences leaves plenty of room to edit.
+
+\topic{Tone mapping a photograph for a print}
+
+We have roughly 283 times as much green signal in the bright fold as we do at the desk. In a print we have paper white at one end and the darkest ink we can lay down at the other. Even if our particular paper and viewing light could manage that ratio, would we want the desk so close to black? How bright do we want the yellow chair?
+
+Making those decisions is \emph{tone mapping}. When you set a black point, lift the shadows, choose the contrast through the midtones and ease the highlights into white, you're doing it by hand. Start by picking the subject whose brightness should feel right, then decide how to spend the available contrast on either side of it.
+
+\sketch{room-map}{A conventional rendering of the overflow capture. The three numbers are average expected green signals in five-by-five patches, before readout and editing. You can see detail beyond the 7,000-electron mark on an ordinary page.}
+
+Here is the entire global edit used to make that picture. Normalize the estimated charge $N$ to a working scale of 7,000 electrons and apply the simple compressive curve developed in photographic tone reproduction by Reinhard and colleagues~\cite{tone33}.
+
+\begin{equation}x=N/7000,\qquad y=\frac{x}{1+x}.\end{equation}
+
+Read $y$ as relative linear output light, with one reserved for white. The desk at 151 maps to 0.021. The chair at 3,648 maps to 0.343. The bright fold at 42,720 maps to 0.859. These are the results for representative single inputs. Mapping each sample and averaging afterward can give slightly different numbers. Encoding for an ordinary sRGB screen comes after this step.
+
+\sketch{room-curve}{The red line simply cuts off at white. On the green curve, the dots mark the chair and the curtain. The flatter the curve, the less contrast remains between neighboring tones.}
+
+A stop in the deep shadows still gives almost a doubling of output light. Up at the window, doubling the signal from 42,720 to 85,440 takes us only from 0.859 to 0.924. That gradual flattening is the \emph{highlight roll-off} you see when a white dress approaches paper white without losing all its modeling at once.
+
+We have applied the same formula separately to each color channel for transparency. As all three channels approach white, a saturated neon sign can lose color. A more careful rendering might compress luminance, rescale the color channels together and then fit the result into the colors the printer can reproduce. In \revisit{23}{12}{Chapter 23} we'll also use the surroundings of each patch to decide how much contrast to keep.
+
+\sketch{room-merge}{Left, one simulated exposure with overflow storage. Right, a four-stop bracket combined on a common linear scale. Both have exactly the same global tone curve.}
+
+Here the two finished photographs look remarkably alike. They were made from a stationary radiance image. Imagine that the breeze moves the curtain between frames, or that a guest walks past the window. Now you know exactly where to look for the cost of the second exposure. The same edit can reveal a defect in one capture that the other never had.
+
+\topic{What changes on an HDR display?}
+
+Put a print of the room beside a bright window. The brightest part of the printed view can only reflect the light falling on the paper. A suitable screen can make that window appear brighter than a white document on the same screen. This gives us another option. We can keep the bedding near ordinary white and let light pouring through the curtain rise above it.
+
+For example, suppose the display can show a small highlight at four times the luminance of its reference white. That's two stops of display headroom. You might put the curtain at twice reference white and reserve the last stop for the brightest reflection on a lamp. This is a creative decision about output. It leaves the measured exposure of the desk exactly where it was.
+
+\sketch{ex-hdrout}{These bars show relative luminance targets. The page itself cannot make a highlight four times as bright as its own white. Both renderings start with the same captured data.}
+
+Open a single RAW file with a backlit subject in Lightroom Classic and enable HDR editing~\cite{lrhdr33}. The divider on the histogram marks graphics white. Values to its right are highlights intended to be brighter than that white. Switch to the SDR preview and decide how much separation you want to retain in those highlights when you bring them back into range. The shutter fired just once before you ever touched this control.
+
+Now make a bracket and use Photo Merge to HDR~\cite{merge33}. Inspect the deghost overlay around moving subjects. This operation changes which observations contribute to the merged file. You could still edit it entirely for a conventional print. Conversely, a single frame with enough retained highlight information can make a very effective HDR display image.
+
+\study{What happened when I sent the picture to a friend?}{An Ultra HDR JPEG can carry a conventional SDR image together with a gain map and metadata~\cite{ultra33}. A compatible viewer uses the available display headroom to reconstruct a brighter rendition. A viewer that only reads the base image can still show the ordinary photograph. An export that discards the map can change the appearance without losing the original exposure in your catalog.}
+
+For a simplified example, suppose a patch is meant to produce 0.75 times reference white in SDR and three times reference white in HDR. The required ratio is four, or two stops. At half strength in log gain we multiply by two, giving 1.5. Real gain maps also specify offsets, encoding and limits. The map describes the difference between two finished renditions. The word \emph{gain} here has a different job from the voltage gain of a transistor.
+
+\topic{Try it with your camera}
+
+Set up near a window, with a dark textured bag indoors and thin curtains in daylight. Lock focus, aperture, white balance and ISO. Set the shutter so the room looks right, then make successively shorter exposures until the folds stop clipping in the RAW data. Leave a specular glint alone if it has no texture you care about. Making every reflection gray can take the light out of a photograph.
+
+Make three prints or three equally sized exports. Start with the single frame exposed for the room, then use the single frame exposed for the curtains, then merge the bracket. Match the midtones on the bag. Compare the darkest stitching for noise and the curtain for real detail. Repeat with a hand moving across the bright edge. The exposure that makes the best file for a still interior may cease to be your favorite when someone moves.
+
+Lab 11 lets you repeat the hotel experiment and change the shutter interval, read noise and rendering. It also shows which sites clipped in both branches. No display mode can recover a letter that the lamp never illuminated while the camera was looking.
+
+Back on the moving train, a long common integration with overflow capacity would give the sign a chance to complete several cycles and keep the timing of bright and dark measurements together. It would still blur the trees. Shortening the common window would sharpen the branches and bring back the risk of missing the letters. The remaining choice involves how the camera opens and closes that window across the whole frame. Even two pixels set to exactly the same exposure time may start at very different moments.
 
 \problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}
 

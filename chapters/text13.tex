@@ -78,6 +78,10 @@ For our window, imagine the arrival rate is steady. After one sixth of the expos
 
 For $P=7{,}000$ and $O=123{,}000$, a dim 300-electron site has $(N_P,N_X)=(300,0)$. A bright 42,000-electron site has $(7{,}000,35{,}000)$. An intense 160,000-electron site loses 30,000. If the combined low-gain observation already measures 42,000, adding the 7,000 high-gain value would return 49,000, violating conservation. A circuit that senses \emph{only} excess requires a different estimator.
 
+What would that give you in Lightroom? Imagine two neighboring folds in a white curtain delivering 28,000 and 42,000 electrons. The ordinary 7,000-electron diode would render both as featureless white. To get the brighter fold inside its range by shutter speed alone, you'd need six times less exposure. Starting at 1/125 second, 1/800 would just do it. Your 300-electron shadow would now get only about 47.
+
+With the overflow path the two readings can still differ by a factor of 1.5 at 1/125 second. That's a little over half a stop of real texture for the Highlights control to work with. The shadows still have all 300 electrons. Whether the difference survives into your file depends on how the camera combines, encodes and renders the readings. We'll try exactly this edit on a window in \revisit{14}{12}{Chapter 14}.
+
 This last distinction is easy to miss when a paper labels two outputs high gain and low gain. A low-gain number might describe the excess alone, or a voltage measured after all the stored charge has been brought together. To tell which, we must see what was connected to the sensing circuit at the moment of measurement. Let us do that for an actual design.
 
 \topic{Following a five-transistor pixel through one exposure}

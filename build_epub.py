@@ -27,7 +27,10 @@ def graphic(key,source=None):
         m=p.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
         im=Image.frombytes('RGB',(m.width,m.height),m.samples)
         b=io.BytesIO()
-        im.quantize(256,dither=Image.Dither.NONE).save(b,'PNG',optimize=True)
+        if key.startswith('intro-room-') and key!='intro-room-curve':
+            im.save(b,'PNG',optimize=True)
+        else:
+            im.quantize(256,dither=Image.Dither.NONE).save(b,'PNG',optimize=True)
         put(name,b.getvalue(),'image/png','cover-image' if key=='cover' else '')
     return name
 def args(s):
@@ -103,8 +106,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.2.0."/></div>')
-page('intro','How to read this book','<p class="tag">Third edition, v3.2.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.3.0."/></div>')
+page('intro','How to read this book','<p class="tag">Third edition, v3.3.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -196,10 +199,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:9913ace3-c15b-46e5-82f2-68dbec4e8dda</dc:identifier>
-<dc:title>From Photons to Pixels (Third Edition, v3.2.0)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Third edition, v3.2.0.</dc:description>
-<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T08:20:00Z</meta>
+<dc:identifier id="uid">urn:uuid:ac49da08-071c-42ae-8a3e-078195a36ddd</dc:identifier>
+<dc:title>From Photons to Pixels (Third Edition, v3.3.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Third edition, v3.3.0.</dc:description>
+<dc:date>2026-12-17</dc:date><meta property="dcterms:modified">2026-12-17T00:00:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)

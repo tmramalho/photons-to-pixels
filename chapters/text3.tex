@@ -1,6 +1,8 @@
 \chapter{Building a photodiode}
 
-\names{Pixel size, full well and the pinned photodiode}
+\names{Blown highlights, full well capacity, pixel pitch and the pinned photodiode}
+
+Zoom in on a sunlit wedding dress. As you open the aperture in third stops, the lace gets easier to see in the shaded folds. Then, quite suddenly, two raised threads on the shoulder merge into a single patch of white. In the next exposure that patch grows. If you want another stop of headroom at the bright end, what exactly would you have to make bigger inside the camera?
 
 A specification such as 3.76 micrometers tells you how far it is from one pixel center to the next. A detector data sheet may also give the \emph{full well capacity} in electrons. What is the well, and how can a flat piece of silicon have a depth that we measure in electrons?
 
@@ -103,6 +105,10 @@ We could measure a long series of dark pictures and subtract the mean for each l
 \study{A light pulse on the wrong side of the gate}{Try drawing two identical short flashes, one just before the diode is emptied and another just after the transfer gate has closed. Which one appears in the current reading? Provided the first transfer is complete, the first flash contributes to that reading. Charge from the second may appear in the next exposure or be cleared before it begins, depending on the reset schedule. Even a flawless photodiode needs a timing diagram before we can decide which picture a photon belongs to.}
 
 \problem{What changes if you double reverse bias on a junction with a 0.7 V built-in potential, from 1 to 2 V?}{Width scales by $\sqrt{2.7/1.7}=1.26$. The built-in potential matters. The approximate junction capacitance falls to 79\% of its original value.}
+
+Go back to the lace. Suppose the shoulder sends 12,000 and 15,000 electrons to neighboring sites at f/5.6, with room for 20,000 in each. Open one stop to f/4 and both sites fill. Stop down again and the pattern returns. A drop of one stop in ISO at f/4 could make the JPEG darker, yet both sites still hold the same 20,000 electrons. This is a physical limit on highlight recovery.
+
+Check the surrounding dark stitches too. A white patch confined to the brightest threads suggests clipping. If charge spills into adjacent sites it can make the patch grow beyond its optical image, a defect called blooming. An anti-blooming drain protects the neighboring stitches. In \revisit{13}{7}{Chapter 13} we'll see why an HDR designer might want to keep the charge that drain throws away.
 
 \topic{Finding the photodiode in a circuit paper}
 

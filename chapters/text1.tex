@@ -2,7 +2,7 @@
 
 \names{Shutter speed, exposure compensation and ISO}
 
-You can often make a photograph look one stop brighter in three different ways. You could leave the shutter open twice as long. You could open the lens by one stop. Or, in manual mode with the other settings fixed, you could double the ISO. If the pictures on the back of the camera look almost identical, why would a photographer care which control you used?
+Suppose you're shooting a portrait at 50 mm, f/4, 1/250 second and ISO 400. The face looks a stop too dark. You know what you'd risk by going to 1/125 with a restless sitter. At f/2.8 the nearer eye might be the only thing in focus. So you leave both settings alone and go to ISO 800. The preview looks right. If you made all three versions and matched their brightness in a print, would you see any difference in the skin tones?
 
 \topic{Imagine that we could hear the light arriving}
 
@@ -15,6 +15,10 @@ You might have expected a steady whine, rather like the sound of an electric mot
 What does it mean to say that the wall has a particular brightness, then? If we listened for a long time we could give a fairly reliable answer in clicks per second. With the shutter set to a thousandth of a second we have to guess that rate from a very short piece of the recording.
 
 Now try our three controls. Leaving the shutter open twice as long gives us twice as much recording time. Opening the lens admits light through a larger area and gives us roughly twice as many clicks per second. Raising ISO with both of those fixed leaves us with the original sequence of clicks. It can change how well the electronics preserve a faint signal and how bright the picture looks. It cannot reach back into the room and send us more light.
+
+The word \emph{exposure} does double duty in digital photography. In the camera we can measure the light delivered to a square millimeter of sensor during the shot. In a RAW editor the Exposure slider can brighten a picture long after that light has gone. For the portrait, two of our choices doubled the physical exposure. All three could put the face at the same brightness in the print.
+
+\sketch{ex-portrait}{Each alternative can brighten the face by one stop. The expected photon counts assume a small evenly lit patch of cheek. Look at the catchlight or the eyelashes to see where those options cease to be interchangeable.}
 
 \topic{What is there to count in a wave?}
 
@@ -35,6 +39,8 @@ The fraction that succeeds on average is called the \emph{quantum efficiency}, o
 Return to the wall, this time lit by a steady streetlight. Take two photographs. Put the camera on a tripod and keep the exposure fixed. If you could see the numbers the sensor recorded before the camera adjusted the contrast or cleaned up the shadows, you would find that the same tiny patch of wall gave you a slightly different number each time. You might reasonably suspect that something inside the camera was misbehaving. How much variation should we expect even if every component works perfectly?
 
 The small square we were listening to is one collecting site on the sensor, a pixel. Later we will meet the RAW file, a record of the readings from those sites before most of the processing that produces the displayed picture. For now think of it as a square with a counter underneath. Each time the light produces an electron that the site manages to collect, the counter goes up by one. At the end of a timed exposure we read the counter. Chapters 2 and 3 will explain how silicon performs the collection, and Chapter 5 will take up the surprisingly difficult job of reading it. Here we want to predict how far the counter will advance.
+
+Does putting an 85 mm lens on the camera give that square more light? From the same position the longer lens spreads a cheek over more pixels. At the same f-number it also has a larger entrance pupil, the apparent aperture seen through the front of the lens. To first order the two effects cancel for a uniform patch of distant subject. We can meter a landscape at f/4 on one lens and use the reading at f/4 on another. Transmission, vignetting and close focus are reasons for small or sometimes substantial departures. We'll work through that cancellation in \revisit{18}{5}{Chapter 18}.
 
 \topic{How much light reaches one pixel?}
 

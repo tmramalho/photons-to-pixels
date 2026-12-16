@@ -1,6 +1,6 @@
 \chapter{From analog voltage to RAW}
 
-\names{12-bit, 14-bit and 16-bit RAW, black level and ISO}
+\names{RAW histograms, blinkies, highlight recovery, 12-bit and 14-bit capture, black level and ISO}
 
 Suppose we have a camera that saves 12-bit RAW files and the manufacturer offers a 14-bit mode. It costs some continuous shooting speed to use it. Have we just bought ourselves two extra stops of highlights? Let's make a very crude digital camera so that we can see where a bit enters the picture.
 
@@ -109,6 +109,18 @@ When a comparator switches, changes on internal nodes can couple back onto its i
 Distinguish two converter specifications. Differential nonlinearity compares the width of one actual code bin with an ideal step. Integral nonlinearity measures the accumulated departure of the transfer curve from a chosen straight line. A converter can have a smooth bow with almost uniform neighboring steps, or an alternating wide and narrow pattern with little long-range bow. A flat ramp sampled uniformly in voltage gives a code-density test. In a camera, source flicker and an unknown optical response can bias the inferred bin widths. Use a calibrated electrical input where possible.
 
 \topic{What the camera writes to the file}
+
+Set the camera to RAW plus JPEG and make a series of exposures of a red flower in direct sun. Step the shutter time up by thirds of a stop until you see the first blinkies. At that point save one shorter and one longer exposure too. Keep the lens, ISO and lighting fixed.
+
+On many cameras the playback histogram comes from a rendered preview~\cite{preview33}. White balance, the picture style and its contrast setting can move the warning. Even the RGB histogram may describe processed color. If you see a red channel pressed against the right edge, that's an excellent reason to check the file.
+
+\sketch{ex-red}{Two petals at the same ISO. The preview multiplies the red values by 1.5 and clamps them at white. Only the lower pair has lost the red difference in the original recording.}
+
+Open the RAW file in a tool that can mark saturation before demosaicing. In darktable the raw overexposed warning does this separately from the warning for the processed image~\cite{raw33}. Inspect a patch of petal across several groups of red, green and blue photosites. Check that the converter is using an appropriate white level for the camera mode.
+
+If only the preview clipped, pulling down the Exposure slider can reveal the actual red variation. If the red sites saturated but green ones retained the veins, a highlight reconstruction algorithm can use the surviving structure to estimate the missing color~\cite{recon33}. It can get the vein right and the hue wrong. If every channel clipped across a broad patch, the shorter frame is your reliable source for what was there.
+
+Try it once with the picture style you actually use. The difference, in third-stop clicks, between the first preview warning and the first important RAW clipping is a useful field estimate for similar subjects in similar light. A sunset and a tungsten portrait can give different answers.
 
 Lossless compression predicts neighboring codes and stores residuals reversibly. Other formats quantize residuals or use a nonlinear table. A square-root-like mapping spends fewer codes where shot noise is large. It can be visually efficient while altering variance measurements. A 16-bit file container may hold left-shifted 12-bit values. Examine code spacings, optical black regions and paired-frame differences before treating any file as unprocessed data.
 

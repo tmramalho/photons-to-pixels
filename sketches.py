@@ -1339,3 +1339,202 @@ dot(140,84,R,5)
 txt(140,120,'Contact in the gap',R,11,weight=1)
 arr(307,40,374,61,B,1.3);txt(300,39,'0.25 ms',B,11,'right',1)
 end()
+
+# Photographic measurements in Chapter 14. Draw all comparisons at equal scale.
+from labs.hdr_room import scene, simulate, display, tone
+from reportlab.lib.utils import ImageReader
+from PIL import Image
+def radiance_panel(a,x,y,w):
+    u=np.rint(display(a)*255).astype('uint8')
+    h=w*u.shape[0]/u.shape[1]
+    c.drawImage(ImageReader(Image.fromarray(u)),x,H-y-h,w,h)
+def pair(key,topic,left,right,u,v):
+    h=194*u.shape[0]/u.shape[1]
+    start(key,round(h+63))
+    head(16,topic)
+    for j,(a,s) in enumerate(((u,left),(v,right))):
+        x=12+j*202
+        radiance_panel(a,x,31,194)
+        txt(x+97,h+46,s,D,10.6,weight=1,width=192)
+    end()
+hotel=scene()
+capture=simulate(hotel)
+lo,sh,full,merged=(capture[k] for k in ('long','short','extended','bracket'))
+start('room-bracket',372)
+for j,(pic,s) in enumerate([(lo,'A     1/125 s'),(sh,'B     1/2000 s')]):
+    head(15+184*j,s,'f/4     ISO 100')
+    radiance_panel(pic,59,29+184*j,302)
+end()
+curtain=np.s_[26:157,149:351]
+desk=np.s_[151:225,2:118]
+pair('room-black','Opening up the shadows','A     1/125 s','B     1/2000 s, raised 4 EV',
+    7*lo[desk],7*16*sh[desk])
+pair('room-white','Pulling the highlights down 4 EV','Ordinary pixel','With overflow storage',
+    lo[curtain]/16,full[curtain]/16)
+pair('room-merge','One tone curve, two ways to capture the room','One exposure with overflow','Two exposures merged',
+    tone(full),tone(merged))
+start('room-map',281)
+head(16,'One exposure with overflow','After tone mapping')
+radiance_panel(tone(full),12,33,396)
+for i,(x,y,s) in enumerate([(22,193,'Desk'),(142,193,'Chair'),(192,92,'Curtain')]):
+    X=12+396*x/470
+    y=33+y*396/470
+    line(X,y,X,y-17,W,1.1)
+    dot(X,y,W,3.6);dot(X,y,D,2.2)
+    tag(X,y-24,str(i+1),19,16,D,W)
+    txt(75+135*i,255,str(i+1)+'   '+s,D,10.5,weight=1)
+    txt(75+135*i,270,['151','3,648','42,720'][i]+' e⁻',T,10.9,weight=1)
+end()
+start('room-curve',204)
+head(16,'How a tone curve compresses highlights','Linear light')
+for v in [0,.25,.5,.75,1]:
+    y=163-124*v
+    line(45,y,390,y,'#C0D2D5',.7)
+    txt(38,y,str(v),G,10,'right')
+for v in range(9):
+    x=45+v*43
+    txt(x,176,v,G,10)
+    line(x,163,x,166,G,1)
+for fun,color in [(lambda a:min(a,1),R),(lambda a:a/(1+a),T)]:
+    path([(45+43*a,163-124*fun(a)) for a in np.linspace(0,8,401)],color,2)
+txt(324,30,'Clip at white',R,10.3,weight=1)
+txt(307,72,'Compress highlights',T,10.3,weight=1)
+for v in [3648/7000,42720/7000]:
+    dot(45+v*43,163-124*v/(1+v),D,3)
+txt(210,193,'Signal relative to the 7,000-electron level',D,10.5)
+end()
+
+
+# Exposure comparisons. The labeled readouts give a common scale for each test.
+def settings(key,title,labels,xpos,rows):
+    start(key,56+len(rows)*28)
+    head(15,title)
+    for x,l in zip(xpos,labels):
+        txt(x,38,l,G,10.3,weight=1)
+    for i,row in enumerate(rows):
+        box(9,51+28*i,402,24,W if i%2==0 else '#DCEBEC',r=3)
+        for j,(x,cell) in enumerate(zip(xpos,row)):
+            txt(x,63+28*i,cell,T if j==len(row)-1 else D,10.9,weight=j in (0,len(row)-1))
+    end()
+settings('ex-portrait','Three ways to brighten a portrait',
+         ['50 mm','Lens','Shutter','ISO','Photons'],[56,139,223,295,370],
+         [['Start','f/4','1/250','400','500'],['Slower','f/4','1/125','400','1,000'],
+          ['Wider','f/2.8','1/250','400','1,000'],['Raise ISO','f/4','1/250','800','500']])
+settings('ex-controls','One stop darker on the rear screen',
+         ['Change','Aperture','Shutter','ISO','Light'],[61,147,225,295,366],
+         [['Original','f/2.8','1/160','800','100%'],['Shutter','f/2.8','1/320','800','50%'],
+          ['Aperture','f/4','1/160','800','50%'],['Auto ISO','f/2.8','1/160','400','100%']])
+settings('ex-gym','Equal brightness in the final photograph',
+         ['Frame','f/2.8','ISO','Edit','Electrons'],[50,130,211,288,367],
+         [['A','1/125','800','0 EV','800'],['B','1/1000','6400','0 EV','100'],['C','1/1000','800','+3 EV','100']])
+settings('ex-eyes','Two ways to stop down for the second eye',
+         ['Aperture','Time','ISO','Light','Image blur'],[57,132,201,266,352],
+         [['f/2','1/250','400','100%','1 pixel'],['f/2.8','1/250','800','50%','1 pixel'],['f/2.8','1/125','400','100%','2 pixels']])
+start('ex-tele',162)
+head(16,'Following a hand at two focal lengths','Displacement')
+for j,s in enumerate(['85 mm   1/320','170 mm   1/320','170 mm   1/640']):
+    y=62+j*37
+    txt(112,y,s,D,10.8,'right')
+    for x,n,k in [(131,[3,6,3][j],T),(268,[16,32,32][j],B)]:
+        w=n*(10 if k==T else 3)
+        box(x,y-6,w,12,k)
+        txt(x+w+6,y,str(n)+' px',k,10,'left',1)
+txt(184,37,'Blur in a row',T,10.4,weight=1)
+txt(332,37,'Full-height lean',B,10.4,weight=1)
+end()
+start('ex-dark',181)
+head(16,'Two subtractions at different timescales')
+txt(12,42,'Pixel readout',T,10.8,'left',1)
+for x,v in [(159,'Reset sample'),(269,'Transfer'),(366,'Signal sample')]:
+    tag(x,42,v,92,25,W,D)
+arr(207,42,221,42);arr(317,42,323,42)
+txt(262,68,'Microseconds',G,10.4)
+line(12,89,408,89,G,.6)
+txt(14,110,'Dark frame',T,10.8,'left',1)
+for i,s in enumerate(['Shutter open','Shutter closed']):
+    x=112+i*150
+    box(x,99,146,35,[T,D][i])
+    txt(x+73,116,s,W,11,weight=1)
+    txt(x+73,149,'30 seconds',G,10.4)
+end()
+start('ex-red',180)
+head(16,'Did the red channel clip?','Relative to white')
+for i,l in enumerate(['Red signal','Recorded RAW','Preview']):
+    txt(70+140*i,39,l,G,10.6,weight=1)
+for j,triplet in enumerate([('0.72     0.85','0.72     0.85','1.00     1.00'),('1.08     1.28','1.00     1.00','1.00     1.00')]):
+    for i,p in enumerate(triplet):
+        x=70+140*i
+        tag(x,68+65*j,p,110,29,Y if p.startswith('1.00') else W,D)
+        if i!=2:arr(x+58,68+65*j,x+81,68+65*j,G)
+    txt(210,98+65*j,['Petal texture remains in the RAW file','The red samples have lost the texture'][j],T if j==0 else R,10.4,weight=1)
+end()
+start('ex-corner',159)
+head(16,'One stop of corner shading','Mean ± 1 standard deviation')
+for j,(label,v,std) in enumerate([('Center',8,sqrt(17)),('Corner',4,sqrt(13)),('Corrected corner',8,2*sqrt(13))]):
+    x=lambda z:138+z*15.5
+    y=43+j*34
+    color=[T,B,R][j]
+    txt(118,y,label,D,10.6,'right',1)
+    line(x(v-std),y,x(v+std),y,color,1.7)
+    for q in [v-std,v+std]:line(x(q),y-5,x(q),y+5,color)
+    dot(x(v),y,color,4)
+line(x(0),130,x(16),130,G,.7)
+for n in [0,4,8,12,16]:txt(x(n),143,n,G,10)
+end()
+start('ex-chain',197)
+head(16,'Where is the extra range coming from?')
+for j,labels in enumerate([('One exposure','Diode + overflow'),('Two exposures','Long + short')]):
+    y=48+40*j
+    tag(75,y,labels[0],128,29)
+    arr(141,y,161,y);tag(225,y,labels[1],126,29,L)
+    arr(290,y,311,67,T)
+tag(360,67,'Combine',91,31,D,W)
+arr(360,87,360,118,T)
+tag(360,135,'Edit',91,29,D,W)
+for i,s in enumerate(['Print or SDR screen','HDR screen']):
+    tag(96,126+i*42,s,168,29,W,T)
+    arr(311,135,183,126+i*42)
+end()
+start('ex-fold',197)
+head(16,'A bright curtain at 1/125 s','Electrons')
+tag(77,61,'42,720 arrive',126,32)
+arr(144,61,176,61)
+for j,(v,k) in enumerate([(7000,T),(35720,B)]):
+    x=179 if not j else 216
+    box(x,46,v/200,28,k)
+    txt(x+v/400,60,'A' if not j else 'B',W,10.5,weight=1)
+txt(189,32,'Diode',T,10.3,weight=1);txt(302,32,'Overflow',B,10.3,weight=1)
+for i,(s,v) in enumerate([('High gain     A','7,000'),('Low gain     A + B','42,720')]):
+    y=107+i*35
+    txt(157,y,s,D,10.8,'right',1)
+    box(179,y-8,35,16,T)
+    if i:box(214,y-8,178.6,16,B)
+    txt(391 if i else 222,y+17 if i else y,v,D,10.4,'right' if i else 'left',1)
+txt(210,182,'Use the combined reading for this highlight.',T,10.5,weight=1)
+end()
+start('ex-hdrout',185)
+head(16,'One photograph, two output choices','Relative luminance')
+for y in [55,123]:
+    for i,v in enumerate(([.8,.95,1.] if y==55 else [1.,2.,4.])):
+        x=133+84*i
+        if y==55:txt(x+38,35,['Bedding','Curtain','Reflection'][i],G,10.3,weight=1)
+        tag(x+38,y+13,str(v)+'×',74,28,L if v<=1 else Y,D)
+    txt(113,y+13,'SDR' if y==55 else 'HDR',D,11.3,'right',1)
+    for i,v in enumerate(([.8,.95,1.] if y==55 else [1.,2.,4.])):
+        box(133+84*i,y+32,v*19,7,T if v<=1 else R)
+line(17,109,401,109,G,.6)
+txt(210,174,'1× is reference white.',G,10.2)
+end()
+start('ex-halo',172)
+head(16,'A bright border created in the edit','Brightness in stops')
+from scipy.ndimage import gaussian_filter1d
+u=np.arange(320)
+a=np.where(u<160,-2.,2.)
+b=gaussian_filter1d(a,25)
+for i,(v,color) in enumerate([(a*.5,T),(a-.5*b,R)]):
+    path([(40+x*1.08,88-24*t) for x,t in zip(u,v)],color,1.9,False)
+txt(91,133,'Dark street',G,10.1)
+txt(315,41,'Bright glass',G,10.1)
+line(32,153,55,153,T,2.2);txt(61,153,'Global contrast',T,10.6,'left',1)
+line(203,153,226,153,R,2.2);txt(232,153,'Local contrast with halo',R,10.6,'left',1)
+end()

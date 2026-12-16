@@ -15,3 +15,5 @@ __pycache__/
 *.epub
 *.pdf
 *.zip
+
+/labs/interior.exr

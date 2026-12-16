@@ -60,6 +60,10 @@ An effective transmission stop is $T=N/\sqrt{\tau}$. At $N=2$ and $\tau=0.8$ thi
 
 This is the origin of the factor used to go from a sunlit surface to a photon count in Chapter 1. It also explains the familiar sequence of aperture markings. Increasing the f-number by $\sqrt{2}$ halves the irradiance in the small-angle approximation, so $f/2.8$, $f/4$ and $f/5.6$ are about a stop apart.
 
+Here is how I'd use this when the far eye is soft. Going from f/2 to f/2.8 buys depth of field. If the sitter is moving, I might keep 1/250 and let ISO rise from 400 to 800. Both eyes can look sharper while fine skin texture in the shadows looks rougher. The exposure at each site has halved. If the sitter is perfectly still I can go to 1/125 instead, recovering the photons along with the depth of field.
+
+\sketch{ex-eyes}{Three portraits at the same focal length and focus distance. The two at f/2.8 have the same geometric depth of field. Only the last asks the sitter to hold still twice as long.}
+
 \topic{How a point becomes a blur circle}
 
 Focus on the nearer eye, at distance $s$. The lens must place its sharp image at $v_s=fs/(s-f)$, where the sensor sits. A point behind the eye at distance $z$ would form a sharp image at $v_z=fz/(z-f)$. For $z>s$, this image forms a little in front of the sensor. The rays have already crossed and begun to spread apart by the time we intercept them.
@@ -107,6 +111,10 @@ For a 43.8 mm wide format against 36 mm, the horizontal ratio is 1.217. A 50 mm 
 Our blur calculation has an intriguing limit. Set $z=s$ and the diameter becomes zero even if we close the aperture to a pinhole. The ray model would therefore let us make almost everything sharp by stopping down far enough. The reason this fails lies in the part of light propagation that we left out when we drew the cones.
 
 \problem{If a 50 mm $f/2$ lens and a 100 mm $f/4$ lens have the same entrance pupil, do they produce the same photograph on one body?}{No. At fixed viewpoint their framing differs. At fixed framing the viewpoint changes. The pupil comparison becomes especially useful when the sensor dimensions scale with focal length too.}
+
+A useful check when comparing formats is to look at all three EXIF settings. Take a crop factor of two and a stationary viewpoint. The smaller camera uses 25 mm at f/2, 1/250 and ISO 200. A full-frame camera uses 50 mm at f/4, 1/250 and ISO 800. With similar aspect ratio and matched framing, both entrance pupils are 12.5 mm across. The larger sensor gets a quarter of the exposure per area over about four times the area. If efficiencies and transmission match, the total photon budgets are similar.
+
+That helps explain why a full-frame portrait at ISO 800 might look as clean as the smaller camera's at 200. Open the full-frame lens to f/2 and you can collect substantially more light, but you have changed the depth of field. For a single eye that may be exactly the picture you wanted. For three people standing at different distances you might have to stop down again.
 
 \topic{Matching the view of a pocket zoom on a larger sensor}
 

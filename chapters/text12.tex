@@ -36,6 +36,10 @@ Look at the word \emph{each}. The jacket pixel is measured twice. The window pix
 
 The settings inside the circuit might be described by a ratio of gains or by the number of microvolts produced by each electron. The photographer may see just one ISO setting. There's no reason to label the two internal readings 640 and 4000. Those were the base settings of the other camera.
 
+\study{What would I change on the camera?}{Put a spotlight on the pianist. In a dual-base mode I'd expose for the face and check whether the white cuff still has texture at the chosen base. If I'm working near the switch between ranges, I'd also test the other base and compare the lifted shadows. In a dual-read mode I still set a single exposure for the performance. The second reading happens inside the camera.}
+
+If you normally shoot RAW you might expect to see two files to merge. The camera may already have combined the two readings into one set of numbers. A smooth highlight roll-off in the preview could be the result of the tone curve alone. The stronger evidence for the hardware benefit would be a file that simultaneously preserves the weave in the cuff and a clean shadow under the lapel at the shutter speed needed to freeze the pianist's hand.
+
 \topic{How can a pixel be read twice?}
 
 There are two practical ways to get our pair of readings. We can observe one voltage with two amplifiers, or we can change the voltage produced by the stored charge and measure again. We'll start with the second because it poses the more puzzling question about where the electrons go.
@@ -219,6 +223,8 @@ Why weight by read variance alone? Conditional on the packet that arrived, the o
 \begin{equation}w=\frac{\Sigma^{-1}{\bf 1}}{{\bf 1}^{T}\Sigma^{-1}{\bf 1}},\qquad \widehat N=w^Tz.\end{equation}
 
 Here $\mathbf{1}$ is a column of ones, $z$ collects the estimates and the superscript $T$ transposes a column into a row. For independent errors the matrix is diagonal and the formula reduces to our reciprocal-variance calculation. The denominator normalizes the weights. Appendix D develops the covariance treatment in more detail.
+
+One way to judge the join as a photographer is to apply a steep contrast curve to a clear sky and slowly pan the camera down toward the horizon. A line that moves with a particular brightness deserves investigation. Try another ISO with the shutter and aperture locked. Also compare a linear rendering with the camera's JPEG. A local adjustment around the skyline can create a very similar border. If the line appears only after editing, start by disabling that adjustment.
 
 \topic{Leaving enough room for the handoff}
 

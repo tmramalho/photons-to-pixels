@@ -1,8 +1,8 @@
 \chapter{The optical stack above a pixel}
 
-\names{Back-illuminated CMOS, BSI, microlenses and optical crosstalk}
+\names{Vignetting, lens profiles, BSI, microlenses and optical crosstalk}
 
-The pianist's dark jacket gave us only eight electrons in the shorter exposure. If the lens and the shutter time are fixed, we can still ask whether the pixel managed to collect everything it could from the light falling on it.
+At 1/320 second the dark stripe on the pianist's jacket gave us just eight electrons. Now recompose with the pianist near the edge of the frame. The corner is a stop darker. You switch on the lens profile, the jacket brightens again, and suddenly there's more shadow noise on that side of the photograph. Where did we lose the light?
 
 When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
 
@@ -69,6 +69,12 @@ For $h=2\um$, $n=1.5$ and $\theta_{\rm air}=30^\circ$, the walk is $0.707\um$, a
 A telecentric image-space design sends chief rays approximately normal across the image, simplifying this part of the problem. A filter stack still changes the focus of marginal rays. Replacing a camera's cover glass can therefore affect corner sharpness with certain lenses even after ordinary refocusing.
 
 Even a well-designed offset corrects only the intended bundle of incoming directions. Stopping the lens down cuts away some of the more oblique rays. If a corner color cast changes with aperture, angle-dependent transmission through the stack is worth investigating alongside the lens itself.
+
+Take the one-stop corner falloff literally. Eight expected electrons have become four. Applying a lens profile multiplies the corner signal by two, bringing its average back to eight. The photon noise becomes twice the square root of four, or four electrons on the corrected scale. The center had only 2.8. Three electrons of read noise at the edge have become six. A smooth blue sky may show this as grain that increases towards the corners.
+
+\sketch{ex-corner}{A profile makes the mean tones match. The whiskers include shot noise and three electrons of read noise. The noisier corner can remain visible after correction.}
+
+To investigate, try the same focal length wide open and two stops down. Lengthen the shutter time by a factor of four to match the center. Compare the uncorrected corner-to-center ratios in each color channel. Lens vignetting often eases when stopped down. A persistent color cast suggests checking the angle of the light at the sensor as well. Two lenses of the same focal length can have different exit pupils, so their rays needn't meet the corner microlenses at the same angles.
 
 \topic{Two ways to give an electron the wrong address}
 

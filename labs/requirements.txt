@@ -3,3 +3,4 @@ matplotlib>=3.8
 scipy>=1.11
 jupyterlab>=4
 ipykernel>=6
+OpenEXR>=3.3,<4

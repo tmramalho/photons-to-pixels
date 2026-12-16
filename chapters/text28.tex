@@ -2,6 +2,8 @@
 
 \names{Foveon X3, layered color, quantum dots and short-wave infrared}
 
+You've made a careful product shot of a red textile. The gray card is neutral and the white stitching holds detail. The fabric is still wrong. A second camera sees it quite differently, even with both files developed to the same white balance. Does it help to record several colors at every position?
+
 The word \emph{stacked} can be especially misleading here. A designer might put the processing circuits underneath a conventional photodiode. Another might put several light-sensitive regions at different depths so their relative responses tell us something about color. A third might bond an entirely different light-sensitive material to a silicon reader. What do we want the extra layer to tell us?
 
 \topic{Can we use the journey through silicon as a color filter?}
@@ -47,6 +49,10 @@ Take two broad channels $y_1=0.6B+0.4R$ and $y_2=0.4B+0.6R$. Their sum measures 
 For a numerical example, let the true values be $B=120$ and $R=80$. The two measured means are 104 and 96. Their difference of eight tells us that the original colors differed by forty. A measurement error of only two units in opposite directions changes the observed difference from eight to twelve and our estimate from forty to sixty. We can have a well-determined total brightness and considerable uncertainty about the hue.
 
 Mathematically, the singular values of the response matrix tell us how strongly independent combinations of the input are represented in the outputs. In the two-color example the sum direction has gain one, the difference direction gain 0.2. A small singular value means that a substantial change in the scene has a very small effect on the readings. We will meet the same difficulty again in computational optics.
+
+Try the comparison again with the fabric filling most of the frame, defocused enough that individual threads disappear. If the broad red still differs, sampling the weave more densely won't solve that discrepancy. You are now asking how well each set of spectral responses, together with the profile used in development, predicts the color under this light.
+
+Then refocus and photograph at two distances. Colored ripples that change spacing or vanish with a small change of magnification point to a sampling problem. A detector that measures several colors at the same position has an advantage here. The noise cost we just calculated can still be visible in the darker parts of the cloth, particularly after a large white-balance correction.
 
 \topic{Putting an absorbing film above the circuitry}
 

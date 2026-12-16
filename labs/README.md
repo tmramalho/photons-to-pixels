@@ -16,6 +16,9 @@ Install the core packages in a fresh Python 3.12 environment with `python -m pip
 | 08 | Exposure allocation, motion rejection and subpixel phase |
 | 09 | Event integration with and without a brightness anchor |
 | 10 | Counting errors, dead time and first-arrival bias |
+| 11 | Highlight clipping, overflow storage, HDR bracketing and tone mapping in a real interior |
+
+Lab 11 uses Greg Zaal's CC0 HDR panorama from Poly Haven, [distributed with Blender](https://github.com/blender/blender/tree/v4.2.0/release/datafiles/studiolights/world). Keep the notebook, hdr_room.py and interior.exr together when unpacking the release. For a Git checkout, the module downloads the pinned EXR once and verifies its checksum. The image is a source of relative radiance for simulated measurements.
 
 Lab 03 runs without external images. Its optional local path requires `python -m pip install rawpy` and your own matched lossless Bayer captures. Use the filenames specified in the notebook. That optional path was not tested with a physical camera. Do not compare a processed JPEG with the simulated RAW statistics.
 

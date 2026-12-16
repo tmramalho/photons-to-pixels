@@ -1,6 +1,6 @@
 \chapter{Noise and the limits of a photograph}
 
-\names{High ISO noise, signal-to-noise ratio and stops of dynamic range}
+\names{Shadow recovery, high ISO noise, exposing to the right and dynamic range in stops}
 
 Try taking a photograph of a dark room, then lift the shadows until you can see the books on a shelf. Some of the speckles move from picture to picture, and a pale vertical line may stay in one place. If we could replace every transistor in the camera with a perfect one, how much of that mess would go away?
 
@@ -64,6 +64,14 @@ Call the expected signal from the object $S$, the mean sky background $B$, the m
 
 Imagine receiving 25 electrons from a star, 64 from the sky and 7 from dark generation, with $r=2$. We expect to measure 96 before background correction. Subtracting 71 leaves 25 on average. The variance is $25+64+7+4=100$, so the SNR is only 2.5. If we took a single independent exposure of blank sky under identical conditions to estimate the unwanted terms, we would add a further variance of $64+7+4=75$. Averaging many suitable reference pixels helps because it reduces the uncertainty in the estimate we subtract.
 
+\study{Why my ISO 6400 photographs usually look noisier}{At an indoor match I can get a clean photograph of a seated player at f/2.8, 1/125 and ISO 800. To freeze a jump I go to 1/1000 and let Auto ISO rise to 6400. The jersey looks equally bright in both previews. At the faster shutter speed I have only one eighth as many photons.}
+
+Take a fold that originally gave 800 electrons. Its shot noise was about 28 electrons, or 3.5 percent. At 100 electrons the fluctuation is smaller in absolute terms, just ten electrons, but it now amounts to ten percent. When you match the brightness, that grain is nearly three times as conspicuous. The EXIF data make this look like an ISO penalty.
+
+Now keep 1/1000 and f/2.8 for both shots. Take one at ISO 800 and push it three stops in development. Compare it with the ISO 6400 shot at the same output size, with matching white balance, sharpening and noise reduction. This time the two frames have identical expected photon counts. Any consistent difference in shadow noise tells you something about the camera's signal path. In particular, the high ISO frame might be the cleaner one.
+
+\sketch{ex-gym}{Compare A and B to see the price of freezing the jump. Compare B and C to see what the ISO setting does. Normalize all three to the same brightness before judging grain.}
+
 \topic{When a quieter camera makes a difference}
 
 Set aside background and dark charge for a moment. If $S$ is much smaller than $r^2$, the bottom of the fraction is nearly constant. Twice as much light gives almost twice the SNR. At high signal $S$ itself dominates the variance, so the SNR approaches $S/\sqrt S=\sqrt S$. We now need four times the light to double it. The crossover occurs where the two contributions to variance are equal. A read noise of three electrons places that crossover at nine electrons of signal.
@@ -85,6 +93,8 @@ The lower end of that definition is the size of the read uncertainty. We may wan
 With $s=10$, no dark or background and $r=2$, the minimum is 103.85 electrons. Only 8.59 stops remain between that threshold and 40,000. Even the maximum single-pixel SNR is about 200, or 46 dB, because the highlight has its own shot noise. These three numbers answer three different questions. Standards specify their thresholds and treatment of saturation carefully~\cite{em,pt}.
 
 To interpret those figures, picture a gray staircase descending from the brightest unclipped step. The engineering figure tells us how far down we get before the signal is comparable to the read uncertainty. The stricter figure tells us how many steps retain ten-to-one precision. The final figure describes the smoothness of the brightest step itself. A large increase in storage capacity can extend the staircase while doing very little for the precision of a particular dark step at the same exposure.
+
+That distinction is also the idea behind \emph{exposing to the right}, or ETTR. If the subject is still and there's room for a longer exposure, giving the shadows another stop of light improves their shot-noise-limited signal-to-noise ratio by about 1.41. Doubling ISO can also move a histogram to the right while leaving that ratio unchanged. In a real landscape watch the brightest color channel in the clouds. I'd leave room for a changing patch of sunlight before spending the last third of a stop on shadow quality.
 
 \topic{Does a larger pixel always give a cleaner print?}
 

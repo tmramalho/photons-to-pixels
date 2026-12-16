@@ -1,4 +1,4 @@
-name: Publish revised sensor architecture chapters
+name: Publish photography and HDR revision
 on:
   push:
     branches: [main]
@@ -43,13 +43,13 @@ jobs:
         with:
           name: advanced-hdr
           path: dist
-      - name: Verify checksums and publish v3.2.0
+      - name: Verify checksums and publish v3.3.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
           sha256sum --check SHA256SUMS
-          gh release create v3.2.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "From Photons to Pixels · Modern sensor architectures (v3.2.0)" \
-            --notes "Part III opens with a new introductory chapter on noise, saturation, resolution and speed. The revised chapters compare the Nikon Z6, Z6III, Z8 and Xperia 1 V, distinguish dual base ISO from dual gain capture, compare Sony LYTIA L910 and 901 HDR modes, and follow the Alpha 9 III through sports and flash photography. Includes 29 new diagrams, 15 additional references, full PDF and EPUB, a refreshed Chapter 30 extract, labs and source files." \
+          gh release create v3.3.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "From Photons to Pixels · Photography and HDR (v3.3.0)" \
+            --notes "All 30 chapters now connect the physics to shooting and editing. The Part III introduction compares exposure compensation, Auto ISO and shutter speed. Follow the same hotel photograph from a clipped window to a bracket or single-exposure overflow capture and on to a print or HDR display. Includes 18 new illustrations, 9 additional references, 11 executed labs and the CC0 photograph for the new HDR experiment." \
             Advanced-HDR-Research.pdf From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS

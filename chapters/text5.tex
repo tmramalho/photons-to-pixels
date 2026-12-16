@@ -30,6 +30,10 @@ It looks as though we have made a second copy of the 900 electrons in the lower 
 
 To read the other row we disconnect the lower circuits and connect the upper ones. We could have chosen the upper row first. We could even skip a row if the wiring and controller allowed it. Try skipping a row on our CCD. We could throw its readings away, but we'd still have to arrange for the intervening charge to move.
 
+You can see why the distinction matters by photographing a single streetlamp against a night sky. In a CCD, a little charge left behind at each transfer can turn a point of light into a faint trail. In a CMOS camera, a column circuit that reads a little too high can leave a stripe that runs right through the dark sky. Both defects have a preferred direction tied to the camera. Their shapes tell us something about how the signal got out.
+
+To separate them from camera shake or a lens flare, put the camera on a tripod and move the lamp to several places in the frame. A stubbornly bright column stays put. A transfer trail follows the lamp along the direction of charge transfer. Flare usually changes with the position of the lamp relative to the optical axis. These are clues to test, since other faults can mimic each one.
+
 \topic{Does a CMOS pixel ever move electrons?}
 
 Yes. In the common design we'll study, they travel from the collecting well to a nearby measuring point. Imagine watching just the boundary between the two rows. In the CCD a packet has to cross it. In our CMOS example the packet stays on its own side and a wire carries the result past the boundary. This is why finding a transfer gate inside a CMOS pixel doesn't turn the camera into a CCD.
@@ -117,6 +121,10 @@ Now imagine a 6,000 by 4,000 camera making ten pictures per second. That is 240 
 With one measuring channel per column the CMOS design has 4,000 rows to visit ten times each second. Every channel can spend up to 25 microseconds per row, roughly 1,500 times as long. The designer has gained time by building 1,500 times as many channels. Fitting all these channels into the space available, feeding them power and giving them the same voltage reference become substantial problems.
 
 Consider a perfectly uniform exposure. If a single CCD amplifier consistently reports one percent too much, the entire picture may be slightly too bright. If one CMOS column has the same error, a vertical line can appear. Individual pixel buffers can also differ even in darkness. Over the next four chapters we will see how comparing two readings of the same transistor, designing the converter carefully and calibrating the array help make millions of distinct circuits behave alike.
+
+\study{Could I recognize a CCD portrait from the color?}{If you love the blues of an older compact, try to reproduce them first with the same exposure, white balance and tone curve. Inserting a color filter in front of a pixel can change which wavelengths contribute to the blue channel. Moving the resulting packet through a register says little about that filter.}
+
+A camera also chooses how to turn those three channels into a skin tone and where to start rolling off highlights on a forehead. You can often get closer by comparing RAW conversions than by comparing the default JPEGs. Even after matching a gray card, two cameras can disagree about a blue shirt because their filters have different spectral responses. We'll return to that problem in \revisit{23}{5}{Chapter 23}.
 
 \topic{Why someone might still choose a CCD}
 

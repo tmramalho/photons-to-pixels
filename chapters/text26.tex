@@ -4,6 +4,8 @@
 
 A camera trained on a closed door could send you one photograph every millisecond. That sounds like a good way to catch the instant the door starts to open. It also means that after a quiet minute you have sixty thousand nearly identical pictures of a door. What would you ask the camera to send if you could write the instructions yourself?
 
+Think of panning at 1/30 second to keep a cyclist sharp against streaks of streetlights. The ordinary file tells you where the light accumulated. You can see the streak, but from a uniform streak alone it can be hard to tell which end came first. Now imagine retaining a time for every sharp increase or decrease in brightness along the route. You could follow the leading edge of a headlight through the pan. Would you also be able to recover the color and brightness of a stationary wall?
+
 \topic{Let the pixel decide when to speak}
 
 Give each pixel a memory of how bright its little patch was the last time it reported. Now tell it to keep watching. If the patch becomes appreciably brighter, send its address, the time and a plus sign. If the patch becomes appreciably darker, send a minus sign instead. After a report, advance the reference for that pixel. This is the basic idea behind a \emph{dynamic vision sensor}, or DVS.
@@ -87,6 +89,8 @@ At low illumination there may be so few photoelectrons in a short interval that 
 To put a threshold of 0.2 more than three standard deviations from zero in this simple model, we would need more than 450 expected arrivals in each interval. Waiting longer helps the count and makes the detector less responsive to brief changes. The calculation illustrates that tension. An actual continuous feedback circuit has its own filtering, bandwidth and noise sources.
 
 Device mismatch gives different thresholds per site. Dark currents, leakage, parasitic photocurrent and temperature shift the operating point~\cite{e15}. A constant scene can produce background events. Dead time can omit multiple crossings. Reconstructing intensity by summing polarities then drifts. A stationary scene at two different brightness levels can give identical empty streams. No event-only algorithm can determine the missing absolute value uniquely.
+
+Photographing the corridor suggests a trap. Opening the aperture by a stop doubles the light falling on the scene's image at the sensor. Even if nothing moves, the change itself can produce a burst of events across the frame. Once the aperture stops moving, the steady increase no longer produces new changes. A passing person still produces events. That's why a change in illumination, a focus pull or a pan can all complicate an attempt to infer subject motion from timestamps alone.
 
 \topic{Giving the event stream a brightness scale}
 

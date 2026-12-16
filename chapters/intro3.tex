@@ -1,28 +1,42 @@
 \introchapter{Why one pixel struggles to do everything}
 
-\names{Megapixels, low-light performance, dynamic range, readout speed and electronic shutter}
+\names{Exposure compensation, blown highlights, shadow detail, high ISO noise and rolling shutter}
 
-The light in a small concert hall comes from a row of windows behind the stage. The pianist is wearing a black jacket. I want to make a photograph in which I can see the fine stripes of the jacket, read the name of the cafe across the street and tell which key the pianist is pressing. I have a tripod, a good lens and permission to try as many times as I like. Which part of that picture do you think will be hardest to get?
+You're shooting a pianist against a bank of windows. With an 85 mm lens at f/2.8, 1/160 second and ISO 800, her face looks right. On playback the highlight warning flashes over the cafe sign across the street. You dial in a stop of negative exposure compensation. The sign comes back, the face looks too dark, and when you lift the shadows in the RAW file the pinstripes in her black jacket disappear into the noise.
+
+Before going any further, check the EXIF data for the second frame. Did the shutter go to 1/320, did the aperture close to f/4, or did Auto ISO drop to 400? All three could give you a darker preview. Only two of them normally cut the light reaching the sensor in half. And only one of them will also help freeze her fingers.
+
+You may already know which shot you'd deliver. I'd happily let a reflection on a piano key blow out. If the name of the cafe tells the story of the venue, I want it legible. If it's a distraction I'd happily sacrifice that too. What I want from a better sensor is more freedom to make those choices when I edit.
+
+\sketch{ex-controls}{Compare the second frame with the first. Each row changes one setting. The percentages describe the light collected from a stationary patch of the jacket.}
+
+Suppose we decide to keep the sign. In aperture priority with ISO fixed, the camera can respond to minus one EV by halving the shutter time. In manual mode with Auto ISO, if the camera supports compensation and has room to lower ISO, the very same dial can change the readout or rendering while leaving the exposure at the sensor untouched. That distinction will tell us whether the second frame has actually saved the lettering.
 
 Let's build a camera out of the pieces we already understand. Each photodiode collects electrons. At the end of its exposure it passes them to a small measuring node. A transistor lets us observe the voltage there. A circuit at the end of the column assigns a number to the voltage. We'll give every column its own circuit, work through the rows in order and use one gain for the whole picture.
 
 \sketch{p3-scene}{Look at three places in the same photograph. The sensor must distinguish nearby dark tones, keep bright tones distinct and put the moving finger in the right place.}
 
-To make the photograph easier to reason about, let's pause the performance for a moment. The pianist holds still, the light is steady and we can concentrate on the jacket and the lettering. All the counts and circuit limits in this chapter are invented for this camera. We'll keep track of which ones we change.
+For the arithmetic we'll round 1/160 and 1/320 second to six and three milliseconds. Assume the pianist holds still for the first pair and the stage lighting is steady. Our example camera has invented but consistent limits. We can change its design and shoot the same photograph again.
 
-\topic{The window gives two different whites the same number}
+\topic{Are the highlights really blown?}
 
 Say the exposure is six milliseconds. A dark stripe of the jacket supplies an average of 16 electrons to one pixel. Across the street, two neighboring parts of the sign would supply 24,000 and 32,000 electrons to their respective pixels if we could keep them all. The difference between those bright regions draws the edge of a letter.
 
 Our photodiodes can each hold 20,000 electrons. Once a diode fills, we send the excess to a drain. What will we read at the two bright sites? In both cases we find 20,000. The camera has lost the edge of the letter. We could write the two numbers into a file with twice as many bits, darken the image on a computer or fit a more precise voltage meter. We would still start with two identical numbers.
 
+This is what overexposure looks like in the sensor data. Think of dragging Highlights all the way down and watching a patch of white turn a uniform gray. The whole patch moves, yet the edge never appears. Lowering ISO can save a highlight if the amplifier or converter was clipping first. Once the photodiode has thrown the difference away, a lower gain gives the same shade of gray on both sides.
+
+There is a good reason to check a RAW file before trusting the blinkies. Many cameras judge the rendered preview. The white balance and tone curve can push a channel to white even when the underlying samples are distinct. In that case the letters really can come back when you reduce exposure in the editor. \revisit{8}{12}{Chapter 8} shows how to tell the two cases apart.
+
 \sketch{p3-limit}{Each bar ends where collection would have ended in a deep enough well. The part beyond the vertical line goes to the drain. Only the green part reaches our meter.}
 
 Let's halve the exposure. At three milliseconds the two white regions supply 12,000 and 16,000 electrons. We have recovered the edge quite easily. We also halved the time available to collect light from the jacket. Its dark stripe now gives us eight electrons on average. Is that enough?
 
-\topic{What does a dark stripe have to compete with?}
+\topic{Why does lifting the shadows reveal so much noise?}
 
 Suppose the neighboring stripe reflects half as much light again. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
+
+In the short exposure the face is a stop underexposed for our original rendering. Add a stop in the RAW converter to match the two faces and zoom in on the jacket. A patch that looked like smooth black cloth on the rear screen now breaks up into speckle. We need to explain both why the noise became visible and why some shadow detail is genuinely harder to recover.
 
 You know from \revisit{4}{1}{the repeated exposures in Chapter 4} that even a perfect counter won't oblige. Some trials happen to get more photons than others. On top of that, our electrical measurement has an uncertainty equivalent to three electrons rms. We incur that uncertainty every time we turn a packet into a reading, even if the packet is empty.
 
@@ -36,7 +50,11 @@ There is a useful distinction here. For the usual engineering definition of dyna
 
 The lower reference asks whether we can detect a signal against darkness. The photograph asks whether we can tell two similar dark signals apart. At the exposure that saves the sign we may see a jacket perfectly well and still miss the weave. A camera designer has to ask what detail the photographer wants to preserve at each end of the range.
 
-\topic{What if we give every pixel a bigger well?}
+You might be thinking that you could put an f/2 prime on the camera and shoot at 1/320. Opening up a stop restores the face, the shadow counts and almost exactly the original blown highlights. It also gives you shallower depth of field. If the pianist leans toward you, the hands may fall outside the plane of acceptable focus. A faster lens helps us freeze motion in low light. To reduce the brightness ratio between her face and the window we would need to add light to her, shade the window or wait for dusk.
+
+This is where the sensor designer comes in. Suppose we can't change the stage lighting, the framing or the moment. Can we give the photographer the shadow quality of the longer exposure and still hold the highlights?
+
+\topic{How much highlight headroom would a bigger well buy?}
 
 It is tempting to draw a bigger capacitor and declare the problem solved. There are two places to put it. We could enlarge the region that holds charge during the exposure, or we could give the measuring node more capacitance when we transfer the charge. Cover the right half of the next drawing and think about what is being lost on the left.
 
@@ -60,9 +78,15 @@ During a fast passage, suppose a fingertip travels across the projected image at
 
 We can make the three-pixel smear smaller by shortening the exposure. We've already seen what that does to the jacket. The sixteen-pixel lean persists until we reduce the delay between rows or let them all see the same interval. If we do expose every row together, our 6,000 column circuits still have 24 million values to process. Somewhere in the camera, almost the entire photograph must wait its turn.
 
+There is another reason your usual minimum shutter speed may let you down. From the same seat a 170 mm lens puts twice as large an image of the hand on the sensor. If you can keep f/2.8, each pixel looking at an evenly lit patch still gets roughly the same exposure. But now the fingertip crosses six pixels during the exposure and a full-height vertical moving edge leans by about 32 pixels. To get back to three pixels of motion blur you need about 1/640 second. With Auto ISO the camera may go up a stop and hide the loss of light until you look at the shadows.
+
+\sketch{ex-tele}{The same hand speed, camera position and pixel pitch. The narrower angle of view increases image motion. A shorter exposure fixes the blur in the third row while the scan time stays at 16 ms.}
+
+If you cropped the original 85 mm image to the same field of view and enlarged it to the same print size, you would enlarge its blur too. The six-versus-three comparison describes sensor pixels before cropping. Image stabilization can steady the stage and the window frame. It can't stop the pianist's hand.
+
 \topic{Can we solve the jacket problem with more pixels?}
 
-The stripes may simply be too close together for the sampling grid. Let's keep the lens, sensor dimensions, exposure and light fixed, and give the camera twice as many rows and twice as many columns. We have gone from 24 to 96 megapixels. A single old pixel now occupies the same area as four new ones.
+Perhaps the pinstripes were sharp and well exposed, but just too fine for a 24 MP sensor. That calls for a different test. Keep the lens, sensor dimensions, exposure and lighting fixed, and double both pixel dimensions of the file. At 96 MP four new pixels cover the patch of cloth that used to fall on one.
 
 \sketch{p3-quarter}{Compare the same patch of the jacket in the longer exposure. Light that used to reach one site now lands on four. In a uniform patch, equal efficiency gives the same total count on average.}
 
@@ -94,11 +118,11 @@ We could ask each converter to finish sooner. Now the column voltage has less ti
 
 Keep the jacket, the window and the moving hand in mind as you read the next seven chapters. They give us a way to decide whether a design has actually addressed the problem we care about.
 
-\study{The jacket is too dark}{\revisit{10}{1}{Chapter 10} follows the light through the wiring and lenses above a pixel. Collecting more of those photons helps even a perfect amplifier. \revisit{11}{1}{Chapter 11} asks what we can move into a second layer of silicon, both to make room for more readers and to leave more space inside a pixel.}
+\study{The shadows look noisy after a one-stop lift}{\revisit{10}{1}{Chapter 10} follows the light through the wiring and microlenses. Better light collection helps even a perfect amplifier. \revisit{11}{1}{Chapter 11} asks how stacking can make room for a quieter amplifier or enough readers to shorten the scan.}
 
-\study{The meter clips or the diode fills}{\revisit{12}{1}{Chapter 12} asks what changes if we choose a different gain and what else we can do if we keep two readings. If the charge has already gone down the drain, \revisit{13}{1}{Chapter 13} shows how to divert it to a capacitor while the shutter is still open.}
+\study{The sign is blown even at base ISO}{\revisit{12}{1}{Chapter 12} asks when a different gain can protect a highlight and when it helps to keep both readings. If the diode fills first, \revisit{13}{1}{Chapter 13} shows how to divert the overflow to a capacitor during the exposure.}
 
-\study{The lettering and the finger disagree}{\revisit{14}{1}{Chapter 14} looks at ways of combining observations made over different intervals. \revisit{15}{1}{Chapter 15} asks how to make all the rows agree on an instant and how to preserve information about focus. Finally \revisit{16}{1}{Chapter 16} tries to fit these ideas into a single camera.}
+\study{Bracketing gives the pianist two hands on the same key}{\revisit{14}{1}{Chapter 14} follows an HDR photograph from capture to the edit. \revisit{15}{1}{Chapter 15} separates ghosting between frames from rolling shutter within one frame and explains what autofocus needs. Finally \revisit{16}{1}{Chapter 16} tries to fit these ideas into a camera fast enough for the performance.}
 
 \problem{We can afford one improvement. The photodiode holds 20,000 electrons and our test source supplies 32,000. Even a perfect meter would lose the letter. Should we spend our budget on a second amplifier, a faster column converter or a way of storing overflow?}{Storage is the first constraint. Save the excess 12,000 electrons and then check whether the meter can use that extra signal. If the diode already held 40,000 and the meter clipped at 20,000, we would investigate the gain path instead.}
 

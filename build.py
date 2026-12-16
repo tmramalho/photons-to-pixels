@@ -19,7 +19,7 @@ def run(*args):
 def execute(path):
     """Run the documented numerical examples offline using the Agg backend."""
     n = nbformat.read(path, 4)
-    scope = {}
+    scope = {"__name__": "__main__"}
     idx = 0
     plt.close("all")
     for cell in n.cells:
@@ -100,10 +100,10 @@ with fitz.open("Photons.pdf") as pdf:
     assert runs(actual) == runs(targets[key] for key in backrefs), "Incorrect PDF section link"
     assert starts[9] < starts['intro3'] < starts[10]
     # Verify the links in the new chapter and in the revised numbered chapters.
-    for key in ('intro3',10,11,12,13,14,15,25):
+    for key in ('intro3',*range(1,30)):
         path = 'intro3' if key == 'intro3' else 'text'+str(key)
         earlier = re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',Path('chapters/'+path+'.tex').read_text())
-        stop = starts[10 if key=='intro3' else key+1]
+        stop = starts['intro3' if key==9 else 10 if key=='intro3' else key+1]
         links = [(a['page'],round(a['to'].y,1))
                  for p in range(starts[key],stop) for a in pdf[p].get_links()
                  if 0 <= a.get('page',-1) < starts[31]]
@@ -118,11 +118,11 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 153
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 171
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
     assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
-    assert data.count(b'<p class="entry">')==54
+    assert data.count(b'<p class="entry">')==66
     assert data.count(b'<p class="names">') == 31
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
@@ -151,7 +151,7 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/"+base+".pdf"
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/"+base+".pdf"
     for ch,sec in sorted(set(backrefs)):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
@@ -164,7 +164,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-Teal links open the book. Raised numbers give the page in v3.2.0.\par}\medskip}
+Teal links open the book. Raised numbers give the page in v3.3.0.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
@@ -201,12 +201,12 @@ assets.append(chapter_excerpt())
 
 
 labs = sorted(Path("labs").glob("*.ipynb"))
-assert len(labs)==10
+assert len(labs)==11
 with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:
     for p in labs:
         print("Checking",p)
         z.writestr(str(p),execute(p))
-    for name in ["labs/README.md","labs/requirements.txt"]:
+    for name in ["labs/README.md","labs/requirements.txt","labs/hdr_room.py","labs/interior.exr"]:
         z.write(name)
 with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
     for name in ["README.md","Photons.tex","specifications.tex","references.tex","Sensor-References.bib","figures.py","sketches.py","build_epub.py","build.py","requirements.txt",".gitignore"]:
@@ -217,7 +217,7 @@ with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
     used.update('intro-'+k for k in re.findall(r'\\sketch\{([^}]+)\}',tex))
     for name in sorted(used):
         z.write('fig/'+name+'.pdf')
-    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt"]:
+    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt","labs/hdr_room.py","labs/interior.exr"]:
         for p in sorted(Path().glob(pattern)):
             z.write(p)
 assets += ["Camera-Sensor-Labs.zip","Photons-to-Pixels-Source.zip"]

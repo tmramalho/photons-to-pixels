@@ -1,15 +1,24 @@
 # From Photons to Pixels
 
 **The physics and engineering of digital image sensors**  
-Third edition · v3.2.0 · December 2026
+Third edition · v3.3.0 · December 2026
 
 Follow light from a photon absorbed in silicon to the final photograph. The book works through charge transfer, readout noise, stacked CMOS, multiple conversion gain, LOFIC, global shutters, autofocus, lens diffraction, sampling, computational photography, event cameras and photon counting.
 
 ## Read the book
 
-**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/From-Photons-to-Pixels.epub)** · [Release v3.2.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.2.0)
+**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/From-Photons-to-Pixels.epub)** · [Release v3.3.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.3.0)
 
-## New in Part III
+## New in v3.3.0
+
+This revision follows camera settings through the sensor, the RAW edit and the finished photograph. All 30 chapters and the Part III introduction have new photographic examples. The chapter numbers are unchanged.
+
+* [The concert](chapters/intro3.tex) follows exposure compensation, Auto ISO, the effect of focal length on motion blur and the loss of shadow detail when protecting highlights.
+* [HDR photography](chapters/text14.tex) compares the same room captured with a simulated ordinary pixel, single-exposure overflow storage and a four-stop bracket. It follows the data through highlight recovery, tone mapping, printing and HDR display.
+* [Computational photography](chapters/text23.tex) covers halos, local contrast, deghosting and comparisons between a phone image and its SDR export.
+* [Lab 11](labs/11-hdr-room.ipynb) reproduces the hotel photographs and lets you change the camera model. Download the [executed labs](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/Camera-Sensor-Labs.zip) to run it offline with the photograph.
+
+## Sensor architectures in Part III
 
 Start with [Why one pixel struggles to do everything](chapters/intro3.tex), an introductory chapter before Chapter 10. The concert example connects shadow noise, clipping, scan time and the cost of putting four times as many pixels in the same area. The introduction has its own contents entry. Existing chapter numbers stay the same.
 
@@ -22,17 +31,17 @@ Start with [Why one pixel struggles to do everything](chapters/intro3.tex), an i
 
 ## Advanced HDR research
 
-**[Read Chapter 30 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 new illustrations lead into worked examples on handover noise, motion blur and conversion speed. In both full editions, select a linked technique in Chapter 30 to jump to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
+**[Read Chapter 30 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 new illustrations lead into worked examples on handover noise, motion blur and conversion speed. In both full editions, select a linked technique in Chapter 30 to jump to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
 
-[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/SHA256SUMS)
+[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/SHA256SUMS)
 
 ## Inside the book
 
-The specification guide before the references links 54 familiar terms and questions to their chapters. The edition includes 153 explanatory drawings alongside the original 51 technical figures. Each of the 30 numbered chapters opens with terms you can look up in a camera manual, review or detector data sheet. Illustrated examples lead into the full technical treatment. Each chapter closes with a documented implementation and a way to interpret its specifications. Chapter 5 traces one six-pixel exposure through a CCD and an active-pixel CMOS sensor. Chapters 12–15 follow the same shadow and highlight through gain switching, overflow, HDR and shutter storage. Chapters 17–21 work from image formation to a contrast calculation for a particular fabric and pixel pitch.
+The specification guide before the references links 66 familiar terms and questions to their chapters. The edition includes 171 explanatory diagrams and photographic plates alongside the original 51 technical figures. Each of the 30 numbered chapters opens with terms you can look up in a camera manual, review or detector data sheet. Illustrated examples lead into the full technical treatment. Each chapter closes with a documented implementation and a way to interpret its specifications. Chapter 5 traces one six-pixel exposure through a CCD and an active-pixel CMOS sensor. Chapters 12–15 follow the same shadow and highlight through gain switching, overflow, HDR and shutter storage. Chapters 17–21 work from image formation to a contrast calculation for a particular fabric and pixel pitch.
 
-The reflowable EPUB 3 uses MathML and has its own edition identifier. The [previous edition with Chapter 30 links](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.1), [first release of Chapter 30](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.0), [original third edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.0.0), [second edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0) and [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remain available for readers with notes in earlier copies.
+The reflowable EPUB 3 uses MathML and has its own edition identifier. The [earlier edition with Chapter 30 links](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.1), [first release of Chapter 30](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.0), [original third edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.0.0), [second edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0) and [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remain available for readers with notes in earlier copies.
 
-The repository contains the [LaTeX manuscript](Photons.tex), [introductory drawings](sketches.py), [technical figures](figures.py), [ten Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
+The repository contains the [LaTeX manuscript](Photons.tex), [introductory drawings](sketches.py), [technical figures](figures.py), [eleven Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
 
 ## Where to start
 
@@ -66,6 +75,10 @@ python build.py
 ```
 
 The build renders the illustrations, runs pdfLaTeX three times, typesets Chapter 30 with a local bibliography, assembles the EPUB with MathML and linked citations, validates the books, executes the default lab examples and writes the release files to `dist/`. No camera files or credentials are needed. The EPUB builder uses the first page of the print PDF for the cover.
+
+### Photograph and reproducibility
+
+The radiance input is Greg Zaal’s CC0 panorama for Poly Haven, [interior.exr and license.txt from Blender 4.2.0](https://github.com/blender/blender/tree/v4.2.0/release/datafiles/studiolights/world). The source and lab release archives include the original EXR file. A fresh source checkout retrieves this 198 KiB asset from Blender's tagged repository during the first build and verifies its SHA-256 digest in [hdr_room.py](labs/hdr_room.py). To build offline use the source archive or copy that exact file into the labs directory before building. The exposure settings and electron counts illustrate a model sensor. No sensor identification or exposure metadata is inferred from the panorama.
 
 ## Editing
 

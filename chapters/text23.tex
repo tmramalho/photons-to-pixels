@@ -1,6 +1,6 @@
 \chapter{Computational photography}
 
-\names{Bayer and Quad Bayer, pixel binning, Night mode, HDR+ and Super Res Zoom}
+\names{Bayer and Quad Bayer, pixel binning, Night mode, HDR+, Super Res Zoom and local tone mapping}
 
 Take a picture of a shop window at night. On the phone screen you can see red lettering, a white price tag and the reflection of somebody walking past. Pick a single pixel on the red letter. The display needs three numbers to light it up. How many of those three did the camera actually measure there?
 
@@ -114,7 +114,33 @@ The penalty $R$ favors a class of images when evidence is weak. Google researche
 
 A generative model can choose a plausible completion among many solutions. For a documentary task test the forward projections against held-out RAW frames. If two textures both reproduce every observation within noise, the data cannot certify which one was present. A photograph of a sign is a good reminder that legibility and truth are different evaluation criteria.
 
-\study{An illustrative Pixel 9 Pro experiment}{Lock composition on a window with a moving hand. Imagine a reference RAW short enough to retain the sky, seven similar frames and a longer exposure for static shadows. Subtract plane-specific black offsets, convert to a common exposure scale, align and reject the long hand region. Reconstruct color, compress broad luminance differences, restore local contrast and encode. Compare with a third-party bracket obtained through an app such as HedgeCam. Inspect time, ISO, crop and the moving edge. This is a testable pipeline model. It does not identify a proprietary sensor mode from the name of a handset.}
+\topic{Why does my HDR photograph look overprocessed?}
+
+Open a photograph of a bright shop window in an otherwise dark street. Give the whole picture enough exposure in the editor to read the lettering on a black bag. Now bring the whole picture down until you can read the price tags under the display lights. You have two perfectly reasonable edits of different parts of one photograph. How do you join them?
+
+Think of using a soft brush to dodge the bag and burn in the window. In \revisit{14}{14}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
+
+Watch what happens if your brush spills across a dark window frame onto the wall. You see a pale border. An automatic method can create the same halo if its estimate of the surrounding light crosses a sharp edge. A photograph with dramatic halos is evidence about processing. It doesn't tell you whether the sensor took one exposure or five.
+
+\sketch{ex-halo}{An idealized strip across a bright window. Smoothing across the edge before enhancing local detail creates a dark rim on one side and a bright rim on the other.}
+
+Here is one way to do the edit mathematically. Express luminance in stops as $l=\log_2(L/L_0)$ above a small positive floor. Let $b$ be a smoothed estimate of the broad lighting and let $d=l-b$ be the remaining detail. Center the calculation on a midtone so that zero is a tone we want to keep. Then choose
+
+\begin{equation}l_{\mathrm{out}}=0.5b+d.\end{equation}
+
+If the street and the interior differ by eight stops in the base layer, they now differ by four. A half-stop variation between adjacent threads that share the same base still has half a stop of contrast. Unfortunately noise in the black bag also lives in the detail layer. Look at the grain before increasing the coefficient of $d$.
+
+Near a hard edge, a simple blur mixes the bright and dark sides. On the dark side it estimates the background too high, so subtracting half of that background leaves a dark rim. On the bright side the opposite error gives a light rim. Durand and Dorsey used a bilateral filter to reduce this leakage~\cite{bilateral33}. It gives a neighbor less influence if it's far away in brightness as well as in position. Your choice of scale still decides whether a broad reflection belongs to the lighting or to the detail.
+
+\study{Three faults that call for different edits}{If you see two outlines of the person in the reflection, review alignment and deghosting. If you see one outline with a glow around it, reduce local contrast or refine the mask. If the outline is fine but the dark coat looks waxy, compare with less denoising. Raising the Shadows slider on the finished file won't recreate fabric texture already smoothed away.}
+
+\topic{What to compare on a phone}
+
+Try a shop window at night with your Pixel 9 Pro. Save a RAW and a processed photograph if the chosen mode allows it. Without changing the framing, make a bracket in an app that gives you control of the shutter time. Keep track of which physical lens is used. A change from a telephoto module to a crop from the main camera can change the noise and detail before the HDR processing even begins.
+
+First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{14}{15}{display rendering}. If the letters become a solid patch, check which step clipped them.
+
+A phone's RAW file may already combine several exposures. Treat it as one output of the camera until the mode's documentation says what went into it. Google's published HDR+ examples show why longer frames can help stationary shadows while shorter ones handle motion~\cite{br}. They give us a useful hypothesis to test on the shopfront without assuming a particular sequence inside this phone.
 
 We have produced several plausible versions of the shopfront, some smoother and some sharper. Which one should we keep? Our answer will depend on whether the job is to make an attractive small print, recover the writing on a label or preserve a reliable record of the scene. In the next chapter we will design measurements that separate those objectives.
 

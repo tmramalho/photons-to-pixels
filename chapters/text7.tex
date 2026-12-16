@@ -2,11 +2,13 @@
 
 \names{Read noise, correlated double sampling and multiple sampling}
 
-The noise-reduction switch in a camera menu generally controls processing. The noise reduction we'll examine here happens every time many cameras read a pixel, even if you turn the menu option off. In a sensor paper you'll find it under \emph{correlated double sampling}, usually shortened to CDS. Why would taking two imperfect measurements be better than taking one?
+Have you ever made a thirty-second night exposure and then had to wait another thirty seconds before you could shoot again? A camera doing long-exposure noise reduction may take a second, dark frame. One use for that frame is to find hot pixels that would otherwise look like stars. Turn the feature off and you can shoot a sequence of star trails without those long gaps.
+
+A much faster subtraction can still take place inside every frame. In a typical four-transistor pixel the camera measures the sense node just before transferring the light signal and again just afterward. The two readings can be microseconds apart even when the shutter was open for half a minute. A sensor paper calls this \emph{correlated double sampling}, or CDS. What can those two samples have in common that a whole new dark exposure wouldn't?
 
 \topic{Why is zero different every time?}
 
-Imagine trying to stop a child on a swing by catching the seat, holding it still and letting go. A switch connected to a reset supply sounds like an even easier case. Leave it connected long enough and surely the measuring point should come to rest at exactly the supply voltage.
+With the lens cap on, all we want is the same black level every time. A switch connected to a reset supply seems a promising way to get it. Leave it connected long enough and surely the measuring point should come to rest at exactly the supply voltage.
 
 At the scale of FD, the switch itself is full of mobile charge in thermal motion. Even after the average voltage has settled, the instantaneous voltage wanders a little. Disconnecting the switch preserves one particular value of that wandering voltage. The next time you do it you may catch a slightly different value. Giving the switch more time to settle cannot freeze thermal motion.
 
@@ -35,6 +37,12 @@ Average the first four, average the last four and take the difference. A brief f
 Imagine weighing flour in a bowl whose weight you have forgotten. You put the empty bowl on the scale, record the reading, add flour and weigh it again. The bowl could be light or extremely heavy. As long as it is the same bowl, the difference gives the weight of the flour. Now imagine having to weigh the full bowl first, tip out its contents and then pick a clean bowl at random for the second weighing. Even two bowls from the same set may differ by more than the amount of flour you were trying to measure.
 
 The difficulty with a pixel is that every reset supplies a slightly different empty bowl. To see how much this matters we will calculate the uncertainty left on a freshly reset floating diffusion, then follow it through the two readings of Chapter 6. Finally we will ask what happens when the scale itself moves between weighings.
+
+Now the distinction matters in the edit. A hot pixel that generates charge throughout those thirty seconds contributes to the signal sample along with the star. Subtracting the reset voltage leaves both in the picture. A separate dark frame at the same temperature and exposure time can estimate the repeating part of that unwanted signal.
+
+It also brings its own noise. If the light frame and dark frame each contain four electrons rms of independent read noise, subtraction leaves about 5.7 electrons rms of read noise. A master dark averaged from sixteen matching frames contributes only one electron to that calculation. Neither method can predict the shot noise in the particular star exposure you wanted to keep.
+
+\sketch{ex-dark}{The top sequence is repeated at every readout. The lower one costs another full exposure. On a star trail the second shutter interval can show up as a gap.}
 
 \topic{Why a switch leaves a random voltage}
 

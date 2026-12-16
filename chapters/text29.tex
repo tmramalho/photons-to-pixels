@@ -48,6 +48,8 @@ Assume an apparent speed of 120 pixels per second at the location of interest. D
 
 Let the input read noise be 1.2 electrons. The actual SNR in the patch is $9/\sqrt{9+1.44}=2.79$. If eight frames can be registered to the static building, the building's equally dim patches can approach $2.79\sqrt{8}=7.88$. A hand may change position and shape enough that only two observations agree. There the best corresponding estimate is about 3.94. We will allow the merge to leave more grain on the hand. Forcing every patch to use all eight observations risks putting another hand into the picture.
 
+In the field, start at about 1/125 with the lens open and make one frame just as the person turns into the shop light. Watch the eyes at playback magnification. If the face looks good but the jacket looks noisy, see what happens a step closer to the window. Twice as much illumination on the subject can buy you the stop you couldn't afford to give up in shutter speed. It also reduces the contrast between the subject and the sign.
+
 \topic{What will preserve the window?}
 
 Choose BSI, isolation, a high-gain 1.2-electron floor and a combined overflow ceiling of 60,000 electrons. The engineering target is 94 dB. Assume 1 V combined swing. Total storage requires 9.61 fF. With 4.84 square micrometers per site, use high-density storage and verify sensitivity at oblique angles. A 14-bit uniform representation would have 3.66 electrons per code. A piecewise mapping or a separate shadow plane is attractive.
@@ -71,6 +73,8 @@ At 1/4000 s, motion is 3.33 pixels. Tracking the subject with a pan can greatly 
 Suppose the photographer follows the face well enough to remove 90 percent of its angular motion. During 1/4000 second the residual movement of the face is now about a third of a pixel. The foot swings relative to the face, so it may still be blurred. A photograph with sharp eyes and blurred shoes is perfectly consistent with an accurately operating global shutter.
 
 There is a separate sampling issue in time. At 120 pictures per second the interval between exposure centers is 8.33 milliseconds. A 75-microsecond exposure uses less than one percent of that interval. A chosen event lasting only a millisecond can fall between pictures even if every picture is brilliantly sharp. For a planned experiment we might synchronize a flash or trigger to the event. For an unpredictable race we need a sequence long enough to give us several opportunities.
+
+My starting point at the rail would be 1/4000, f/4, continuous autofocus and Auto ISO. I'd check the white vest for clipping well before the runners arrive, then decide whether the light is stable enough to lock the exposure. If I want a pan that conveys speed, I might deliberately go to 1/250. That gives four stops to spend on lower ISO or greater depth of field. It also changes which of the runner's movements I want to show. A blur budget is a creative choice as well as a limit on the camera.
 
 \topic{Where to hold two seconds of action}
 
@@ -104,7 +108,11 @@ At five frames/s the active output is approximately 1.51 GB/s. A slower precisio
 
 For a final check, rotate the fabric by a few degrees and repeat the photograph at the same magnification. True weave rotates with the fabric. Broad false bands caused by the sampling lattice can change their spacing and direction dramatically. Compare each single exposure with the shifted sequence and inspect the individual color channels. If a fan moves the fabric during the sequence, an accurate registration of the camera itself may still leave colored threads that were never present.
 
+For the textile I'd turn off Auto ISO, put the camera on a rigid support and make a short focus bracket. Choose the aperture by inspecting the weave and the corners at the intended reproduction size. Check the brightest dye in each RAW channel before accepting the exposure. If a tiny change of distance transforms the pattern, fix the sampling problem before spending time on the color profile.
+
 \topic{Comparing the proposals at a common scale}
+
+Place these photographs side by side. In the street the light on the face set our limit. At the race it was the angular speed left after panning. In the studio we had time to spare but could still record a weave that never existed. Now we can ask what each design buys in the finished photograph.
 
 \begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Quantity&Pocket&Motion&Studio\\\midrule Pitch ($\mu$m)&2.20&6.00&3.76\\Target floor (electrons)&1.2&3&2\\Ceiling (thousands)&60&50&70\\Rate (fps)&30&120&5\\Output (GB/s)&1.26&5.04&1.51\\\bottomrule\end{tabular}\end{center}
 

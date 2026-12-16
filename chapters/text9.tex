@@ -74,6 +74,12 @@ The mosaic is the array of readings before the camera fills in missing colors at
 
 For each pair, form the two images needed for the calculation in a signed or floating-point format. Subtracting one unsigned integer array from another can turn a small negative result into a very large positive one. From the average image record the patch mean minus the appropriate black level. From the difference image record half the sample variance in the same patch. You now have one point on the graph.
 
+\study{Calibrating the camera you carry}{If you shoot landscapes, repeat the measurements at the ISO settings you use at dawn. Alongside each flat pair, make a photograph of a scene containing textured clouds and dark foliage. Keep the lens, aperture and shutter speed fixed. Then use the measured gain and black level to convert one patch of foliage into electrons.}
+
+At a higher ISO the patch might occupy four times as many RAW codes while your estimate of the number of electrons remains nearly unchanged. Now look at the clouds. How many stops could you have lengthened the exposure before their brightest channel saturated at each setting?
+
+Try a patch at 2,000 codes above black in a linear channel with 8,000 usable codes above black. The ratio is four, leaving two stops if nothing else clips sooner. A patch at 6,400 has only about a third of a stop. Make the calculation for every channel and for the brightest detail you want to keep. This gives a practical meaning to the top end of a photon transfer curve.
+
 \topic{Fitting and checking the answer}
 
 Plot mean against exposure first. Exclude levels that visibly deviate from linear response. Near clipping the variance turns down because upward fluctuations have nowhere to go. A straight-line fit through that region underestimates the gain. At the low end use repeated dark pairs for a direct estimate of the floor. Extrapolating a tiny intercept from large noisy variance values is ill-conditioned.
