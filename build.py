@@ -66,6 +66,34 @@ with fitz.open("Photons.pdf") as pdf:
     assert len(topics)==sum(p.read_text().count(r'\topic{') for p in Path("chapters").glob("*.tex"))
     for title,n in topics:
         assert n>0 and normalized(title) in page_text[n-1], (title,n)
+    # The same numbered headings serve the book, the EPUB and the excerpt.
+    # Check actual PDF link targets, including headings that share a page.
+    from itertools import groupby
+    manuscript = Path('chapters/text30.tex').read_text()
+    backrefs = [(int(ch),int(sec)) for ch,sec in
+                re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',manuscript)]
+    assert backrefs and all(0 < ch < 30 for ch,sec in backrefs)
+    chapter = 0
+    starts, targets, page_labels = {}, {}, {}
+    for level,title,page,dest in pdf.get_toc(simple=False):
+        if level==2:
+            chapter += 1
+            starts[chapter] = page-1
+            sec = 0
+        if level==3:
+            sec += 1
+            key = (chapter,sec)
+            targets[key] = (page-1,round(dest['to'].y,1))
+            page_labels[key] = pdf[page-1].get_label()
+    def runs(items):
+        # A link that wraps onto two lines has more than one annotation.
+        return [k for k,_ in groupby(items)]
+    actual = [(a['page'],round(a['to'].y,1))
+              for p in range(starts[30],starts[31]) for a in pdf[p].get_links()
+              if 0 <= a.get('page',-1) < starts[30]]
+    assert runs(actual) == runs(targets[key] for key in backrefs), "Incorrect PDF section link"
+    print(len(backrefs), "links to",len(set(backrefs)),"sections in",
+          len(set(ch for ch,sec in backrefs)),"earlier chapters")
     print(len(pdf), "pages,", len(urls), "reference URLs")
 shutil.copyfile("Photons.pdf",base+".pdf")
 run(sys.executable, "build_epub.py")
@@ -82,6 +110,12 @@ with ZipFile(base+".epub") as z:
     assert data.count(b'<p class="names">') == 30
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
+    links = re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s(\d+)"',
+                       z.read("EPUB/chapter30.xhtml"))
+    assert [(int(ch),int(sec)) for ch,sec in links] == backrefs
+    for ch,sec in set(backrefs):
+        body = z.read(f"EPUB/chapter{ch}.xhtml")
+        assert body.count(f'<h2 id="s{sec}">'.encode()) == 1, (ch,sec)
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)
@@ -96,6 +130,23 @@ def chapter_excerpt():
             if s.startswith(r"\bibitem") and s.split('}',1)[0][9:] in keys]
     assert len(refs) == len(keys) == 4
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
+    # The extract travels alone. Link to the matching release by physical PDF
+    # page and show its printed page number for viewers that ignore fragments.
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.1.1/"+base+".pdf"
+    for ch,sec in sorted(set(backrefs)):
+        idx = f"{ch}-{sec}"
+        printed = page_labels[ch,sec]
+        physical = targets[ch,sec][0]+1
+        assert printed.isdigit()
+        preamble += rf"""
+\expandafter\def\csname back{idx}\endcsname#1{{\href{{{url}\#page={physical}}}{{#1\,\textsuperscript{{\sffamily {printed}}}}}}}
+"""
+    preamble += r"""
+\renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
+\let\booknames\names
+\renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
+Teal links open the book. Raised numbers give the page in v3.1.1.\par}\medskip}
+"""
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
 \begin{document}
@@ -118,7 +169,10 @@ def chapter_excerpt():
                 '-output-directory='+str(folder.relative_to(root)),str(src.relative_to(root)))
         assert 'undefined references' not in (folder/(title+'.log')).read_text(errors='replace')
         with fitz.open(folder/name) as pdf:
-            assert len({l['uri'] for p in pdf for l in p.get_links() if 'uri' in l}) == len(refs)
+            external = [a['uri'] for p in pdf for a in p.get_links() if 'uri' in a]
+            expected = [url+'#page='+str(targets[k][0]+1) for k in backrefs]
+            assert runs(u for u in external if u.startswith(url)) == runs(expected)
+            assert len(set(external)-set(expected)) == len(refs)
             assert 'Advanced HDR research' in pdf[0].get_text()
             print(len(pdf), "pages in chapter extract")
         shutil.copyfile(folder/name,dist/name)

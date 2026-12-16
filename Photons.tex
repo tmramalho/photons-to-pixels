@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition, v3.1)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition, v3.1.1)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -51,7 +51,11 @@
 {\large #3\par}\vfill
 \noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
 \newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
-\newcommand{\topic}[1]{\par\Needspace{5\baselineskip}\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
+% Section numbers follow the per-chapter order used by the EPUB navigation.
+\newcounter{booktopic}[chapter]
+\newcommand{\topic}[1]{\par\Needspace{5\baselineskip}\stepcounter{booktopic}\phantomsection
+\label{topic:\thechapter:\arabic{booktopic}}\addcontentsline{toc}{section}{#1}\section*{#1}}
+\newcommand{\revisit}[3]{\hyperref[topic:#1:#2]{\textcolor{teal}{#3}}}
 \begin{document}
 \frontmatter
 \thispagestyle{empty}
@@ -62,7 +66,7 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily THIRD EDITION   /   3.1\hfill DECEMBER 2026}
+{\noindent\sffamily THIRD EDITION   /   3.1.1\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
@@ -70,7 +74,7 @@ If you have ever photographed a face beside a bright window, you have already en
 
 We will work toward an answer by following a photograph through the camera. At first we will treat each pixel as an imaginary counter. Then we will replace the counter with silicon, learn how to get a measurement out of it and discover why the order of two switch operations can matter more than the number of bits in the file. Later we will return to the light itself and ask what the lens allowed the sensor to see.
 
-\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
+\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. In Chapter 30, links in the text take you back to the earlier explanations of each technique. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
 
 \study{Where to begin}{If circuits are unfamiliar, read Chapters 3 through 7 in order. In Chapter 5 we will follow the same six pixels through two different cameras. It is worth drawing the six numbers on a piece of paper and moving them as you read. For a question about diffraction, begin with Chapters 17 through 21. Chapters 1 and 4 supply the background in light and noise.}
 

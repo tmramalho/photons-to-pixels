@@ -2,33 +2,35 @@
 
 \names{Global shutter HDR, single-exposure HDR, LOFIC, triple conversion gain, full-area phase-detection AF and stacked CMOS}
 
-The runner from Chapter 16 is just reaching the finish line. Sunlight catches the threads of the white vest. The runner's face is in the shade of a cap. You want to see the stitching, recognize the face and be able to tell whether the runner's chest has crossed the line. Let's imagine that your camera can already do any two of these things. What would you have to change inside the sensor to get all three in the same photograph?
+The runner from \revisit{16}{4}{Chapter 16} is just reaching the finish line. Sunlight catches the threads of the white vest. The runner's face is in the shade of a cap. You want to see the stitching, recognize the face and be able to tell whether the runner's chest has crossed the line. Let's imagine that your camera can already do any two of these things. What would you have to change inside the sensor to get all three in the same photograph?
 
-Start with the camera that gives you a lovely picture of the face and vest. Its small sense node produces a measurable voltage change even for the few electrons collected under the cap. When the light is strong enough to fill a pixel's usual collecting region, the extra electrons can spill sideways into a capacitor. You may remember the name \emph{lateral overflow integration capacitor}, or LOFIC, from Chapter 13. In this camera the top rows finish exposing before the bottom ones. By the time the camera gets down to the runner's waist, the runner is a little farther along the track.
+Remember the bright window in \revisit{13}{1}{Chapter 13}? Once the photodiode filled, we caught the extra electrons in a \revisit{13}{2}{lateral overflow integration capacitor (LOFIC)}. This time the bright patch is the runner's vest, and it moves. What happens if we give that same pixel a global shutter?
+
+Before we change the circuit, picture the vest through a \revisit{15}{1}{rolling shutter}. The top rows finish exposing first. By the time the camera gets down to the runner's waist, the runner is a little farther along the track.
 
 \sketch{hdr30-finish}{The vertical line is fixed. Read the three dots as marks on an upright strip of the vest. Here we pretend the whole strip moves to the right at constant speed.}
 
-Now give every pixel a small, light-shielded place to put its electrons. Tell all the pixels at once to move the contents of their photodiodes there. The camera can take its time reading down the array. This is the charge-storage global shutter of Chapter 15. Look closely at what we just told the pixels to move. Where were most of the electrons from the white vest when the command arrived?
+Now use the \revisit{15}{9}{charge-storage global shutter from Chapter 15}. At one instant every photodiode transfers its electrons to a shielded pocket. We can read the rows in turn because the runner's position is already recorded. But think back to \revisit{16}{7}{the two signals we needed to stop together}. Where were most of the electrons from the vest when the transfer command arrived?
 
 \sketch{hdr30-left}{The two pixels receive light for the same length of time. Emptying the photodiode accounts for everything under the cap. On the vest, most of the signal has already left it.}
 
-For now, suppose all 38,000 excess electrons in the drawing sit in one capacitor. If we clear the overflow capacitor so the next photograph can begin, we lose most of the signal from the vest. If we leave the capacitor connected to a photodiode that keeps collecting light, we have a different problem. Light arriving after the finish can still change the brightness of the vest in our photograph. Can we keep the overflow, protect it from the next exposure and still measure the face with as little noise as before?
+For now, suppose all 38,000 excess electrons in the drawing sit in one capacitor. If we clear the overflow capacitor so the next photograph can begin, we lose most of the signal from the vest. If we leave the capacitor connected to a photodiode that keeps collecting light, we have a different problem. Light arriving after the finish can still change the brightness of the vest in our photograph. That brings us back to \revisit{15}{3}{the question we left open in Chapter 15}. Can the capacitor that catches overflow also help the shutter remember the image?
 
 \topic{Where can the electrons wait?}
 
 In 2017 Shin Sakai and colleagues at Sony Semiconductor Solutions and Tohoku University built a pixel that answers this question~\cite{sakai17}. We'll follow their connections through one photograph. The round numbers in the next few drawings are ours. We'll compare them with the measurements on the actual chip once we know what the researchers were testing.
 
-First take a pencil and trace the path across the top of the picture. Light frees electrons in the photodiode, marked PD. Immediately beside it sits a second little region in the silicon where electrons can wait under a shield. The authors call this \emph{pinned storage}, or PST. Imagine the buried pocket of a pinned photodiode, with an electrode above it that helps set how deep the pocket is. Here we want the pocket to accept electrons from its neighbor while collecting as little light of its own as possible.
+First take a pencil and trace the path across the top of the picture. The photodiode, marked PD, collects \revisit{2}{7}{electrons freed by light}. Immediately beside it sits a second little region in the silicon where electrons can wait under a shield. The authors call this \emph{pinned storage}, or PST. Imagine the buried pocket of a \revisit{3}{8}{pinned photodiode}, with an electrode above it that helps set how deep the pocket is. Here we want the pocket to accept electrons from its neighbor while collecting as little light of its own as possible.
 
 \sketch{hdr30-map}{The pinned store has three neighbors. Follow the horizontal path for overflow, then take the downward branch to see how a stored signal reaches the amplifier. Redrawn from the connections in Sakai and colleagues, Fig. 1.}
 
-On the far side of the pocket is the large overflow capacitor. The turn downwards leads to the floating diffusion, or FD, the tiny electrical node whose voltage the pixel amplifier can sense. The labels on the narrow passages are gates. A change of voltage on a gate changes the barrier that electrons must cross. The storage gate, STG, does something a little different. It controls the potential inside the pocket itself. The arrows show the intended path for signal transfer. Actual gates are controlled by voltages, so which way charge can flow depends on the stage of the exposure.
+On the far side of the pocket is the large overflow capacitor. The turn downwards leads to the \revisit{6}{6}{floating diffusion}, or FD, the tiny electrical node whose voltage the pixel amplifier can sense. The labels on the narrow passages are gates. Changing a gate voltage raises or lowers the \revisit{3}{6}{energy barrier} that electrons must cross. The storage gate, STG, does something a little different. It controls the potential inside the pocket itself. The arrows show the intended path for signal transfer. Which paths are open depends on the stage of the exposure.
 
-This placement matters. In the example of Chapter 13 we could trace a line from the photodiode through the sense node to the overflow capacitor. Here an electron can go all the way from the photodiode into the capacitor without visiting the sense node. We can reset the sense node just before we need a quiet measurement, even if the photograph has already been waiting in the pixel for some time.
+Compare this drawing with \revisit{13}{8}{the five-transistor LOFIC circuit in Chapter 13}. In that pixel the route from the photodiode to the capacitor passes through the sense node. Here an electron can go all the way from the photodiode into the capacitor without visiting the sense node. We can reset the sense node just before we need a quiet measurement, even if the photograph has already been waiting in the pixel for some time.
 
 \topic{Before the shutter closes}
 
-At the start we clear the old contents. The photodiode has its own route to a drain through the overflow gate, OFG. When we close off that route to start collecting light, where will an electron go if the photodiode fills up? That depends on which way out has the lowest barrier. The designers arrange for the easiest exit to lead into pinned storage. Once that fills, the preferred exit from storage leads into the large capacitor. Escape to the sense node or back towards the photodiode would upset the count.
+At the start we clear the old contents. The photodiode has its own route to a drain through the overflow gate, OFG. When we close off that route to start collecting light, where will an electron go if the photodiode fills up? The designers have to choose \revisit{13}{6}{where the charge will spill} twice, once for the diode and again for the pocket. The easiest exit from the diode leads into pinned storage. Once that fills, the preferred exit from storage leads into the large capacitor. Escape to the sense node or back towards the photodiode would upset the count.
 
 \sketch{hdr30-fill}{Each row is a later instant in one bright exposure. The shaded fraction shows how full each region is on its own scale. The first spill starts before the shutter command.}
 
@@ -38,11 +40,11 @@ That sounds like a design error. If there is no empty space in the pocket, how c
 
 \sketch{hdr30-stop}{Read down each column. The photodiode empties, the pinned store finishes full and the capacitor gains 4,000. No measurement has yet been made.}
 
-At the common end of exposure the transfer gate, TRG, lets the remaining signal out of every photodiode. At a dim site the whole packet fits in the pocket. At the bright site, charge can continue over the second barrier into the capacitor. The pocket can finish with exactly as many electrons as it started with even though charge flowed through it. We have no need to identify which particular electrons crossed the second barrier.
+At the common end of exposure the \revisit{6}{7}{transfer gate}, TRG, lets the remaining signal out of every photodiode. At a dim site the whole packet fits in the pocket. At the bright site, charge can continue over the second barrier into the capacitor. The pocket can finish with exactly as many electrons as it started with even though charge flowed through it. We have no need to identify which particular electrons crossed the second barrier.
 
 \sketch{hdr30-isolate}{At the common transfer, charge can still move to the right. The lower view shows the path from the diode shut. Further spill from pocket to capacitor remains possible, as the dashed arrow shows. The bar above the sense node keeps that branch closed.}
 
-Close the path from the photodiode again. New light can generate new electrons there, and we can drain those electrons away without clearing the two regions that contain the finished photograph. For this to work, the overflow belonging to that photograph must remain available until the row is read. A design that wants to start the next long exposure immediately has to show where its new overflow would go while the old one is still waiting.
+Close the path from the photodiode again. New light can generate new electrons there, and we can drain those electrons away without clearing the two regions that contain the finished photograph. For this to work, the overflow belonging to that photograph must remain available until the row is read. If we want to \revisit{16}{2}{start the next exposure immediately}, where can its overflow go while the old signal is still waiting?
 
 \sketch{hdr30-wait}{The vertical mark is the same instant for all rows. The last row has the longest wait under the shield. All the rows can still represent the same interval of light.}
 
@@ -52,11 +54,11 @@ Could the capacitor itself serve as the global shutter's memory? In this pixel i
 
 Let's wait for our row. The shadow contains twenty electrons in its pocket. If we connect the large capacitor to the sense node now, those twenty electrons will produce a tiny change in voltage. So we leave the capacitor isolated and first use the small floating diffusion on its own.
 
-We reset the floating diffusion and remember its voltage. We then open the gate marked FDG and change the potential under the storage gate to move the packet out of the pocket onto the floating diffusion. We remember the new voltage. The difference measures the packet against the very reset from which it started. This is correlated double sampling, or CDS, as in Chapter 7.
+We reset the floating diffusion and remember its voltage. We then open the gate marked FDG and change the potential under the storage gate to move the packet out of the pocket onto the floating diffusion. We remember the new voltage. The difference measures the packet against the very reset from which it started. This is \revisit{7}{6}{correlated double sampling (CDS) from Chapter 7}. The same reset fluctuation appears in both readings and cancels when we subtract them.
 
 \sketch{hdr30-read}{The left column follows a dim pixel and the right one a bright pixel. During the first reading the pocket charge moves onto the sense node. The amplifier observes its voltage and leaves the charge there.}
 
-Imagine stopping the clock right here. We have just emptied the pocket. Why haven't we destroyed the photograph? The electrons that left the pocket are now on the floating diffusion. The input of the source follower senses an electric field through an insulating layer. The current that drives the column line comes from the transistor's supply. The twenty signal electrons do not travel down that line into the analog-to-digital converter.
+Imagine stopping the clock right here. We have just emptied the pocket. Why haven't we destroyed the photograph? The electrons that left the pocket are now on the floating diffusion. The input of the \revisit{6}{9}{source follower} senses an electric field through an insulating layer. The current that \revisit{6}{10}{drives the column line} comes from the transistor's supply. The twenty signal electrons do not travel down that line into the analog-to-digital converter.
 
 For the wide-range reading we use the pocket region as a conducting path between the floating diffusion and the capacitor. In our bright example the charge on the floating diffusion and the charge on the capacitor now contribute to one combined voltage. The same connection gives us a way to reset the large capacitor. The order here is crucial. We take the combined signal sample \emph{before} we perform that reset.
 
@@ -64,13 +66,13 @@ For the wide-range reading we use the pocket region as a conducting path between
 
 \sketch{hdr30-route}{Look at the path from the capacitor to the sense node. First it is interrupted. Then the region that held 6,000 electrons forms part of a connected node containing the full 42,000. The dashed line indicates voltage sensing.}
 
-The authors call the second operation delta reset sampling, or DRS. We measure the signal and then measure the fresh reset level. That second reset introduces its own uncertainty. It cannot tell us exactly what random fluctuation was present when we began collecting the charge. The sensitive reading and the wide reading therefore differ in how well they suppress reset noise as well as in how much charge they can accommodate.
+The authors call the second operation delta reset sampling, or DRS. We saw this \revisit{13}{10}{signal-first sequence in Chapter 13}. We measure the signal and then measure the fresh reset level. Remember \revisit{7}{2}{what happens when we measure zero afterward}? That second reset introduces its own \revisit{7}{5}{thermal uncertainty}. It cannot tell us exactly what random fluctuation was present when we began collecting the charge. The sensitive reading and the wide reading therefore differ in how well they suppress reset noise as well as in how much charge they can accommodate.
 
-In the shadow we'd keep the sensitive reading. On the vest we'd use the wide reading. Adding the two answers on the vest would give 48,000 in our example. Count backwards through the drawing and you can even identify the 6,000 electrons that would have been counted twice.
+In the shadow we'd keep the sensitive reading. On the vest we'd use the wide reading. What if we added the two answers on the vest? Just as in \revisit{13}{7}{the window and jacket example}, the wide reading already includes the smaller packet. Adding the readings would give 48,000. Count backwards through the drawing and you can even identify the 6,000 electrons that would have been counted twice.
 
 \topic{What if we could choose when to collect light?}
 
-Return to the white vest and imagine that we have no room for a large capacitor. If the sunlit threads are four times too bright for the space we have, we could collect their light for a quarter of the time. You will recognize the long and short exposures of Chapter 14. The interesting decision is where to place the short exposure as the runner goes past.
+Return to the white vest and imagine that we have no room for a large capacitor. If the sunlit threads are four times too bright for the space we have, we could collect their light for a quarter of the time. We used \revisit{14}{1}{long and short exposures in Chapter 14} for just this reason. Our difficulty now is \revisit{14}{8}{motion between the exposures}. Where should we place the short one as the runner goes past?
 
 \sketch{hdr30-slots}{One frame lasts eight milliseconds in this example. In each of the lower rows the orange intervals total two milliseconds. The dots mark the average times at which steady light contributes.}
 
@@ -80,13 +82,13 @@ Imagine a tiny reflective button on the vest. It moves one pixel to the right ev
 
 \sketch{hdr30-streak}{The button moves from left to right. The lower two images have the same total light and the same center of light. Their shapes would be easy to tell apart.}
 
-The appeal of many short, distributed intervals is that we can spread their contributions over the same part of the motion as the long exposure. Make the intervals frequent enough and the gaps may become smaller than the blur already introduced by the lens and the pixel. Timing still matters for a flashing light. A very brief pulse might fall entirely inside one of the gaps.
+The appeal of many short, distributed intervals is that we can spread their contributions over the same part of the motion as the long exposure. Make the intervals frequent enough and the gaps may become smaller than the blur already introduced by the lens and the \revisit{20}{7}{finite width of the pixel}. Timing still matters for a \revisit{14}{10}{flashing light}. A very brief pulse might fall entirely inside one of the gaps.
 
-This is the motivation for looking at Canon's eight-memory global shutter~\cite{hayashi26}. The word \emph{memory} here refers to a place in the pixel where charge can wait. The feature a camera owner might notice is HDR video with full-area phase-detection autofocus. How can those memories also help the camera keep exposing while it reads the previous picture?
+This is the motivation for looking at Canon's eight-memory global shutter~\cite{hayashi26}. The word \emph{memory} here refers to a place in the pixel where charge can wait. The feature a camera owner might notice is HDR video with full-area \revisit{15}{13}{phase-detection autofocus}. How can those memories also help the camera keep exposing while it reads the previous picture?
 
 \sketch{hdr30-canon}{A functional view of one serial pair described by Canon. Once the older packet has moved into readout memory, exposure memory can accept another packet. The lower row is a later instant.}
 
-Think of a single path between a photodiode and its floating diffusion. If we have just one memory and it is occupied by an old packet, we must wait for that packet to leave before we can put a new one there. Put two memories in series. Move the old packet one step closer to the readout circuit, and the first memory is available again. The two transfers can now obey different schedules, provided the reader keeps up over time.
+Think of a single path between a photodiode and its floating diffusion. With \revisit{16}{2}{just one memory}, the old packet must leave before we can put a new one there. Put two memories in series. Move the old packet one step closer to the readout circuit, and the first memory is available again. The two transfers can now obey different schedules, provided the reader keeps up over time.
 
 This also clears up an apparent contradiction in the term \emph{dead-time-free}. The sensor can stay available to collect the next useful light while the previous signal is being read. A particular short-exposure channel can still be assigned just a fraction of the time. All rows can follow that same schedule, which is what makes the shutter global. One delivered frame can contain measurements with several different histories.
 
@@ -97,17 +99,17 @@ Canon reports eight memories per pixel and describes the serial pair between eac
 
 There is a second way to photograph that button. Keep collecting for the entire interval and give the pixel enough space to catch all the light. Now we need to distinguish small changes at the dark end and measure a very large total at the bright end. This brings us to two different Sony papers from the same conference session as Canon's.
 
-Imagine a voltmeter whose needle can travel only to the far side of its dial. Set it to the most sensitive range and a small signal moves the needle far enough to see. A larger signal sends it against the stop. Add a middle range and you can follow the signal through the point where the sensitive range runs out. A third range handles the full contents of the overflow store. To combine these measurements we need an overlap where two scales both give useful answers about the same input.
+Imagine a voltmeter whose needle can travel only to the far side of its dial. Set it to the most sensitive range and a small signal moves the needle far enough to see. A larger signal sends it against the stop. Add a middle range and you can follow the signal through the point where the sensitive range runs out. A third range handles the full contents of the overflow store. To combine these measurements we need an overlap where we can \revisit{12}{15}{calibrate both scales} against the same input.
 
 \sketch{hdr30-ranges}{Follow the vertical guide upwards through three possible readings of one exposure. The steep response has already clipped. The other two are usable. This is a model of the scales, with illustrative slopes.}
 
-When you see \emph{triple conversion gain} or TCG, think of the three slopes in this drawing. Chapter 12 showed how to change a slope by changing the capacitance that receives charge. Chapter 13 explained how to keep collecting after a small region fills. Kohei Aoyama and colleagues combine those ideas in a small security-camera pixel~\cite{aoyama26}. We know that the design has three conversion gains. We would need its circuit and clock waveforms to draw the individual switches as we did for Sakai's pixel.
+Those three slopes are the three settings of \revisit{12}{14}{triple conversion gain} (TCG). In \revisit{12}{8}{Chapter 12} we changed the slope by changing the capacitance that receives the charge. In \revisit{13}{13}{Chapter 13} we saw how to add an intermediate reading to a LOFIC pixel without building a third well. Kohei Aoyama and colleagues fit TCG and LOFIC into a small security-camera pixel~\cite{aoyama26}. We'd need their circuit and clock waveforms to draw the individual switches as we did for Sakai's pixel.
 
-Now imagine what happens at the edge of the array when several voltages per pixel need to become numbers. Suppose each converter can handle one voltage in the time it takes our drawing to advance by one square. There are twelve pixels to process. Try assigning them first to four converters and then to twelve.
+Now imagine what happens at the edge of the array when several voltages per pixel need to become numbers. In the \revisit{8}{5}{ramp converter from Chapter 8}, for instance, the circuit waits for a rising voltage to reach the one we want to measure. Suppose each converter can handle one voltage in the time it takes our drawing to advance by one square. There are twelve pixels to process. Try assigning them first to four converters and then to twelve.
 
 \sketch{hdr30-work}{Count the squares in each group. Going from twelve to thirty-six conversions need not make the row take longer if twelve converters can work at once. Each square represents equal work in this example.}
 
-Where do we put the extra circuits? If we widen the strip of electronics at the edge of a sensor, we make a bigger chip. Chapter 11 suggested moving some of that work underneath the pixels. Yasuhiro Nonaka and colleagues describe how to attach several individual chips carrying logic to a sensor wafer~\cite{nonaka26}. The small chips have edges, so the surface we build across them has seams. Later we'll see how far the team had to flatten that surface.
+Where do we put the extra circuits? If we widen the strip of electronics at the edge of a sensor, we make a bigger chip. The \revisit{11}{1}{stacked CMOS design in Chapter 11} moves some of that work underneath the pixels. Yasuhiro Nonaka and colleagues describe how to attach several individual chips carrying logic to a sensor wafer~\cite{nonaka26}. The small chips have edges, so the surface we build across them has seams. Later we'll see how far the team had to flatten that surface.
 
 \sketch{hdr30-stack}{A section through an illustrative stack. The top grid collects light. Several separate pieces of silicon provide logic behind it. The pale seams between chips must be filled and made level.}
 
@@ -115,7 +117,7 @@ We now have four devices to examine. For Sakai's device we have a technical repo
 
 \topic{Did the overflow survive the wait?}
 
-Let's start with a test you could do without seeing the inside of the pixel. Illuminate the sensor uniformly. Take a series of frames, increasing the illumination a little each time while holding exposure time fixed. Calibrate the two outputs in electrons. At low light the small reading and the combined reading ought to agree on average. At some point the small reading will bend over as the pinned store fills. What should happen to the other curve right there?
+Let's start with a test you could do without seeing the inside of the pixel. Use \revisit{9}{6}{the flat-field setup from Chapter 9}. Illuminate the sensor uniformly and increase the light a little between frames while holding exposure time fixed. Use the \revisit{9}{4}{slope of the photon transfer curve} to put each output on an electron scale. At low light the small reading and the combined reading ought to agree on average. At some point the small reading will bend over as the pinned store fills. What should happen to the other curve right there?
 
 Let $N$ be the number of collected electrons and $P$ the capacity of the pinned store. Imagine that after the common transfer the pocket holds $N_p$ electrons and the capacitor holds $N_c$. For now take transfer to be perfect, ignore noise and stay below the combined saturation limit. Then
 
@@ -137,13 +139,13 @@ Write $\delta$ for the number of electrons that move during storage. The two ter
 
 An electron lost to a drain would leave behind the first change with no compensating second change. The measured curves support the authors' explanation that spill during storage reaches the capacitor. They also explain why it would be risky to use the sensitive reading all the way to its nominal limit.
 
-On the actual 1.3-megapixel chip the authors give a typical pinned capacity of 6,100 electrons under standard conditions. They set the handover at 5,000 to allow for variation. Table 1 therefore lists 5,000 for the CDS reading. The combined reading reaches 224,000 electrons. With square pixels of pitch $p=3.875\um$, we can check the reported charge per unit pixel area.
+On the actual 1.3-megapixel chip the authors give a typical pinned capacity of 6,100 electrons under standard conditions. They set the handover at 5,000 to allow for variation. We worked out \revisit{12}{17}{why the handover needs that margin} in the gain-switching example. Table 1 therefore lists 5,000 for the CDS reading. The combined reading reaches 224,000 electrons. With square pixels of pitch $p=3.875\um$, we can check the reported charge per unit pixel area.
 
 \begin{equation} \frac{224\,000}{(3.875)^2}\simeq 14\,918\ \mathrm{electrons}/\mu\mathrm m^2. \end{equation}
 
-That denominator includes the entire pixel footprint. If we wanted the density of charge on the capacitor's own plates we would need their area. The report also makes an electrical point that is easy to miss when looking at the floor plan. Using the pinned region as a switch lets the designers reset the overflow capacitor to a high voltage. Both capacitance and usable voltage swing contribute to the charge a capacitor can accept.
+That denominator includes the entire pixel footprint. If we wanted the density of charge on the capacitor's own plates we would need their area. The report also makes an electrical point that is easy to miss when looking at the floor plan. Using the pinned region as a switch lets the designers reset the overflow capacitor to a high voltage. Both capacitance and usable voltage swing set the \revisit{13}{12}{maximum charge the pixel can retain}.
 
-Why does the second sample represent a sum? Picture two capacitors with capacitances $C_f$ and $C_c$, initially reset to the same reference voltage. After collection they sit below that reference by positive amounts $u_f$ and $u_c$. Connecting them lets the charges redistribute until there is one common drop $u$. With no charge lost to the switches, conservation of charge requires
+Why does the second sample represent a sum? Apply the \revisit{12}{11}{charge-sharing calculation from Chapter 12} to the two stores. Picture two capacitors with capacitances $C_f$ and $C_c$, initially reset to the same reference voltage. After collection they sit below that reference by positive amounts $u_f$ and $u_c$. Connecting them lets the charges redistribute until there is one common drop $u$. With no charge lost to the switches, conservation of charge requires
 
 \begin{equation} (C_f+C_c)u=C_fu_f+C_cu_c=q(N_p+N_c). \end{equation}
 
@@ -153,21 +155,21 @@ The new voltage drop is a weighted average of the old drops. To obtain a count, 
 
 Imagine the sky behind the runner gets gradually brighter towards the horizon. At some line across the sky the processor begins using the wide reading. A small mismatch in calibration would make a brightness step. If the means match beautifully but one reading is noisier, the texture of the sky can still change abruptly. What number in a paper would help you predict that?
 
-The total dynamic range of Sakai's sensor is 88.3 dB. Under the familiar signal-amplitude convention from Chapter 9, with saturation count $N_{\max}$ and input-referred dark noise $\sigma_0$, we write
+The total dynamic range of Sakai's sensor is 88.3 dB. Using the \revisit{4}{8}{definition of dynamic range from Chapter 4}, with saturation count $N_{\max}$ and input-referred dark noise $\sigma_0$, we write
 
 \begin{equation} D=20\log_{10}\!\left(\frac{N_{\max}}{\sigma_0}\right),\qquad D_{\mathrm{stops}}=\frac{D}{20\log_{10}2}. \end{equation}
 
-On that convention 88.3 dB is about 14.7 stops. Combining it with the saturation count would imply a dark noise of $224\,000/10^{88.3/20}\simeq8.6\el$ rms. This is a calculation from the two endpoints. The handover lies a long way from either one.
+On that convention 88.3 dB is about 14.7 stops. Combining it with the saturation count would imply a dark noise of $224\,000/10^{88.3/20}\simeq8.6\el$ rms. This is an inference from two endpoints. For an independent check we would need the matched dark frames described in \revisit{9}{6}{Chapter 9}. The handover lies a long way from either one.
 
-The paper gives a much more useful measurement for our sky. At the 5,000-electron threshold the signal-to-noise ratio is 32.3 dB. Converting the ratio back into the size of the fluctuations gives
+The paper gives a much more useful measurement for our sky. The \revisit{13}{11}{signal-to-noise ratio at the handover} is 32.3 dB at 5,000 electrons. Converting the ratio back into the size of the fluctuations gives
 
 \begin{equation} \sigma_{\mathrm{join}}=\frac{5\,000}{10^{32.3/20}}\simeq121\el\ \mathrm{rms}. \end{equation}
 
-From photon statistics alone we would expect $\sqrt{5\,000}\simeq71\el$ rms, or about 37 dB of signal-to-noise ratio. If the remaining fluctuations are independent of photon noise, the extra contribution in quadrature is about $\sqrt{121^2-71^2}\simeq98\el$ rms. This estimate groups together every other source of variation included in the test. It cannot isolate the noise of one transistor.
+From \revisit{4}{1}{photon shot noise} alone we would expect $\sqrt{5\,000}\simeq71\el$ rms, or about 37 dB of signal-to-noise ratio. If the remaining fluctuations are independent of photon noise, we can \revisit{4}{6}{subtract the photon variance} from the total variance. The remaining rms noise is about $\sqrt{121^2-71^2}\simeq98\el$ rms. This estimate groups together every other source of variation included in the test. It cannot isolate the noise of one transistor.
 
 \sketch{hdr30-noise}{The full length represents variance at the join. Independent contributions add in squared electrons. The area assigned to photon statistics follows from the mean signal.}
 
-If we were designing the merge, we'd measure both curves over an interval around 5,000. Suppose the two calibrated estimates there are $X_1=N+\epsilon_1$ and $X_2=N+\epsilon_2$. Here $N$ includes the actual shot fluctuation in this particular exposure. We might make the transition gradual by returning $X=wX_1+(1-w)X_2$, where $w$ decreases smoothly towards zero before the first path saturates. Suppose both readings follow the same packet and the read errors are independent of $N$. Holding $w$ fixed over a small range of inputs, we obtain
+To try the \revisit{12}{16}{weighted merge from Chapter 12}, we'd measure both curves over an interval around 5,000. Suppose the two calibrated estimates there are $X_1=N+\epsilon_1$ and $X_2=N+\epsilon_2$. Here $N$ includes the actual shot fluctuation in this particular exposure. We might make the transition gradual by returning $X=wX_1+(1-w)X_2$, where $w$ decreases smoothly towards zero before the first path saturates. Suppose both readings follow the same packet and the read errors are independent of $N$. Holding $w$ fixed over a small range of inputs, we obtain
 
 \begin{equation} \mathrm{Var}(X)=\bar N+w^2s_1^2+(1-w)^2s_2^2+2w(1-w)c. \end{equation}
 
@@ -177,21 +179,21 @@ That formula describes a possible blend inside a well-behaved overlap. Near clip
 
 \topic{How closely do Canon's exposures agree in time?}
 
-Canon's prototype has a Super 35 mm format, front-side illumination and a $6.4\um$ pitch. Hayashi and colleagues report 94 dB of dynamic range, global shutter operation and simultaneous acquisition of HDR and full-area dual-pixel phase-detection signals~\cite{hayashi26}. In Chapter 16 we saw that adding the charges from two halves too early destroys the information about which half received more light. That is why the word \emph{simultaneous} is worth noticing in this result.
+Canon's prototype has a Super 35 mm format, \revisit{10}{5}{front-side illumination} and a $6.4\um$ pitch. Hayashi and colleagues report 94 dB of dynamic range, global shutter operation and simultaneous acquisition of HDR and full-area dual-pixel phase-detection signals~\cite{hayashi26}. In \revisit{16}{1}{Chapter 16} we saw that adding the charges from two halves too early destroys the information about which half received more light. That is why the word \emph{simultaneous} is worth noticing in this result.
 
-Let's quantify the moving button experiment. For exposure channel $i$, define $w_i(t)$ as the fraction of the available photoelectron rate assigned to that channel at time $t$. For our drawings it is either zero or one. The drawings compare possible windows. If the same detector routes each electron to just one memory, we cannot send that electron to two channels at once.
+Let's quantify the moving button experiment using the \revisit{14}{5}{exposure windows from Chapter 14}. For exposure channel $i$, define $w_i(t)$ as the fraction of the available photoelectron rate assigned to that channel at time $t$. For our drawings it is either zero or one. The drawings compare possible windows. If the same detector routes each electron to just one memory, we cannot send that electron to two channels at once.
 
 For a photoelectron rate $r(t)$ the expected count and the effective exposure time are
 
 \begin{equation} \bar N_i=\int r(t)w_i(t)\dd t,\qquad T_i=\int w_i(t)\dd t. \end{equation}
 
-For steady illumination we can divide the count by $T_i$ to estimate the rate. A two-millisecond window admits a quarter as much light as an eight-millisecond one. At a fixed charge capacity that lets us measure four times the steady rate before clipping, a gain of two stops at the bright end. At the same scene brightness we also collect only a quarter of the electrons, so the shot-noise-limited signal-to-noise ratio falls by a factor of two.
+For steady illumination we can divide the count by $T_i$ to estimate the rate. As in the \revisit{14}{6}{stationary HDR example}, a two-millisecond window admits a quarter as much light as an eight-millisecond one. At a fixed charge capacity that lets us measure four times the steady rate before clipping, a gain of two stops at the bright end. At the same scene brightness we also collect only a quarter of the electrons, so the shot-noise-limited signal-to-noise ratio falls by a factor of two.
 
 What if the button moves? For constant button brightness, the average time and the mean square spread of the sampling times are
 
 \begin{equation} \bar t_i=\frac{\int t w_i(t)\dd t}{T_i},\qquad s_{t,i}^2=\frac{\int(t-\bar t_i)^2 w_i(t)\dd t}{T_i}. \end{equation}
 
-A point moving at constant image velocity $v$ follows $x(t)=x_0+vt$. Its center in the image is $x_0+v\bar t_i$. Its rms spread from motion alone is $|v|s_{t,i}$. The first result tells us where the image lands and the second tells us something about its shape.
+As in the \revisit{20}{8}{motion blur calculation}, a point moving at constant image velocity $v$ follows $x(t)=x_0+vt$. Its center in the image is $x_0+v\bar t_i$. Its rms spread from motion alone is $|v|s_{t,i}$. The first result tells us where the image lands and the second tells us something about its shape.
 
 For a uniform interval of duration $a$, integrate $t^2/a$ from $-a/2$ to $a/2$ and you get $a^2/12$. Our two separated intervals last one millisecond each and are centered at 1 and 7 milliseconds. Each center is three milliseconds from the common mean. In units of milliseconds squared, the variance is therefore $3^2+1^2/12$. Compare that with $2^2/12$ for a single centered interval.
 
@@ -206,15 +208,15 @@ So two images can have nearly the same mean and spread and still disagree about 
 
 \topic{Can a tiny pixel really have that much range?}
 
-Aoyama and colleagues report a $1.45\um$ non-shared TCG-LOFIC pixel, a maximum conversion gain of $300\uv$ per electron, random noise of $0.57\el$ rms and a single-exposure dynamic range of 109 dB~\cite{aoyama26}. The pitch is particularly interesting after looking at the space taken up by the gates in our first drawing. In a shared design, adjacent photodiodes can take turns using some of the same readout transistors. A non-shared design has to find room for the circuitry within each pixel's allocation.
+Aoyama and colleagues report a $1.45\um$ non-shared TCG-LOFIC pixel, a maximum conversion gain of $300\uv$ per electron, random noise of $0.57\el$ rms and a single-exposure dynamic range of 109 dB~\cite{aoyama26}. The pitch is particularly interesting after looking at the space taken up by the gates in our first drawing. In a \revisit{6}{12}{shared pixel design}, adjacent photodiodes can take turns using some of the same readout transistors. A non-shared design has to find room for the circuitry within each pixel's allocation.
 
-The team places a full isolation trench along one side of a pixel transistor and changes the upper part of the trench so it can dispense with a conformal doping step there. A trench is a narrow cut into the silicon that separates neighboring regions. Doping changes the electrical properties of the silicon by adding selected impurities. A conformal treatment follows the contour of the structure, including its sidewalls. At this pitch, even the space needed to form the boundary between devices matters. The abstract identifies these changes as the way the team addressed its layout constraint. It gives too little detail to calculate the area saved by each one.
+The team places a full \revisit{10}{8}{isolation trench} along one side of a pixel transistor and changes the upper part of the trench so it can dispense with a conformal doping step there. A trench is a narrow cut into the silicon that separates neighboring regions. \revisit{3}{4}{Doping} changes the electrical properties of the silicon by adding selected impurities. A conformal treatment follows the contour of the structure, including its sidewalls. At this pitch, even the space needed to form the boundary between devices matters. The abstract identifies these changes as the way the team addressed its layout constraint. It gives too little detail to calculate the area saved by each one.
 
-What would a gain of $300\uv$ per electron feel like on the voltmeter? For ten electrons the step is already three millivolts. If that gain is referred to the sense node, a single electron of charge magnitude $q$ produces a voltage step $G=q/C$. The corresponding effective capacitance is
+What would a gain of $300\uv$ per electron feel like on the voltmeter? For ten electrons the step is already three millivolts. If that gain is referred to the sense node, the \revisit{6}{8}{charge-to-voltage relation} tells us that a single electron of charge magnitude $q$ produces a voltage step $G=q/C$. The corresponding effective capacitance is
 
 \begin{equation} C_{\mathrm{eff}}=\frac{1.602\times10^{-19}\unit C}{300\times10^{-6}\unit V}\simeq0.534\unit{fF}. \end{equation}
 
-If a voltage amplifier lies between the node and the place where gain was measured, its gain must be accounted for before interpreting this as a physical capacitance. At the quoted scale, the reported random noise corresponds to $0.57\times300=171\uv$ rms. A single photoelectron would give a voltage step roughly 1.75 times that noise. Two adjacent levels would still overlap appreciably in repeated measurements.
+If a voltage amplifier lies between the node and the place where gain was measured, its gain must be accounted for before interpreting this as a physical capacitance. At the quoted scale, the reported random noise corresponds to $0.57\times300=171\uv$ rms. A single photoelectron would give a voltage step roughly 1.75 times that noise. As we saw with the \revisit{27}{5}{single-electron histogram in Chapter 27}, adjacent levels would still overlap appreciably in repeated measurements.
 
 Now try a consistency check. Suppose the 109 dB range uses that very same noise figure as its denominator and the amplitude convention we used earlier. What would its upper endpoint be?
 
@@ -226,21 +228,21 @@ This is an inferred equivalent input under our assumptions. The abstract does no
 
 The mistake is easy to make because we are used to reading a single slope from a photon transfer curve. A multiple-gain pixel can give the shadows a steep slope and accommodate the highlights on a shallower one. Calibration expresses both readings in the same input units. An engineer evaluating that 109 dB claim would also want the noise just above each of the two transitions, as we saw in the sky example.
 
-The team reports 50 percent quantum efficiency and 80 percent modulation transfer at 850 nm. For a security camera using a near-infrared illuminator, it matters both how often those photons generate collected charge and whether the resulting electrons stay near the right pixel. Chapter 20 gives us a reason to ask at what spatial frequency the contrast was measured. The abstract doesn't specify it, so we can't put that 80 percent point on a particular MTF curve. Nor does the single-exposure claim tell us whether the bottom row begins its exposure at the same instant as the top row.
+The team reports 50 percent \revisit{1}{2}{quantum efficiency} and 80 percent modulation transfer at 850 nm. For a security camera using a \revisit{2}{3}{near-infrared illuminator}, it matters both how often those photons generate collected charge and whether the resulting electrons stay near the right pixel. The \revisit{20}{4}{modulation transfer function in Chapter 20} gives us a reason to ask at what spatial frequency the contrast was measured. The abstract doesn't specify it, so we can't put that 80 percent point on a particular MTF curve. Nor does the single-exposure claim tell us whether the bottom row begins its exposure at the same instant as the top row.
 
 \topic{How much faster is twelve-way conversion?}
 
-We can now put numbers on the stack in Nonaka's paper~\cite{nonaka26}. The team reports hybrid copper-to-copper bonds on a $6\um$ pitch and operation of the attached logic chips. The insulating surfaces and the copper connections must meet across the assembly. If the material filling a gap between chips forms a ridge, a neighboring area may be too low to make good contact. The reported planarization process brings the surface height variation down from roughly 1,000 to 200 nm. The authors also describe controlling leakage in logic chips with a $3\um$ silicon layer and report no observed imaging degradation in the gap-fill regions.
+We can now put numbers on the stack in Nonaka's paper~\cite{nonaka26}. The team reports \revisit{11}{5}{hybrid copper-to-copper bonds} on a $6\um$ pitch and operation of the attached logic chips. The insulating surfaces and the copper connections must meet across the assembly. If the material filling a gap between chips forms a ridge, a neighboring area may be too low to make good contact. The reported planarization process brings the surface height variation down from roughly 1,000 to 200 nm. The authors also describe controlling leakage in logic chips with a $3\um$ silicon layer and report no observed imaging degradation in the gap-fill regions.
 
 \sketch{hdr30-seam}{Read both heights against the same vertical scale. These are the approximate surface variations reported for the process. The six-micrometer bond pitch is a horizontal spacing.}
 
-The bond spacing describes the connections between layers. It doesn't specify the distance between photodiodes. In particular, the $1.45\um$ pixels we have just discussed come from another paper. We have no basis for placing one copper bond under each of those pixels in a drawing of this stack.
+The bond spacing describes the connections between layers. It doesn't specify the \revisit{10}{4}{pixel pitch}. In particular, the $1.45\um$ pixels we have just discussed come from another paper. We have no basis for placing one copper bond under each of those pixels in a drawing of this stack.
 
-The prototype raises the reported degree of analog-to-digital converter parallelism from four to twelve. To see what that buys, let $M$ be the number of pixel sites to process, $k$ the number of conversions we need at each site, $\tau$ the time per conversion and $L$ the number of paths doing equal work. Ignoring start-up time and assuming the tasks divide evenly, the conversion part takes
+The prototype raises the reported degree of \revisit{11}{8}{analog-to-digital converter parallelism} from four to twelve. To see what that buys, let $M$ be the number of pixel sites to process, $k$ the number of conversions we need at each site, $\tau$ the time per conversion and $L$ the number of paths doing equal work. Ignoring start-up time and assuming the tasks divide evenly, the conversion part takes
 
 \begin{equation} t_{\mathrm{ADC}}=\frac{Mk\tau}{L}. \end{equation}
 
-Going from four paths to twelve could pay for three conversions where we previously had time for one. Some designs decide locally which reading to keep. Others digitize several readings and combine them later. These choices change the work done by the converters and the number of bits that have to leave the chip.
+Going from four paths to twelve could pay for three conversions where we previously had time for one. Some designs decide locally which reading to keep. Others digitize several readings and combine them later. These choices change the work done by the converters and the \revisit{16}{10}{number of bits that have to leave the chip}.
 
 Suppose instead that the number of conversions stays fixed. In a ten-millisecond frame budget, six milliseconds go to conversion and four to operations that have to occur in sequence with it. Tripling the conversion capacity reduces those six milliseconds to two. The resulting frame takes six milliseconds.
 
@@ -250,15 +252,15 @@ More generally, if conversion accounts for a fraction $a$ of the original time a
 
 \begin{equation} S=\frac{1}{(1-a)+a/3}. \end{equation}
 
-The result is about 1.67 for $a=0.6$. When exposure, conversion and output run in a pipeline the slowest stage can set the steady frame rate instead. A faster converter can still shorten the time that the last row has to keep a delicate analog signal intact. That gives a stacking engineer a reason to care about the shutter even when the requested frame rate has already been met.
+The result is about 1.67 for $a=0.6$. When exposure, conversion and output run in a pipeline, the slowest stage can set the steady frame rate instead. A faster converter can still shorten the time that the last row has to keep a delicate analog signal intact. That gives a stacking engineer a reason to care about the shutter even when the requested frame rate has already been met.
 
 \problem{An engineer puts a pulsed LED beside the finish line. The pulse falls just after the common transfer in Sakai's design, while the last row waits. The last row brightens slightly. Would a faster readout settle whether the shutter timing is wrong?}{A faster readout could simply shorten the time available for stray light to reach storage. Keep the transfer time fixed, vary the readout delay and sweep the pulse across the transfer. A strong cutoff that shifts from row to row would suggest different exposure windows. A common cutoff followed by a much weaker response that ends as each row is read would lead us to investigate the shielding and storage paths.}
 
 \topic{The photograph that tests the circuit}
 
-Sakai and colleagues photographed a rotating target. Their global shutter composite avoids the distortion visible in the rolling-shutter image~\cite{sakai17}. Look at that photograph alongside the linearity plot. The rotating object lets us check whether different rows saw the same part of the motion. The plot lets us check whether the highlight charge was preserved as the pinned store filled. Either test on its own would have left half our original question unanswered.
+Recall the \revisit{16}{12}{shutter tests proposed in Chapter 16}. Sakai and colleagues photographed a rotating target. Their global shutter composite avoids the distortion visible in the rolling-shutter image~\cite{sakai17}. Look at that photograph alongside the linearity plot. The rotating object lets us check whether different rows saw the same part of the motion. The plot lets us check whether the highlight charge was preserved as the pinned store filled. Either test on its own would have left half our original question unanswered.
 
-There is even a reason to read the small print under their table. The parasitic light sensitivity values of $-83$ dB at $f/10$ and $-79$ dB at $f/1.8$ came from a separate test chip. For the LED experiment above we would want to repeat that measurement on the very device that supplied the HDR image.
+There is even a reason to read the small print under their table. The \revisit{15}{9}{parasitic light sensitivity} values of $-83$ dB at $f/10$ and $-79$ dB at $f/1.8$ came from a separate test chip. For the LED experiment above we would want to repeat that measurement on the very device that supplied the HDR image.
 
 \sketch{hdr30-last}{Three experiments for the same moving subject. Compare the edges between rows, the highlights across the gain transition and the response to a precisely timed pulse.}
 

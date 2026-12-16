@@ -48,6 +48,8 @@ def math(s,block=False):
 def inline(s):
     s=re.sub(r'\$([^$]+)\$',lambda m:math(m[1]),s)
     s=html.escape(s,quote=False).replace(r'\%','%').replace('--','–')
+    s=re.sub(r'\\revisit\{(\d+)\}\{(\d+)\}\{([^{}]+)\}',
+             lambda m:f'<a class="revisit" href="chapter{m[1]}.xhtml#s{m[2]}">{m[3]}</a>',s)
     s=re.sub(r'\\cite\{([^}]+)\}',lambda m:'['+', '.join(f'<a href="references.xhtml#ref-{k}">{dest[k]}</a>' for k in m[1].split(','))+']',s)
     s=re.sub(r'\\emph\{([^}]+)\}',r'<em>\1</em>',s)
     s=s.replace('~','&#160;')
@@ -101,8 +103,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.1."/></div>')
-page('intro','How to read this book','<p class="tag">Third edition, v3.1 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.1.1."/></div>')
+page('intro','How to read this book','<p class="tag">Third edition, v3.1.1 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -189,10 +191,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:dfeca10e-dfad-4a66-b0a0-7109226406eb</dc:identifier>
-<dc:title>From Photons to Pixels (Third Edition, v3.1)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Third edition, v3.1.</dc:description>
-<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T04:20:00Z</meta>
+<dc:identifier id="uid">urn:uuid:4a1fb718-a0de-4818-ac67-1cc54e92eaa3</dc:identifier>
+<dc:title>From Photons to Pixels (Third Edition, v3.1.1)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Third edition, v3.1.1.</dc:description>
+<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T04:55:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)
