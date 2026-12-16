@@ -10,7 +10,7 @@ Before we change the circuit, picture the vest through a \revisit{15}{1}{rolling
 
 \sketch{hdr30-finish}{The vertical line is fixed. Read the three dots as marks on an upright strip of the vest. Here we pretend the whole strip moves to the right at constant speed.}
 
-Now use the \revisit{15}{9}{charge-storage global shutter from Chapter 15}. At one instant every photodiode transfers its electrons to a shielded pocket. We can read the rows in turn because the runner's position is already recorded. But think back to \revisit{16}{7}{the two signals we needed to stop together}. Where were most of the electrons from the vest when the transfer command arrived?
+Now use the \revisit{15}{10}{charge-storage global shutter from Chapter 15}. At one instant every photodiode transfers its electrons to a shielded pocket. We can read the rows in turn because the runner's position is already recorded. But think back to \revisit{16}{7}{the two signals we needed to stop together}. Where were most of the electrons from the vest when the transfer command arrived?
 
 \sketch{hdr30-left}{The two pixels receive light for the same length of time. Emptying the photodiode accounts for everything under the cap. On the vest, most of the signal has already left it.}
 
@@ -84,7 +84,7 @@ Imagine a tiny reflective button on the vest. It moves one pixel to the right ev
 
 The appeal of many short, distributed intervals is that we can spread their contributions over the same part of the motion as the long exposure. Make the intervals frequent enough and the gaps may become smaller than the blur already introduced by the lens and the \revisit{20}{7}{finite width of the pixel}. Timing still matters for a \revisit{14}{10}{flashing light}. A very brief pulse might fall entirely inside one of the gaps.
 
-This is the motivation for looking at Canon's eight-memory global shutter~\cite{hayashi26}. The word \emph{memory} here refers to a place in the pixel where charge can wait. The feature a camera owner might notice is HDR video with full-area \revisit{15}{13}{phase-detection autofocus}. How can those memories also help the camera keep exposing while it reads the previous picture?
+This is the motivation for looking at Canon's eight-memory global shutter~\cite{hayashi26}. The word \emph{memory} here refers to a place in the pixel where charge can wait. The feature a camera owner might notice is HDR video with full-area \revisit{15}{14}{phase-detection autofocus}. How can those memories also help the camera keep exposing while it reads the previous picture?
 
 \sketch{hdr30-canon}{A functional view of one serial pair described by Canon. Once the older packet has moved into readout memory, exposure memory can accept another packet. The lower row is a later instant.}
 
@@ -99,17 +99,17 @@ Canon reports eight memories per pixel and describes the serial pair between eac
 
 There is a second way to photograph that button. Keep collecting for the entire interval and give the pixel enough space to catch all the light. Now we need to distinguish small changes at the dark end and measure a very large total at the bright end. This brings us to two different Sony papers from the same conference session as Canon's.
 
-Imagine a voltmeter whose needle can travel only to the far side of its dial. Set it to the most sensitive range and a small signal moves the needle far enough to see. A larger signal sends it against the stop. Add a middle range and you can follow the signal through the point where the sensitive range runs out. A third range handles the full contents of the overflow store. To combine these measurements we need an overlap where we can \revisit{12}{15}{calibrate both scales} against the same input.
+Imagine a voltmeter whose needle can travel only to the far side of its dial. Set it to the most sensitive range and a small signal moves the needle far enough to see. A larger signal sends it against the stop. Add a middle range and you can follow the signal through the point where the sensitive range runs out. A third range handles the full contents of the overflow store. To combine these measurements we need an overlap where we can \revisit{12}{17}{calibrate both scales} against the same input.
 
 \sketch{hdr30-ranges}{Follow the vertical guide upwards through three possible readings of one exposure. The steep response has already clipped. The other two are usable. This is a model of the scales, with illustrative slopes.}
 
-Those three slopes are the three settings of \revisit{12}{14}{triple conversion gain} (TCG). In \revisit{12}{8}{Chapter 12} we changed the slope by changing the capacitance that receives the charge. In \revisit{13}{13}{Chapter 13} we saw how to add an intermediate reading to a LOFIC pixel without building a third well. Kohei Aoyama and colleagues fit TCG and LOFIC into a small security-camera pixel~\cite{aoyama26}. We'd need their circuit and clock waveforms to draw the individual switches as we did for Sakai's pixel.
+Those three slopes are the three settings of \revisit{12}{16}{triple conversion gain} (TCG). In \revisit{12}{10}{Chapter 12} we changed the slope by changing the capacitance that receives the charge. In \revisit{13}{13}{Chapter 13} we saw how to add an intermediate reading to a LOFIC pixel without building a third well. Kohei Aoyama and colleagues fit TCG and LOFIC into a small security-camera pixel~\cite{aoyama26}. We'd need their circuit and clock waveforms to draw the individual switches as we did for Sakai's pixel.
 
 Now imagine what happens at the edge of the array when several voltages per pixel need to become numbers. In the \revisit{8}{5}{ramp converter from Chapter 8}, for instance, the circuit waits for a rising voltage to reach the one we want to measure. Suppose each converter can handle one voltage in the time it takes our drawing to advance by one square. There are twelve pixels to process. Try assigning them first to four converters and then to twelve.
 
 \sketch{hdr30-work}{Count the squares in each group. Going from twelve to thirty-six conversions need not make the row take longer if twelve converters can work at once. Each square represents equal work in this example.}
 
-Where do we put the extra circuits? If we widen the strip of electronics at the edge of a sensor, we make a bigger chip. The \revisit{11}{1}{stacked CMOS design in Chapter 11} moves some of that work underneath the pixels. Yasuhiro Nonaka and colleagues describe how to attach several individual chips carrying logic to a sensor wafer~\cite{nonaka26}. The small chips have edges, so the surface we build across them has seams. Later we'll see how far the team had to flatten that surface.
+Where do we put the extra circuits? If we widen the strip of electronics at the edge of a sensor, we make a bigger chip. The \revisit{11}{4}{stacked CMOS design in Chapter 11} moves some of that work underneath the pixels. Yasuhiro Nonaka and colleagues describe how to attach several individual chips carrying logic to a sensor wafer~\cite{nonaka26}. The small chips have edges, so the surface we build across them has seams. Later we'll see how far the team had to flatten that surface.
 
 \sketch{hdr30-stack}{A section through an illustrative stack. The top grid collects light. Several separate pieces of silicon provide logic behind it. The pale seams between chips must be filled and made level.}
 
@@ -139,13 +139,13 @@ Write $\delta$ for the number of electrons that move during storage. The two ter
 
 An electron lost to a drain would leave behind the first change with no compensating second change. The measured curves support the authors' explanation that spill during storage reaches the capacitor. They also explain why it would be risky to use the sensitive reading all the way to its nominal limit.
 
-On the actual 1.3-megapixel chip the authors give a typical pinned capacity of 6,100 electrons under standard conditions. They set the handover at 5,000 to allow for variation. We worked out \revisit{12}{17}{why the handover needs that margin} in the gain-switching example. Table 1 therefore lists 5,000 for the CDS reading. The combined reading reaches 224,000 electrons. With square pixels of pitch $p=3.875\um$, we can check the reported charge per unit pixel area.
+On the actual 1.3-megapixel chip the authors give a typical pinned capacity of 6,100 electrons under standard conditions. They set the handover at 5,000 to allow for variation. We worked out \revisit{12}{19}{why the handover needs that margin} in the gain-switching example. Table 1 therefore lists 5,000 for the CDS reading. The combined reading reaches 224,000 electrons. With square pixels of pitch $p=3.875\um$, we can check the reported charge per unit pixel area.
 
 \begin{equation} \frac{224\,000}{(3.875)^2}\simeq 14\,918\ \mathrm{electrons}/\mu\mathrm m^2. \end{equation}
 
 That denominator includes the entire pixel footprint. If we wanted the density of charge on the capacitor's own plates we would need their area. The report also makes an electrical point that is easy to miss when looking at the floor plan. Using the pinned region as a switch lets the designers reset the overflow capacitor to a high voltage. Both capacitance and usable voltage swing set the \revisit{13}{12}{maximum charge the pixel can retain}.
 
-Why does the second sample represent a sum? Apply the \revisit{12}{11}{charge-sharing calculation from Chapter 12} to the two stores. Picture two capacitors with capacitances $C_f$ and $C_c$, initially reset to the same reference voltage. After collection they sit below that reference by positive amounts $u_f$ and $u_c$. Connecting them lets the charges redistribute until there is one common drop $u$. With no charge lost to the switches, conservation of charge requires
+Why does the second sample represent a sum? Apply the \revisit{12}{13}{charge-sharing calculation from Chapter 12} to the two stores. Picture two capacitors with capacitances $C_f$ and $C_c$, initially reset to the same reference voltage. After collection they sit below that reference by positive amounts $u_f$ and $u_c$. Connecting them lets the charges redistribute until there is one common drop $u$. With no charge lost to the switches, conservation of charge requires
 
 \begin{equation} (C_f+C_c)u=C_fu_f+C_cu_c=q(N_p+N_c). \end{equation}
 
@@ -169,7 +169,7 @@ From \revisit{4}{1}{photon shot noise} alone we would expect $\sqrt{5\,000}\sime
 
 \sketch{hdr30-noise}{The full length represents variance at the join. Independent contributions add in squared electrons. The area assigned to photon statistics follows from the mean signal.}
 
-To try the \revisit{12}{16}{weighted merge from Chapter 12}, we'd measure both curves over an interval around 5,000. Suppose the two calibrated estimates there are $X_1=N+\epsilon_1$ and $X_2=N+\epsilon_2$. Here $N$ includes the actual shot fluctuation in this particular exposure. We might make the transition gradual by returning $X=wX_1+(1-w)X_2$, where $w$ decreases smoothly towards zero before the first path saturates. Suppose both readings follow the same packet and the read errors are independent of $N$. Holding $w$ fixed over a small range of inputs, we obtain
+To try the \revisit{12}{18}{weighted merge from Chapter 12}, we'd measure both curves over an interval around 5,000. Suppose the two calibrated estimates there are $X_1=N+\epsilon_1$ and $X_2=N+\epsilon_2$. Here $N$ includes the actual shot fluctuation in this particular exposure. We might make the transition gradual by returning $X=wX_1+(1-w)X_2$, where $w$ decreases smoothly towards zero before the first path saturates. Suppose both readings follow the same packet and the read errors are independent of $N$. Holding $w$ fixed over a small range of inputs, we obtain
 
 \begin{equation} \mathrm{Var}(X)=\bar N+w^2s_1^2+(1-w)^2s_2^2+2w(1-w)c. \end{equation}
 
@@ -232,13 +232,13 @@ The team reports 50 percent \revisit{1}{2}{quantum efficiency} and 80 percent mo
 
 \topic{How much faster is twelve-way conversion?}
 
-We can now put numbers on the stack in Nonaka's paper~\cite{nonaka26}. The team reports \revisit{11}{5}{hybrid copper-to-copper bonds} on a $6\um$ pitch and operation of the attached logic chips. The insulating surfaces and the copper connections must meet across the assembly. If the material filling a gap between chips forms a ridge, a neighboring area may be too low to make good contact. The reported planarization process brings the surface height variation down from roughly 1,000 to 200 nm. The authors also describe controlling leakage in logic chips with a $3\um$ silicon layer and report no observed imaging degradation in the gap-fill regions.
+We can now put numbers on the stack in Nonaka's paper~\cite{nonaka26}. The team reports \revisit{11}{8}{hybrid copper-to-copper bonds} on a $6\um$ pitch and operation of the attached logic chips. The insulating surfaces and the copper connections must meet across the assembly. If the material filling a gap between chips forms a ridge, a neighboring area may be too low to make good contact. The reported planarization process brings the surface height variation down from roughly 1,000 to 200 nm. The authors also describe controlling leakage in logic chips with a $3\um$ silicon layer and report no observed imaging degradation in the gap-fill regions.
 
 \sketch{hdr30-seam}{Read both heights against the same vertical scale. These are the approximate surface variations reported for the process. The six-micrometer bond pitch is a horizontal spacing.}
 
 The bond spacing describes the connections between layers. It doesn't specify the \revisit{10}{4}{pixel pitch}. In particular, the $1.45\um$ pixels we have just discussed come from another paper. We have no basis for placing one copper bond under each of those pixels in a drawing of this stack.
 
-The prototype raises the reported degree of \revisit{11}{8}{analog-to-digital converter parallelism} from four to twelve. To see what that buys, let $M$ be the number of pixel sites to process, $k$ the number of conversions we need at each site, $\tau$ the time per conversion and $L$ the number of paths doing equal work. Ignoring start-up time and assuming the tasks divide evenly, the conversion part takes
+The prototype raises the reported degree of \revisit{11}{11}{analog-to-digital converter parallelism} from four to twelve. To see what that buys, let $M$ be the number of pixel sites to process, $k$ the number of conversions we need at each site, $\tau$ the time per conversion and $L$ the number of paths doing equal work. Ignoring start-up time and assuming the tasks divide evenly, the conversion part takes
 
 \begin{equation} t_{\mathrm{ADC}}=\frac{Mk\tau}{L}. \end{equation}
 
@@ -260,7 +260,7 @@ The result is about 1.67 for $a=0.6$. When exposure, conversion and output run i
 
 Recall the \revisit{16}{12}{shutter tests proposed in Chapter 16}. Sakai and colleagues photographed a rotating target. Their global shutter composite avoids the distortion visible in the rolling-shutter image~\cite{sakai17}. Look at that photograph alongside the linearity plot. The rotating object lets us check whether different rows saw the same part of the motion. The plot lets us check whether the highlight charge was preserved as the pinned store filled. Either test on its own would have left half our original question unanswered.
 
-There is even a reason to read the small print under their table. The \revisit{15}{9}{parasitic light sensitivity} values of $-83$ dB at $f/10$ and $-79$ dB at $f/1.8$ came from a separate test chip. For the LED experiment above we would want to repeat that measurement on the very device that supplied the HDR image.
+There is even a reason to read the small print under their table. The \revisit{15}{10}{parasitic light sensitivity} values of $-83$ dB at $f/10$ and $-79$ dB at $f/1.8$ came from a separate test chip. For the LED experiment above we would want to repeat that measurement on the very device that supplied the HDR image.
 
 \sketch{hdr30-last}{Three experiments for the same moving subject. Compare the edges between rows, the highlights across the gain transition and the response to a precisely timed pulse.}
 

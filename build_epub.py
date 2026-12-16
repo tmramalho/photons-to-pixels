@@ -103,8 +103,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.1.1."/></div>')
-page('intro','How to read this book','<p class="tag">Third edition, v3.1.1 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.2.0."/></div>')
+page('intro','How to read this book','<p class="tag">Third edition, v3.2.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -112,8 +112,10 @@ def chapter(n,appendix=False):
     prefix='Appendix' if appendix else 'Chapter'
     code=('appendix' if appendix else 'chapter')+label
     x=(R/'chapters'/(('extras' if appendix else 'text')+str(n)+'.tex')).read_text().splitlines()
+    return chapter_page(x,code,prefix+' '+label,label)
+def chapter_page(x,code,tag,label):
     title=args(x[0])[0]
-    body=f'<p class="tag">{prefix} {label}</p><h1>{inline(title)}</h1>'+render('\n'.join(x[1:]),label)
+    body=f'<p class="tag">{tag}</p><h1>{inline(title)}</h1>'+render('\n'.join(x[1:]),label)
     page(code,title,body)
     headings=[args(l)[0] for l in x if l.startswith(r'\topic')]
     anchor=link(code,label+'  '+title)
@@ -126,6 +128,9 @@ for line in book.splitlines():
         name='part'+i
         page(name,title,f'<p class="tag">Part {roman}</p><h1>{inline(title)}</h1><p class="subtitle">{inline(desc)}</p><img src="{graphic(name)}" alt=""/>')
         nav+=link(name,roman+'  '+title)[:-5]+'<ol>'
+    if line.startswith(r'\input{chapters/intro3}'):
+        x=(R/'chapters'/'intro3.tex').read_text().splitlines()
+        nav+=chapter_page(x,'intro3','Part III · Introduction','Introduction')
     if line.startswith(r'\chapters{'):
         lo,hi=map(int,args(line))
         nav+=''.join(chapter(i) for i in range(lo,hi))+'</ol></li>'
@@ -191,10 +196,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:4a1fb718-a0de-4818-ac67-1cc54e92eaa3</dc:identifier>
-<dc:title>From Photons to Pixels (Third Edition, v3.1.1)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Third edition, v3.1.1.</dc:description>
-<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T04:55:00Z</meta>
+<dc:identifier id="uid">urn:uuid:9913ace3-c15b-46e5-82f2-68dbec4e8dda</dc:identifier>
+<dc:title>From Photons to Pixels (Third Edition, v3.2.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Third edition, v3.2.0.</dc:description>
+<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T08:20:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)

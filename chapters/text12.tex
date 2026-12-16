@@ -1,24 +1,46 @@
-\chapter{One exposure, several gains}
+\chapter{Choosing a base ISO and reading at two gains}
 
-\names{Dual Native ISO, dual base ISO, dual conversion gain and Dual Gain Output}
+\names{Dual Native ISO, dual base ISO, dual conversion gain, Dual Gain Output and ISO bracketing}
 
-You may have heard a photographer recommend going \emph{up} to the second native ISO to get cleaner shadows. Then you see a cinema camera advertised as reading each pixel at two gains to preserve both shadows and highlights. Is the photographer selecting one half of the cinema camera's trick?
+The musician has just struck a chord. On the back of the camera you see one photograph. Can you tell whether the sensor made one measurement of the black jacket or two? It sounds as though you ought to be able to answer by looking at the ISO number in the file. Let's try with two actual camera specifications.
 
-The first clue is in the controls. \emph{Dual Native ISO} or \emph{dual base ISO} tells you there are two base operating points for a given mode. \emph{Dual conversion gain} describes a change in how much voltage one electron produces. \emph{Dual Gain Output}, Canon's DGO, gives two gain readings of the exposure for combination~\cite{pan,dgo}. A camera can use more than one of these ideas. When a review says dual gain ISO, look first for a selectable second base setting. The label alone leaves the circuit undecided.
+Panasonic lists 640 and 4000 as the two base sensitivities of the Lumix S1H in V-Log~\cite{pan}. If we select the higher base, the take is recorded using that operating point. Now read Canon's description of Dual Gain Output on the EOS C70~\cite{dgo}. In its DGO operation the camera obtains two differently amplified readings from each photodiode and combines them. The pianist only had to play the chord once in either example.
 
-\sketch{gainroutes}{Ask how many readings of this particular pixel survive. If there are two, find out what changed between them.}
+\sketch{iso-choice}{Follow the arrows from left to right. In the upper picture the choice is made before the measurement. In the lower picture both measurements are available when the camera builds the image.}
 
-\topic{What happens when you cross the second base ISO?}
+When people say \emph{shooting at two ISOs}, they could mean either switching bases between shots or retaining two readings in one shot. They might even mean taking a second photograph. To keep those possibilities straight, we'll count how many times a given pixel collects light and how many useful gain readings of that collection survive. A reset reference and a signal sample together count as one brightness reading here.
 
-Think of a base ISO as a reference setting for the way a camera reads and encodes the exposure in a given mode. In a dual-base camera there are two such starting points. The camera may let you choose which range to work in or make the choice as you turn the dial. Which ISO numbers go with those starting points can depend on the recording profile.
+\topic{One setting per shot. What does dual base ISO give you?}
 
-Here is an experiment that makes the distinction visible. Fix the light, aperture and shutter time. Take one photograph just below a suspected change of range and another just above it. Develop the RAW files to give the same brightness to a gray card. Look at the deepest folds of a dark jacket and check the window for clipping. Why might the shadows look cleaner in the photograph taken at the higher setting?
+Put the S1H on a tripod, choose V-Log and set the light, aperture and shutter time manually. For the first take select the lower base and set ISO 640. For the second take select the higher base and set ISO 4000~\cite{panset}. You've made two clips because you pressed record twice. If you delete the first clip, the camera's dual-base specification gives you no reason to expect a hidden ISO 640 track inside the second.
 
-Suppose a fold supplies nine electrons on average. The light itself gives a typical fluctuation of three. A read circuit with four electrons of noise brings the total to five, using the rule for independent noise in Chapter 4. Change to a circuit with one electron of read noise and the total drops to about 3.2. You could see that improvement in a dim fold. In a bright patch with ten thousand electrons, the hundred electrons of shot noise would largely hide it.
+\sketch{iso-takes}{Each take uses one base. Both the jacket and the window are recorded with the base chosen for that take. The gray interval is the gap between recordings.}
 
-Let the camera shorten the exposure when you raise ISO and you have changed the experiment. Now there are fewer photons in the second photograph. This is one reason that apparently contradictory advice about ISO can sound persuasive. We also have to check the window because the quieter setting may run out of room sooner. Could the camera use one setting for the jacket and the other for the window in the very same photograph?
+A base ISO is a reference operating point for a particular recording mode. A manufacturer may give us a switch between two ranges, or the camera may select a range automatically. A higher base can have lower input-referred read noise. If we have very little light to work with, that can make the dark jacket easier to distinguish from the background. The exact difference in noise and the highlight headroom depend on the camera.
+
+There's an important catch in comparing the two clips. The ratio of 4000 to 640 is 6.25, a difference of about 2.64 stops. If you follow the meter by shortening the shutter time from 1/80 to 1/500 second, you give the second clip only 16 percent as much light. Any advantage from the read circuit now has to compete with the loss of photons. To isolate the effect of the operating point, leave the exposure fixed and match the brightness of a gray card in processing.
+
+For the rest of this section we're comparing separate photographs. The next numbers describe a teaching camera so we can see the size of the effect without assuming that we know the internal design of the S1H.
+
+Suppose a fold of the jacket supplies nine electrons on average. The light itself gives a typical fluctuation of three. A read circuit with four electrons of noise brings the total to five, using the rule for independent noise in Chapter 4. Change to a circuit with one electron of read noise and the total drops to about 3.2. You could see that improvement in a dim fold. In a bright patch with ten thousand electrons, the hundred electrons of shot noise would largely hide it.
+
+A quieter setting can still run out of room sooner at the bright window. Could we use one setting for the jacket and the other for the window in the very same photograph?
+
+\topic{Two gain readings of one exposure}
+
+Let's make that last question the new design requirement. We will collect light once at every pixel, keep a measurement on each of two scales and decide how to combine them after both have been made. Previously the photographer had to choose one base for the whole frame. Now the camera can wait until it has both readings before deciding what to keep.
+
+Look at the word \emph{each}. The jacket pixel is measured twice. The window pixel is measured twice too. The sensor doesn't have to recognize a jacket before the shutter opens. After calibration we can give the more sensitive reading most of the weight where both readings are faint. Where the sensitive reading has reached its ceiling, we use the one with more room.
+
+\sketch{iso-both}{Each row follows one physical site through one exposure. The dim site and bright site both supply two readings. The choice in the last column is made separately for each site.}
+
+The settings inside the circuit might be described by a ratio of gains or by the number of microvolts produced by each electron. The photographer may see just one ISO setting. There's no reason to label the two internal readings 640 and 4000. Those were the base settings of the other camera.
 
 \topic{How can a pixel be read twice?}
+
+There are two practical ways to get our pair of readings. We can observe one voltage with two amplifiers, or we can change the voltage produced by the stored charge and measure again. We'll start with the second because it poses the more puzzling question about where the electrons go.
+
+\sketch{gainroutes}{The top line recalls the selectable setting. The two lower lines are alternative ways of keeping both measurements. For now, follow the bottom line.}
 
 Suppose a pixel has collected 1,000 electrons. You want to take two readings of that pixel, one for the shadows and one for the highlights. Do you send 500 electrons to each circuit? And if you send all 1,000 to the first one, what's left for the second?
 
@@ -72,9 +94,25 @@ Yes. Recall that the current driving the long wire comes from the supply. We can
 
 The larger output makes it easier to distinguish a weak signal from noise added later. If FD itself has already reached its limit, even the smaller amplifier is looking at a spoiled measurement. That's why the point at which we change gain matters so much.
 
-To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts. We'll now change the design numbers and try a much brighter window to find where each scheme breaks down.
+To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts. Before we try a much brighter window, let's rule out two other meanings of the phrase dual ISO.
+
+\topic{When two ISO settings refer to different observations}
+
+Before we work through the circuits, try a different experiment. Take one photograph of the pianist at ISO 640. Lift your finger, change to ISO 4000 and take another. The first exposure is over, the charge has been cleared and the second photograph contains a new set of photon arrivals. The hand may even be over a different key. If software aligns those files and combines them, it has to decide what to do with the motion.
+
+\sketch{iso-histories}{Three ways to obtain high and low gain data. In the middle row the same site is exposed again. In the bottom row a neighboring site supplies the other gain. Only the top row gives both scales for the same arrivals at the same location.}
+
+This is ISO bracketing by taking separate frames. At fixed shutter time and aperture the two frames have the same expected photon count. Lowering ISO can protect a later amplifier or converter from clipping. If the photodiode itself is already full, both frames have lost the same highlight information. Shortening one of the exposures, as we'll do in Chapter 14, actually reduces the number of arrivals in that frame.
+
+There is also a way to put two gains into one file while reading each site at only one gain. Assign the high gain to alternate rows and the low gain to the rows between them. To estimate what the other gain would have seen at a particular position we have to use neighboring data. A fine stripe on the jacket might fall on a high-gain row and miss the low-gain rows entirely. Magic Lantern's \emph{Dual ISO} implementation on the Canon EOS 5D Mark III is an example. It switches gain every two rows~\cite{mliso}.
+
+For the rest of this chapter we will work at a single physical site. We can set its scale once, read it on two scales, or extend the latter idea to three. The readout circuit decides which of those operations is possible.
 
 \topic{Three ways to build the gain control}
+
+\sketch{iso-keep}{Read down the last column before following the circuit diagrams. Design 1 delivers one calibrated brightness value. Designs 2 and 3 make two available for a possible merge.}
+
+The term \emph{dual conversion gain} (DCG) describes the two possible voltage changes per electron at the sense node. A designer can use that capability in Design 1 or in Design 3. A data sheet that says DCG alone leaves us with one question. Does the timing sequence actually save a signal at both settings during the same exposure?
 
 Keep the musician's jacket at 20 electrons. This time let the window contribute 30,000 instead of 4,000. For the jacket we want the largest possible voltage change per electron so that a small variation in the readout circuit will have little effect. At the window that same sensitivity may drive the measuring node past its useful voltage range before the entire packet has arrived.
 
@@ -96,15 +134,15 @@ On the two-femtofarad setting, the jacket gives 1.60 millivolts. The 30,000 elec
 
 The final column is in rms electrons for a fixed node-referred voltage noise. All values are idealized. Each path by itself has a voltage span to noise ratio of 10,000. The 20 fF setting extends bright-end capacity and raises the floor by the same factor. Combining the best floor and largest ceiling would give 100,000, or 100 dB, if all the charge could be retained, both measurements were made, and the two branches met cleanly.
 
-\topic{Design 1. Selecting a gain before transfer}
+\topic{Design 1. Choose one gain and keep one reading}
 
 In the simplest implementation we decide which capacitance to use before transferring the packet. Set the switch, reset FD, sample the reference, open TX and sample the signal. Leave the switch alone throughout the measurement. Each pixel supplies one difference to the file. We have added an operating mode to the camera.
 
 A photographer expecting only dim subjects might select the small capacitance. If the window matters, the larger one is safer. A camera can make the decision automatically when an ISO setting crosses a threshold. One consequence is a sudden drop in input-referred read noise, of the sort we looked for in Chapter 9. Even a beautifully repeatable drop does not establish that the camera obtained both measurements for your photograph.
 
-A description such as dual native ISO can also refer to different amplification chains optimized for different operating points. Some operating modes even assign different gains to alternate rows. In that case the two settings occur in the same file, but the readings belong to different spatial locations. We will now arrange for each pixel to supply two actual observations.
+A camera could instead implement two base settings with different amplification chains. Our switched capacitor is just one way to select a scale. At this point we have \emph{one} brightness estimate per pixel. For the next two designs we will require \emph{two} estimates of the same packet.
 
-\topic{Design 2. Two amplifiers on one buffer}
+\topic{Design 2. Keep two readings from two amplifiers}
 
 Leave the capacitance fixed and connect two measuring channels to the output of the source follower. One channel amplifies the voltage eight times more than the other. Each has a converter with the same range. Because the voltage is buffered, both channels can observe it without having to divide the original packet between them.
 
@@ -116,7 +154,7 @@ For the jacket, the two answers lie well inside the converter ranges. An error o
 
 The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. Parallel capture saves time. Sequential digitization of stored levels saves converter area at the cost of settling and hold accuracy.
 
-\topic{Design 3. Measuring before and after charge sharing}
+\topic{Design 3. Keep readings before and after charge sharing}
 
 The third circuit combines the extra capacitor in the first design with the idea of taking two readings in the second. The important word here is \emph{reading}. Observing the buffered voltage leaves the packet on FD. We can therefore change the capacitance underneath it after the first observation, provided we can account for the charge already on the extra capacitor.
 
@@ -150,7 +188,7 @@ One way to keep track is to call the opening disturbance $u$ and write its contr
 
 \topic{Why a third measurement can be useful}
 
-A hypothetical triple-capacitance pixel could connect 4 fF and then a further 14 fF to the initial 2 fF node. The table gives the resulting gains. One can instead combine two pixel settings and two amplifier ratios, keeping only three useful pairs. The latter approach is important in a published LOFIC readout~\cite{tc}.
+We are still measuring one exposure. This time we want to save three readings of it. A hypothetical triple-capacitance pixel could connect 4 fF and then a further 14 fF to the initial 2 fF node. The earlier table gives the resulting gains. One can instead combine two pixel settings and two amplifier ratios, keeping only three useful pairs. The latter approach is important in a published LOFIC readout~\cite{tc}.
 
 A middle path can seem redundant if the low-gain one already covers the highlights. Consider instead the place where the high-gain path must give up. To substitute the next reading without a change in visible grain, we would like its read variance to be small compared with the photon variance at that brightness.
 
@@ -192,8 +230,12 @@ We can now give a conditional answer for the jacket and window. Two careful meas
 
 \problem{Two estimates each have 5 electrons rms read noise, with correlation 0.8. What does their equal-weight mean achieve?}{The read variance is $25(1+0.8)/2=22.5$, or 4.74 electrons rms. Both estimates also contain exactly the same shot fluctuations. A second exposure would have different statistics and a different time budget.}
 
-\topic{Reading three specifications side by side}
+\topic{Which operation does the camera actually offer?}
 
-Panasonic lists Dual Native ISO base sensitivities of 640 and 4000 for the S1H in V-Log~\cite{pan}. The recording profile matters. This line helps a cinematographer choose an operating point. It gives no reason to assume that a frame shot at 640 includes a second 4000 exposure.
+Back at the concert, try the S1H in V-Log at 640 and 4000 before the performance~\cite{pan}. Hold exposure fixed and inspect both the dark jacket and the first patch of clipped curtain. Which base would you choose for tonight's recording?
 
-Canon describes the EOS C70's DGO sensor as reading each photodiode at two gains~\cite{dgo}. Now it makes sense to ask how the two scales are matched within a picture. In a third example ZWO identifies the switch to high conversion gain at setting 100 on the ASI2600 Pro~\cite{zpro}. There the useful experiment is to measure read noise on either side of the switch. These are three different pieces of evidence. The 1 fF and 15 fF values in our drawing are teaching values, not a teardown measurement of any of these cameras.
+If you're using a Canon EOS C70 in a DGO mode, the camera has access to a reading suited to low noise and another suited to the brighter parts of the image. They belong to the same exposure. You still choose how to expose the scene. The two measurements can protect you from running out of scale in one path, provided the original charge has survived~\cite{dgo}.
+
+On the ZWO ASI2600 Pro the published switch to high conversion gain at setting 100 is evidence of a change of scale~\cite{zpro}. The experiment in \revisit{9}{11}{Chapter 9} can reveal that change. It cannot establish that the exposure made at setting 100 also retained an independent low-gain answer.
+
+If a friend says the camera shoots at two ISOs, picture the one chord you want to keep. Must you choose a setting in advance? Will you have both readings afterward? Or would you have to ask the pianist to play it again?

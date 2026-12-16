@@ -1,8 +1,18 @@
 \chapter{Time, shutters and focus}
 
-\names{Electronic shutter, rolling shutter, global shutter and phase-detect AF}
+\names{Sony Alpha 9 III, electronic shutter, rolling shutter, global shutter and phase-detection AF}
 
-Set an electronic shutter to 1/4000 second. Now suppose I tell you the picture took a sixtieth of a second to scan. Which number tells you how far a moving object can travel in the photograph? Both numbers matter, and the easiest way to see why is to build a camera only three rows high.
+At the tennis match in \revisit{11}{1}{Chapter 11}, we tried to keep the racket straight by getting from the first row of the picture to the last as quickly as possible. Suppose we now replace the Nikon Z8 with Sony's Alpha 9 III. Both cameras use stacked sensors. What does the Sony's \emph{global shutter} buy us that we didn't already get from the fast stack?
+
+Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor~\cite{a9model}. A DSLR uses a reflex mirror to direct light into an optical finder between photographs. Here the finder is electronic. You can make the exposure without a pair of mechanical curtains sweeping over the sensor. The interesting question is how the electronics decide when each part of the photograph is finished.
+
+\sketch{gs-stripe}{Read the three strips as narrow crops of the same moving stripe. A faster rolling scan reduces the lean. A global exposure removes the difference in timing between rows. Lengthening that global exposure still lets the stripe move.}
+
+Dial in 1/4000 second. Each point on the Sony sensor can collect light for the same quarter of a millisecond. A rolling shutter can give every row a quarter of a millisecond too. To tell the two photographs apart we have to ask which quarter of a millisecond each row saw.
+
+\sketch{gs-nikon}{Three representative rows at 1/4000 second. The rolling example uses the approximately 3.7 ms full-height RAW stills scan from Chapter 11. The horizontal widths of the green marks are identical. The global shutter aligns both ends.}
+
+Perhaps the easiest way to understand the engineering problem is to design a camera only three rows high. We'll find out why reading those rows in turn is so attractive, what we have to save to expose all three together and why the photographer may care even when the subject is perfectly still.
 
 \topic{Why don't all the rows start together?}
 
@@ -71,6 +81,28 @@ A focal-plane shutter moves a leading and trailing curtain across the frame. At 
 It is easy to visualize the slit by giving each curtain a travel time of four milliseconds and starting the second a quarter of a millisecond after the first. Each point sees light for a quarter of a millisecond. The last point waits nearly four milliseconds longer than the first for its turn. Replacing the moving slit with electronic row control changes the mechanism while leaving the same two times relevant.
 
 Electronic first-curtain shutter starts integration by row reset and ends it mechanically. The electronic start lives at the sensor plane while the physical curtain casts a shadow from a different plane. With a fast cone and a narrow effective slit, rays from different pupil positions can receive different exposure times. Clipped blur discs and unevenness can result. An electronic global reset plus a physical shutter that stops illumination everywhere can also be useful for slowly read detectors.
+
+\topic{A flash on the Alpha 9 III}
+
+Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. What motion could possibly have bent a band of light across a stationary person?
+
+Look at the timing drawing again. Draw a vertical line through the moment the flash fires. If it crosses only the middle row's green interval, only the middle of the photograph receives the extra light. In a large sensor many neighboring rows will overlap the pulse, so the result is a band. With a common exposure interval the pulse either overlaps that interval for the entire array or misses it. Sony's engineers discuss this very problem in the context of press conferences~\cite{a9story}.
+
+\sketch{gs-flash}{A single short pulse falls within the middle row of the rolling example. In the global example all three rows see the pulse. The right-hand strips show the brightness of a uniform wall.}
+
+Now use your own compatible flash. On the Alpha 9 III you can synchronize a short exposure at a speed far above the ordinary mechanical flash sync speed~\cite{a9flash}. Outdoors, shortening the exposure can reduce the contribution from bright daylight while a carefully timed flash lights the face. There is a limit worth understanding before you rely on this.
+
+Suppose the flash gave a perfectly steady pulse lasting half a millisecond. At 1/4000 second the exposure is open for only a quarter of a millisecond. Even with perfect alignment, at most half that idealized pulse contributes. At 1/8000 second it would be a quarter. The entire frame can be evenly lit and still be much too dark.
+
+\sketch{gs-duration}{The orange bar is a hypothetical rectangular flash pulse. The green bars show two exposure windows. Only the overlapping time contributes to the flash exposure. Actual flash intensity rises and falls during the pulse.}
+
+In the real camera the captured flash signal is proportional to the area under the flash intensity curve during the common interval. If $F(t)$ is the photoelectron rate due to flash at a particular site, the mean contribution is
+
+\begin{equation} \bar N_{\rm flash}=\int_{t_0}^{t_0+T}F(t)\dd t. \end{equation}
+
+Changing the flash delay moves the pulse relative to the limits of the integral. Sony's flash timing control lets the photographer adjust that overlap~\cite{a9timing}. It is a practical reason to separate synchronization, which determines whether all the rows can see the pulse, from the amount of light it actually contributes.
+
+A flickering lamp gives us the same lesson. All rows looking at the same interval can avoid the alternating bright and dark bands produced by a rolling scan under a uniformly varying light. Successive global frames can still catch different phases of the light cycle. Watch a burst as well as inspecting one picture.
 
 \topic{Finishing together and reading later}
 
@@ -150,10 +182,18 @@ A wide aperture may help twice, by admitting more light and by increasing the se
 
 To investigate a low-light complaint, compare a stationary high-contrast target with a moving face under the same light. Record the time to acquire the stationary target separately from the fraction of moving pictures that are sharp. A faster scan can make a tracking loop more current. It cannot make a perfectly uniform patch reveal a displacement.
 
-Our designs now have several claims on the same small area. A split pixel needs to preserve two angular measurements. A global shutter needs storage. A bright highlight needs still more storage. The next chapter asks what would have to fit under a single microlens if we wanted all three.
-
 \problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}
 
-\topic{What an Alpha 9 III exposure promises}
+\topic{The racket, the ball and the gaps between frames}
 
-Sony identifies the full-frame sensor in the Alpha 9 III as a global shutter device and gives a maximum burst rate of 120 frames per second~\cite{a9}. That rate puts the starts of successive frames about 8.3 milliseconds apart at maximum speed. Global capture concerns the agreement of the rows \emph{within} each frame. For a documented example of the circuitry that can support this class of performance, see the 25.2 megapixel pixel-parallel design of Sakakibara and colleagues~\cite{px}. The paper supplies engineering detail beyond what we can infer from the camera's name or frame rate alone.
+Bring the Alpha 9 III back to the court. Sony quotes up to 120 frames per second with autofocus and autoexposure tracking~\cite{a9,a9flash}. At that rate the starts of successive frames are about 8.33 milliseconds apart. At 1/4000 second each exposure lasts only 0.25 millisecond. The camera is observing three percent of the elapsed time in this example, even though it is producing 120 pictures every second.
+
+\sketch{gs-burst}{Every row sees each narrow green interval. An event in the gap can still be absent from the burst. The arrows mark a frame period and an exposure duration.}
+
+A ball moving across the court at 40 meters per second travels a centimeter during one exposure and about 33 centimeters between frame starts. A shorter exposure sharpens the ball. A faster burst gives you more chances to catch contact. A global shutter keeps the racket straight.
+
+At 24.6 million sites and 120 frames per second, reading every site would mean handling 2.95 billion values per second. Even at an illustrative twelve bits per value that's roughly 35.4 billion bits per second before overhead. Local storage lets the camera spread this work out after the exposure.
+
+Sony's engineers identify the power needed for simultaneous operation as a challenge~\cite{a9story}. The 25.2-megapixel research sensor of Sakakibara and colleagues~\cite{px} shows one way to distribute work across an array. The Alpha 9 III's specifications leave the details of its storage circuit open.
+
+Try panning past a row of posts and lengthening the exposure. On the Sony the posts can grow wider while remaining upright. Now add continuous autofocus and bright reflections on the trophy. How many other measurements must survive alongside the image? Chapter 16 takes up that design problem.

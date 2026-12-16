@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition, v3.1.1)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition, v3.2.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -56,6 +56,10 @@
 \newcommand{\topic}[1]{\par\Needspace{5\baselineskip}\stepcounter{booktopic}\phantomsection
 \label{topic:\thechapter:\arabic{booktopic}}\addcontentsline{toc}{section}{#1}\section*{#1}}
 \newcommand{\revisit}[3]{\hyperref[topic:#1:#2]{\textcolor{teal}{#3}}}
+\newcommand{\introchapter}[1]{%
+\clearpage\renewcommand{\thechapter}{III}\setcounter{booktopic}{0}\setcounter{equation}{0}%
+\renewcommand{\theHequation}{introIII.\arabic{equation}}%
+\chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
 \begin{document}
 \frontmatter
 \thispagestyle{empty}
@@ -66,7 +70,7 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily THIRD EDITION   /   3.1.1\hfill DECEMBER 2026}
+{\noindent\sffamily THIRD EDITION   /   3.2.0\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
@@ -74,7 +78,7 @@ If you have ever photographed a face beside a bright window, you have already en
 
 We will work toward an answer by following a photograph through the camera. At first we will treat each pixel as an imaginary counter. Then we will replace the counter with silicon, learn how to get a measurement out of it and discover why the order of two switch operations can matter more than the number of bits in the file. Later we will return to the light itself and ask what the lens allowed the sensor to see.
 
-\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. In Chapter 30, links in the text take you back to the earlier explanations of each technique. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
+\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. The introduction to Part III links the practical problems to the chapters that follow. Chapter 30 links back to the earlier explanations of each technique. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
 
 \study{Where to begin}{If circuits are unfamiliar, read Chapters 3 through 7 in order. In Chapter 5 we will follow the same six pixels through two different cameras. It is worth drawing the six numbers on a piece of paper and moving them as you read. For a question about diffraction, begin with Chapters 17 through 21. Chapters 1 and 4 supply the background in light and noise.}
 
@@ -97,7 +101,10 @@ We will work toward an answer by following a photograph through the camera. At f
 \chapters{1}{5}
 \division{II}{Reading charge}{A packet of ten thousand electrons is only 1.6 femtocoulombs. We need to move it, measure it and know how much uncertainty we introduced along the way.}{2}
 \chapters{5}{10}
-\division{III}{Modern sensor architectures}{Follow a dim face and a bright window through the same exposure. We will see how changing the route through the silicon lets a camera keep a quiet measurement of one and a much larger measurement of the other.}{3}
+\division{III}{Modern sensor architectures}{A pianist, a dark jacket and a bright window give us a design problem. Which details do we lose when the pixel fills, which ones disappear in the noise, and which ones move before the camera reaches them?}{3}
+\begingroup
+\input{chapters/intro3}
+\clearpage\endgroup
 \chapters{10}{17}
 \division{IV}{Lenses and spatial detail}{The lens delivers a continuous distribution of light. Each pixel integrates a small area of that distribution. Only then does the sampling grid enter the story.}{4}
 \chapters{17}{22}

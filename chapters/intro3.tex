@@ -1,0 +1,107 @@
+\introchapter{Why one pixel struggles to do everything}
+
+\names{Megapixels, low-light performance, dynamic range, readout speed and electronic shutter}
+
+The light in a small concert hall comes from a row of windows behind the stage. The pianist is wearing a black jacket. I want to make a photograph in which I can see the fine stripes of the jacket, read the name of the cafe across the street and tell which key the pianist is pressing. I have a tripod, a good lens and permission to try as many times as I like. Which part of that picture do you think will be hardest to get?
+
+Let's build a camera out of the pieces we already understand. Each photodiode collects electrons. At the end of its exposure it passes them to a small measuring node. A transistor lets us observe the voltage there. A circuit at the end of the column assigns a number to the voltage. We'll give every column its own circuit, work through the rows in order and use one gain for the whole picture.
+
+\sketch{p3-scene}{Look at three places in the same photograph. The sensor must distinguish nearby dark tones, keep bright tones distinct and put the moving finger in the right place.}
+
+To make the photograph easier to reason about, let's pause the performance for a moment. The pianist holds still, the light is steady and we can concentrate on the jacket and the lettering. All the counts and circuit limits in this chapter are invented for this camera. We'll keep track of which ones we change.
+
+\topic{The window gives two different whites the same number}
+
+Say the exposure is six milliseconds. A dark stripe of the jacket supplies an average of 16 electrons to one pixel. Across the street, two neighboring parts of the sign would supply 24,000 and 32,000 electrons to their respective pixels if we could keep them all. The difference between those bright regions draws the edge of a letter.
+
+Our photodiodes can each hold 20,000 electrons. Once a diode fills, we send the excess to a drain. What will we read at the two bright sites? In both cases we find 20,000. The camera has lost the edge of the letter. We could write the two numbers into a file with twice as many bits, darken the image on a computer or fit a more precise voltage meter. We would still start with two identical numbers.
+
+\sketch{p3-limit}{Each bar ends where collection would have ended in a deep enough well. The part beyond the vertical line goes to the drain. Only the green part reaches our meter.}
+
+Let's halve the exposure. At three milliseconds the two white regions supply 12,000 and 16,000 electrons. We have recovered the edge quite easily. We also halved the time available to collect light from the jacket. Its dark stripe now gives us eight electrons on average. Is that enough?
+
+\topic{What does a dark stripe have to compete with?}
+
+Suppose the neighboring stripe reflects half as much light again. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
+
+You know from \revisit{4}{1}{the repeated exposures in Chapter 4} that even a perfect counter won't oblige. Some trials happen to get more photons than others. On top of that, our electrical measurement has an uncertainty equivalent to three electrons rms. We incur that uncertainty every time we turn a packet into a reading, even if the packet is empty.
+
+\sketch{p3-shadows}{The dots mark average readings for two adjacent stripes. Each whisker extends one standard deviation to either side. With less light the centers move closer together faster than the whiskers shrink.}
+
+The eight-electron stripe has photon noise of about 2.8 electrons. The readout contributes another three. For independent sources we add the variances, so the combined fluctuation is $\sqrt{8+3^2}\simeq4.1$ electrons. The entire difference between our two stripes is four electrons. And the neighboring reading fluctuates too. A single pair of pixels gives us very little confidence about which one saw the lighter thread.
+
+Try increasing the gain after those two noisy values have already been measured. Multiplying by ten makes a four-electron difference look like forty units on the display. It also makes the 4.1-electron uncertainty look like forty-one. An amplifier placed \emph{before} a noisy circuit can help, since the signal arrives at that circuit larger. The position of the amplifier is going to matter when we get to the two ISO settings in Chapter 12.
+
+There is a useful distinction here. For the usual engineering definition of dynamic range, our upper limit is 20,000 electrons and our lower reference is the dark read noise of three electrons. The ratio is about 6,667, or 12.7 stops. The brightest part of the sign sends only 2,000 times as much light as the dark stripe, about 11 stops. Why are we struggling with a scene that apparently fits?
+
+The lower reference asks whether we can detect a signal against darkness. The photograph asks whether we can tell two similar dark signals apart. At the exposure that saves the sign we may see a jacket perfectly well and still miss the weave. A camera designer has to ask what detail the photographer wants to preserve at each end of the range.
+
+\topic{What if we give every pixel a bigger well?}
+
+It is tempting to draw a bigger capacitor and declare the problem solved. There are two places to put it. We could enlarge the region that holds charge during the exposure, or we could give the measuring node more capacitance when we transfer the charge. Cover the right half of the next drawing and think about what is being lost on the left.
+
+\sketch{p3-bottleneck}{The left-hand limit applies while light is arriving. The right-hand limit applies when charge becomes a voltage. Both sites have to accommodate the signal we want to measure.}
+
+A larger measuring node can't bring back electrons already sent to the drain. A deeper photodiode can keep them, but now we have to measure the whole packet. To see why that's a separate problem, give our meter one volt of usable swing. A node producing 50 microvolts per electron reaches that limit at 20,000 electrons. Halve the response to 25 microvolts per electron and the meter can cover 40,000.
+
+What price did we pay? Suppose the circuitry following that node contributes 150 microvolts rms in either case. On the first scale that's three electrons of uncertainty. On the second it's six. The second scale accommodates twice the charge, but its noise expressed in electrons has doubled as well. We shifted the range of the instrument. We haven't widened the ratio of its two endpoints.
+
+\sketch{p3-meter}{The meter has the same one-volt span and the same voltage noise in both rows. The gentler slope gives the highlights more room. A small shadow signal now has less voltage with which to rise above the noise.}
+
+Now we have a good reason to want two scales in one picture. We would like to read a faint packet on the sensitive scale and a large packet on the other. That requires us to preserve the large packet until we have finished with it. It also raises a question about time. If the circuit has two readings to make, how long will the other rows have to wait?
+
+\topic{The pianist starts playing again}
+
+Our camera has 6,000 columns and 4,000 rows. All 6,000 column circuits work together, taking four microseconds to finish a row and become available for the next one. By the time the last row begins its exposure, the first began almost 16 milliseconds ago. We arranged for each row to collect light for three milliseconds. Both statements can be true because the rows are exposing at overlapping times.
+
+\sketch{p3-score}{Only three of the 4,000 rows are drawn. Put your finger on the first green interval and move straight down. The last row has yet to start seeing the photograph.}
+
+During a fast passage, suppose a fingertip travels across the projected image at one pixel per millisecond. Light from the tip is spread over three pixels during one row's exposure. Now imagine the pianist holding a long vertical stick and moving it at that speed. The bottom of the stick appears about sixteen pixels farther across the picture than the top. The two effects have different remedies.
+
+We can make the three-pixel smear smaller by shortening the exposure. We've already seen what that does to the jacket. The sixteen-pixel lean persists until we reduce the delay between rows or let them all see the same interval. If we do expose every row together, our 6,000 column circuits still have 24 million values to process. Somewhere in the camera, almost the entire photograph must wait its turn.
+
+\topic{Can we solve the jacket problem with more pixels?}
+
+The stripes may simply be too close together for the sampling grid. Let's keep the lens, sensor dimensions, exposure and light fixed, and give the camera twice as many rows and twice as many columns. We have gone from 24 to 96 megapixels. A single old pixel now occupies the same area as four new ones.
+
+\sketch{p3-quarter}{Compare the same patch of the jacket in the longer exposure. Light that used to reach one site now lands on four. In a uniform patch, equal efficiency gives the same total count on average.}
+
+If the patch is uniform, each new site sees about four of the sixteen electrons. If the lens draws a stripe across the patch, the distribution among the four sites can tell us something the old camera couldn't record. This is an excellent reason to increase resolution. To find the cost, let's first compare the cameras at the same output size by adding the four readings.
+
+With only photon noise, four independent counts of mean four have a total mean of sixteen and total variance of sixteen. That's exactly what the old pixel gave us. Now restore the three-electron read noise. If we read the four sites separately, we have four independent read errors. Their combined rms is six electrons. If we could add the four packets before a single equally quiet read, we'd have only one three-electron error.
+
+\begin{equation} \sigma_{\rm one}=\sqrt{16+3^2}=5\el,\qquad \sigma_{\rm four}=\sqrt{16+4(3^2)}\simeq7.2\el . \end{equation}
+
+\sketch{p3-bin}{Adding four digital readings preserves the four read errors. Combining charge earlier can save three reads if the receiving node can hold the sum and remains equally quiet. Both methods give up the separate positions in the combined result.}
+
+In bright light a comparable change in read noise can be practically invisible. A patch supplying 10,000 electrons has fluctuations of about 100 electrons from light alone. In the shadow the distinction is much easier to see. This is why the word \emph{binning} invites a question about where the addition takes place.
+
+What about saturation? If capacity scales exactly with area, a 20,000-electron pixel becomes four 5,000-electron pixels. Each gets a quarter of the light and holds a quarter of the charge. Under uniform illumination it fills after the same length of time. In our six-millisecond exposure the brightest region would deliver 8,000 electrons to each small site, which still clips. Simply dividing the area left the clipping point unchanged.
+
+The difficulty is ensuring that capacity and noise scale that favorably. A transfer gate, an isolation trench and a wire may each need a minimum width. Lose a little space from the edge of a small square and you lose a larger fraction of its area. Changes to the depth of the diode, the position of the transistors and the size of the sense node can change the result in either direction.
+
+\topic{How much faster must the new camera work?}
+
+Suppose we double the number of column circuits to match our new 12,000 columns. At the old row time of four microseconds we still have to visit twice as many rows. Our scan now takes about 32 milliseconds. If the finger travels the same distance across the sensor per second as before, it also crosses twice as many of the new, smaller pixels each millisecond. Compare its displacement as a fraction of the picture width to avoid confusing a finer ruler with a longer delay.
+
+\sketch{p3-queue}{Doubling both dimensions creates four times the work. Doubling the number of readers takes care of the extra columns. We still need to get through twice as many rows.}
+
+At 30 frames per second with one 12-bit value per site, the old camera produces $24\times10^6\times30\times12=8.64$ billion bits per second. The new one produces 34.56 billion. Those are useful image bits alone. If two measurements are digitized at every site, the internal work could double again even when the camera combines them into one value before transmission.
+
+We could ask each converter to finish sooner. Now the column voltage has less time to settle and we have fewer chances to average out a noisy reading. We could use more converters instead. They take space and power, and the extra heat can become visible in a long exposure. These are choices we can investigate by following a signal through an actual design.
+
+\topic{Which change would help this photograph?}
+
+Keep the jacket, the window and the moving hand in mind as you read the next seven chapters. They give us a way to decide whether a design has actually addressed the problem we care about.
+
+\study{The jacket is too dark}{\revisit{10}{1}{Chapter 10} follows the light through the wiring and lenses above a pixel. Collecting more of those photons helps even a perfect amplifier. \revisit{11}{1}{Chapter 11} asks what we can move into a second layer of silicon, both to make room for more readers and to leave more space inside a pixel.}
+
+\study{The meter clips or the diode fills}{\revisit{12}{1}{Chapter 12} asks what changes if we choose a different gain and what else we can do if we keep two readings. If the charge has already gone down the drain, \revisit{13}{1}{Chapter 13} shows how to divert it to a capacitor while the shutter is still open.}
+
+\study{The lettering and the finger disagree}{\revisit{14}{1}{Chapter 14} looks at ways of combining observations made over different intervals. \revisit{15}{1}{Chapter 15} asks how to make all the rows agree on an instant and how to preserve information about focus. Finally \revisit{16}{1}{Chapter 16} tries to fit these ideas into a single camera.}
+
+\problem{We can afford one improvement. The photodiode holds 20,000 electrons and our test source supplies 32,000. Even a perfect meter would lose the letter. Should we spend our budget on a second amplifier, a faster column converter or a way of storing overflow?}{Storage is the first constraint. Save the excess 12,000 electrons and then check whether the meter can use that extra signal. If the diode already held 40,000 and the meter clipped at 20,000, we would investigate the gain path instead.}
+
+\topic{Try the same test on a real sensor}
+
+Sony lists a full-resolution mode and a 12.5-megapixel mode for its 200-megapixel LYTIA 901~\cite{ly901}. The ratio of the counts suggests sixteen sites per output sample. Sony's table confirms a four-by-four grouping for one of the modes. Does it tell you how many independent read errors appear in the result? Only if you also know at which stage the signals are combined. We'll return to this sensor in Chapter 13. First let's work out how many photons make it through the front of our camera.

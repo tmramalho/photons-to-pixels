@@ -1,8 +1,56 @@
 \chapter{Stacking silicon}
 
-\names{Stacked CMOS, stacked BSI, two-layer transistor pixels and burst depth}
+\names{BSI, partially stacked CMOS, fully stacked CMOS, two-layer transistor pixels and burst depth}
 
-Suppose you read that a camera has a \emph{stacked sensor}. If you could lift off the top piece of silicon, what would you expect to find on the piece underneath? An image processor, some memory, perhaps the transistors belonging to the very pixel you just lifted off? All three are reasonable possibilities. They would improve different parts of the camera.
+You have a photograph of a tennis player, taken with the silent shutter on a Nikon Z6. The edge of the racket is sharp, but the shaft looks bent. Someone suggests a Z6III because it has a \emph{partially stacked} sensor. A friend who shoots sports recommends a Z8, which has a \emph{stacked} sensor. Then you notice Sony advertising a \emph{two-layer transistor pixel} in a phone. If the Z8 already has layers, what could that last description possibly add?
+
+Let's ask two questions. First look at the whole camera sensor. Where is there room to put the circuits that read the array? Then zoom in until a single pixel fills the page. Which devices in that pixel still have to share a piece of silicon with the photodiode? You can answer the first question and still know very little about the second.
+
+\topic{What is partial about a partial stack?}
+
+Imagine holding the sensor with its long sides horizontal and looking at it from the lens mount. The grid in each drawing represents all the light-sensitive sites. We'll make that rectangle transparent so we can see where an additional piece of high-speed circuitry could sit.
+
+\sketch{stack-regions}{Look for blue. The first layout has no separate logic tier behind the array. The middle layout adds circuitry at the upper and lower margins. The third makes a much larger area behind the image available. These are functional sketches, with the thickness and width of the margins exaggerated.}
+
+\study{The original Nikon Z6}{Use this 24.5-megapixel camera as our example of a conventional, non-stacked, backside-illuminated sensor~\cite{nikfirst}. At the edge of an ordinary array, each column can already have a reader of its own. Thousands can work at once. The limitation we are interested in comes when we want more circuitry than we can conveniently fit alongside those columns.}
+
+Remember \revisit{10}{1}{how backside illumination works}. Turning the light-sensitive silicon over gives photons a clearer route to the diode. We can make that change while leaving the diodes, pixel transistors and peripheral circuitry on a single die. A die is one chip cut from the processed wafer. Lens elements, filters and the many layers of metal wiring in the chip don't make this a stacked sensor in the sense used here.
+
+\study{The Nikon Z6III}{Nikon describes additional high-speed processing circuitry stacked along the top and bottom of the imaging region~\cite{nikpartial,z6}. Think of giving the column wires much more capable destinations at the two long edges. Signals from the middle of the picture can travel to those destinations too. The middle of the photograph has exactly as much reason to benefit as the top and bottom.}
+
+For instance, a designer could take two groups of rows, provide independent routes to the two edges and service both groups at once. This would relieve some of the pressure on a single row of readers. It is an example of what space at two edges can buy. The manufacturer's description doesn't tell us the precise route of each column on the Z6III, or even the dimensions of the silicon pieces after bonding. The word \emph{partial} describes where the extra circuits are deployed. Every part of the picture is recorded.
+
+\study{The Nikon Z8}{Nikon calls the 45.7-megapixel sensor in this camera stacked~\cite{nikstack}. In comparisons with the Z6III you'll often hear \emph{fully stacked}. In the usual full stack a logic die sits under the imaging die, so designers can use space across its footprint for processing. They can choose to distribute readers or memory there and connect them to groups of pixels.}
+
+The available area is one part of that design. The places where signals can cross into it are another. If all connections are at the edges, a designer still has to route signals there. Knowing that a camera is fully stacked gives us no count of converters, no guarantee of a connection beneath each pixel and no guarantee that all rows are exposed at once.
+
+\topic{What would change in the tennis photograph?}
+
+We can check the prediction without opening the cameras. Thom Hogan reports the following full-sensor readout times for still pictures made with the electronic shutter and the largest RAW files~\cite{ztime}. That last qualification matters. Video, reduced resolution and the modes used for very fast bursts can have different timings.
+
+\sketch{stack-times}{Measured full-sensor scan times for electronic RAW stills. The two 24.5 MP bodies make a useful first comparison. Then notice how many more sites the Z8 reads while completing the scan sooner.}
+
+The original Z6 takes about 50.8 milliseconds and the Z6III takes 14.4. The Z8 gets through its larger array in about 3.7. These are comparisons between complete cameras, with different converters, wiring and operating modes. They tell us how long the scan took. We cannot use the ratios as a measurement of the effect of bonding alone. Nikon's own often-quoted factor of 3.5 uses the intermediate Z6II as its reference~\cite{nikratio}.
+
+To see what those numbers mean, imagine a vertical white stripe that fills the height of the frame and moves horizontally by one frame width each second. We could use a painted line on a sliding panel in place of the racket to make the test repeatable. At 1/4000 second, the stripe moves only one fortieth of one percent of the frame width during any one row's exposure. Where is it when the last row gets its turn?
+
+\sketch{stack-lean}{The displacement is shown at a common output width of 1,000 pixels. The stripe starts at the same horizontal position in each panel. Each panel shows a crop near that position, so the small lean of the Z8 is still visible.}
+
+On a 1,000-pixel-wide display the stripe's image is moving at one pixel per millisecond. During a row exposure it moves a quarter of a pixel. During the scan it moves about 51, 14 or 4 pixels, respectively. If the racket spans just a quarter of the frame height, use roughly a quarter of each scan interval for its two ends. A rotating racket is more complicated because its tip can move faster than its handle.
+
+The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{15}{1}{Chapter 15} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
+
+\topic{What is the second layer inside a pixel?}
+
+Leave the racket for a moment. Put the camera on a tripod and photograph a dim room with sunlight on the windowsill. Even if we were happy to spend a whole second reading this photograph, there would be a reason to stack silicon.
+
+\sketch{stack-pixel}{Cross sections through one repeating pixel. The system logic is already underneath in both drawings. Follow the orange devices as the boundary moves inside the pixel. The transfer gate stays at the diode.}
+
+In the left drawing the diode shares its plane with transistors that reset the sense node, buffer its voltage and select a row. We could give the amplifier more area, but the designer of the photodiode would quite like some of that same area to hold more electrons. Putting a processor under the array has left that particular argument unresolved.
+
+In Sony's two-layer transistor pixel, the reset, amplifier and select devices can occupy a separate device layer. The transfer gate still has to control the exit from the photodiode. The sense node has to communicate with the amplifier across the new boundary. Giving the light-sensitive region and the amplifier more freedom to grow can help both the sunlit sill and a faint shadow in the room~\cite{sonysplit}.
+
+The word \emph{two} here counts layers involved in making the pixel. There may also be a logic chip below them. So we can describe the same sensor as stacked when looking at the whole array and as having two-layer pixels when looking through a microscope. We would need separate evidence to make that second claim about any particular Nikon.
 
 \topic{How do we make room for more readers?}
 
@@ -10,7 +58,7 @@ Start with a square of graph paper. Draw an array of photodiodes, then a row of 
 
 Take a second sheet. Put it directly behind the first and draw the circuits over as much of its area as you like. This is the attraction of a stack. It also leaves us with a practical question. How many holes can we make to connect the sheets, and where can we make them?
 
-\sketch{layers}{Green represents the light-sensitive part, orange the pixel transistors and white the logic. The first layout shows neighboring regions on one surface. The other two are cross sections through joined surfaces.}
+\sketch{layers}{Green marks the photodiodes and orange marks pixel transistors. The first sketch is a plan view of one die. The other two are cross sections. A separate layer for the orange devices changes the pixel itself.}
 
 Suppose all the useful connections are at the bottom edge. We can make our measuring circuits bigger downstairs, but the top sheet still has to bring every signal down a long column. Now imagine dividing the top sheet into small neighborhoods, each with a connection to a reader immediately beneath it. Several neighborhoods in the same column might be read at once.
 
@@ -40,7 +88,7 @@ Now move the blue circuits to a second die underneath the first. We have gained 
 
 We could leave the orange transistors with the green photodiodes, or we could separate some of those as well. This second decision changes the pixel itself. A third possibility is to put rapid storage beside or below the readout circuitry. Its purpose is to hold data temporarily while the output connection catches up. These changes can be combined, which is why the number of layers by itself tells us relatively little.
 
-A partial stack is another possibility. High-speed circuitry may be confined to selected regions of the sensor. When reading a paper or a camera announcement, locate the blocks that have moved and check which rows or columns they serve. Moving circuits at the edge still leaves the task of getting every reading to that edge.
+Think back to the Z6III. Fast circuits at the edges can serve a column of pixels because the column already has a route to the edge. To put a separate amplifier under every individual diode instead, we would have to connect the two planes much more frequently. How many connections would we need?
 
 \topic{How closely can the two layers communicate?}
 
@@ -116,6 +164,12 @@ One of the most interesting uses of extra circuitry is to make more than one mea
 
 \problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half of one 14-bit converter step?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}
 
-\topic{What Sony moved into the second layer}
+\topic{Two ways to find a real two-layer pixel}
 
-Sony's research on a 0.6 micrometer two-layer pixel describes a buried local connection and the problem of finding room for both a photodiode and sufficiently large pixel transistors~\cite{tier}. At this pitch the entire footprint is only 0.36 square micrometer. Draw the third stack above and imagine widening the transistor without taking the same width out of the diode. This is an advantage even in a camera taking one still photograph. Nothing about that dimension alone tells us its sustained frame rate.
+Take the Sony Xperia 1 V and select its main 24 mm-equivalent camera. Sony identifies the sensor behind that particular lens as Exmor T for mobile and specifically describes its two-layer transistor pixels~\cite{xperiat}. The distinction between lenses matters on a phone with several independent cameras. Switching to a different module can change the sensor architecture as well as the angle of view.
+
+Sony's sensor catalogue provides a second way to practice reading the label. Find LYTIA T808, about 52 megapixels at $1.12\um$, then find LYTIA 808, about 50 megapixels at the same pitch. Sony marks the T808 in the two-layer pixel column~\cite{lylist}. A pitch or a similar product number alone wouldn't have told us that. This comparison uses the catalogue directly and requires no guess about the part number inside the Xperia.
+
+At $0.6\um$ pitch, Sony's experimental two-layer pixel has just $0.36\um^2$ to work with~\cite{tier}. Even on a tripod, you might appreciate being able to widen the amplifier transistor without shrinking the diode.
+
+For the tennis match, measure the scan time. For the quiet room, measure saturation and read noise. Each test reveals a different benefit of stacking.

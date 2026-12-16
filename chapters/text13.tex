@@ -2,7 +2,13 @@
 
 \names{LOFIC, single-exposure HDR and triple conversion gain}
 
-A phone sensor announcement might put \emph{LOFIC} next to \emph{single-exposure HDR}. Think back to our two containers. If the extra space is so useful, why did we wait until after the exposure to connect it? What if the first container fills up while the light is still arriving?
+You are pointing a phone through the window of a cafe. A cyclist goes past the bright sign across the road. In the glass you can also see a friend sitting in the dim room behind you. The phone has two ways to disappoint you. It can lose the letters on the sign, or it can keep the letters and leave a faint second edge along the cyclist's face.
+
+Now compare two Sony LYTIA sensors. The 50-megapixel L910 advertises 100 dB from one exposure. The 200-megapixel 901 also has a figure above 100 dB in its announcement, but follow the footnote and you find a different way of making the picture~\cite{ly,ly901}. Before we compare the numbers, let's ask when the phone acquired the light that drew the edge of the face.
+
+\sketch{ly-road}{The cyclist moves to the right. One option holds on to the extra charge while the exposure continues. The other can add a short observation in which the sign is still legible. The two outlines show why time matters.}
+
+Think back to the two containers in \revisit{12}{4}{Chapter 12}. We connected them after the exposure to give a large signal more room. That works if the electrons we want are still somewhere in the pixel. What if some of them have already escaped while light was arriving?
 
 \topic{How soon do we have to make a decision?}
 
@@ -164,16 +170,64 @@ A leakage current of only 1 fA over 10 ms corresponds to 62.4 electrons. If stab
 
 A useful geometric exercise is to compare that capacitor with one standing vertically along the sides of a trench. A single straight wall a micrometer long and two micrometers deep already offers two square micrometers of surface while occupying very little width in plan view. The actual dielectric needs two electrodes, spacing and reliable access. A published two-stage trench approach illustrates how designers exploit this third dimension for additional storage~\cite{h45}.
 
-\topic{Interpreting a camera announcement}
+\topic{What the LYTIA L910 does with a bright sign}
 
-Sony's June 2026 L910 announcement~\cite{ly} lists a 1.22 micrometer unit cell, a grouped color array, about 50 million effective sites and a diagonal of 12.49 mm. For a four-by-three rectangle, width and height estimated from this diagonal are 9.99 and 7.49 mm. Dividing by the pitch gives roughly 8,190 by 6,140 sites, consistent with the headline count after rounding.
+The window calculation now lets us read Sony's LYTIA L910 announcement~\cite{ly}. Three changes to the pixel and readout are doing different jobs. Imagine removing them one at a time.
 
-The table separates a full-resolution 30 fps entry from 12.5 MP operation including 60 fps triple-gain HDR with overflow, and identifies two-by-two binning for the 4K HDR entries. The same disclosure discusses a distinct ultra-high-gain circuit and a relative noise reduction. The nominal 100 dB figure describes an HDR capability. Combining the largest resolution, fastest listed mode and widest range into one imagined capture mode would exceed what this document establishes. Nor does the public description alone identify the exact combination of in-pixel capacitances and column gain used in that part.
+First remove the overflow capacitor. Once the photodiode fills, where will the extra electrons from the bright lettering go? An amplifier could make the last voltage larger or smaller, but it couldn't recover the difference between two patches that had both already saturated. LOFIC gives us somewhere to keep that difference while light is still arriving.
 
-What does this leave us able to predict from a sensor description? An overflow path makes it physically plausible to preserve highlights during a long exposure without asking the small FD to accept the whole signal at once. The appearance of the transition still depends on which intermediate readings were made and how the camera combined them. We will next compare that single-exposure result with other ways of recording a bright window, including methods that observe it at a different time from the jacket.
+Now leave the capacitor in place and read everything on the widest scale. We've kept the sign, but a few electrons from the face produce a small voltage. Sony describes an ultra-high-conversion-gain circuit, abbreviated UHCG. The company reports about 30 percent lower random noise in its comparison with the 50-megapixel LYTIA 828. That comparison tells us something useful about a change in circuitry at the same nominal pitch. It doesn't give us the noise of the 200-megapixel 901.
+
+Finally, suppose we keep a sensitive reading for the face and a wide reading for the sign. What happens between them? As the cyclist passes through the light, the brightness of a sleeve moves from one scale to the next. A very noisy wide reading can produce a visible change of grain right at the handover. Triple conversion gain HDR, or TCG-HDR, puts an intermediate scale within reach. Sony describes three conversion gains applied to charge from the same exposure. The three settings needn't imply three independent storage wells.
+
+\sketch{ly-triple}{Follow one exposure into three measurements. The extra store protects bright detail. The sensitive and intermediate scales help measure the path from the face to the sign. The bars indicate overlapping useful ranges, with illustrative boundaries.}
+
+For the L910, Sony gives about 50 million effective sites, a $1.22\um$ pitch and a 12.49 mm diagonal. A four-by-three rectangle with that diagonal is about 9.99 by 7.49 mm. Dividing the side lengths by the pitch gives roughly 8,190 by 6,140 sites, consistent with the headline count after rounding.
+
+Now check the operating modes. The full-resolution row says 30 frames per second. At 12.5 megapixels the table includes 60 frames per second with TCG-HDR and LOFIC. For 4K at 60 frames per second the same HDR option uses two-by-two binning. The 100 dB claim is explicitly for a single exposure. We shouldn't promise that every speed, resolution and signal-processing option reaches that number simultaneously.
+
+\topic{Why give the LYTIA 901 four times as many sites?}
+
+Turn the phone towards the cafe across the street. You can't step into traffic to fill the frame with the menu. You can, however, cut away the outer half of the image width and the outer half of the height, keeping the central quarter of the area. On a 200-megapixel grid that leaves about 50 million sites. Start with 50 megapixels and the corresponding crop has only 12.5 million. This is a considerable attraction of the denser sensor when the lens can deliver the detail.
+
+\sketch{ly-crop}{Both crops double the apparent linear size of the menu when displayed at the original width. Count the retained sites. This geometric calculation precedes color reconstruction and sharpening.}
+
+The 901 has a slightly larger imaging area and much smaller sites. Sony specifies a 14.287 mm diagonal and a pitch of $0.70\um$~\cite{ly901}. At equal irradiance on the silicon and equal exposure time, the ratio of photons incident on one native site, ignoring losses, follows the ratio of the site areas.
+
+\begin{equation} \frac{A_{\mathrm{L910}}}{A_{901}}=\frac{1.22^2}{0.70^2}\simeq3.04. \end{equation}
+
+One L910 site receives about three times as many incident photons in this comparison. This gives a designer more room per site for a photodiode and storage circuitry. We can't turn that area ratio directly into three times the full well or a particular dynamic range. The depth and doping of the collecting region, added storage, optical efficiency and noise of the readout all matter.
+
+In fact the comparison looks quite different if we ask both sensors for a 12.5-megapixel picture. Two by two on the L910 spans $2.44\um$ per side. Four by four on the 901 spans $2.80\um$. The group of smaller sites now covers about 32 percent more silicon. You can see why a discussion about a single pixel can give entirely the wrong impression about the final photograph.
+
+\sketch{ly-area}{All four squares use the same physical scale. On the left compare individual sites. On the right compare the footprints of groups covering one output sample on a nominal 12.5 MP grid. Lines within a group are site boundaries.}
+
+This is a comparison of geometric footprints. Color filters, the point at which the signals are combined, charge capacity and read noise determine what comes out. Recall the four small readings in the introduction to Part III. The word \emph{binning} alone doesn't tell us how many independent noise contributions to include.
+
+\topic{Which dynamic range belongs to which exposure?}
+
+The 901 offers dual conversion gain HDR, or DCG-HDR. The sensor can combine readings on two scales from a single frame. In \revisit{12}{2}{Chapter 12} we followed the way this can rescue highlights that a sensitive measurement would clip, provided the original signal has survived. Sony lists DCG-HDR for the 901 and TCG with LOFIC for the L910 in the single-frame column of its catalogue~\cite{lylist}.
+
+To get the 901's headline figure of \emph{over 100 dB}, Sony describes Hybrid Frame HDR, or HF-HDR. A processor combines the dual-gain data with additional short-exposure data. The footnote specifies a mode that adds sixteen pixels. This is quite a different experiment from reading all 200 million sites separately, or asking what one continuous exposure at one site can preserve.
+
+\sketch{ly-clock}{Each green stripe is a period of light collection at a site. Gain readings derived from the same period are grouped together. The location and duration of the extra short interval are illustrative. The 901's hybrid result uses additional light from another interval.}
+
+Why would a short observation help? Suppose our ordinary exposure lasts eight milliseconds and saturates on the sign. An additional half-millisecond exposure receives one sixteenth as much light from the same steady sign. With equal charge limits it could measure a sixteen-times brighter patch, extending the bright end by four stops in the ideal case. These are teaching times. The gain readings from a single eight-millisecond packet could never recreate the half-millisecond observation after the packet had overflowed into a drain.
+
+Try the same calculation along the moving edge. Suppose a particular site sees the dark sleeve for seven milliseconds and the sign for the last millisecond. A short exposure at the beginning sees only the sleeve. A short one at the end might see only the sign. Multiplying either short reading by sixteen no longer predicts the long one. A successful merge has to recognize the disagreement and choose how to handle it.
+
+\sketch{ly-edge}{At a fixed site the cyclist uncovers the sign near the end. Two possible short samples see different subjects. They would agree on a stationary patch of the sign.}
+
+So does the 200 MP sensor have a little less dynamic range? Sony gives 100 dB for the L910 in one exposure and over 100 dB for the 901 with the hybrid method. Those disclosures don't give a matched single-exposure measurement for the 901. The catalogue also lists hybrid capability for the L910. We're comparing particular modes, and the two product names alone don't select those modes.
+
+A fair single-exposure test would match the framing, illumination, integration time and output dimensions, disable additional exposures and measure both clipping and shadow noise using the same criterion. I'd also measure the noise on both sides of every gain change. A 100 dB endpoint ratio corresponds to about 16.6 stops under our usual convention. It tells us very little about the visibility of a seam in the cyclist's sleeve.
 
 \problem{At what signal is the handoff penalty below 1 dB for 1 and 50 electrons rms?}{Solve $(N+2500)/(N+1)<10^{0.1}$. The crossing is approximately 9,650 electrons. A diode limited to 7,000 needs a quieter low path, another overlap strategy or a relaxed specification.}
 
-\topic{Which LYTIA L910 mode would you use?}
+\topic{Which LYTIA mode would you use?}
 
-Go back to Sony's L910 mode table~\cite{ly}. Suppose you're filming a bright shop sign and want 60 frames per second. Find the row labeled TCG-HDR with LOFIC at 12.5 megapixels. That row connects the overflow mechanism to a particular job. Switching to the full-resolution row changes the available rate. If you want to know whether the sign will flicker, there is still a question the overflow capacity cannot answer. How long was each pixel actually observing the light?
+For the distant stationary menu, I would start with the 901's dense grid and inspect the letters at the crop I actually need. Its full RAW mode is listed at 200 MP and 10 frames per second. A separate two-by-two mode delivers 50 MP at 30 frames per second. The 12.5 MP modes offer other combinations of speed and HDR~\cite{ly901}. A phone maker decides which of these choices its camera app exposes.
+
+For the cyclist and the bright sign, I would first try the L910's 12.5 MP, 60 fps TCG-HDR mode with LOFIC~\cite{ly}. The attraction is that the three readings at a site share a history. Motion during that history can still blur the edge. Different rows may still start at different times. What we have avoided is the need to reconcile the sleeve with an extra short observation of the sign at that same pixel.
+
+The next chapter asks when the extra observation is worth making. The answer depends on what changes in the scene while we take it.

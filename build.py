@@ -73,14 +73,20 @@ with fitz.open("Photons.pdf") as pdf:
     backrefs = [(int(ch),int(sec)) for ch,sec in
                 re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',manuscript)]
     assert backrefs and all(0 < ch < 30 for ch,sec in backrefs)
+    intro_title = Path('chapters/intro3.tex').read_text().splitlines()[0].split('{',1)[1][:-1]
     chapter = 0
+    in_intro = False
     starts, targets, page_labels = {}, {}, {}
     for level,title,page,dest in pdf.get_toc(simple=False):
         if level==2:
+            in_intro = title == intro_title
+            if in_intro:
+                starts['intro3'] = page-1
+                continue
             chapter += 1
             starts[chapter] = page-1
             sec = 0
-        if level==3:
+        if level==3 and not in_intro:
             sec += 1
             key = (chapter,sec)
             targets[key] = (page-1,round(dest['to'].y,1))
@@ -92,6 +98,16 @@ with fitz.open("Photons.pdf") as pdf:
               for p in range(starts[30],starts[31]) for a in pdf[p].get_links()
               if 0 <= a.get('page',-1) < starts[30]]
     assert runs(actual) == runs(targets[key] for key in backrefs), "Incorrect PDF section link"
+    assert starts[9] < starts['intro3'] < starts[10]
+    # Verify the links in the new chapter and in the revised numbered chapters.
+    for key in ('intro3',10,11,12,13,14,15,25):
+        path = 'intro3' if key == 'intro3' else 'text'+str(key)
+        earlier = re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',Path('chapters/'+path+'.tex').read_text())
+        stop = starts[10 if key=='intro3' else key+1]
+        links = [(a['page'],round(a['to'].y,1))
+                 for p in range(starts[key],stop) for a in pdf[p].get_links()
+                 if 0 <= a.get('page',-1) < starts[31]]
+        assert runs(links) == runs(targets[int(ch),int(sec)] for ch,sec in earlier), key
     print(len(backrefs), "links to",len(set(backrefs)),"sections in",
           len(set(ch for ch,sec in backrefs)),"earlier chapters")
     print(len(pdf), "pages,", len(urls), "reference URLs")
@@ -102,12 +118,12 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 124
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 153
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
     assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
-    assert data.count(b'<p class="entry">')==50
-    assert data.count(b'<p class="names">') == 30
+    assert data.count(b'<p class="entry">')==54
+    assert data.count(b'<p class="names">') == 31
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
     links = re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s(\d+)"',
@@ -116,6 +132,9 @@ with ZipFile(base+".epub") as z:
     for ch,sec in set(backrefs):
         body = z.read(f"EPUB/chapter{ch}.xhtml")
         assert body.count(f'<h2 id="s{sec}">'.encode()) == 1, (ch,sec)
+    assert z.read('EPUB/contents.xhtml').count(b'href="intro3.xhtml"') == 1
+    for ch,sec in re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s(\d+)"',data):
+        assert f'<h2 id="s{int(sec)}">'.encode() in z.read(f"EPUB/chapter{int(ch)}.xhtml")
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)
@@ -132,7 +151,7 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.1.1/"+base+".pdf"
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.2.0/"+base+".pdf"
     for ch,sec in sorted(set(backrefs)):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
@@ -145,7 +164,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-Teal links open the book. Raised numbers give the page in v3.1.1.\par}\medskip}
+Teal links open the book. Raised numbers give the page in v3.2.0.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
