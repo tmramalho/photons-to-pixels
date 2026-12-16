@@ -1,8 +1,40 @@
 \chapter{Capturing a wide range of light}
 
-Look out of the window of a moving train. You would like to see the people reflected in the glass, the bright sky, the trees rushing past and the letters of an electronic sign. Suppose the camera has enough dynamic range on paper to cover the difference between the darkest faces and the brightest part of the sign. Why might the letters still disappear, or the branches appear twice?
+\names{HDR, exposure bracketing, staggered HDR and LED flicker mitigation}
 
-An image with high dynamic range, usually abbreviated HDR, may combine readings made at different times, through different parts of a pixel, or at different gains. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
+Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
+
+\emph{HDR} means high dynamic range. A menu may use it for combining photographs, a sensor maker for a particular way of taking measurements, and a television maker for displaying a wider range of brightness. To diagnose the sign we need to know when the sensor looked at it.
+
+\topic{What makes a short exposure useful?}
+
+Imagine that an ordinary pixel can hold 10,000 electrons. A face in the carriage gives us 200 per millisecond and the bright sky gives us 8,000. At one millisecond both fit. At eight milliseconds the face has a much more comfortable 1,600 electrons but the sky has long since filled the well.
+
+If we keep both photographs we can take the face from the long exposure and the sky from the short one. To put them on the same scale divide each count by the number of milliseconds it had to collect light. The face gives 200 either way, within noise. A clipped sky would appear to give only 1,250 in the long exposure. We know to discard that estimate because it came from a full well.
+
+\sketch{bracket}{The first two bars describe a bracket. The bottom bar illustrates a sensor that can retain highlights throughout one long integration. All three use the same time axis.}
+
+\emph{Exposure bracketing} usually gives the photographer several frames. \emph{Staggered HDR} can schedule different integration lengths within the sensor's row sequence, with much less delay than waiting for one entire file before taking the next. Still, the intervals can have different centers. Even if both end together, the longer one saw something the shorter one missed.
+
+\topic{Which side of the letter belongs here?}
+
+Imagine a dark vertical post outside the window moving across the sign as the train goes by. We align the two photographs so the edges of the sign agree. Now look at the place where the post stood in the first exposure. The short exposure sees a post and the long one sees an illuminated letter. Dividing by the exposure times hasn't made them measurements of the same thing.
+
+\sketch{ghost}{The end posts of the sign line up. An object that changed position between the frames appears twice in an average. Each copy is fainter than the original.}
+
+We can choose just one frame near a moving edge. That avoids the double image, at the cost of losing the other frame's help with noise or saturation in that part of the photograph. An overflow store avoids this particular disagreement by accumulating light over one interval, though the post can still move during the interval.
+
+\topic{What if absolutely nothing moves?}
+
+Some lamps control brightness by changing how much of each cycle they spend switched on. A short exposure may land entirely in the gap. It then reports a dark lamp with immense confidence. There may be no second copy of the letter anywhere in the data.
+
+\sketch{flicker}{The two short windows have the same duration. Only the first contains light. The long window covers four full cycles.}
+
+This is why you may find \emph{LED flicker mitigation} listed separately from HDR. A sensor that can observe for long enough to include a pulse and still avoid filling up while the pulse is on has solved two problems. We need to check both the timing and the charge capacity.
+
+\topic{Which observations can be combined?}
+
+We can compare timing, split pixels and multiple gains on the same scale by asking how many electrons from each instant contribute to the result. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
 
 \topic{One description for several kinds of exposure}
 
@@ -89,3 +121,7 @@ A hardware test must therefore state which signal it compares. A pleasing shadow
 For this particular picture, a long common integration with overflow capacity would give the sign a chance to complete several cycles and keep the timing of bright and dark measurements together. It would still blur the trees. Shortening the common window would sharpen the branches and bring back the risk of missing the letters. The remaining choice involves how the camera opens and closes that window across the whole frame. Even two pixels set to exactly the same exposure time may start at very different moments.
 
 \problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}
+
+\topic{Two HDR entries for the ISOCELL GN2}
+
+Samsung lists Smart-ISO Pro with iDCG and Staggered HDR separately for the GN2~\cite{gn}. Read the first entry with the gain diagrams in Chapter 12 in mind, and the second with the exposure bars above. A useful comparison would put a steady gray card, a moving boundary and a pulsed lamp in the same scene. Inspect each part separately. Even if both modes give beautiful results on the card, only the latter two subjects give much evidence about the timing.

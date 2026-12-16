@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Second Edition)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -37,16 +37,21 @@
 \titleformat{\section}{\raggedright\sffamily\large\bfseries\color{teal}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{12pt}{4pt}
 \captionsetup{font={sf,small},labelfont={bf,color=teal},justification=raggedright,singlelinecheck=false}
+\newcommand{\guide}[3]{\par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}\raggedright
+\hyperref[sensor:#2]{\textcolor{teal}{\sffamily\bfseries #1 \hfill #2}}\par
+{\small #3\par}\end{minipage}\par}
+\newcommand{\names}[1]{\label{sensor:\thechapter}\par\noindent{\raggedright\sffamily\small\bfseries\color{rust}#1\par}\vspace{7pt}}
+\newcommand{\sketch}[2]{\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}\includegraphics[width=\linewidth]{fig/intro-#1.pdf}\par\vspace{2pt}{\raggedright\sffamily\small\color{ink}#2\par}\end{minipage}\par\addvspace{7pt}}
 \newcommand{\plot}[2]{\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{fig/#1.pdf}\caption{#2}\end{figure}}
-\newcommand{\study}[2]{\par\needspace{5\baselineskip}\medskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\noindent #2\par}
-\newcommand{\problem}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\small\color{ink}\hrule\medskip{\sffamily\bfseries\color{teal}Check your reasoning}\quad #1\par\smallskip\textit{Solution.}\enspace #2\end{minipage}\par}
+\newcommand{\study}[2]{\par\Needspace{5\baselineskip}\medskip\noindent{\color{rust}\sffamily\bfseries #1}\par\nobreak\noindent #2\par}
+\newcommand{\problem}[2]{\par\ifnum\value{chapter}>0\Needspace{20\baselineskip}\fi\medskip\noindent\begin{minipage}{\linewidth}\small\color{ink}\hrule\medskip{\sffamily\bfseries\color{teal}Check your reasoning}\quad #1\par\smallskip\textit{Solution.}\enspace #2\end{minipage}\par}
 \newcommand{\division}[4]{\clearpage\renewcommand{\partnamehere}{#1\quad / \quad #2}\phantomsection\addcontentsline{toc}{part}{#1 #2}\thispagestyle{empty}
 \vspace*{12mm}{\sffamily\color{rust}\large PART #1\par}\bigskip
 {\raggedright\color{ink}\sffamily\bfseries\fontsize{29}{33}\selectfont #2\par}\vspace{8mm}
 {\large #3\par}\vfill
 \noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
 \newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
-\newcommand{\topic}[1]{\par\needspace{5\baselineskip}\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
+\newcommand{\topic}[1]{\par\Needspace{5\baselineskip}\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
 \begin{document}
 \frontmatter
 \thispagestyle{empty}
@@ -57,7 +62,7 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily SECOND EDITION\hfill DECEMBER 2026}
+{\noindent\sffamily THIRD EDITION\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
@@ -65,9 +70,11 @@ If you have ever photographed a face beside a bright window, you have already en
 
 We will work toward an answer by following a photograph through the camera. At first we will treat each pixel as an imaginary counter. Then we will replace the counter with silicon, learn how to get a measurement out of it and discover why the order of two switch operations can matter more than the number of bits in the file. Later we will return to the light itself and ask what the lens allowed the sensor to see.
 
+\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
+
 \study{Where to begin}{If circuits are unfamiliar, read Chapters 3 through 7 in order. In Chapter 5 we will follow the same six pixels through two different cameras. It is worth drawing the six numbers on a piece of paper and moving them as you read. For a question about diffraction, begin with Chapters 17 through 21. Chapters 1 and 4 supply the background in light and noise.}
 
-\study{Working with the equations}{The argument usually begins with a picture or a numerical example. If a derivation is hard to follow, keep the example in mind and try the result with its numbers. Appendices A through D take several derivations further. Appendix E collects units and symbols, and Appendix F is a glossary. Each chapter ends with a question and a worked answer.}
+\study{Working with the equations}{The argument usually begins with a picture or a numerical example. If a derivation is hard to follow, keep the example in mind and try the result with its numbers. Appendices A through D take several derivations further. Appendix E collects units and symbols, and Appendix F is a glossary. Each chapter includes a question and a worked answer.}
 
 \study{Reading the drawings}{Look first for the direction in which light enters. In a cross section, the vertical dimension represents depth into the device. In a potential diagram the same direction on the page can represent energy. If you are unsure which way an electron should move, draw a downward arrow on a graph of its potential energy. In a circuit diagram a connecting line represents a common electrical potential, even if the physical wiring follows a complicated path through the chip.}
 
@@ -99,6 +106,11 @@ We will work toward an answer by following a photograph through the camera. At f
 \clearpage\phantomsection\addcontentsline{toc}{part}{Technical appendices}
 \input{chapters/extras1}\input{chapters/extras2}\input{chapters/extras3}\input{chapters/extras4}
 \input{chapters/extras5}\input{chapters/extras6}\input{chapters/extras7}\input{chapters/extras8}
+\clearpage\phantomsection\addcontentsline{toc}{part}{Camera specifications by name}
+\renewcommand{\partnamehere}{CAMERA SPECIFICATIONS}
+\chapter*{Camera specifications by name}\markboth{Camera specifications by name}{}
+Choose a term from a menu, review or data sheet. The number on the right links to the chapter where you can follow it into the camera.\par\medskip
+\input{specifications}
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{References}
 \renewcommand{\partnamehere}{REFERENCES}
 \input{references}

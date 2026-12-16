@@ -1,5 +1,35 @@
 \chapter{Building a photodiode}
 
+\names{Pixel size, full well and the pinned photodiode}
+
+A specification such as 3.76 micrometers tells you how far it is from one pixel center to the next. A detector data sheet may also give the \emph{full well capacity} in electrons. What is the well, and how can a flat piece of silicon have a depth that we measure in electrons?
+
+\topic{Who owns an electron born between two pixels?}
+
+Suppose you and I draw a line down the middle of a photograph. We agree that you'll count every electron generated to the left of the line and I'll count the ones on the right. We can put two electrical contacts on the silicon. How will an electron know which one to go to?
+
+\sketch{wander}{The two electrons start on the left of our imaginary boundary. Scattering in the material lets one reach the other collector.}
+
+In the absence of a strong electric field the electron's path is continually being changed by its surroundings. Put a collector close enough and the electron may reach it by chance. Let the electron wander for long enough, though, and it may find a hole and lose the extra energy that made it mobile. We call this \emph{recombination}. Even a camera with a perfect counting circuit would miss that event.
+
+What if we could arrange for all those little movements to favor one direction slightly? The trick is to build an electric field into the silicon itself. We make one region rich in mobile electrons and another rich in holes. These are called n-type and p-type silicon. When they meet, some of the mobile charges cross the boundary. They leave behind charged atoms that are locked into the crystal. Those atoms produce an electric field.
+
+\sketch{junction}{In the region near the junction the field points toward the p side. A hole responds in that direction. The negative electron responds in the opposite direction.}
+
+Notice that the field helps us twice. It guides the electron and it sweeps its partner away from it, making an early reunion less likely. A junction arranged to collect charge from light is a \emph{photodiode}.
+
+\topic{How do we close the door after each arrival?}
+
+Imagine drawing a map showing how much energy an electron would have at each position. Make a low spot surrounded by higher ground. An electron that loses energy as it settles into the low spot now needs an extra push to get out. This is the well. We can change its shape electrically because voltage changes the energy of a charged particle.
+
+\sketch{well}{The left side is the photodiode and the right side is the measuring region. The drawings show a barrier changing in time. Actual transfer also needs a favorable slope toward the destination.}
+
+If the walls were permanent we would have a good collector and a terrible camera. We need to empty it every time we take a picture. The strip of conductor above the route out is the \emph{transfer gate}. Changing its voltage lowers part of the wall for long enough to let the electrons through. Then we restore the barrier and begin another collection.
+
+Every electron we add repels the next one a little. Eventually it becomes easy for additional electrons to escape by some route. That is one way of reaching full well. Another part of the camera may reach its limit earlier. As we work out how to shape the well, keep those two meanings of a full pixel separate.
+
+\topic{How the field forms and the well empties}
+
 Suppose the sensor absorbs a green photon exactly where we hoped. An electron is now free to move through the crystal, leaving a hole behind. In a uniform piece of silicon, nothing tells that electron which part of the camera it belongs to. It can wander, meet a hole and disappear from our count. Even if it survives, several neighboring pixels might have an equal claim on it.
 
 We would like to arrange a force that sends electrons one way and holes the other, then provide a place where the electrons can wait until the shutter closes. The first part can be accomplished with a junction between two kinds of silicon. The second will require us to modify that junction so that we can fill and empty it repeatedly.
@@ -73,3 +103,7 @@ We could measure a long series of dark pictures and subtract the mean for each l
 \study{A light pulse on the wrong side of the gate}{Try drawing two identical short flashes, one just before the diode is emptied and another just after the transfer gate has closed. Which one appears in the current reading? Provided the first transfer is complete, the first flash contributes to that reading. Charge from the second may appear in the next exposure or be cleared before it begins, depending on the reset schedule. Even a flawless photodiode needs a timing diagram before we can decide which picture a photon belongs to.}
 
 \problem{What changes if you double reverse bias on a junction with a 0.7 V built-in potential, from 1 to 2 V?}{Width scales by $\sqrt{2.7/1.7}=1.26$. The built-in potential matters. The approximate junction capacitance falls to 79\% of its original value.}
+
+\topic{Finding the photodiode in a circuit paper}
+
+Chen and colleagues built a test imager with a pinned photodiode and four transistors per pixel~\cite{chen11}. The pinning layer helps control the potential at the surface, where defects can otherwise generate electrons even in darkness. Look at what the authors could change in the columns while leaving that photodiode in place. Their experiment lets us follow the same physical detector into Chapters 6 and 7 and see why cameras built around similar collecting sites can have quite different read noise.

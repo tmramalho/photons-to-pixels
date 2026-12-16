@@ -1,8 +1,34 @@
 \chapter{The camera that reports change}
 
-Mount a camera at one end of a quiet corridor and wait for somebody to open a door. A video camera recording sixty frames a second will deliver 36,000 pictures during ten uneventful minutes. Even if the video compressor eventually notices that very little changed, the sensor may have read every pixel in every one of those pictures. When the door finally opens, its first movement may fall between the frames.
+\names{Event camera, event-based vision sensor, DVS and latency}
 
-Imagine giving each site a different instruction. Keep watching the light continuously and report whenever it changes enough to matter. Send the location, the time and whether it got brighter or darker. A list of such reports is the output of a contrast event camera. We will build a detector that can produce this list, find out what we can reconstruct from it and see why a single ordinary picture can supply something the entire list lacks.
+A camera trained on a closed door could send you one photograph every millisecond. That sounds like a good way to catch the instant the door starts to open. It also means that after a quiet minute you have sixty thousand nearly identical pictures of a door. What would you ask the camera to send if you could write the instructions yourself?
+
+\topic{Let the pixel decide when to speak}
+
+Give each pixel a memory of how bright its little patch was the last time it reported. Now tell it to keep watching. If the patch becomes appreciably brighter, send its address, the time and a plus sign. If the patch becomes appreciably darker, send a minus sign instead. After a report, advance the reference for that pixel. This is the basic idea behind a \emph{dynamic vision sensor}, or DVS.
+
+\sketch{motion}{A bright strip slides right. The trailing edge makes two places darker and the leading edge makes two places brighter. The center stays quiet.}
+
+If you watched just one pixel near the leading edge, the plus sign might arrive long before another pixel across the corridor had anything to say. There is no need to wait until the camera has finished observing every other location. The reports are called \emph{events}. The plus or minus sign is the polarity.
+
+\topic{How much change deserves a report?}
+
+Suppose we choose a rise by a factor of 1.25. A patch starting at 100 triggers at 125. If it continues to grow brighter, the next upward report belongs near 156.25. It takes a larger absolute increase the second time because we are comparing proportions.
+
+\sketch{thresholds}{Green is a rising signal on a logarithmic scale. The blue staircase keeps the reference. Each orange dot advances it one step.}
+
+Why bother with ratios? Move the apparatus closer to a lamp so both the background and the subject reflect twice as much light. The same edge can then produce the same event even though the difference in light levels has doubled.
+
+\sketch{eventpair}{A five-unit increase and a ten-unit increase both meet the same relative threshold in these two patches.}
+
+Now suppose we switch on the receiver after the door has opened and nobody moves for a minute. Does an empty event list show a dark doorway or a bright doorway? Both are possible. A sequence of changes is a wonderful way to say when something happened. It leaves us with a genuine puzzle if we want to reconstruct an ordinary photograph.
+
+To see how a transistor can compare ratios, and why a very dim corridor can produce events of its own, we'll turn our instructions into a circuit.
+
+\topic{Making a pixel respond to change}
+
+Return to the closed door. At sixty frames per second an ordinary camera produces 36,000 images during ten quiet minutes, even if a video compressor later discards most of the repetition. To decide whether an event pixel does better, we need to understand what it spends its time measuring while nothing appears to be happening.
 
 \topic{What an eye has to do with this idea}
 
@@ -81,3 +107,7 @@ It is easy to confuse the dots in an event-camera display with the arrivals of i
 \study{A moving object on an empty event display}{Consider a rotating wheel painted a perfectly uniform gray, with a circular rim against a stationary dark background. If it spins about its center, the brightness at every position can remain constant even at high speed. Paint a single white dot on the rim and the display changes completely. The leading side of the dot brightens a sequence of sites and its trailing side darkens them. From the time between successive passages we could estimate the rotation rate using a very small fraction of the array.}
 
 \problem{A light increases fourfold with $C=0.2$ and no losses. Starting exactly at the reference, how many ON events occur?}{Six. The log change is 1.386 and the reference advances 1.2. A further log increment of about 0.014 is enough for the next event.}
+
+\topic{Reading an IMX636 data stream}
+
+Sony's IMX636 has a 1,280 by 720 array of event sites. Its documentation describes an asynchronous output containing position, time and polarity~\cite{evim}. Imagine decoding one address repeatedly. A string of positive events tells you the signal crossed several upward thresholds. To recover the final brightness you would still need a starting value, calibrated thresholds and confidence that the stream lost no reports. The array dimensions tell you where a report can originate. They do not specify a number of complete images per second.

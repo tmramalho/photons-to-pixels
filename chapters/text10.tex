@@ -1,6 +1,34 @@
 \chapter{The optical stack above a pixel}
 
-Imagine two sensors that give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
+\names{Back-illuminated CMOS, BSI, microlenses and optical crosstalk}
+
+When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
+
+\topic{Can light get through the wiring?}
+
+The column wire we drew in Chapter 6 has to be made of something. So do the lines that operate the transfer gates, carry power and choose a row. Look straight down on this little neighborhood and you will find gaps through which light can reach the diode. Look from one side and the gaps in the different floors of wiring may no longer line up.
+
+\sketch{backlight}{Follow the orange ray. Turning the silicon over allows the light to reach the sensitive material before encountering the metal. The colored strip is a filter.}
+
+You could put a tiny lens over each opening to gather the incoming bundle and steer it between the wires. This \emph{microlens} still earns its place when you turn the silicon over and remove the wires from the path. You want the light concentrated where the correct diode has a good chance of collecting it.
+
+Why can't we simply shine light into the back of an ordinary thick wafer? Think of the blue photon from Chapter 2. It may be absorbed almost as soon as it enters, leaving an electron a very long way from the intended collector. A back-illuminated device needs careful thinning and surface treatment. Success depends as much on where the electron goes after absorption as on getting the light through.
+
+\topic{Why shift a perfectly centered lens?}
+
+Imagine standing in the center of the sensor and looking back through the main lens. The bright opening will usually be centered over you. Walk toward a corner and look again. In many lens designs the opening is now off to one side. A bundle aimed straight down through the middle of a microlens is a poor model for what arrives here.
+
+\sketch{chief}{The dashed boundaries mark the intended landing area. Moving the microlens toward the incoming bundle can bring the landing point back over the diode.}
+
+A ray can reach the neighboring pixel before it is absorbed. Alternatively, the ray can be absorbed in the right pixel and the electron can wander into the neighboring one. Both are called \emph{crosstalk}. You can learn something about their photographic effect without knowing which route the signal took.
+
+\sketch{mixing}{Send ten of a bright stripe's hundred electrons to a dark neighbor. The total still agrees with the original exposure.}
+
+A camera measuring the whole pair would call this a success. Someone trying to distinguish the stripes would disagree. This explains why we shall need a test with a pattern as well as a test with uniform light.
+
+\topic{Following light through the stack}
+
+Suppose two sensors give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
 
 There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
 
@@ -87,3 +115,7 @@ If ten percent of each half leaks symmetrically into the other, the sum stays fi
 We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
 
 \problem{At $a=0.25$ in the one-dimensional model, what happens to an alternating black and white test pattern?}{Every measured site becomes the same gray. The transfer function is zero at Nyquist. Exact calibration cannot recover that component from this single observation.}
+
+\topic{A back-illuminated pixel with two separate design problems}
+
+Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 13 we will follow the same device through a bright exposure.

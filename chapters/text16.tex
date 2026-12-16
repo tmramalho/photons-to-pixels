@@ -1,8 +1,38 @@
 \chapter{Designing a sensor that can be built}
 
-Imagine being asked to design a camera for a runner emerging from a dark tunnel into full sunlight. At the instant the runner crosses the threshold, the camera must track focus, preserve the texture of a white vest in sunlight, show the runner's face in shade and record the exact shape of the moving limbs. Almost every technique in the preceding chapters has a reason to be on the drawing.
+\names{Full-resolution burst, continuous AF, global shutter and HDR}
 
-We can learn a great deal by attempting this design before worrying about cost. We will make a first proposal, trace a difficult exposure through it, and change the proposal wherever we discover two operations that need the same piece of silicon at the same time. The numbers in this chapter are design assumptions. They let us test an idea without attributing a circuit to a particular camera.
+Read a camera brochure and underline the word \emph{with} whenever you find it. Does the camera deliver its fastest burst with continuous autofocus? With the full sensor width? With the highest RAW precision? A product can quite honestly list four remarkable features that cannot all operate on the same frame. Let's try to build a camera that promises they can.
+
+\topic{Can we save space by sharing the bright store?}
+
+Our subject is a runner wearing a white vest. Under every microlens we'll put two small diodes to measure focus. We want to preserve the difference between their views. We also want to keep the white fabric from clipping, so we provide somewhere for extra electrons to go. Why pay for two large overflow stores when we could let both halves spill into the same one?
+
+Let's give each half room for 4,000 electrons. Light coming through one side of the lens supplies 18,000, while light through the other supplies 9,000. The first half spills 14,000 and the other spills 5,000. The shared store now has 19,000.
+
+\sketch{halves}{The first column gives the two original counts. Cover it with a finger. Can the two remaining measurements tell you which exposure took place?}
+
+Try again with 13,500 on each side. The same two full diodes and the same 19,000 excess electrons are waiting at the end. Brightness has survived perfectly. The separate contributions have disappeared. Even a noiseless converter with an unlimited number of bits would be unable to choose between these pictures. We could look for focus on less saturated neighbors, measure the halves earlier or provide separate paths.
+
+\topic{Can we recycle last frame's memory?}
+
+Suppose the whole array stops together and the last row has to wait six milliseconds before its saved signal can be read. We want to begin the next exposure two milliseconds after the first ended. That sounds reasonable because the photodiode itself is free again. But now ask the same question about the extra store.
+
+\sketch{collision}{In this proposed schedule the previous frame occupies the store for six time units. A bright new frame can need it as early as time two.}
+
+The overlap is harmless if the new exposure needs only the diode until the store is released. We cannot promise that about a white vest in direct sun. A design that works perfectly on the engineer's gray test card may lose information at the very moment the photographer bought it for.
+
+\topic{Could we just send everything to the processor?}
+
+Make the processor responsible for the final choice. Send it both halves, then send the overflow. For a 54 megapixel camera making 60 pictures a second, even one 14-bit result per site asks a great deal of the connection.
+
+\sketch{traffic}{Each extra full-resolution stream adds another 45.36 billion bits per second before overhead. A burst memory can defer some of that traffic.}
+
+We may have saved silicon at the pixel by creating a problem for the wires, memory and battery. The rest of this chapter is a design exercise in which we put actual dimensions and clock times against these choices. The runner gives us a reason to choose one compromise over another.
+
+\topic{Specifying the runner's camera}
+
+Let's set specific targets for the runner emerging from a dark tunnel into direct sunlight. We need to distinguish texture in a white vest, preserve a shaded face and track the position of the moving limbs. All dimensions and limits in this exercise are design assumptions. We'll change the plan whenever two operations need the same piece of silicon at the same time.
 
 \topic{Our first proposal}
 
@@ -79,3 +109,7 @@ So far we have largely taken for granted that a minute patch of cloth maps to a 
 \study{Checking a claim about simultaneous exposure}{Suppose the shaded half of a test frame responds to a short flash at 98 microseconds but stops responding by 101. The bright half continues to respond until 105 microseconds, identically in all rows. Repeating the test with illumination exchanged makes the delayed cutoff move to the new bright region. This points to different timing in the two signal paths. A row scan alone would have kept the time difference in the same rows when the illumination moved.}
 
 \problem{A designer offers four 50 fF samples at 10 fF per square micrometer on one 4 micrometer pitch plane. Does it fit?}{The ideal plates alone occupy 20 square micrometers, above 16. A denser or vertical capacitor, fewer stored samples or another tier is required even before considering switches.}
+
+\topic{A test chip that lets storage do two jobs}
+
+Xhakoni's half-megapixel stacked sensor is a useful comparison~\cite{h113}. The paper describes voltage storage, a global shutter and operating modes that reuse available resources for other measurements. Look at the sampling times for the two levels in its wide-range operation. How much of the highlighted subject's history is common to the dark subject's history? Working that out from the timing diagram tells you more about a runner crossing a sunlit doorway than the headline 90 dB alone.

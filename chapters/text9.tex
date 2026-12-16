@@ -1,6 +1,36 @@
 \chapter{Measuring a real sensor}
 
-Suppose a patch of our wall produces a mean of 1,000 DN above black. One camera might have collected 1,000 electrons and assigned one DN to each. Another might have collected 4,000 and assigned a quarter of a DN to each. Looking only at the average gives us no way to choose between these explanations. Is a laboratory light meter the only way out?
+\names{Sensor tests, conversion gain, read noise and photon transfer}
+
+Look at a review that plots read noise in electrons against ISO. Where did the reviewer find the electrons? Once you have a RAW file, the camera has already emptied the pixel, rounded the answer and written it in units of its own choosing. Yet a surprisingly good calibration can begin with a blank wall and a pair of photographs.
+
+\topic{Can we make the wall disappear?}
+
+Point the camera at a smooth bright surface, throw the lens well out of focus and make two identical exposures. Pick the same small area near the middle in both files. Avoid anything close to clipping. Work on one color of the mosaic before the camera fills in the missing colors.
+
+\sketch{flats}{Site two is high in both frames. Subtract each site from its own earlier reading and the persistent difference largely disappears.}
+
+Why go to the trouble of taking pairs? Look at site two. Perhaps a little more light fell there. Perhaps that pixel is more efficient. Either way, if you calculated the spread of numbers along the first row you would count the persistent difference as noise. Subtraction gives us a way to ask only how much each site changed.
+
+Even a perfectly steady wall leaves a speckled difference. Both pictures have independently fluctuating arrival counts. It would be a mistake to measure the spread in this difference and assign it all to the first photograph.
+
+\sketch{pairs}{The upper path estimates the variance of one exposure. The lower path estimates the mean above black. Both paths use the same two files.}
+
+Variance means the average squared distance from the mean. Independent random contributions add on that squared scale, even when we subtract the photographs. Two equal contributions give us twice the variance. Divide by two before taking a square root if you want the usual measure of spread for a single frame.
+
+\topic{How does noise reveal the size of one electron?}
+
+Imagine two cameras producing the same number for the wall. Inside one camera each electron advances the digital reading by one. Inside the other it takes four electrons to advance it by one. The second camera must be collecting four times as many electrons to give the same answer.
+
+Since the typical variation of an arrival count grows as its square root, four times the count means twice the variation measured in electrons. Then the second camera divides by four on its way to the file. The result is half as much fluctuation in digital units.
+
+\sketch{ptc}{Both meters agree about the mean. The quieter file in this example hides a larger number of detected electrons behind each digital step.}
+
+Repeat our pair at a series of increasing shutter times. The way the variance grows with the average gives us the scale of the camera. If it stops growing near the bright end we may have started clipping. If it refuses to grow in the middle, we should ask whether somebody has already smoothed the data. The interesting part of the experiment is often finding the region where we can trust it.
+
+\topic{Calibrating the two cameras}
+
+Put numbers to our example. A patch of wall produces a mean of 1,000 DN above black. One camera might have collected 1,000 electrons and assigned one DN to each. Another might have collected 4,000 and assigned a quarter of a DN to each. Looking only at the average gives us no way to choose between these explanations. Is a laboratory light meter the only way out?
 
 Try taking the picture again. In the first camera, shot noise alone would cause variations of about $\sqrt{1000}=31.6$ electrons, which are also 31.6 DN. In the second the variation is about 63.2 electrons, but on its digital scale this is only 15.8 DN. The two cameras agree on the average and disagree by a factor of two on the typical fluctuation. This chapter turns that difference into a way to measure a camera.
 
@@ -77,3 +107,7 @@ The companion photon-transfer notebook lets you try the pair method on simulated
 There is one quantity that the unknown lamp has kept from us. We have learned how many electrons correspond to a given digital value, yet we cannot tell whether obtaining a thousand electrons required 1,200 or 12,000 incident photons. To understand what sets that efficiency we will turn the sensor over and examine everything a ray encounters before reaching the photodiode.
 
 \problem{A temporal filter gives successive frames correlation 0.25. By how much will the ordinary pair estimate miss the rms noise?}{It measures $\sqrt{1-0.25}=0.866$ times the true rms, about 13.4\% low. Compare several frame separations and look for a variance plateau.}
+
+\topic{Testing a gain transition on the IMX571}
+
+ZWO publishes gain and read-noise information for the ASI2600 series~\cite{zman,zpro}. A useful experiment with the monochrome version is to make separate sets of pairs on either side of setting 100. Hold temperature and readout mode steady. Fit each set independently, including its own dark pairs. A change in slope tells you the electron scale changed. You can then convert each intercept into input noise using its own scale. A combined fit across the switch would describe a camera setting you never used.

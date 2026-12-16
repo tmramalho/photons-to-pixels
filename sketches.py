@@ -1,0 +1,693 @@
+"""Illustrations for the intuitive introductions. All coordinates in points from top left."""
+from reportlab.pdfgen import canvas
+from reportlab.lib.colors import HexColor
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfbase import pdfmetrics as fonts
+from pathlib import Path
+import matplotlib as mpl
+from math import cos, sin, atan2, pi, sqrt, exp
+import numpy as np
+from scipy.special import j1
+for name,ending in [('Reg',''),('Bold','-Bold')]:
+    fonts.registerFont(TTFont(name,str(Path(mpl.get_data_path())/'fonts'/'ttf'/('DejaVuSans'+ending+'.ttf'))))
+D,T,R,B,G,L,W,F,Y='#112D40','#006F70','#B04423','#2A6395','#496473','#CBE9E6','#FFFFFF','#EFF6F6','#F8DCC6'
+def col(color):return HexColor(color)
+def box(x,y,w,h,fill=W,stroke=None,r=0):
+    c.setLineWidth(1);c.setStrokeColor(col(stroke or fill));c.setFillColor(col(fill))
+    c.roundRect(x,H-y-h,w,h,r,stroke=int(bool(stroke)),fill=1)
+def txt(x,y,s,color=D,size=11,align='center',weight=0,width=414):
+    s=str(s);f='Bold' if weight else 'Reg'
+    size=min(size,size*width/max(1,fonts.stringWidth(s,f,size)))
+    if size<8.95:print(name,round(size,1),s)
+    w=fonts.stringWidth(s,f,size)
+    left=x-w*dict(center=.5,right=1,left=0)[align]
+    assert left>0 and left+w<420 and y>4 and y<H-2,(name,s,left,y)
+    c.setFillColor(col(color));c.setFont(f,size)
+    dict(center=c.drawCentredString,left=c.drawString,right=c.drawRightString)[align](x,H-y-size*.34,s)
+def line(x,y,a,b,color=D,w=1.5,dash=False):
+    c.setStrokeColor(col(color));c.setLineWidth(w)
+    c.setDash([4,3] if dash else []);c.line(x,H-y,a,H-b);c.setDash([])
+def path(points,color=T,w=1.7,fill=False):
+    p=c.beginPath()
+    for j,(x,y) in enumerate(points):(p.lineTo if j else p.moveTo)(x,H-y)
+    c.setLineWidth(w);c.setStrokeColor(col(color));c.setFillColor(col(color))
+    if fill:p.close()
+    c.drawPath(p,stroke=int(not fill),fill=int(fill))
+def arr(x,y,a,b,color=R,w=1.7,dash=False):
+    u=atan2(b-y,a-x)
+    line(x,y,a-4*cos(u),b-4*sin(u),color,w,dash)
+    path([(a,b)]+[(a-7*cos(v),b-7*sin(v)) for v in (u-.48,u+.48)],color,fill=True)
+def dot(x,y,color=T,r=3):
+    c.setFillColor(col(color));c.circle(x,H-y,r,stroke=0,fill=1)
+def tag(x,y,s,w=90,h=28,bg=W,color=D):
+    box(x-w/2,y-h/2,w,h,bg,None,3)
+    txt(x,y,s,color,11,weight=1,width=w-7)
+def start(key,height):
+    global c,H,name
+    H=height;name=key
+    c=canvas.Canvas('fig/intro-'+key+'.pdf',pagesize=(420,H),invariant=1)
+    c.setTitle(key);box(0,0,420,H,F,None,6)
+def end():c.save()
+def head(y,a,b=''):
+    txt(14,y,a,T,11.3,'left',1);txt(406,y,b,G,10.8,'right')
+def switch(x,y,on=True):
+    line(x-17,y,x-9,y);line(x+9,y,x+17,y)
+    dot(x-9,y,D,2);dot(x+9,y,D,2)
+    line(x-9,y,x+9,y if on else y-11,R,2)
+def bars(k,rows,maximum,unit='',title=''):
+    y=40 if title else 19
+    start(k,y+len(rows)*27-7)
+    if title:head(17,title,unit)
+    for j,row in enumerate(rows):
+        label,n,s=row[:3];color=row[3] if len(row)>3 else T
+        txt(109,y,label,D,11,'right',width=100)
+        box(118,y-6,203,12,W);box(118,y-6,203*n/maximum,12,color)
+        txt(331,y,s,color,11,'left',1,77);y+=27
+    end()
+def steps(k,*rows):
+    start(k,len(rows)*59+5)
+    for j,(title,*vals) in enumerate(rows):
+        y=15+j*59;head(y,title)
+        dx=400/len(vals)
+        for i,v in enumerate(vals):
+            x=10+dx*(i+.5)
+            tag(x,y+24,v,dx-23,26,L if i==len(vals)-1 else W)
+            if i:arr(x-dx/2-9,y+24,x-dx/2+9,y+24)
+    end()
+def train(y,times,label,right):
+    txt(13,y,label,D,11,'left',1,width=71)
+    line(93,y,344,y,G,.8)
+    for t in times:line(93+t*251,y-10,93+t*251,y+10,T,2.4)
+    txt(403,y,right,T,11,'right',1)
+def grid(x,y,n,m,p,fn):
+    for j in range(m):
+        for i in range(n):
+            box(x+i*p,y+j*p,p-1,p-1,fn(i,j))
+def tracks(key,title,rows,span):
+    start(key,len(rows)*26+50);head(17,title,'Time →')
+    for i,(label,ranges) in enumerate(rows):
+        y=43+26*i;txt(103,y,label,D,11,'right',width=92)
+        line(114,y,402,y,G,.7)
+        for a,b,co in ranges:box(114+288*a/span,y-7,288*(b-a)/span,14,co)
+    end()
+
+# Light and matter
+start('arrivals',127);head(17,'One pixel, two exposures','Each tick is an arrival')
+train(47,[.06,.09,.22,.53,.60,.81,.95],'First','7')
+train(76,[.1,.31,.36,.45,.65],'Second','5')
+line(93,92,93,100);line(344,92,344,100);line(93,96,344,96)
+txt(218,113,'Shutter open for the same time',G)
+end()
+start('wavelength',120);head(17,'Same distance travelled','Wave crests')
+for j,(n,l) in enumerate([(4,'Red'),(6,'Blue')]):
+    y=49+39*j;co=[R,B][j]
+    txt(15,y,l,co,11,'left',1)
+    line(69,y,345,y,G,.6)
+    path([(69+x*276,y-14*sin(x*2*pi*n)) for x in np.linspace(0,1,200)],co)
+    txt(378,y,n,co,12,weight=1)
+end()
+start('losses',121);head(16,'One possible exposure','20 incoming photons')
+for i in range(20):
+    x=20+i*20;dot(x,40,B,4)
+    arr(x,49,x,69 if i%5 else 61,T if i%5 else R,1)
+    if i%5:dot(x,77,T,4)
+    else:txt(x,76,'×',R,16,weight=1)
+txt(210,102,'16 collected electrons     /     4 missed detections',D)
+end()
+start('bands',149)
+for j,title in enumerate(['Enough energy','Below the gap']):
+    x=12+j*207;txt(x+94,17,title,D,11.7,weight=1)
+    for y,l in [(34,'Mobile states'),(107,'Occupied states')]:
+        box(x,y,188,25,L if y==34 else Y);txt(x+78,y+12,l)
+    dot(x+155,117,D,4)
+    arr(x+155,110,x+155,48 if j==0 else 77,T if j==0 else R)
+    txt(x+77,82,'Gap' if not j else 'No final state',G)
+    if not j:dot(x+155,45,T,4)
+    else:txt(x+155,69,'×',R,16)
+end()
+start('absorb',145);head(17,'Cross section of silicon','Light enters from the left')
+box(94,33,260,94,L)
+for j,(l,m,co) in enumerate([('Blue',124,B),('Red',232,R),('Infrared',392,G)]):
+    y=50+30*j;txt(13,y,l,co,11,'left',1)
+    arr(75,y,m-3,y,co)
+    if j<2:dot(m,y,co,5)
+line(94,30,94,130);line(354,30,354,130)
+end()
+start('vacancy',128);head(16,'An electron fills the empty state')
+for j in range(2):
+    y=46+j*53;txt(15,y,['Before','After'][j],G,11,'left')
+    for i in range(6):
+        x=92+i*58;box(x-17,y-14,34,28,W,T,3)
+        if i!=3-j:dot(x,y,T,5)
+        else:txt(x,y,'+',R,16)
+arr(211,66,260,66);arr(260,119,211,119,B)
+txt(199,67,'Electron',R,10,'right');txt(272,118,'Hole',B,10,'left')
+end()
+start('junction',146);head(16,'A photon frees an electron and leaves a hole')
+box(15,37,136,87,Y);box(151,37,118,87,W);box(269,37,136,87,L)
+txt(83,53,'p side',R,11,weight=1);txt(337,53,'n side',T,11,weight=1)
+arr(258,52,161,52,G);txt(210,68,'Field',G,10)
+dot(220,88,T,4);dot(200,88,R,4);arr(191,88,90,88,R);arr(229,88,330,88,T)
+txt(83,107,'Hole',R);txt(337,107,'Electron',T)
+end()
+def well(key,frames):
+    start(key,97*len(frames)+5)
+    for j,(title,open_,a,b) in enumerate(frames):
+        y=j*97;head(y+17,title)
+        line(21,y+36,21,y+78);line(21,y+78,204,y+78);line(216,y+78,399,y+78);line(399,y+36,399,y+78)
+        path([(204,y+78),(204,y+(77 if open_ else 38)),(216,y+(77 if open_ else 38)),(216,y+78)],R,2)
+        for off,n in [(32,a),(230,b)]:
+            for i in range(n):dot(off+(i%12)*14,y+71-i//12*10,T,3.7)
+        if open_:arr(165,y+48,255,y+48)
+    end()
+well('well',[('1   Collect behind the barrier',0,14,0),('2   Lower the barrier and pull charge right',1,4,10),('3   Raise the barrier again',0,0,14)])
+start('wander',138);head(16,'Two landing sites','Top view')
+for i in range(2):
+    box(12+i*200,32,196,92,W);tag(111+i*200,78,'A' if not i else 'B',45,34,L)
+line(210,31,210,126,G,1,True)
+path([(193,48),(174,60),(181,67),(148,61),(153,76)],T)
+arr(153,76,135,78,T);dot(193,48,D)
+path([(193,98),(215,94),(227,110),(233,86),(248,97)],R)
+arr(248,97,285,78,R);dot(193,98,D);end()
+start('scatter',131);head(17,'Short exposures','Each dot is one electron')
+for j,n in enumerate([4,2,3,1,6,2,4,2]):
+    x=36+j*50;box(x-19,36,38,62,W)
+    for i in range(n):dot(x,91-i*9,T,3.4)
+    txt(x,113,n,D,11,weight=1)
+end()
+bars('fraction',[('4 electrons',.5,'50%'),('100 electrons',.1,'10%'),('10,000',.01,'1%')],.5,'rms / mean','Relative shot noise')
+start('range',110);head(16,'Each step doubles the signal','Electrons')
+for j in range(8):
+    x=12+49.5*j
+    box(x,37,47,31,Y if j in (0,7) else L)
+    txt(x+23.5,52,2**j,D,11,weight=1)
+txt(36,88,'Noisy',R);txt(210,88,'Middle tones',T);txt(382,88,'Clipped',R)
+end()
+
+# Charge, switches and measurement
+def packets(key,states,mode=False):
+    start(key,123*len(states))
+    for j,(caption,rows,out) in enumerate(states):
+        y=123*j;head(y+15,caption)
+        for m,label in enumerate(['Upper','Lower','Column' if mode else 'Register']):
+            b=y+39+30*m
+            txt(99,b,label,G,11,'right')
+            for i,n in enumerate(rows[m]):
+                x=149+i*78
+                tag(x,b,n,71,25,Y if n==900 else (L if n else W))
+        if mode:
+            for i in range(3):
+                x=179+i*78
+                if rows[2][i]:arr(x,y+67 if j==0 else y+39,x+6,y+98,B,1.3)
+            txt(377,y+99,'Copy',B)
+        else:
+            txt(371,y+41,'Output',G)
+            tag(371,y+68,out,65,26,Y if out==900 else W)
+            if out:arr(144,y+115,38,y+115)
+        if j:line(14,y,406,y,G,.6)
+    end()
+toprow=[7,60,25];lowrow=[12,900,40];empty=['','','']
+packets('ccdshift',[('1   End of exposure',[toprow,lowrow,empty],''),('2   Shift both rows down one place',[empty,toprow,lowrow],'')])
+packets('ccdread',[('3   First shift left',[empty,toprow,[900,40,'']],12),('4   Reset the output and shift left again',[empty,toprow,[40,'','']],900)])
+packets('active',[('1   Connect the lower row',[toprow,lowrow,lowrow],''),('2   Disconnect it and connect the upper row',[toprow,lowrow,toprow],'')],True)
+start('gatefield',156);head(16,'Where the 1,000 electrons went')
+tag(74,78,'',119,74)
+txt(74,54,'FD',T,12,weight=1)
+for i in range(10):dot(39+17.5*(i%5),70+11*(i//5))
+txt(74,102,'1,000 electrons',T,10.6)
+line(134,77,218,77,T,2);line(218,52,218,105,T,3)
+box(222,52,9,53,'#E5A371');line(237,52,237,105,B,4)
+arr(237,37,237,53,B);arr(237,105,237,129,B)
+txt(237,29,'Power supply',B);txt(237,142,'Column current',B)
+txt(173,65,'Gate',T);line(226,100,189,122,R,1);txt(185,124,'Insulator',R,11,'right')
+dot(237,108,B);line(237,108,263,108,B);line(263,108,263,75,B);arr(263,75,284,75,B)
+tag(346,75,'',120,54);txt(346,65,'Inferred at FD');txt(346,85,'160 mV drop',T,12,weight=1)
+txt(74,140,'Signal stays here',T,10.4,weight=1);end()
+def pixel(k,frames):
+    start(k,119*len(frames))
+    for j,(title,tg,rs,sel,a,b) in enumerate(frames):
+        y=119*j;head(y+15,title)
+        tag(59,y+81,'Diode',88,31,L);tag(180,y+81,'FD',55,31,L)
+        txt(59,y+107,a,T,10);txt(180,y+107,b,T,10)
+        line(103,y+81,111,y+81);switch(128,y+81,tg);line(145,y+81,153,y+81);txt(128,y+59,'Transfer',R,10)
+        line(180,y+65,180,y+42);line(180,y+42,200,y+42)
+        switch(217,y+42,rs);line(234,y+42,245,y+42);txt(249,y+42,'Reset supply',R,10,'left')
+        line(208,y+81,219,y+81);line(219,y+70,219,y+93,T,2)
+        box(222,y+70,5,23,Y);tag(269,y+81,'Buffer',78,31,W)
+        line(308,y+81,315,y+81);switch(332,y+81,sel);txt(332,y+59,'Select',R,10)
+        line(349,y+81,378,y+81);line(378,y+57,378,y+99,B,2)
+        txt(378,y+107,'Column',B,10)
+        if j:line(14,y,406,y,G,.5)
+    end()
+pixel('collect',[('1   Accumulate light and reset FD',0,1,0,'900 electrons','Reset'),('2   Disconnect reset and read the starting level',0,0,1,'900 electrons','Reference')])
+pixel('transfer',[('3   Open the path from the diode to FD',1,0,1,'Emptying','Filling'),('4   Close the path and read FD again',0,0,1,'Empty','900 electrons')])
+start('column',127);head(16,'Two rows share one column wire')
+for i in range(2):
+    y=52+i*48;tag(84,y,['Top buffer','Bottom buffer'][i],133);line(150,y,182,y)
+    switch(199,y,i);line(216,y,280,y);txt(199,y+17,['Off','On'][i],R,10)
+line(280,41,280,106,B,2);arr(280,76,319,76,B)
+tag(361,76,'Meter',83,29,L);end()
+start('resetnoise',130);head(15,'Three resets','Same 5 mV signal')
+for i,(a,b) in enumerate([(101,96),(99,94),(102,97)]):
+    y=43+i*33;txt(15,y,'Trial '+str(i+1),G,11,'left')
+    x=lambda v:98+(v-94)*30
+    arr(x(a)-5,y,x(b)+5,y)
+    for v,co in [(a,T),(b,B)]:
+        dot(x(v),y,co);txt(x(v),y-11,v,co,10)
+    txt(403,y,'5 mV',T,11,'right',1)
+end()
+steps('wrongreset',('The two readings share the same reset','101 mV','96 mV','5 mV'),('Replace the reference with the next reset','99 mV','96 mV','3 mV'))
+tracks('samples','Eight samples, one transfer',[('Reference',[(i,i+.5,T) for i in range(4)]),('Transfer',[(4,5,R)]),('Signal',[(i,i+.5,B) for i in range(6,10)])],10)
+start('quant',135);head(15,'Same input, two rulers','0 to 1 volt')
+for j,n in enumerate([4,8]):
+    y=43+j*54;txt(14,y,str(j+2)+' bits',G,11,'left')
+    for i in range(n):
+        x=74+i*327/n;hit=i==int(.58*n)
+        box(x,y-9,327/n-1,27,L if not hit else Y);txt(x+163/n,y+4,i,D,11,weight=1)
+    arr(74+.58*327,y+32,74+.58*327,y+14)
+end()
+start('crossing',146);head(15,'The ramp reaches two pixel voltages','Time →')
+line(52,121,396,121);line(52,121,52,33)
+for j,(v,l) in enumerate([(.3,'A'),(.7,'B')]):
+    y=121-v*90;x=52+340*v
+    line(52,y,397,y,[T,B][j]);txt(30,y,l,D,12,weight=1)
+    dot(x,y,R);line(x,y,x,122,R,1,True);txt(x,133,['Count 3','Count 7'][j],R,10)
+line(52,121,392,31,D,2);end()
+steps('black',('Two ways to obtain the same file value','100 e⁻','× 2 DN/e⁻','+ 64','264 DN'),('Half the captured light at twice the gain','50 e⁻','× 4 DN/e⁻','+ 64','264 DN'))
+start('flats',127);head(16,'Four sites in two flat fields','Digital numbers')
+for j,(l,ns) in enumerate([('First',[101,116,99,102]),('Second',[99,114,101,98]),('Difference',[2,2,-2,4])]):
+    y=42+33*j;txt(85,y,l,G,11,'right')
+    for i,v in enumerate(ns):tag(134+76*i,y,v,69,27,L if j==2 else Y if i==1 else W)
+end()
+steps('pairs',('Two fluctuation measurements','Frame A','Subtract B','Spread²','Divide by 2'),('The matching brightness measurement','Frame A','Add B','Divide by 2','Less black'))
+bars('ptc',[('Camera A',31.6,'31.6 DN'),('Camera B',15.8,'15.8 DN')],32,'rms fluctuation','Both average 1,000 DN above black')
+
+# Optical stack, gain and shutter architectures
+start('backlight',176)
+for j in range(2):
+    x=13+203*j;txt(x+95,17,['Front illumination','Back illumination'][j],T,11,weight=1)
+    sy=112 if not j else 75;my=78 if not j else 127
+    box(x,sy,190,38,L);txt(x+95,sy+26,'Silicon',D)
+    for i in (0,1):box(x+128*i,my,62,15,G)
+    line(x,58,x+190,58,B,6);txt(x+95,43,'Filter',B)
+    arr(x+12,32,x+45,my+1 if not j else sy+12,R)
+    arr(x+59,32,x+99,sy+12,T)
+    txt(x+95,163,['Metal in light path','Metal behind silicon'][j],G,10.5)
+end()
+start('chief',146);head(17,'Oblique light near a corner')
+for i in range(2):
+    x=14+205*i;shift=38*i
+    box(x,95,188,25,W);box(x+70,95,48,25,L)
+    for q in [70,118]:line(x+q,86,x+q,122,G,1,True)
+    line(x+60-shift,52,x+128-shift,52,B,5)
+    for dx in [-20,20]:
+        line(x+dx+79-shift,30,x+dx+94-shift,52,R);arr(x+dx+94-shift,52,x+132-shift,107,T)
+    txt(x+94,133,['Centered microlens','Shifted microlens'][i],D,10.5)
+end()
+bars('mixing',[('Bright site',100,100),('Dark site',0,0),('After spill',90,90,B),('Neighbor',10,10,B)],100,'electrons','Same total, less contrast')
+start('layers',163)
+for j,title in enumerate(['One die','Stacked logic','Split pixel']):
+    x=12+j*135;txt(x+63,17,title,T,11,weight=1)
+    for i in range(4):
+        box(x+i*32,40,30,28,L if j<2 else '#A7D9D5')
+        if j<2:box(x+i*32+20,40,10,28,Y)
+        arr(x+i*32+12,27,x+i*32+12,46,B)
+    if j==2:box(x,76,126,30,Y);txt(x+63,91,'Pixel transistors',D,10)
+    y=[74,85,119][j]
+    box(x,y,126,29,W);txt(x+63,y+14,'Logic')
+    if j:
+        for a in [16,48,80,112]:
+            line(x+a,68,x+a,76 if j==2 else y,T,2)
+            if j==2:line(x+a,106,x+a,y,T,2)
+txt(77,124,'Side by side',G,10.4);txt(210,132,'Two tiers',G,10.4)
+end()
+start('bonds',130)
+for j in range(2):
+    x=19+201*j;txt(x+89,17,['At the perimeter','Across the array'][j],T,11,weight=1)
+    for i in range(8):
+        for z in range(4):
+            a=x+23*i;b=33+22*z;box(a,b,20,19,W)
+            if (not j and z==3) or (j and i%2==0 and z%2==0):dot(a+10,b+9,R)
+end()
+bars('queue',[('1 second',4,'4 frames'),('2 seconds',8,'8 frames'),('3 seconds',12,'12 frames'),('4 seconds',16,'16 frames',R)],16,'16 free slots at start','Writing 10, draining 6 per second')
+steps('gainroutes',('Choose one setting for this frame','One exposure','Select a gain','One reading'),('Read one voltage through two amplifiers','One voltage','Two paths','Two readings'),('Change the capacitance after a first reading','Small node','Join capacitor','Read again'))
+start('share',245)
+for j in range(2):
+    y=17+120*j;head(y,['1    Switch open','2    Switch closed'][j],'1,000 electrons in total')
+    b=y+77
+    for x,w,h in [(55,19,60 if not j else 60/16),(112,285,0 if not j else 60/16)]:
+        box(x,b-60,w,60,W)
+        if h:box(x,b-h,w,h,T)
+        path([(x,b-60),(x,b),(x+w,b),(x+w,b-60)],D,1)
+    txt(32,b-35,'FD',T,11,weight=1)
+    line(74,b-3,76,b-3);line(110,b-3,112,b-3);switch(93,b-3,j)
+    txt(255,b-39,'Extra capacitor',D,11,weight=1);txt(255,b-22,'15 times the capacitance of FD',G,10.4)
+    txt(64,b+15,['160 mV','10 mV'][j],T,11,weight=1);txt(255,b+15,['0 mV','10 mV'][j],T,11,weight=1)
+line(14,121,406,121,G,.6);end()
+start('darkcoat',155);head(16,'A meter that can distinguish 1 mV and stops at 500 mV')
+for j,(a,values) in enumerate([('Jacket   /   20 electrons',['3.2 mV','0.2 mV']),('Window   /   4,000 electrons',['640 mV','40 mV'])]):
+    x=13+j*201;txt(x+95,42,a,G,10.6,weight=1)
+    for n,v in enumerate(values):
+        y=55+45*n;box(x,y,192,40,L if n==j else W,None,4)
+        txt(x+9,y+20,['FD only','Joined'][n],D,10.5,'left')
+        txt(x+181,y+12,v,D,11,'right',1)
+        txt(x+181,y+28,'Usable' if n==j else ['Off scale','Too small'][n],T if n==j else R,10.5,'right')
+end()
+def reset(k,joined,resetting):
+    start(k,119);head(17,'During reset' if resetting else 'Second reading','Conducting path' if resetting else 'Reset isolated')
+    for x,w,label in [(12,87,'FD'),(148,121,'Extra capacitor'),(318,90,'Supply')]:
+        tag(x+w/2,64,label,w,31)
+    for i,x in enumerate([123.5,293.5]):
+        line(x-24.5,64,x-17,64);line(x+17,64,x+24.5,64)
+        switch(x,64,[joined,resetting][i]);txt(x,39,['Join','Reset'][i],R,10.5)
+    if resetting:arr(43,91,373,91,R,1.8,True)
+    else:line(43,90,240,90,T,2)
+    txt(210,106,'Electrons leave through the reset path' if resetting else 'Charge spreads over both storage regions',R if resetting else T,10.6)
+    end()
+reset('joined',1,0);reset('drain',1,1)
+start('branch',126);head(16,'Two gains after one buffer')
+tag(50,77,'FD',65,34,L);arr(83,77,121,77,T);tag(164,77,'Buffer',81,34)
+line(206,77,225,77,B);line(225,51,225,102,B)
+for i in range(2):
+    y=51+51*i;arr(225,y,248,y,B);tag(278,y,['× 8','× 1'][i],56,26,L)
+    arr(307,y,331,y,B);tag(368,y,['80 mV','10 mV'][i],71,26)
+txt(211,65,'',D);txt(170,109,'10 mV output',G,10)
+end()
+start('spill',227)
+for i,(n,s) in enumerate([(3500,0),(7000,0),(7000,35000)]):
+    y=76*i;head(y+14,['Halfway to the spill level','At the spill level','At the end of the exposure'][i])
+    for x,w,v,cap in [(17,61,n,7000),(105,302,s,35000)]:
+        h=29*v/cap;box(x,y+28,w,31,W);box(x,y+59-h,w,h,L)
+        path([(x,y+26),(x,y+59),(x+w,y+59),(x+w,y+26)],D,1)
+        txt(x+w/2,y+44,format(v,','),D,11,weight=1)
+    if i==2:arr(72,y+29,123,y+29,R)
+    if i<2:line(12,y+75,408,y+75,G,.5)
+end()
+steps('overflowpath',('A permitted route during the exposure','Diode','Past TX','FD','Past SG','Store'),('At reset the same storage chain has an exit','FD','Storage gate','Capacitor','Reset supply'))
+steps('countonce',('Separate measurement of excess only','7,000 held','+ 35,000 excess','42,000'),('Combined measurement already includes the diode','42,000 total','+ 7,000 again','49,000  ×'))
+tracks('spillclock','When is the extra capacity available?',[('Light',[(0,6,B)]),('Diode fills',[(0,1,T)]),('Overflow',[(1,6,R)]),('Readout',[(6.1,7,G)])],7)
+tracks('bracket','Exposure windows for two regions',[('Short',[(0,1,R)]),('Long',[(1.5,9.5,T)]),('Single HDR',[(0,8,B)])],10)
+start('ghost',135);head(16,'Align the background and watch the subject')
+for j,label in enumerate(['First','Second','Average']):
+    y=44+j*34;txt(74,y,label,G,11,'right')
+    for i in range(13):
+        on=i in ([4],[8],[4,8])[j]
+        box(90+i*24,y-12,22,24,('#85AEB3' if j==2 else T) if on else (D if i in [0,12] else W))
+end()
+tracks('flicker','Two short exposures of a pulsed lamp',[('Lamp on',[(i,i+.5,T) for i in range(0,9,2)]),('Caught it',[(2.1,2.4,B)]),('Missed it',[(3,3.3,R)]),('Long',[(0,8,G)])],9)
+tracks('rowclock','Rolling exposure, then a common exposure',[('Top',[(0,.25,T)]),('Middle',[(1.5,1.75,T)]),('Bottom',[(3,3.25,T)]),('All three',[(1.5,1.75,R)])],3.5)
+start('lean',145)
+for j,title in enumerate(['Rolling','Faster shutter','Global']):
+    x=12+j*135;txt(x+63,17,title,T,11,weight=1)
+    for i in range(8):
+        y=33+i*12;box(x,y,125,11,W);box(x+(22+i*10 if j<2 else 57),y,14 if j==0 else 5,11,D)
+end()
+tracks('hold','Global end, sequential readout',[('Expose all',[(0,2,T)]),('Hold row 1',[(2,2.5,B)]),('Hold row 2',[(2,4,B)]),('Hold row 3',[(2,5.5,B)]),('Read rows',[(i,i+.85,R) for i in [2.5,4,5.5]])],6.5)
+steps('storetypes',('Charge storage','Diode','Shielded well','FD later'),('Voltage storage','FD now','Save two levels','Subtract later'),('Digital storage','Measure now','Save code','Transmit later'))
+start('pupil',151);head(16,'Where do the two halves of the pupil agree?')
+line(39,39,39,122,G,3)
+for x,l in [(169,'In front'),(247,'At focus'),(325,'Behind')]:
+    line(x,34,x,126,G,1,True);txt(x,136,l)
+for v,co in [(42,T),(-42,R)]:
+    line(39,80+v,390,80-143/208*v,co,2)
+    for x in [169,247,325]:dot(x,80+(247-x)/208*v,co,3.3)
+end()
+steps('halves',('Unequal light through the two pupil halves','18,000 + 9,000','4,000 each','19,000 spill'),('Equal light through both halves','13,500 + 13,500','4,000 each','19,000 spill'))
+tracks('collision','Can one store do both jobs?',[('Old frame',[(0,6,T)]),('New frame',[(2,8,B)]),('Conflict',[(2,6,R)])],8)
+bars('traffic',[('One stream',45.36,'45.36'),('Two streams',90.72,'90.72'),('Three streams',136.08,'136.08',R)],136.08,'Gbit/s','54 million sites at 60 fps, 14 bits each')
+
+# The lens and the sampling grid
+def rayview(k,pinhole):
+    start(k,154);head(15,'A pinhole' if pinhole else 'An ideal thin lens','Two points on a subject')
+    line(386,35,386,140,G,3)
+    if pinhole:
+        line(210,34,210,82,D,6);line(210,92,210,140,D,6)
+    else:
+        for i in [-1,1]:path([(210+8*i*sin(t*pi),34+106*t) for t in np.linspace(0,1,60)],B,2)
+    for j,co in enumerate([R,T]):
+        y=54+66*j;dot(34,y,co,4);dot(386,174-y,co,4)
+        for v in ([87] if pinhole else [42,87,132]):
+            path([(34,y),(210,v),(386,174-y)],co,1.4)
+rayview('pinhole',True);end();rayview('focusing',False);end()
+def cone(k,wide,y_label):
+    start(k,154);head(15,y_label)
+    for i in range(2):
+        x=20+i*201;h=42 if not i else wide
+        line(x,90-h,x,90+h,B,3)
+        for d in [-1,1]:line(x,90+d*h,x+174,90-d*h*.45,T,1.5)
+        line(x+120,42,x+120,138,G,1,True)
+        line(x+158,42,x+158,138,D,1.5)
+        line(x+158,90-38/120*h,x+158,90+38/120*h,R,5)
+        txt(x+120,32,'Focus',G,10);txt(x+158,143,'Sensor',D,10)
+    end()
+cone('cones',20,'The same focus error through two pupil sizes')
+start('coverage',155);head(15,'The image circle and the sensor corners')
+for j in range(2):
+    x=110+200*j;dot(x,82,L,53);w=78 if not j else 126
+    box(x-w/2,82-w/3,w,w*2/3,'#B2D8D6',T)
+    c.setStrokeColor(col(D));c.circle(x,H-82,53,stroke=1,fill=0)
+    for dx in [-1,1]:
+        for dy in [-1,1]:dot(x+dx*w/2,82+dy*w/3,[T,R][j])
+end()
+start('perspective',166);head(16,'Same person, same building','Top view')
+for i in range(2):
+    y=58+i*60;cx=175-140*i
+    for a in [-1,1]:line(cx,y,381,y+a*25,G,1,True)
+    line(260,y-16,260,y+16,T,5);line(381,y-25,381,y+25,B,5);dot(cx,y,R,5)
+    txt(cx+10,y-17,['Near','Far'][i],R,10,'left')
+txt(260,145,'Person',T);txt(381,155,'Building',B,10)
+end()
+start('pupils',136);head(17,'Entrance pupils drawn to scale')
+for i,(l,r) in enumerate([('50 mm at f/2',20),('100 mm at f/2',40),('100 mm at f/4',20)]):
+    x=74+136*i;dot(x,72,D,r);txt(x,72,str(r*1.25).replace('.0','')+' mm',W,9.6);txt(x,123,l,G,10.5)
+end()
+steps('equiv',('Smaller format, same position','25 mm','f/2','12.5 mm pupil'),('Twice the width and height','50 mm','f/4','12.5 mm pupil'))
+start('phasors',145);head(16,'Add the signed fields before measuring intensity')
+for i,l in enumerate(['In step','Opposed']):
+    y=55+55*i;txt(15,y,l,D,11,'left',1)
+    arr(110,y,154,y,T,2.8);txt(176,y,'+',G,16)
+    arr(198+44*i,y,242-44*i,y,B,2.8);txt(266,y,'=',G,16)
+    if i:dot(303,y,R);txt(322,y,'Zero',R,11,'left')
+    else:arr(303,y,391,y,R,2.8)
+end()
+start('turns',154);head(16,'Phase across a slit','One full turn')
+for i in range(8):
+    x=31+51*i;dot(x,74,G,2)
+    t=pi*i/4;arr(x,74,x+22*cos(t),74-22*sin(t),T if i<4 else R,2.4)
+    txt(x,107,str(i+1),G,10)
+for i in range(4):
+    x=31+51*i;v=119+7*i;line(x,v,x+204,v,G,.8);dot(x,v,T,2.3);dot(x+204,v,R,2.3)
+end()
+def gray(f):
+    return '#'+('%02x'%int(np.clip(f,0,1)*255))*3
+start('airyrings',164);head(15,'One point at a fixed magnification','Green light')
+for j,ap in enumerate([4,8,16]):
+    x=76+j*134;box(x-58,34,116,101,'#061C2B')
+    for t in np.linspace(49,.1,288):
+        u=t*3.8317/(ap*2.1);f=abs(2*j1(u)/u)**.66
+        co='#%02x%02x%02x'%(int(6+245*f),int(28+223*f),int(43+202*f))
+        dot(x,84,co,t)
+    txt(x,149,'f/'+str(ap),D,11,weight=1)
+end()
+start('spots',138);head(17,'Light from adjacent bright threads','Intensity')
+x=np.linspace(-3,3,250)
+for i,v in enumerate([.98,.56]):
+    xx=19+i*200+(x+3)*30;yy=[np.exp(-((x-q*v)/.91)**2) for q in [-1,1]]
+    for y,co in zip(yy,[T,B]):path(zip(xx,120-61*y),co,1.4)
+    path(zip(xx,120-61*sum(yy)),R,2.1)
+    line(xx[0],120,xx[-1],120,G,.7)
+end()
+def stripes(x,y,width,height,cycles,amp,phase=0):
+    for i in range(width):
+        box(x+i,y,1.12,height,gray(.5+.5*amp*cos(phase+2*pi*cycles*(i+.5)/width)))
+start('patterns',149);head(15,'Equal input contrast','Before and after blur')
+for j,f in enumerate([3,8,18]):
+    x=13+134*j
+    stripes(x,36,124,39,f,.88);stripes(x,81,124,39,f,[.82,.58,.12][j])
+    txt(x+62,135,['Coarse','Medium','Fine'][j],D,10.8)
+end()
+start('average',140);head(17,'Which part of the stripe does one pixel see?')
+for i,(n,w) in enumerate([(6,30),(6,60)]):
+    y=35+i*53;stripes(29,y,360,31,n,.9,-pi/2)
+    for x in range(29,390,w):line(x,y-3,x,y+36,R,1.7)
+    for j in range(360//w):box(29+j*w,y+36,w-.4,9,gray(.5 if i else .5+.9/pi*(-1)**j))
+end()
+steps('contrastloss',('One frequency, three independent blur factors','100% input','Lens × 0.6','Pixel × 0.8','48% left'),('Include a little camera motion','48% left','Motion × 0.5','24% left'))
+def aliases(k,step):
+    start(k,166);head(16,'The same two fabrics','Point samples')
+    for i,f in enumerate([.25,.75]):
+        y=58+i*69
+        line(25,y,397,y,G,.6)
+        p=lambda v:y-23*cos(2*pi*f*v+.45*(1 if not i else -1))
+        path([(25+31*v,p(v)) for v in np.linspace(0,12,520)],T if not i else B,1.5)
+        for v in np.arange(0,12.001,step):dot(25+31*v,p(v),R,3.4)
+    end()
+aliases('aliases',1);aliases('resample',.5)
+start('pitch',144);head(17,'Same pitch, different widths','Crop from the center')
+for j,n in enumerate([10,14]):
+    x=18+179*j;grid(x,35,n,6,14,lambda i,m:L if (i+j)%2 else W)
+    txt(x+7*n,132,str(n)+' sites',G,10.7)
+end()
+start('mosaic',142);head(16,'Color samples along a row')
+for j in range(4):
+    for i in range(12):
+        k=(j%2)*2+i%2;tag(34+32*i,45+26*j,'RGGB'[k],29,23,[Y,L,L,'#C9DDEE'][k])
+end()
+
+# Complete cameras
+start('formats',162);head(16,'Image areas on a common scale','Widths')
+for i,(w,h) in enumerate([(13.2,8.8),(23.5,15.6),(36,24)]):
+    x=[49,163,323][i]
+    box(x-w*2.16,84-h*2.16,w*4.32,h*4.32,[L,'#A1CECE','#77B5BC'][i],T)
+    txt(x,84,str(w)+' mm',D,10,weight=1);txt(x,148,['1.0-type','APS-C example','Full frame'][i],G,11)
+end()
+bars('tele',[('72 mm',16,'16 mm'),('135 mm',30,'30 mm'),('200 mm',200/4.5,'44.4 mm')],45,'Diameter','Entrance pupil at f/4.5')
+start('cropbox',152);head(16,'Digital zoom','Half the width and height retained')
+grid(18,33,16,8,13,lambda i,j:T if 4<=i<12 and 2<=j<6 else W)
+arr(231,83,265,83)
+grid(277,53,8,4,16,lambda i,j:T)
+txt(335,132,'32 of 128 sites',D,10.5)
+end()
+start('demosaic',143);head(16,'Missing green at a red site')
+for j in range(3):
+    for i in range(3):
+        n=[[None,20,None],[20,'R',82],[None,21,None]][j][i]
+        tag(49+i*60,49+35*j,n if n else 'B',53,29,Y if n=='R' else L if n else '#CDDEEB')
+arr(207,50,207,121,T)
+txt(224,51,'Vertical pair',T,11,'left',1);txt(224,68,'20 and 21',G,11,'left')
+txt(224,99,'Horizontal pair',R,11,'left',1);txt(224,116,'20 and 82',G,11,'left')
+end()
+start('subpixel',132);head(15,'Two views of the same edge','Scene coordinates')
+for j,shift in enumerate([0,15]):
+    y=39+j*49;txt(14,y+10,['First','Second'][j],D,11,'left')
+    for i in range(10):
+        x=83+30*i+shift
+        box(x,y,29,24,gray(.16+.75*np.clip((x+30-231)/30,0,1)))
+line(231,30,231,119,R,1.7,True);end()
+bars('align',[('8 still frames',sqrt(8),'2.83×'),('4 accepted',2,'2.00×'),('1 accepted',1,'1.00×',R)],3,'SNR ratio','Equal independent exposures')
+start('edge',155);head(17,'A tilted card','Fractions of a bright pixel')
+for j in range(4):
+    edge=3.1+j*.25
+    for i in range(7):
+        v=np.clip(i+1-edge,0,1)
+        box(27+35*i,32+j*28,34,27,gray(.14+.82*v))
+    txt(292,45+j*28,str(int(round((4-edge)*100)))+'% bright',G,11,'left')
+line(27+35*2.975,32,27+35*3.975,144,R,1.5);end()
+start('overshoot',147);head(17,'The same boundary with two renderings')
+for j in range(2):
+    x=24+j*198
+    line(x,60,x+172,60,G,.6,True);line(x,111,x+172,111,G,.6,True)
+    path([(x+86+v,85.5-25.5*np.tanh(v/(15-9*j))-j*18*np.sin(v/9)*exp(-(v/22)**2)) for v in np.arange(-86,87)],T if not j else R,2)
+    txt(x+86,135,['Gentle transition','Bright and dark halos'][j],D,10.6)
+end()
+start('texture',147);head(15,'Compare with the actual thread positions')
+for j,s in enumerate(['Original','Soft','Shifted']):
+    y=34+j*37;txt(88,y+12,s,G,11,'right')
+    stripes(99,y,303,26,8,[.88,.33,.88][j],pi*j/2 if j==2 else 0)
+line(212.6,31,212.6,140,R,1.2,True);end()
+start('dies',181);head(16,'Two layouts on identical wafers','Whole dies only')
+for j,x in enumerate([110,311]):
+    dot(x,94,W,64);p=[14,28][j];n=0
+    for a in range(-6,6):
+        for b in range(-6,6):
+            if (max(abs(a),abs(a+1))*p)**2+(max(abs(b),abs(b+1))*p*.75)**2<=64**2:
+                box(x+a*p+1,94+b*.75*p+1,p-2,p*.75-2,L if j==0 else '#75BBC0');n+=1
+    txt(x,170,str(n)+' complete rectangles',G,10.5)
+end()
+start('defects',144);head(16,'Same active area and same three defects')
+for j,x in enumerate([19,226]):
+    for i in range(4//(j+1)):
+        for v in range(4//(j+1)):
+            box(x+i*44*(j+1),37+v*24*(j+1),44*(j+1)-2,24*(j+1)-2,L)
+    for a,b in [(19,16),(113,37),(56,73)]:dot(x+a,37+b,R,4)
+end()
+steps('yieldpath',('Illustrative random pairing of two layers','100 starts','80 imagers','72 pairs','~68 pass'))
+# Alternative measurements
+start('motion',142);head(17,'A bright strip moves two places to the right')
+for j,label in enumerate(['Before','After','Events']):
+    y=47+j*36;txt(71,y,label,G,11,'right')
+    for i in range(10):
+        a=2<=i<6;b=4<=i<8
+        if j<2:box(86+i*32,y-14,30,28,W if [a,b][j] else D)
+        else:tag(101+i*32,y,'+' if b and not a else '−' if a and not b else '',30,28,W if a==b else L if b else Y)
+end()
+start('thresholds',151);head(17,'One pixel watching a gradual rise','Time →')
+for i,l in enumerate(['100','125','156']):
+    y=123-37*i;txt(46,y,l,G,11,'right');line(58,y,404,y,G,.7,True)
+line(58,123,394,32,T,2)
+path([(58,123),(195,123),(195,86),(331,86),(331,49),(395,49)],B,1.6)
+for x,y in [(195,86),(331,49)]:dot(x,y,R);line(x,y,x,130,R,1,True);txt(x,140,'ON',R,10)
+end()
+steps('eventpair',('One threshold crossing on a dim patch','20 to 25','Ratio 1.25','One ON'),('Same proportional change on a brighter patch','40 to 50','Ratio 1.25','One ON'))
+start('onebit',136);head(16,'Short exposures','Electrons arriving')
+for j,label in enumerate(['Arrivals','Binary','Counting']):
+    y=46+33*j;txt(80,y,label,G,11,'right')
+    for i,v in enumerate([0,1,1,0,2,0,3,1]):
+        x=106+i*40;tag(x,y,'' if not j else int(v>0) if j==1 else v,36,27,Y if v>1 else W)
+        if not j:
+            for h in range(v):dot(x+(h-(v-1)/2)*9,y,T,3.6)
+end()
+tracks('dead','A detector that needs time to recover',[('Photons',[(i,i+.1,G) for i in [1,1.9,4,7,7.6]]),('Pulses',[(i,i+.18,T) for i in [1,4,7]]),('Unavailable',[(i,i+2,R) for i in [1,4,7]])],10)
+start('tof',128);head(17,'A round trip in 20 nanoseconds')
+tag(64,74,'Camera',96,64,L);tag(369,74,'Wall',65,64,W)
+arr(117,55,331,55,T);arr(331,94,117,94,B)
+txt(225,43,'3 m out',T);txt(225,110,'3 m back',B)
+end()
+start('depthcolor',161);head(17,'Absorption depth','Overlapping distributions')
+for j,(co,w) in enumerate([(B,33),(T,83),(R,161)]):
+    path([(51+x,130-87*exp(-x/w)) for x in range(345)],co,2)
+    txt(255+54*j,43,['Blue','Green','Red'][j],co,11,weight=1)
+line(51,130,398,130);line(51,130,51,33);txt(229,147,'Deeper into silicon →',G,10.4)
+end()
+steps('inks',('Ink A under two lamps','Visible 50','Infrared 80','Light in IR'),('Ink B under the same lamps','Visible 50','Infrared 20','Dark in IR'))
+start('film',140);head(16,'A separate absorber above a readout circuit')
+for i,(h,colr,l) in enumerate([(45,L,'Light-sensitive film'),(77,Y,'Electrical contacts'),(110,W,'Silicon readout')]):
+    if i==1:
+        for x in range(18,403,49):box(x,h-11,43,22,colr)
+    else:box(18,h-11,386,22,colr)
+    tag(211,h,l,153,19,colr)
+for x in [45,95,333,377]:
+    arr(x,25,x,53,B);arr(x,56,x,105,T)
+end()
+tracks('nightwalk','Combining a short burst',[('Camera',[(i,i+.8,T) for i in range(6)]),('Window',[(i,i+.8,B) for i in range(6)]),('Moving face',[(2,2.8,R)])],6)
+tracks('finishline','Which frame includes the event?',[('Airborne',[(2.4,3.5,R)]),('Slow burst',[(i,i+.32,B) for i in [0,4,8]]),('Fast burst',[(i,i+.32,T) for i in range(9)])],9)
+start('turncloth',147);head(17,'A change of direction','Fixed sensor grid')
+for j in range(2):
+    for i in range(14):
+        for v in range(7):
+            ph=2*pi*.46*(i*cos(j*pi/4)+v*sin(j*pi/4))
+            box(17+j*201+i*13,34+v*13,12,12,gray(.5+.44*cos(ph)))
+    txt(107+201*j,135,['Across the rows','Turned 45 degrees'][j],G,10.6)
+end()
+
+# Three tests of information lost during readout.
+start('clipping',157)
+head(16,'Which device runs out first?','Same input along a row')
+for j,(l,v,hi,lo) in enumerate([('Jacket','20','20','20'),('Curtain','5,000','Clips','5,000'),('Window','30,000','FD full','FD full')]):
+    y=65+j*34;txt(78,y,l,G,11,'right')
+    for i,s in enumerate([v,hi,lo]):
+        tag(138+i*105,y,s,97,28,W if i==0 else (L if s==v else Y))
+for j,l in enumerate(['Input','8× path','1× path']):txt(138+j*105,39,l,D,10.8,weight=1)
+end()
+start('lostreset',153);head(16,'At the end of a bright exposure','Electrons')
+for j,values in enumerate([[7000,1000,34000],[7000,0,0]]):
+    y=64+j*49;txt(96,y,['Before reset','After reset'][j],G,11,'right')
+    for i,v in enumerate(values):
+        x=151+i*99;tag(x,y,format(v,','),88,29,L if v else Y)
+        if i==0:line(x+45,y,x+54,y,G,.9,True)
+        if i>0 and j:txt(x,88,'×',R,14,weight=1)
+for i,l in enumerate(['Diode','FD','Extra store']):txt(151+i*99,38,l,D,11,weight=1)
+txt(260,140,'35,000 electrons lost',R,10.8,weight=1);end()
+start('refs',174);head(16,'What does the column remember?','Before transfer')
+for j in range(2):
+    x=16+j*205;txt(x+91,40,['One shared reference','Local references'][j],D,11,weight=1)
+    for i,v in enumerate([996,1002,998]):
+        y=70+i*34;tag(x+33,y,'Row '+str(i+1),60,25,W)
+        if j or i==2:
+            arr(x+65,y,x+88,y,B)
+            tag(x+135,y,str(v)+' mV',90,26,L)
+        else:
+            txt(x+135,y,str(v)+' mV',G,10)
+            line(x+102,y,x+170,y,R,1.4)
+    txt(x+91,162,['Last reset only','All three preserved'][j],T,10.5)
+end()

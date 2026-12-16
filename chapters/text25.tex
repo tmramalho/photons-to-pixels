@@ -1,8 +1,36 @@
 \chapter{The cost of a square millimeter}
 
-A phone sensor manages to put sophisticated readout circuits under pixels barely a micrometer apart. Surely it should be easier to provide the same feature on a camera with four-micrometer pixels. There is sixteen times as much area per site. Why might a designer with all that extra space still leave it out?
+\names{Full frame, medium format, partially stacked and stacked CMOS}
 
-The extra room really does help with some of the circuits in Chapter 16. The surprise is what happens when we step back from one pixel and look at the whole manufacturing process. We will estimate how many sensors an ideal wafer could supply, allow for the ones that fail testing and then add a second layer. The numbers will help separate a problem of physical feasibility from a decision about the camera a company can afford to make.
+A camera company puts fast readout in a phone-sized sensor. A year later a much more expensive camera still uses a conventional chip. If the larger pixels give the engineer more space to fit the electronics, why can't the manufacturer simply enlarge the phone design?
+
+\topic{How many chances do we get to build a good one?}
+
+Imagine receiving a circular sheet of polished silicon, a \emph{wafer}. The machines that handle it cost money to run whether we put small or large pictures on it. The finished rectangles cut out of it are called dies. Let's lay out a few before we worry about any transistors.
+
+\sketch{dies}{Double the length and width of a die. Its area quadruples, and many more positions near the rim no longer fit. These are illustrative layouts.}
+
+A sliver missing from one corner can make the whole rectangle unusable. Even before testing anything, the price of a wafer has to be shared over fewer devices. And the tiny chip in a phone may be sold in quantities that spread the cost of designing it very widely.
+
+\topic{How much damage can a single speck do?}
+
+Pretend the orange marks in the next drawing are defects severe enough to ruin the die they touch. For the time being we will be equally unlucky on both pieces of silicon. They have the same area and the marks lie at the same positions.
+
+\sketch{defects}{On the left three of sixteen dies are affected. On the right three of four are affected. The defect locations haven't changed.}
+
+An actual bad pixel need not ruin a camera. We can often record its address and interpolate from neighbors. A damaged line that distributes a time reference to thousands of columns is another matter. The useful defect rate for a cost estimate depends on what the manufacturer can repair, conceal or accept.
+
+\topic{What if the camera has two layers?}
+
+Make a working image layer. It still needs a working logic layer underneath it and good connections between them. Pair the layers at random and every failure downstairs can waste a perfectly good imager upstairs.
+
+\sketch{yieldpath}{In a simplified batch, 80 percent of imagers work, 90 percent of their partners work and 95 percent of those bonds succeed. The final count is an expectation.}
+
+Testing and selecting pieces before bonding can help, at a cost. Another approach is to add fast circuitry only where it solves the most urgent readout problem. The term \emph{partially stacked} is a reason to look for a drawing of which regions received the extra circuitry. On the Nikon Z6III, Nikon describes high-speed circuits stacked along the upper and lower edges of the imaging region~\cite{z6}. That tells us where to look for extra parallel readout. We cannot infer what percentage of the cost of a fully stacked chip it represents.
+
+\topic{From wafer layout to camera price}
+
+Let's estimate how much extra expense a manufacturer might accept to make a large camera faster. We'll begin by counting dies, then include losses from defects and bonding. Only when we know what the improvement costs per good sensor can we return to the sales forecast and ask whether it pays for the design.
 
 \topic{Cutting rectangles from a circle}
 
@@ -67,3 +95,7 @@ So far our cost calculations assume the camera must deliver a number for every s
 \study{When the forecast is wrong}{Take the 30 monetary units of additional margin in the earlier example. Suppose the project actually spends the 3 million allowed by its original forecast and sells 60,000 cameras. The extra contribution totals 1.8 million, leaving 1.2 million uncovered. The stacked sensor might have met every electrical requirement. The shortfall came from the number of cameras over which the fixed cost was spread. Conversely, sharing a sensor between two models can change the decision without changing a transistor.}
 
 \problem{A custom design costs an additional 12 million monetary units before production and saves 30 per camera. What shipment volume recovers that development cost?}{Ignoring financing and yield differences, $12{,}000{,}000/30=400{,}000$ units. A much larger market can justify a complex process even when its individual products are cheaper.}
+
+\topic{What the IQ4 and GFX dimensions tell us about cost}
+
+The IQ4 150MP active rectangle is roughly 53.4 by 40 mm~\cite{iq}. The GFX100S II's is 43.8 by 32.9 mm~\cite{gfx}. The first uses about 1.48 times the active area of the second. That ratio is a useful start for a wafer sketch. Add the surrounding circuitry, manufacturing margins and test requirements before estimating good dies. The published dimensions give us a way to ask about cost without pretending to know either manufacturer's yield, wafer contract or retail margin.

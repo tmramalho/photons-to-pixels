@@ -1,5 +1,35 @@
 \chapter{Noise and the limits of a photograph}
 
+\names{High ISO noise, signal-to-noise ratio and stops of dynamic range}
+
+Try taking a photograph of a dark room, then lift the shadows until you can see the books on a shelf. Some of the speckles move from picture to picture, and a pale vertical line may stay in one place. If we could replace every transistor in the camera with a perfect one, how much of that mess would go away?
+
+\topic{What does a perfectly quiet camera see?}
+
+Let's keep just one patch of dark paint on the shelf and let our imaginary camera count the detected electrons without ever making a mistake. We have time to make eight short exposures. These are possible results.
+
+\sketch{scatter}{Read each little column as an exposure of the same patch. The eight readings add up to 24 electrons.}
+
+If we had stopped after the first picture, we'd have guessed four electrons per exposure. The second suggests two. With all eight we get an average of three. Nothing about an exact count of four tells us how many opportunities for a detection there will be in the next exposure. This variation goes by the name \emph{shot noise}.
+
+You can see why it becomes so troublesome in a shadow. One additional electron takes a count of two up by half. One additional electron in a count of ten thousand barely registers. There is a wrinkle here, because the brighter patch also has more opportunities for the count to fluctuate.
+
+\sketch{fraction}{For ordinary independent arrivals the typical fluctuation grows from two electrons to a hundred across these examples, yet it occupies less and less of the signal.}
+
+A useful way to remember the result is to imagine combining four equal exposures. Their signals all add. The errors sometimes go in the same direction and sometimes in opposite directions. Over many trials the size of the combined random error grows by a factor of two, while the signal grows by four. So we are twice as sure of the brightness in relative terms. You pay four times as much light for that factor of two.
+
+\topic{What changes when we put the electronics back?}
+
+Cover the camera and take the shortest exposure it allows. There should be hardly any electrons from light. But the electronics still have to decide on a voltage and assign a number to it. A tiny uncertainty in that voltage may look to us exactly like an extra electron or two. This contribution is called \emph{read noise}. In a very deep shadow it can matter a great deal whether we incur that uncertainty once in a long exposure or four times in four short ones.
+
+A streak that sits in exactly the same column is a different clue. If one measuring circuit has a small offset, every result it reports can be a little high. Average a hundred pictures and the random variations subside, making the streak embarrassingly easy to see. Subtracting a carefully measured map of the offsets can help where averaging the scene alone fails.
+
+\sketch{range}{A toy camera with a noisy lower end and a hard upper limit. Count the intervals between the numbers to count stops.}
+
+Think about how you would assign this camera a dynamic range. At the bright end two different inputs eventually turn into the same output. At the dark end there is no equally abrupt event. Would you be satisfied if you could just detect the presence of the shelf, or do you need to read the titles? We will calculate what that choice does to a specification in stops.
+
+\topic{How confident can we be about a shadow?}
+
 Two adjacent patches of a shadow give us four electrons and two electrons. A tempting description of the photograph is that the first patch is twice as bright as the second. Suppose a perfect instrument has counted both packets for us, so there is no possibility of a mistake in either number. How strong is the evidence that the patches differ at all?
 
 This question will help us separate three kinds of uncertainty. There is the randomness of the light and its detection, the uncertainty introduced when the camera reads what it collected, and the uncertainty we are willing to accept for a particular purpose. A photographer trying to see a star and a photographer trying to reproduce two very similar shades of gray can reasonably have different requirements for the same camera.
@@ -69,3 +99,7 @@ You can often see the distinction by comparing a single exposure with an average
 \study{A choice between two improvements}{Suppose a patch contributes nine electrons and read noise is three electrons rms. We could double the light reaching the patch, or halve the read noise. Ignoring the background, doubling the light gives $18/\sqrt{18+9}=3.46$. Halving the noise gives $9/\sqrt{9+2.25}=2.68$. Now start with one electron. The corresponding values are $2/\sqrt{11}=0.60$ and $1/\sqrt{3.25}=0.55$. Even here an extra stop of real photons is valuable. Whether we can afford the longer exposure is a separate question about movement.}
 
 \problem{What exposure multiplier doubles SNR from a starting signal of 4 electrons with $r=4$ and negligible background?}{Initial SNR is $4/\sqrt{20}$. Set $s=8/\sqrt{20}$ in the threshold equation. The target signal is about 8.93 electrons, a factor of 2.23. The answer lies between the read-limited factor two and shot-limited factor four.}
+
+\topic{Looking for a change in the noise floor}
+
+The ASI2600 Pro's gain control is particularly instructive. ZWO describes a change to high conversion gain at a setting of 100~\cite{zpro}. Compare points just below and above that setting on the read-noise curve, then look at the capacity and dynamic-range curves. A quieter reading in units of electrons can make a faint object easier to distinguish even though the number of photons from the object has stayed the same. The control value 100 belongs to this camera's gain scale. It has no general equivalence to ISO 100.

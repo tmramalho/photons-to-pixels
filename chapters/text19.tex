@@ -1,8 +1,36 @@
 \chapter{Diffraction from first principles}
 
-Go outside at night and focus carefully on a bright star. It is so far away that for our purposes the wavefront reaching the lens is flat. If the lens is perfectly made and the sensor sits exactly at the focus, the last two chapters predict that every ray from the star will arrive at a single point. Yet even an ideal lens spreads its light into a bright center surrounded by faint rings. Closing the aperture makes the center wider.
+\names{Diffraction, diffraction limit and the sharpest aperture}
 
-To see where this pattern comes from, we will temporarily replace the round aperture by a long narrow slit. We can locate the first dark region with a ruler and a little geometry. After that, the integral for the round lens will be easier to interpret. Our eventual aim is to understand what happens to a photograph when the bright center spans several pixels.
+If a review says your camera becomes \emph{diffraction limited} at f/8, is there some sense in which f/11 stops working? Try photographing a row of books at an angle. At f/11 more titles may be readable than at f/8, even though the very finest print on the book you focused on has softened a little. Both observations are quite reasonable.
+
+\topic{What did the ray drawing leave out?}
+
+In the last chapter we kept the middle of a cone of light and threw away its outside rays. The geometry gave us a smaller blur for a misplaced focus. If that were the whole story, an extremely small hole would give us an extraordinarily detailed image of almost everything. Anyone who has made a pinhole camera knows that the last part of that prediction fails.
+
+Think of the light reaching one point on the sensor as a collection of small oscillations arriving by different routes through the opening. For a single distant point and a single color, a well-focused lens has been shaped so these contributions arrive in step at the center of the image. When one is pushing the electric field upward, so are the others.
+
+\sketch{phasors}{An arrow is a compact way to record the size and timing of an oscillation. Two equal contributions can reinforce each other or cancel.}
+
+Walk a little to the side on the sensor. The path from one edge of the opening has become longer relative to the path from the opposite edge. Some contributions are now a little late. The farther you walk, the more they disagree. A dark region can appear even though light from every part of the opening reaches it.
+
+\topic{Why does making the opening smaller widen the spot?}
+
+Replace the circle by a slit for a moment. If we walk far enough sideways, the phase can turn through a whole cycle as we go from one side of the slit to the other. For every contribution from the first half we can now find one in the second half that is exactly half a cycle out of step.
+
+\sketch{turns}{Match 1 with 5, 2 with 6 and so on. Every matched pair points in opposite directions. The connecting lines mark pairs, not paths taken by light.}
+
+Now cover half the slit while you stay at that same place on the sensor. You've removed the entire second set of partners. The point that used to be dark gets brighter, even though you blocked some light. You have to walk farther from the center to find complete cancellation again. That is the part of diffraction I find easiest to remember.
+
+\sketch{airyrings}{A circular opening produces rings. These calculated patterns share a spatial scale. Each peak is normalized separately and the faint rings are brightened for visibility.}
+
+A round opening changes the arithmetic of the cancellation because there is more area available near the middle than at the edges. It gives us the \emph{Airy disc}, the central patch out to the first dark ring. The image of each point is spread over a neighborhood. Whether that prevents us distinguishing two threads depends on how much darker the space between them remains.
+
+\sketch{spots}{Two illustrative intensity profiles add to give the orange curve. As the centers come closer, the dip between them becomes difficult to see. These smooth profiles illustrate overlap rather than the exact ring pattern.}
+
+\topic{Calculating the width of the central patch}
+
+To put distances on the ring drawing, focus on a star so far away that its wavefront is practically flat when it reaches the lens. We'll start by adding contributions from two small openings, then fill in a slit and finally restore the circular pupil. Pay particular attention to the first position at which the contributions cancel. Its distance from the center is the radius we will compare with the pixels.
 
 \topic{Adding the waves from two parts of the opening}
 
@@ -81,3 +109,7 @@ Each wavelength has its own PSF, focal shift, filter transmission and detector e
 Even the phrase first dark ring becomes approximate in white light. The radius where the green pattern vanishes is generally bright in the red and blue patterns. That is another reason to use a measurement that can describe a gradual reduction in contrast across the entire image, even where no completely dark ring remains.
 
 \problem{At 550 nm what f-number makes the first-dark-ring diameter equal to two 3 micrometer pitches?}{$N=6/(2.44\cdot0.55)=4.47$. This is a geometric coincidence between two chosen scales. No discontinuous loss takes place at that aperture.}
+
+\topic{At f/8 on a 102 megapixel camera}
+
+Divide the GFX100S II's 43.8 mm width by its 11,648 output columns~\cite{gfx}. You get about 3.76 micrometers per sample. At f/8 in 550 nm light, the ideal Airy diameter is about 10.7 micrometers, or 2.85 sample spacings. Put a point halfway between two columns and move it a little to the right. Several readings change together and their balance changes. A spot spanning nearly three sites still carries position information. The next question is how much contrast survives at the spacing of the titles you want to read.

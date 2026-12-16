@@ -1,10 +1,52 @@
 \chapter{LOFIC and the fate of excess electrons}
 
-Return to the photograph of the musician. Suppose the pixel looking out of the window collects 42,000 electrons during the time we need for the jacket. Its photodiode can hold only 7,000. Even the fastest, most accurate measurement at the end of the exposure comes too late for 35,000 electrons. Where could we put them in the meantime?
+\names{LOFIC, single-exposure HDR and triple conversion gain}
 
-One solution uses a lateral overflow integration capacitor, usually called a LOFIC~\cite{lo,h34,h37}. Each word tells us something about the operation. Electrons that would overflow are given a path sideways within the pixel. A capacitor accumulates that charge during integration. It can hold a great deal of charge because we can choose its size without requiring it to measure the first few electrons in the shadows.
+A phone sensor announcement might put \emph{LOFIC} next to \emph{single-exposure HDR}. Think back to our two containers. If the extra space is so useful, why did we wait until after the exposure to connect it? What if the first container fills up while the light is still arriving?
 
-We will work through this design three times at increasing levels of detail. First we will account for the electrons without worrying about the exact transistor layout. Next we will follow the clock sequence of a published pixel, including a case where the first attempt to empty the photodiode is deliberately allowed to fall short. Finally we will examine the readout electronics. It is possible to conserve every electron and still produce a band of conspicuous noise across the middle of the picture.
+\topic{How soon do we have to make a decision?}
+
+Suppose a window will supply 42,000 electrons over six milliseconds and the photodiode can hold 7,000. Imagine we could pause the light and inspect the pixel after half a millisecond. It contains 3,500 electrons on average. At one millisecond it's already full. The musician's jacket, meanwhile, may need every bit of the six milliseconds to produce a useful reading.
+
+\sketch{spillclock}{The orange interval begins when the well fills. A change of gain made in the gray interval can only act on charge that survived the exposure.}
+
+We could shorten the exposure for everyone. That would preserve the view through the window at the expense of the jacket. We could also build an enormously wide first container. But then the water from a dark fold barely wets the bottom. Can we arrange for the extra container to help only a pixel that needs it, without putting a little computer in every pixel to make that decision?
+
+\topic{How can charge cross a barrier that is still in place?}
+
+Imagine two gardens separated by a low wall. On a damp morning all the water stays where it falls. In heavy rain water eventually runs over the wall into the second garden. Nobody has to open a gate at the exact moment that happens.
+
+\sketch{spill}{The small collecting region reaches its spill level. Further arrivals accumulate in a second region. The widths and amounts illustrate one particular exposure.}
+
+In silicon we set an electrical barrier at a chosen height. The first few electrons settle into the well and have little chance of getting over it. As more arrive, their mutual repulsion makes it easier for later arrivals to escape. We deliberately make the easiest route lead toward another storage region within the same pixel. A neighboring dark pixel with the identical barrier may never spill a single electron during this exposure.
+
+The name \emph{lateral overflow integration capacitor} describes this arrangement~\cite{lo,h34,h37}. Lateral tells you the charge travels sideways. Overflow tells you which charge takes that route. Integration tells you the store is accumulating charge while the scene is being observed. And capacitor tells you what holds the extra signal.
+
+\sketch{overflowpath}{In one published layout the path passes the transfer gate TX, floating diffusion FD and storage gate SG. The reset path stays blocked while the charge is needed.}
+
+\topic{Can we still reset FD just before we read the diode?}
+
+This is where the water drawing needs a correction. We have drawn two cleanly separated stores. In a real five-transistor design the route between them may itself hold part of the signal. FD could already contain electrons from the window. Resetting every node in preparation for the first reading could drain exactly the light we worked so hard to preserve.
+
+Suppose that at the instant the light stops, 1,000 of the 35,000 overflow electrons happen to be on FD and the rest have reached the auxiliary capacitor. Leave the transfer barrier up, join FD to the auxiliary store and reset them together. What would we get back?
+
+\sketch{lostreset}{The reset clears FD and the extra store. Only the diode is protected. Later we will read these same three inventories in an order that preserves the total.}
+
+We have to know which switches conduct when we observe a voltage. Suppose a designer tells you the small side contains 7,000 and gives you a second number. Is it safe to add the two?
+
+\sketch{countonce}{The first calculation assumes an independent measurement of the excess. The second deliberately makes a mistake with a combined reading.}
+
+When the second voltage comes from joining the storage regions and completing transfer, it already represents the total. The earlier reading remains useful because a change of just a few electrons is easier to see on the small node. We can choose between two estimates or blend them where both work. We have no license to count a group of electrons twice.
+
+\topic{Where would a third gain fit?}
+
+Add an amplifier after the source follower and give it two settings. We can measure the small node with plenty of amplification for the darkest folds, then with less amplification for the lit shoulder. Finally we join the large store for the window. That is one way to get three readings out of two physical storage scales. A circuit that actually switches among three capacitances is another possibility. Look for the switch diagram before deciding how many capacitors a claim of triple gain implies.
+
+We will now replace the low wall with the actual sequence of barriers in a published pixel. The most revealing moment is the first attempt to empty the diode. Even a transfer that leaves electrons behind can be useful if we have arranged a second chance to collect them.
+
+\topic{From the spill level to a working circuit}
+
+There are three checks to make on our design. First we will account for the electrons at any brightness without worrying about the exact transistor layout. Next we will follow the clock sequence of a published pixel, including a case where the first attempt to empty the photodiode is deliberately allowed to fall short. Finally we will examine the readout electronics. It is possible to conserve every electron and still produce a band of conspicuous noise across the middle of the picture.
 
 \topic{Choosing where the charge will spill}
 
@@ -131,3 +173,7 @@ The table separates a full-resolution 30 fps entry from 12.5 MP operation includ
 What does this leave us able to predict from a sensor description? An overflow path makes it physically plausible to preserve highlights during a long exposure without asking the small FD to accept the whole signal at once. The appearance of the transition still depends on which intermediate readings were made and how the camera combined them. We will next compare that single-exposure result with other ways of recording a bright window, including methods that observe it at a different time from the jacket.
 
 \problem{At what signal is the handoff penalty below 1 dB for 1 and 50 electrons rms?}{Solve $(N+2500)/(N+1)<10^{0.1}$. The crossing is approximately 9,650 electrons. A diode limited to 7,000 needs a quieter low path, another overlap strategy or a relaxed specification.}
+
+\topic{Which LYTIA L910 mode would you use?}
+
+Go back to Sony's L910 mode table~\cite{ly}. Suppose you're filming a bright shop sign and want 60 frames per second. Find the row labeled TCG-HDR with LOFIC at 12.5 megapixels. That row connects the overflow mechanism to a particular job. Switching to the full-resolution row changes the available rate. If you want to know whether the sign will flicker, there is still a question the overflow capacity cannot answer. How long was each pixel actually observing the light?

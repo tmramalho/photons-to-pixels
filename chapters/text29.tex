@@ -1,8 +1,38 @@
 \chapter{Three cameras designed from constraints}
 
-On an evening walk you notice a person crossing in front of a bright shop window. The next morning you go to a race and try to catch a runner at the instant both feet leave the ground. Later you need to photograph a piece of woven fabric so that another person can inspect its threads. If we could build a camera especially for each photograph, where would we spend the available light, silicon area and time?
+\names{Night mode, high-speed continuous shooting and high-resolution capture}
 
-We will take each proposal far enough to predict a failure and design a test for it. The parts and performance targets are hypothetical, even where we borrow familiar dimensions from a real format. Keep track of the settings that allow each number to be achieved. A camera that meets its noise target only in a slow readout mode has yet to demonstrate that sensitivity at the finish line.
+Imagine packing one camera for an evening walk, a race the next morning and a visit to a textile studio. You keep returning to three lines in the specifications. How good are the shadows? How fast can it shoot? How much detail does it resolve? This time we're going to write the test for the camera before we choose the sensor.
+
+\topic{What could we average on the walk?}
+
+Frame a person in front of a bright shop. Wait until the lighting in the shop is interesting and the expression on the person's face is just right. You have a phone that can hold a short history of pictures. Which of them do you want?
+
+You might be happy to use all the pictures of the window provided the lettering stayed still and the highlights never clipped. But if the expression lasts for only one of those frames, an indiscriminate average could replace it with a face that was never there.
+
+\sketch{nightwalk}{One possible reconstruction. The window benefits from six measurements. The face depends on one critical interval.}
+
+Make a second photograph of the empty shop with the same settings. If the night mode gains much more on the window than it did on the face, we have a reason to ask about motion and frame selection before blaming the sensor. A quieter single exposure may be worth more to this photographer than a longer burst.
+
+\topic{Which instant belongs to a runner?}
+
+The next morning the runner is briefly airborne. We would like both feet clear of the ground, with the outline of the shoes intact. A very short exposure is good for the shoes. It can also leave a great deal of time between exposures in which the decisive moment can pass unseen.
+
+\sketch{finishline}{The red interval falls between two blue exposures. Shorter spacing between starts gives the green sequence an observation inside it.}
+
+Now ask whether the runner's head and shoes were recorded at the same instant. We have three separate time requirements. One concerns how far a shoe moves during a row's exposure. Another concerns the row times across the body. The third concerns how often we try again. On the box these may appear as maximum shutter speed, shutter type and frames per second.
+
+\topic{What would count as an accurate textile photograph?}
+
+The cloth can wait for a tripod and a long exposure. Its problem is that the repeating weave is almost exactly the wrong size for our grid. Rotate the sample a little. If a large colored pattern moves dramatically while the visible threads barely turn, we have a clue that the sensor and reconstruction are contributing something of their own.
+
+\sketch{turncloth}{Two sets of ideal point samples of the same fine pattern. A change of direction alters the spacing encountered along each row.}
+
+Put a ruler beside the cloth. Decide which pair of threads must be distinguishable, work out their separation in the image plane and choose an aperture that keeps useful contrast there. Only now do we know how much a finer grid or a better lens might buy. In the designs that follow, keep asking what the camera would have to measure to pass each of these three tests.
+
+\topic{Turning the photographs into requirements}
+
+Let's put numbers to the camera for the evening walk, the camera for the race and the camera for the textile studio. These are hypothetical designs even where the dimensions resemble an existing product. Keep the operating mode beside each performance figure. A camera that meets its noise target only in slow readout has yet to demonstrate that sensitivity at the finish line.
 
 \topic{The evening walk. Start with the lens}
 
@@ -99,3 +129,9 @@ The first photograph in Chapter 1 was a plain wall under a streetlight. We asked
 When you next find an unexpected softness, stripe or patch of grain in a photograph, you can choose a second picture that changes one of those conditions. Predict what should move, fade or remain fixed if your explanation is right. A few carefully chosen exposures can settle questions that a long list of specifications leaves open.
 
 \problem{Which design gains the most from doubling frame rate at fixed per-frame performance?}{There is no unique answer without a task. In the motion camera it halves the interval between poses but leaves within-frame blur unchanged. In the pocket camera it shortens the burst if integration still fits. In the studio design it may only fill storage sooner.}
+
+\topic{Three specification sheets and one last experiment}
+
+Look again at the Pixel 3's reconstruction~\cite{pixel}, the Alpha 9 III's shutter and burst timing~\cite{a9} and the IQ4 150MP's active grid~\cite{iq}. Each gives one concrete starting point for our three photographs. The processor can borrow observations across time, the shutter can make the rows agree on an instant, and a large image can spread a thread across more sites. None of those strengths guarantees the others.
+
+Try the shop window one last time. Make one picture with a person standing still and another as they turn their head. Keep the lettering in both frames. If the letters are clear and only the moving face suffers, which chapter would you open first? If the letters turn into a rippling pattern even in the empty shop, what would you change about the next exposure? You now have a way of asking the camera a much more specific question than whether its sensor is good.

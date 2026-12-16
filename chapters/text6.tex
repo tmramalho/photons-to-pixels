@@ -1,8 +1,38 @@
 \chapter{Inside a four-transistor pixel}
 
-Let us return to the middle pixel of the bottom row in Chapter 5. We wanted to collect 900 electrons, produce a voltage drop we could measure, and make the result available on a wire that other pixels also use. The previous chapter gave us three useful components. A switch prepares the measuring node, a buffer drives the wire, and another switch chooses which row may use it. Why, then, do camera engineers talk so often about a four-transistor pixel?
+\names{Active-pixel CMOS, 4T pixels and shared readout}
 
-We can answer that by building a working pixel with just three transistors and seeing which choices it forces on us. Once we have added the fourth, we will follow the voltage all the way to the column and calculate what happens if we make the measuring node smaller. There is a limit to how far we can take that improvement.
+A camera box may say simply CMOS. A circuit paper might call the same family of designs \emph{4T}, short for four transistors. If one transistor can turn the voltage from a little group of electrons into a reading, what are the other three doing? Let's try to use just the one and add the others when we get stuck.
+
+\topic{What goes wrong when we connect a wire?}
+
+A wire looks almost costless in a drawing. The moment you build one across several thousand pixels it becomes quite a substantial electrical object. Electric charge has to move onto or off it whenever its voltage changes. Try connecting the tiny measuring point directly to this long wire. The packet that would have made a very visible voltage change on its own now has to change the voltage of the wire too. The larger the wire's capacitance, the smaller the change.
+
+Instead we let the small measuring point control a transistor called a \emph{source follower}. For now think of it as a buffer, a device whose output follows the input while supplying the current the wire needs. The column can have a great deal of capacitance and the signal electrons can stay on the little measuring point.
+
+\sketch{column}{Two buffers want to set the voltage of the same blue wire. The lower switch is conducting. The upper one isolates its buffer.}
+
+We've immediately run into a second problem. What if the top buffer wants the wire at one volt and the bottom one wants it at two? Connect both and the result depends on how hard each transistor drives the wire. We want a clean choice, so we put a switch after each buffer. All the switches across a row can share one instruction. This is the \emph{row select} transistor.
+
+\topic{How do you prepare the meter while the photograph is still forming?}
+
+At the end of Chapter 5 we had to empty the measuring point after each group of electrons. A third transistor, the \emph{reset} switch, connects it to a supply to do that. We could use the photodiode itself as the measuring point. But try resetting it just before you take a reading. You've emptied the very place where the photograph was waiting.
+
+Now let the diode keep looking at the scene while we prepare a separate small piece of silicon called the \emph{floating diffusion}, or FD. Floating means that we can disconnect it from any path that would force it to a particular voltage. We put our fourth transistor between the two places. Its gate controls the barrier that we drew in Chapter 3.
+
+\sketch{collect}{The transfer gate blocks electrons while FD is prepared. A sloping switch blade indicates an electrical break. The tiny orange gap at the buffer is an insulator.}
+
+Notice how late in the exposure we can do this. Until we lower the barrier at the diode, nothing we do to reset FD is supposed to empty the diode. Once we've recorded FD's starting voltage we can move the electrons across.
+
+\sketch{transfer}{The transfer switch conducts briefly. We measure the final voltage with the switch back in the same state as for the reference.}
+
+Suppose the starting voltage was a little lower today than yesterday. Since we measured it just before the electrons arrived, we know how far today's voltage fell. It would have been much harder to remember a starting voltage measured a long exposure ago. That timing advantage helps explain why people were willing to pay for a fourth transistor inside such a small square.
+
+There is an apparent inconsistency in the drawings. If a transistor is a switch, why have we drawn one of them as a buffer? To answer that, we have to look at what its gate does between fully off and fully on.
+
+\topic{One device in four positions}
+
+Return to the middle site of the lower row in Chapter 5. We want to follow its 900 electrons all the way to a change on the column wire. We'll do the calculation for two versions of the circuit, first with the collecting diode doing its own measuring and then with a separate FD. Watch what happens to the signal from one electron when we make the measuring point smaller.
 
 \topic{One transistor, two jobs}
 
@@ -105,3 +135,7 @@ For a preview of the next two chapters, here is the entire calculation with a la
 \study{A complete packet of 10,000 electrons}{Take $C_{\rm FD}=4\unit{fF}$. Each electron moves the node by $40.05\uv$. A reset at 2.400 V becomes 1.9995 V after transfer. For a follower gain of 0.85 the column drop is 340.46 mV. A differential stage of gain two presents 680.9 mV to a 1 V, 14-bit ADC. Ignoring black offset and endpoint convention, the code difference is about 11,156. The scale is 1.116 digital numbers per electron. A 12,000-electron packet would still fit. A 16,000-electron packet would overdrive this ADC even if FD remained linear.}
 
 \problem{What would adding 1 fF of routing to a 2 fF node do to a 100 microvolt rms noise source referred to the node?}{Conversion gain falls from 80.1 to 53.4 microvolts per electron. The same voltage noise rises from 1.25 to 1.87 electrons. Reducing node area can be as important as reducing amplifier voltage noise.}
+
+\topic{What a four-transistor specification leaves open}
+
+The test chip built by Chen and colleagues used a conventional 4T pinned-photodiode pixel in a 0.18 micrometer process~\cite{chen11}. Their extra high-gain amplifier sits in the column. Adding it changes the voltage presented to the converter without adding a fifth transistor to every collecting site. When two papers both report 4T, draw a boundary around the four devices above. A surprisingly large part of the camera's noise and speed still depends on what lies outside that boundary.

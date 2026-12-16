@@ -1,10 +1,40 @@
 \chapter{CCD and CMOS}
 
-Imagine opening a camera just after the shutter has closed. Somewhere near the middle of the sensor, a patch of light from a window has left 900 electrons in one pixel. The much darker wall beside the window has left 12 in its neighbor. If we could look down into the silicon and count the electrons in each place, we would already have a picture. The difficulty is that the processor outside the sensor has no way to do this.
+\names{CCD, CMOS and active-pixel sensors}
 
-We could give each pixel a wire of its own. Even a modest camera would then have to route several million wires out of the image area. Instead we arrange for many pixels to take turns using the same electrical connection. This operation, called \emph{readout}, has to preserve two pieces of information. We want to know how many electrons each pixel collected, and we must still be able to say which pixel collected them.
+When people talk about the look of an old CCD camera, they often have a particular blue sky or skin tone in mind. If I gave you a monochrome sensor, took the lens off and switched off all the color processing, could you still tell a CCD from a CMOS camera? You could, if you knew where to watch while the camera emptied the image.
 
-There are two quite different ways of organizing the queue. In a charge-coupled device, or CCD, the electrons from the window can travel almost the height of the image before anyone measures them. In the active-pixel CMOS sensor we will compare with it, the electrons travel a tiny distance within the pixel. A circuit there produces a voltage, and a wire carries a copy of the voltage to the edge of the array. We will read the same small picture both ways, starting with the CCD. To see why the choice matters, we first need to understand what it means to measure a handful of electrons.
+A \emph{charge-coupled device}, or CCD, can hand a group of electrons from one storage site to the next. \emph{CMOS}, short for complementary metal-oxide-semiconductor, names a way of making electronic circuits. In camera specifications it usually means an active-pixel sensor in which a circuit at the pixel can put an electrical reading onto a wire. We'll build one of each. The distinction becomes surprisingly easy to see if we use a camera small enough to draw every electron count.
+
+\topic{Where does the bright patch go in a CCD?}
+
+We have six places to collect light, in two rows of three. The bottom middle square looks at a bright window. It has collected 900 electrons. The one to its left has just 12. Imagine that we're standing at the bottom left corner with the only meter in the camera. How can we get the window to our meter without passing its electrons through the 12 that are already in the way?
+
+\sketch{ccdshift}{Follow the orange square. The extra row at the bottom is a temporary store, called the serial register. Each number stands for a group of electrons.}
+
+The extra row buys us some space. First we move the bottom three groups down into it. The three groups above can follow into the vacated places. In the drawing the 60 now sits in the very location where the 900 used to be. If we stopped here and looked only at that location we would have the wrong answer about the window.
+
+For the next operation we leave the main image alone. Move everything in the extra row one place to the left. The 12 arrive at the meter and the window's 900 take their place in the queue. The meter turns the 12 electrons into a voltage change and the electronics record a number. Now comes an important little housekeeping operation. We have to empty the meter.
+
+\sketch{ccdread}{Read the register from the left. The output shows the group that just left it. The 60 waits above while the contents of the register shift.}
+
+If we forgot to empty it, the next answer would correspond to 912. With an empty meter we get 900. Repeat once more and we get 40. By now we can see why a CCD designer worries about a few electrons staying behind. When the window moved out of its original site, any stragglers could have joined the 60. The next group could carry evidence of an entirely different part of the photograph.
+
+\topic{How does CMOS read the picture in place?}
+
+Put the six original counts back. This time give each square a little electrical circuit, and run a wire down each column. At first leave every circuit disconnected from its wire. Choose the bottom row and let those three circuits tell us their voltages. Three meters along the bottom edge can now look at the wall, the window and the third square at the same time.
+
+\sketch{active}{The bottom strip now shows readings in equivalent electrons. The six numbers above identify the original picture. The blue arrows carry information down the wires.}
+
+It looks as though we have made a second copy of the 900 electrons in the lower strip. What has actually traveled down the wire? Think of a tap with a handle. A tiny movement of the handle can control a large flow of water that comes from somewhere else. Similarly the voltage established by the 900 electrons controls a transistor. The power supply provides the current that drives the long wire. Chapter 6 will take that transistor apart.
+
+To read the other row we disconnect the lower circuits and connect the upper ones. We could have chosen the upper row first. We could even skip a row if the wiring and controller allowed it. Try skipping a row on our CCD. We could throw its readings away, but we'd still have to arrange for the intervening charge to move.
+
+\topic{Does a CMOS pixel ever move electrons?}
+
+Yes. In the common design we'll study, they travel from the collecting well to a nearby measuring point. Imagine watching just the boundary between the two rows. In the CCD a packet has to cross it. In our CMOS example the packet stays on its own side and a wire carries the result past the boundary. This is why finding a transfer gate inside a CMOS pixel doesn't turn the camera into a CCD.
+
+We can now tackle the part we glossed over when we moved whole numbers around on the page. How does the silicon move a group of electrons without a single mechanical part, and how does the meter know how many arrived?
 
 \topic{What a measuring circuit can see}
 
@@ -18,7 +48,7 @@ How could the same node measure both deliveries? After measuring the first, we b
 
 \topic{CCD readout through a shared measuring circuit}
 
-Consider six pixels in two rows of three. In the row nearest the bottom edge the counts from left to right are 12, 900 and 40. The upper row contains 7, 60 and 25. The electrons in any one location form a \emph{packet}. They stay together because the surrounding silicon presents energy barriers, just as it did in the photodiode in Chapter 3. The clever step in a CCD is to make the positions of these barriers electrically adjustable~\cite{cc}.
+Return to the two rows of three that we read by hand. In the row nearest the bottom edge the counts from left to right are 12, 900 and 40. The upper row contains 7, 60 and 25. The electrons in any one location form a \emph{packet}. They stay together because the surrounding silicon presents energy barriers, just as it did in the photodiode in Chapter 3. The clever step in a CCD is to make the positions of these barriers electrically adjustable~\cite{cc}.
 
 Below the bottom row we provide three extra storage sites, initially empty. They form a \emph{register}, a row of places whose contents we can shift along in unison. Just to its left is our single sense node. For the moment imagine that all six packets can move down exactly one place at the same time. The bottom row enters the register. The upper row takes over the places the bottom row has vacated. It is safe for the 60 electrons to occupy the very spot where the 900 used to be, provided the entire packet of 900 has already moved on.
 
@@ -101,3 +131,7 @@ Before leaving the comparison, try pointing to the place where the 900 electrons
 \study{How a missing pixel would look}{Suppose the output circuit of the six-pixel CCD fails to record the second reading but the clocks continue normally. If the controller knows a reading was missed, it can mark the window pixel as missing and leave the other five in place. In our CMOS design, a failure of the middle column amplifier throughout the frame affects both 900 and 60. A failure in just the bottom middle buffer affects 900 alone. Looking at the shape of a defect can therefore help locate the shared circuit.}
 
 \problem{How high must per-transfer efficiency be to retain 99\% after 8,000 shifts?}{Require $\eta_t\geq 0.99^{1/8000}\simeq0.999998744$. The allowed loss is about 1.26 parts per million per transfer in this model.}
+
+\topic{Finding the extra storage in an iXon Ultra}
+
+Andor's iXon Ultra 897 has a 512 by 512 imaging array and supports frame transfer~\cite{ixon,ixonft}. Imagine adding a shielded storage area large enough to accept the entire photograph above our serial register. The sensor can move the image there quickly and spend longer measuring the packets while the exposed region starts again. The EM in EMCCD refers to electron multiplication along the readout path. That feature changes how small packets are amplified. The 900 still have to travel through the register.

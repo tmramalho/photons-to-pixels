@@ -1,5 +1,33 @@
 \chapter{From analog voltage to RAW}
 
+\names{12-bit, 14-bit and 16-bit RAW, black level and ISO}
+
+Suppose we have a camera that saves 12-bit RAW files and the manufacturer offers a 14-bit mode. It costs some continuous shooting speed to use it. Have we just bought ourselves two extra stops of highlights? Let's make a very crude digital camera so that we can see where a bit enters the picture.
+
+\topic{How would you write down a voltage with two bits?}
+
+A bit has two possible values. With two of them we can write four different labels. Suppose we have to report any voltage between zero and one volt using just those labels. One reasonable choice is to divide the range into quarters. Everything in the first quarter gets label zero, everything in the next gets one, and so on.
+
+\sketch{quant}{The orange arrows point to 0.58 volt on both rulers. The code changes from 2 to 4 when we add one bit. The ends of the rulers have stayed put.}
+
+If somebody tells us the upper reading was 2, we know that the input was somewhere between half a volt and three quarters. The lower reading of 4 narrows that down to between half a volt and five eighths. We learn more about the voltage we already had. Try doing the same with an input of 1.2 volts. Both rulers run out of space.
+
+How would a circuit decide which interval contains the voltage? We could build a second voltage that starts at zero and rises at a steady rate. Start a counter at the same moment. When the rising voltage reaches the unknown one, remember the count. You can share that rising voltage among thousands of columns. Each one just needs to recognize its own crossing and keep the answer.
+
+\sketch{crossing}{The sloping line is a common ramp. A and B are steady pixel voltages. The earlier crossing captures a smaller count.}
+
+To quadruple the number of labels we could let the same clock run four times as long, making the ramp rise more slowly. This would give us two more bits and a much longer wait. We'll see how converters that make a series of guesses can avoid paying that entire time penalty.
+
+\topic{Why does a covered camera report a positive number?}
+
+Even in the dark the reading fluctuates. Put the average at zero and an unsigned file has no place for the negative half of those fluctuations. Cameras often move the starting point up a little, an offset called the \emph{black level}. A digital number, or DN, is one step on the resulting scale.
+
+\sketch{black}{Both files contain 264. Subtracting the black level leaves 200 in each. We still need to know the gain to recover electrons.}
+
+If you are trying to understand what a higher ISO setting did, read this drawing from right to left. The same displayed brightness can be compatible with very different numbers of arrivals and therefore very different amounts of shot noise. We need to follow the gain, offset and rounding in their actual order.
+
+\topic{Reconstructing the scale of a RAW file}
+
 Open a RAW file and pick a pixel with the value 2048. We know how the camera might have produced two voltages from a packet of electrons. What would we need to know to work backward from this integer to the original packet? Depending on the camera settings, 2048 might indicate thousands of electrons or an ordinary reading in total darkness.
 
 The missing information includes the number assigned to black, the size of the voltage change that advances the number by one, and the amount by which the sensor has amplified its signal. We will reconstruct that scale and then build three different circuits that could implement it. Their differences explain why a camera may offer one bit depth for still pictures and another for fast bursts.
@@ -87,3 +115,7 @@ Lossless compression predicts neighboring codes and stores residuals reversibly.
 We started by decoding a value with a scale that someone supplied to us. Camera manufacturers seldom give all those gains for every operating mode. There is a way to measure their combined effect with a plain illuminated wall. It relies on the fact that when we multiply a measurement by a gain, its average and its variance change by different factors.
 
 \problem{A downstream stage contributes 6 electrons and the front end 2 at unity gain. What is the floor at $4\times$ analog gain?}{It falls from $\sqrt{40}=6.32$ to $\sqrt{4+2.25}=2.50$ electrons, provided the front end is unchanged. A fourfold digital push leaves the input floor at 6.32.}
+
+\topic{Two RAW settings on the GFX100S II}
+
+Fujifilm lists both 14-bit and 16-bit RAF recording for the GFX100S II~\cite{gfx}. Choose a shooting mode in which you can compare them and make pairs of evenly lit frames with fixed aperture, shutter time and ISO. Compare the largest unsaturated exposure and the scatter in a dim patch after scaling both files into the same units. Those are separate observations. A change in the spacing between representable values is guaranteed by a fully used finer scale. A change in highlight capacity or the electronic noise floor needs evidence from the camera.

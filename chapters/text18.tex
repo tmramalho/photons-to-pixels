@@ -1,5 +1,35 @@
 \chapter{Aperture, perspective and format}
 
+\names{Aperture, equivalent focal length, bokeh and depth of field}
+
+A camera can recognize an eye and draw a neat green square around it. Zoom in afterward and the eyelashes nearest you look sharp while the other eye is a little soft. Was the autofocus wrong? To answer that you have to decide how large a blur spot you are prepared to accept, and where you intend to look at it.
+
+\topic{How wide is the cone that missed?}
+
+Put a tiny lamp just behind the point on which you focused. Its light comes together just in front of the sensor and spreads again before hitting the silicon. Hold the positions of the lamp, lens and sensor fixed. Close the aperture halfway across its diameter and ask which rays have disappeared.
+
+\sketch{cones}{The dashed lines mark where the rays meet. The orange segment shows the footprint at the sensor. Removing the outside rays narrows that footprint.}
+
+You've removed the steepest rays. A small error in where the cone ends now matters less. This is the geometric reason stopping down gives us more \emph{depth of field}, the range of subject distances that look acceptably sharp. A stricter viewer can shrink that range simply by making a larger print and looking at it from the same distance.
+
+What if a bright lamp is far behind the face? The cone can spread for much longer before it reaches the sensor. Its footprint may show you the shape of the opening, a bright rim, even a clipped side near a corner. The word \emph{bokeh} describes how those out-of-focus parts are rendered. Two lenses that agree on the approximate width of a blur can distribute light inside it quite differently.
+
+\topic{Why do long lenses seem to bring buildings closer?}
+
+Have a friend stand between you and a building. First photograph them with a wide lens. Without moving, change to a longer lens, then crop the wide photograph to the same framing. Assuming ordinary rectilinear projection, the building still reaches the same place relative to your friend's head. You may see more detail in one picture. The line of sight hasn't changed.
+
+\sketch{perspective}{The orange point is the camera and the dashed lines just include the blue building. From farther away, the green person covers a smaller fraction of that view.}
+
+Now step back and increase the focal length to restore the size of your friend. The distance to your friend may have doubled while the distance to the building increased only a little. The building is larger relative to the person. We often associate this change with a long lens because fitting a portrait with one encourages us to step back.
+
+\sketch{pupils}{Divide the focal length by the f-number to find the apparent diameter of the opening viewed from the subject.}
+
+At the longer focal length the same f-number can also give us a much larger opening. To compare formats from a fixed viewpoint, try preserving the diameter as you change focal length. This helps us predict how the out-of-focus background will look when we enlarge both frames to the same print size.
+
+\sketch{equiv}{For distant framing and geometrically similar formats, doubling both focal length and f-number preserves the entrance-pupil diameter. Exposure per unit sensor area changes.}
+
+\topic{Separating viewpoint from aperture}
+
 Take a portrait with an 85 mm lens at $f/1.8$. Change to a 135 mm lens at the same f-number and step back until the face has its original size in the frame. A friend predicts that the longer lens will make it much harder to keep both eyes sharp. Another says that at the same framing the two pictures should have almost identical depth of field. Looking at the photographs, you find that the distant lights look much larger with the longer lens. Which observation settles the question about the eyes?
 
 A background light hundreds of meters away and an eye a centimeter behind the focus plane test different parts of the same geometry. We will calculate the diameter of the defocused image at both distances. First we need to separate three things we changed in making the pictures, the viewpoint, the size of the entrance pupil and the magnification of the scene on the sensor.
@@ -77,3 +107,7 @@ For a 43.8 mm wide format against 36 mm, the horizontal ratio is 1.217. A 50 mm 
 Our blur calculation has an intriguing limit. Set $z=s$ and the diameter becomes zero even if we close the aperture to a pinhole. The ray model would therefore let us make almost everything sharp by stopping down far enough. The reason this fails lies in the part of light propagation that we left out when we drew the cones.
 
 \problem{If a 50 mm $f/2$ lens and a 100 mm $f/4$ lens have the same entrance pupil, do they produce the same photograph on one body?}{No. At fixed viewpoint their framing differs. At fixed framing the viewpoint changes. The pupil comparison becomes especially useful when the sensor dimensions scale with focal length too.}
+
+\topic{Matching the view of a pocket zoom on a larger sensor}
+
+Use the RX100 VII at 9 mm and f/2.8~\cite{rx}. The entrance pupil is about 3.2 mm across. To keep the same horizontal view at the same position on the 43.8 mm wide GFX100S II sensor~\cite{gfx}, we would want about 30 mm. Matching the pupil diameter would put that hypothetical lens near f/9.3. This is a geometric comparison. The frames have different aspect ratios, so the vertical views differ unless we crop. The Sony exposure meter still has every reason to call its own setting f/2.8.

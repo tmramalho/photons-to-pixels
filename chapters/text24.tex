@@ -1,8 +1,34 @@
 \chapter{Measuring usable detail}
 
-You have two photographs of the same shop. In the first the window frame looks crisp and the sky is beautifully smooth. In the second there is a little grain, but you can read a line of fine print that is barely visible in the first. An automatic quality evaluator prefers the first picture. How would you find out whether it is reacting to a genuine difference in useful detail?
+\names{Sharpness, MTF50, resolving power and noise reduction}
 
-We will give the camera three increasingly demanding tests. A slanted edge will tell us how it reproduces contrast at different scales. A uniform field will show where the noise lies on the same frequency axis. Finally we will compare textured pictures with a known original to find out whether a sharp-looking result agrees with the scene. Each experiment answers a question the preceding one leaves open.
+Imagine sending two versions of a photograph to a friend who is trying to read the price of a secondhand lens in the shop window. One version has a crisp white border around the price tag. The other looks slightly gentler, but you can tell an eight from a three. Which one should score higher in a camera test?
+
+\topic{Why would anyone photograph a crooked black card?}
+
+We'd like to know how the camera draws a sharp step from black to white. Set the card exactly upright. If its edge happens to run between two columns of pixels, every row meets it at the same place between samples. We get a lot of repetitions of one observation.
+
+\sketch{edge}{Tilt the edge a little. Each row now encounters a different fraction of the transition. The percentages describe area in an ideal sharp image.}
+
+Measure the distance of each pixel center from the fitted edge. When we put readings from several rows in order of that distance, we find observations in the spaces between the first row's samples. This is the attraction of the \emph{slanted-edge test}. It relies on the edge looking essentially the same a little farther along the card.
+
+A broad transition suggests that a narrow dark line between two bright patches may fill in. By finding how rapidly the edge rises and decomposing that response into spatial frequencies, we can estimate what fraction of the original contrast survives at each spacing. \emph{MTF50} is a frequency where the normalized response has fallen to half. Look at the units before comparing two such numbers.
+
+\topic{How could a camera improve the score without helping us read?}
+
+Suppose the processor locates the boundary, makes the bright side brighter and the dark side darker, and leaves the flat parts alone. Now the edge rises very quickly. Zoom in far enough and you may notice a pale outline alongside the dark card.
+
+\sketch{overshoot}{The dashed levels are the two flat tones. The orange curve overshoots both. Edge enhancement can raise a measured response.}
+
+Try that same operation on gray noise. A random bump can acquire a bright side and a dark side too. A cleverer processor recognizes some of these bumps and smooths them away. Unfortunately a fine stroke on a distant price tag can look very much like one of the bumps.
+
+\sketch{texture}{The lower pattern is just as strong as the original, but at the dashed line a bright thread has become a dark one. The softer middle image gets the positions right.}
+
+This is why we'll use three kinds of evidence. The card reveals what happened near a strong boundary. A blank patch tells us which scales contain noise. A known piece of writing or texture lets us ask whether the extra detail is in the right place.
+
+\topic{Measuring the evidence in the file}
+
+Let's turn the edge of the price tag into a measurement we could reproduce on a laboratory bench. We'll use a uniform field to put noise on the same frequency axis, then turn to texture and compare the result against a known original. The first step is to connect our measurement of an edge to the stripes in Chapter 20.
 
 \topic{Why a single edge contains so many frequencies}
 
@@ -89,3 +115,7 @@ As a check, halve the output resolution in software. The apparent noise per outp
 We can now say which of the two shop pictures preserves the lettering, how much its noise interferes and why a different photograph might make a better small print. It remains to explain why a manufacturer might decline to build a sensor that would improve all three measurements. To do that we have to back away from the picture and look at the wafer it came from.
 
 \problem{An unsharp mask doubles contrast at one frequency but also doubles noise amplitude there. How does ideal linear detectability change?}{The squared response and noise power are both multiplied by four. Their ratio stays the same. Display limitations or later quantization can change a viewer's result.}
+
+\topic{A fair test for the GFX100S II}
+
+Fujifilm lists a 4 by 3 image size of 11,648 by 8,736 for the GFX100S II~\cite{gfx}. Suppose a carefully prepared test at that size gave 0.20 cycles per pixel at MTF50. Across the picture height that would be about 1,747 line pairs, or 3,494 individual line widths. This is a conversion example, not a measurement of the camera. Downsample the file and repeat the test. The cycles-per-pixel figure may rise even when the line pairs per picture height fall. Report both dimensions, the processing and the optical setup with the result~\cite{mt,m23}.

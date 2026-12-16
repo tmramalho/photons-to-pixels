@@ -1,8 +1,38 @@
 \chapter{Computational photography}
 
-Zoom in on the photograph of the shopfront from Chapter 22. Every displayed pixel has a red, green and blue value. A passerby is crossing the window, yet the lettering on the glass is clean and steady. Our sensor measured only one filtered intensity at most positions in any one frame. Where did the other colors come from, and which moment does the face belong to?
+\names{Bayer and Quad Bayer, pixel binning, Night mode, HDR+ and Super Res Zoom}
 
-We can understand the reconstruction by building it in stages. We will decide first what three ideal color readings could tell us. Then we will estimate missing colors in a single picture and see why a burst of slightly different pictures offers more than a chance to average away noise. The moving face provides a useful check on every assumption we make about the stationary window.
+Take a picture of a shop window at night. On the phone screen you can see red lettering, a white price tag and the reflection of somebody walking past. Pick a single pixel on the red letter. The display needs three numbers to light it up. How many of those three did the camera actually measure there?
+
+\topic{How do we borrow a color without borrowing the wrong object?}
+
+In the common Bayer arrangement a sensor site looks through one color filter. A site under a red filter makes one broad spectral measurement. The image processor must estimate what green and blue measurements at the same location would have been. That step is \emph{demosaicing}. You can see the problem by covering up all but the green neighbors of our red site.
+
+\sketch{demosaic}{Numbers are green readings. We want green at R. The blue sites give no direct green measurement in this simplified model.}
+
+The pixel above gives 20 and the one below 21. To the left we find 20, but to the right we get 82. The average of all four is nearly 36. If the price tag begins just to the right, that answer would put part of the white tag inside the red letter. The pair along the edge suggests a value near 20.5. A real demosaicer can compare several directions and ask whether the other color channels support that interpretation.
+
+A \emph{Quad Bayer} array puts groups of like-colored filters together. Combining a group into one result, often called \emph{binning}, is useful in dim light. Keeping every site gives us more positions, though the missing colors still have to be estimated. And there is another way we might get the missing measurements.
+
+\topic{What if the camera moved half a pixel?}
+
+Make a second photograph after a tiny movement of your hand. It looks like exactly the same shop. Line up the two views in coordinates attached to the glass and the sensor boundaries may now fall in different places.
+
+\sketch{subpixel}{The orange line stays attached to the glass. Compare the gray values of the sites that straddle it in the two exposures.}
+
+The site partly covered by the letter may have been mostly covered in the first frame and only slightly covered in the second. Together those proportions tell us something about where the edge lies inside a pixel. A color filter in the second exposure can also sample a place where a different filter sat in the first. Multi-frame super-resolution tries to use these extra measurements while accounting for the blur and for errors in the estimated movement.
+
+\topic{What happens to the person in the reflection?}
+
+No single shift lines up both the glass and the walker. A practical burst algorithm can choose a reference picture and test which other measurements agree locally. A window frame may benefit from every exposure. A moving cheek may have to rely almost entirely on the reference.
+
+\sketch{align}{Equal weights and equal noise give a square-root improvement in signal-to-noise ratio. The number of usable frames varies across the photograph.}
+
+That is how a phone can produce a remarkably clean wall and a grainy face in the same patch of illumination. We'll build up the processing from the colors each filter measures and then ask how many independent observations of each part of the picture we really have.
+
+\topic{Reconstructing the shop window}
+
+Our shop window raises a question that even perfect alignment cannot answer. What exactly did the filters measure before the processor put a red, green and blue value at every position? We need a model of that measurement before we can decide how to interpolate the missing readings or which parts of a burst should be combined.
 
 \topic{What does a red pixel measure?}
 
@@ -89,3 +119,7 @@ A generative model can choose a plausible completion among many solutions. For a
 We have produced several plausible versions of the shopfront, some smoother and some sharper. Which one should we keep? Our answer will depend on whether the job is to make an attractive small print, recover the writing on a label or preserve a reliable record of the scene. In the next chapter we will design measurements that separate those objectives.
 
 \problem{Averaging eight aligned frames uses weights proportional to $(1,1,1,1,0,0,0,0)$. How many equally noisy observations contribute?}{For independent equal noise $M_{\rm eff}=(\sum w_i)^2/\sum w_i^2=4$. SNR doubles over one frame. Counting files would predict $\sqrt8$.}
+
+\topic{The moving sensor grid in Google's Pixel 3}
+
+Google's account of Super Res Zoom on the Pixel 3 explains how small hand movements supply different sampling positions~\cite{pixel,hm}. Try comparing a distant brick wall and leaves moving against it in the same enlarged photograph. The brick positions can be explained by a common camera motion within a small patch. Leaves crossing one another continually reveal and conceal parts of the background. A smaller improvement in the leaves can be a consequence of rejecting bad matches. The number of camera frames alone would give you no way to predict that difference.

@@ -1,8 +1,54 @@
 \chapter{Time, shutters and focus}
 
-Pan past a building at a shutter setting of 1/4000 second. In the photograph the edges of the windows may be quite sharp, yet the whole building leans. If the exposure was brief enough to freeze the windows, when did the building have time to move?
+\names{Electronic shutter, rolling shutter, global shutter and phase-detect AF}
 
-The answer requires us to distinguish the length of each row's exposure from the time separating one row from another. We will first draw the two intervals, then build three different ways of making the entire array finish together. The last part of the chapter looks at a related timing problem. The camera must decide where a moving subject will be in focus by the time it actually takes the picture. We will follow the two views of the lens that help it make that decision.
+Set an electronic shutter to 1/4000 second. Now suppose I tell you the picture took a sixtieth of a second to scan. Which number tells you how far a moving object can travel in the photograph? Both numbers matter, and the easiest way to see why is to build a camera only three rows high.
+
+\topic{Why don't all the rows start together?}
+
+Give each column one measuring circuit. We can connect the top pixel in every column at the same time, so the whole top row presents no difficulty. Try connecting the bottom row too. We're back to two source followers trying to drive one wire. We can put the rows in a queue, but while they wait the photodiodes are still collecting light.
+
+One economical solution is to give each row its own start time. If the next row has to finish a little later, let it start exactly that much later. Each one now has the promised exposure time. The camera can run continuously with a wave of resets ahead of a wave of reads. This is a \emph{rolling shutter}.
+
+\sketch{rowclock}{Each green bar has the same length. Read horizontally for duration and compare starting positions vertically for the difference in time across the picture. The orange bar is a global alternative.}
+
+Imagine a thin vertical post moving to the right. When we take the first row the post is on the left. By the last row it's on the right. Join those slices of the world together and the post leans. Make the exposure a tenth as long without changing the scan. Each slice now has a crisper edge, so you might actually notice the lean more clearly.
+
+\sketch{lean}{The first two posts move by the same distance between rows. The third is observed everywhere at once. The shutter still has a finite duration.}
+
+\topic{Couldn't we move every packet to FD at once?}
+
+That's a perfectly sensible proposal. Put a transfer gate at each photodiode and pulse all the gates together. Suppose we can keep the light out of every FD afterward and leave it electrically isolated. The last row can wait with its voltage already established. We have just sketched a form of global capture.
+
+\sketch{hold}{At the end of the green bar all three rows finish taking the picture. The blue waiting times differ. Orange marks the use of the shared readout.}
+
+Now let's try to recover the clean correlated measurement from Chapter 7. We wanted to measure FD immediately after reset, then move the electrons in and measure again. At that common transfer instant we would need the starting voltage for every single pixel. Where did we put all those numbers? A column with room for one starting voltage can remember the first row or the last. It can't remember them all.
+
+\sketch{refs}{Three sites in the same column need their own reset levels. If the meter has just one memory slot and keeps overwriting it, only the last reference survives.}
+
+We could read all the reset voltages before the transfer and keep them in an external memory. Then the first one might have to remain valid for nearly a whole scan before the transfer even happens. We could measure a fresh reset after reading each signal, accepting the noise of a different reset. Or we could add some storage right at the pixel.
+
+\sketch{storetypes}{Three possible places to keep the photograph while the rest of the camera catches up. Each moves a different operation ahead of the wait.}
+
+A shielded charge store is particularly instructive. Pulse all the transfer gates into those stores together. The last row waits with its \emph{packet} intact. When it's finally that row's turn, reset FD, read the reference, move the waiting packet onto FD and read the signal. The two voltage readings can be close together even though the exposure ended quite a while ago.
+
+\topic{What about the capacitor we added for HDR?}
+
+Try using that capacitor as the waiting room. During a bright exposure it's already busy collecting overflow. When the exposure ends we would have to isolate everything belonging to that picture, including what remains on the diode, from the next picture. If we use the capacitor to hold a voltage instead, ask whether it holds the signal or the reference. One joined pair of plates at one voltage cannot independently remember two arbitrary voltages.
+
+With enough switches, shielding and a suitable schedule it is possible to reuse storage. We shall examine a real example. The reason a global shutter can cost dynamic range is now easier to picture. The extra region must be large enough for the bright packet, quiet enough for the small one and well protected during the wait. Its area, leakage, capacitance and the space taken by its controls affect those requirements in different ways. There is no universal loss measured in stops.
+
+\topic{How does the camera know which way to focus?}
+
+Now put a tiny lens over a pair of collecting regions. Arrange them to favor light from different sides of the main lens opening. Follow the two bundles from one bright point. They meet at the correct focus and exchange sides as you move through it.
+
+\sketch{pupil}{The two colored paths represent different parts of the lens opening. Compare which one is higher at each dashed line.}
+
+Across many pixels we can form two faint views of the same edge. The direction in which one must slide to match the other tells the camera which way to move the lens. This is the idea behind on-sensor \emph{phase-detection autofocus}, or PDAF. It also gives us a new reason to worry about time. A perfectly measured focus correction can be out of date by the time the shutter fires.
+
+\topic{Timing a moving photograph}
+
+We are ready to predict how far the windows of a building will lean as we pan past them. Start with one more row than we used in the opening drawing. We'll work out the precise instants at which the rows see the building, compare the electronic scan with moving curtains and then follow the contents of three different kinds of shutter memory. Finally we'll calculate how far apart the two views used for focus will be.
 
 \topic{Drawing the exposure on a time axis}
 
@@ -107,3 +153,7 @@ To investigate a low-light complaint, compare a stationary high-contrast target 
 Our designs now have several claims on the same small area. A split pixel needs to preserve two angular measurements. A global shutter needs storage. A bright highlight needs still more storage. The next chapter asks what would have to fit under a single microlens if we wanted all three.
 
 \problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}
+
+\topic{What an Alpha 9 III exposure promises}
+
+Sony identifies the full-frame sensor in the Alpha 9 III as a global shutter device and gives a maximum burst rate of 120 frames per second~\cite{a9}. That rate puts the starts of successive frames about 8.3 milliseconds apart at maximum speed. Global capture concerns the agreement of the rows \emph{within} each frame. For a documented example of the circuitry that can support this class of performance, see the 25.2 megapixel pixel-parallel design of Sakakibara and colleagues~\cite{px}. The paper supplies engineering detail beyond what we can infer from the camera's name or frame rate alone.

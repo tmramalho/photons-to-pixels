@@ -1,8 +1,84 @@
 \chapter{One exposure, several gains}
 
-Imagine photographing a musician in a dim room beside a bright window. A pixel on the dark jacket collects 20 electrons. A pixel looking through the window collects 30,000. For the jacket we want the largest possible voltage change per electron so that a small variation in the readout circuit will have little effect. At the window that same sensitivity may drive the measuring node past its useful voltage range before the entire packet has arrived.
+\names{Dual Native ISO, dual base ISO, dual conversion gain and Dual Gain Output}
 
-In Chapter 6 we could choose a small or large floating diffusion when we designed the camera. It would be much more useful to have the advantages of both in the same photograph. You may have seen the expressions dual gain, dual conversion gain and dual native ISO used in discussions of this problem. To understand a particular implementation we will build three circuits in turn. They differ in when the choice is made, what is being amplified and whether the camera ever sees both answers.
+You may have heard a photographer recommend going \emph{up} to the second native ISO to get cleaner shadows. Then you see a cinema camera advertised as reading each pixel at two gains to preserve both shadows and highlights. Is the photographer selecting one half of the cinema camera's trick?
+
+The first clue is in the controls. \emph{Dual Native ISO} or \emph{dual base ISO} tells you there are two base operating points for a given mode. \emph{Dual conversion gain} describes a change in how much voltage one electron produces. \emph{Dual Gain Output}, Canon's DGO, gives two gain readings of the exposure for combination~\cite{pan,dgo}. A camera can use more than one of these ideas. When a review says dual gain ISO, look first for a selectable second base setting. The label alone leaves the circuit undecided.
+
+\sketch{gainroutes}{Ask how many readings of this particular pixel survive. If there are two, find out what changed between them.}
+
+\topic{What happens when you cross the second base ISO?}
+
+Think of a base ISO as a reference setting for the way a camera reads and encodes the exposure in a given mode. In a dual-base camera there are two such starting points. The camera may let you choose which range to work in or make the choice as you turn the dial. Which ISO numbers go with those starting points can depend on the recording profile.
+
+Here is an experiment that makes the distinction visible. Fix the light, aperture and shutter time. Take one photograph just below a suspected change of range and another just above it. Develop the RAW files to give the same brightness to a gray card. Look at the deepest folds of a dark jacket and check the window for clipping. Why might the shadows look cleaner in the photograph taken at the higher setting?
+
+Suppose a fold supplies nine electrons on average. The light itself gives a typical fluctuation of three. A read circuit with four electrons of noise brings the total to five, using the rule for independent noise in Chapter 4. Change to a circuit with one electron of read noise and the total drops to about 3.2. You could see that improvement in a dim fold. In a bright patch with ten thousand electrons, the hundred electrons of shot noise would largely hide it.
+
+Let the camera shorten the exposure when you raise ISO and you have changed the experiment. Now there are fewer photons in the second photograph. This is one reason that apparently contradictory advice about ISO can sound persuasive. We also have to check the window because the quieter setting may run out of room sooner. Could the camera use one setting for the jacket and the other for the window in the very same photograph?
+
+\topic{How can a pixel be read twice?}
+
+Suppose a pixel has collected 1,000 electrons. You want to take two readings of that pixel, one for the shadows and one for the highlights. Do you send 500 electrons to each circuit? And if you send all 1,000 to the first one, what's left for the second?
+
+Let's follow the electrons through the last design in the drawing. At the end of the exposure we move them from the photodiode to the tiny measuring point called the floating diffusion, or FD. The extra electrons lower its voltage. For the pixel we're going to build, the drop is about 160 millivolts.
+
+\sketch{gatefield}{The blue current comes from the power supply. The green dots represent the signal charge connected to the gate.}
+
+Look at the thin orange strip. It's an insulator. The electrons on FD can change the electric field on the other side of that strip, and the field changes how easily current flows through the transistor. The column circuit lets us infer the voltage at FD from the output of this source follower. We can write down the answer and measure it again. To a very good approximation all 1,000 signal electrons are still there.
+
+So why would a second reading give a different answer? It wouldn't, apart from noise and drift, unless we changed something in the circuit first.
+
+\topic{What happens if we give those electrons more room?}
+
+Imagine pouring a cup of water into a tall narrow container. Beside it sits an empty container fifteen times as wide, with the same depth into the page. Open a valve between their bases. Where will the water settle?
+
+It spreads across sixteen times the original area, so the water level falls to one sixteenth of its original height. You still have one cup of water.
+
+\sketch{share}{Green height represents the voltage drop from reset. The green area represents charge. Compare the total area in the two drawings.}
+
+In the pixel the valve is a transistor switch. Width stands for \emph{capacitance}, which tells us how much charge it takes to move the voltage by a given amount. We prepare both sides at the same voltage before the electrons arrive. When we close the switch, charge redistributes until the two sides reach the same voltage. The very same transistor now sees a drop of 10 millivolts.
+
+An interesting question is how many of our original electrons are still on the small side. In this ideal picture only about one sixteenth of the excess charge remains there. The number we inferred from the first reading has to be kept somewhere else before we close the switch. Opening it again will leave both containers with shallow water. It won't push the water back into the narrow one.
+
+\topic{Why keep the smaller reading?}
+
+Imagine photographing a musician in a black jacket beside a sunny window. Our meter can distinguish changes of about one millivolt and runs out of scale at 500 millivolts. A dark fold gives us just 20 electrons. On FD alone they produce a change of 3.2 millivolts, enough for us to notice. Connect the extra capacitor and we get only 0.2 millivolt. The same detail is now very difficult to measure.
+
+\sketch{darkcoat}{The useful reading depends on the part of the picture. Both readings of a particular site describe the same collection of light.}
+
+Now look through the window. A pixel with 4,000 electrons would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
+
+This works because we allowed FD to hold all 4,000 electrons even when the meter went off scale. If some of the electrons had already spilled down a drain, connecting the extra capacitor now would be too late. In Chapter 13 we'll give excess electrons somewhere to wait while the shutter is still open.
+
+\topic{When do the electrons leave?}
+
+Go back to our original 1,000 electrons. Here's a larger view of the two switches. Trace the conducting path from FD with your finger. You can get to the extra capacitor. You can't get to the supply.
+
+\sketch{joined}{In the second reading the two storage regions are joined and the reset switch still blocks the exit.}
+
+Now close the reset switch too. We have finally given the electrons a way out. Once the voltage settles, we can open the reset switch and measure our new starting voltage. There's no need to inject a carefully counted thousand positive charges.
+
+\sketch{drain}{The dashed arrow shows the direction in which the excess electrons leave. The insulated input of the source follower plays no part in this operation.}
+
+What if we reset between readings? The second reading would tell us how well we reset the pixel. To learn anything about the highlights we have to wait until we've saved both readings before resetting.
+
+\topic{Could we get two answers without moving the electrons at all?}
+
+Yes. Recall that the current driving the long wire comes from the supply. We can feed the resulting voltage to two amplifiers. Suppose one copies its input and the other multiplies the change by eight. The same 10 millivolt change at their inputs gives us two convenient output scales.
+
+\sketch{branch}{Both paths start downstream of the buffer. The arrows carry voltage information. Neither amplifier receives a share of the original electrons.}
+
+The larger output makes it easier to distinguish a weak signal from noise added later. If FD itself has already reached its limit, even the smaller amplifier is looking at a spoiled measurement. That's why the point at which we change gain matters so much.
+
+To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts. We'll now change the design numbers and try a much brighter window to find where each scheme breaks down.
+
+\topic{Three ways to build the gain control}
+
+Keep the musician's jacket at 20 electrons. This time let the window contribute 30,000 instead of 4,000. For the jacket we want the largest possible voltage change per electron so that a small variation in the readout circuit will have little effect. At the window that same sensitivity may drive the measuring node past its useful voltage range before the entire packet has arrived.
+
+In Chapter 6 we could choose a small or large floating diffusion when we designed the camera. It would be much more useful to have the advantages of both in the same photograph. We can now compare our three designs at the level of their voltage limits and timing. They differ in when the choice is made, what is being amplified and whether the camera ever sees both answers.
 
 \topic{Changing the voltage produced by an electron}
 
@@ -35,6 +111,8 @@ Leave the capacitance fixed and connect two measuring channels to the output of 
 Suppose FD remains at 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Fan out the follower output to two channels with effective gains one and eight into identical 0.8 V converters. The latter clips at about 2,496 electrons and finely resolves the shadows. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
 
 For the jacket, the two answers lie well inside the converter ranges. An error of one converter step in the amplified channel represents one eighth as many electrons. For a patch of curtain with 5,000 electrons, that channel has reached its largest code, but the unity channel still has a useful measurement. At the window the limiting element is now the shared floating diffusion. Increasing the range of either converter cannot reconstruct a voltage that the node was unable to produce.
+
+\sketch{clipping}{Read these as estimates in electrons. The curtain survives on the unity path. For the window the signal has already exceeded the common input range.}
 
 The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. Parallel capture saves time. Sequential digitization of stored levels saves converter area at the cost of settling and hold accuracy.
 
@@ -113,3 +191,9 @@ An additional subtlety appears if we decide to keep the high-gain measurement on
 We can now give a conditional answer for the jacket and window. Two careful measurements can combine a quiet dark end with a large bright end if all the electrons survived integration and transfer. Suppose the photodiode itself fills before the shutter closes. The next chapter examines a circuit that sends the excess to a second store while the picture is still being exposed.
 
 \problem{Two estimates each have 5 electrons rms read noise, with correlation 0.8. What does their equal-weight mean achieve?}{The read variance is $25(1+0.8)/2=22.5$, or 4.74 electrons rms. Both estimates also contain exactly the same shot fluctuations. A second exposure would have different statistics and a different time budget.}
+
+\topic{Reading three specifications side by side}
+
+Panasonic lists Dual Native ISO base sensitivities of 640 and 4000 for the S1H in V-Log~\cite{pan}. The recording profile matters. This line helps a cinematographer choose an operating point. It gives no reason to assume that a frame shot at 640 includes a second 4000 exposure.
+
+Canon describes the EOS C70's DGO sensor as reading each photodiode at two gains~\cite{dgo}. Now it makes sense to ask how the two scales are matched within a picture. In a third example ZWO identifies the switch to high conversion gain at setting 100 on the ASI2600 Pro~\cite{zpro}. There the useful experiment is to measure read noise on either side of the switch. These are three different pieces of evidence. The 1 fF and 15 fF values in our drawing are teaching values, not a teardown measurement of any of these cameras.

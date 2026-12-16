@@ -74,6 +74,12 @@ def render(s,num):
         elif l.startswith(r'\problem'):
             a,b=args(l)
             result+=f'<aside><h3>Check your reasoning</h3><p>{inline(a)}</p><p><em>Solution.</em> {inline(b)}</p></aside>'
+        elif l.startswith(r'\names'):
+            result+='<p class="names">'+inline(args(l)[0])+'</p>'
+        elif l.startswith(r'\sketch'):
+            key,caption=args(l)
+            key='intro-'+key
+            result+=f'<figure class="walk"><img src="{graphic(key)}" alt="{html.escape(caption)}"/><figcaption>{inline(caption)}</figcaption></figure>'
         elif l.startswith(r'\plot'):
             key,caption=args(l)
             fig+=1
@@ -95,8 +101,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Second edition."/></div>')
-page('intro','How to read this book','<p class="tag">Second edition · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition."/></div>')
+page('intro','How to read this book','<p class="tag">Third edition · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -122,6 +128,13 @@ for line in book.splitlines():
         lo,hi=map(int,args(line))
         nav+=''.join(chapter(i) for i in range(lo,hi))+'</ol></li>'
 nav+='<li><span>Technical appendices</span><ol>'+''.join(chapter(i,True) for i in range(1,9))+'</ol></li>'
+guide='<h1>Camera specifications by name</h1><p>Choose a term from a menu, review or data sheet to find the chapter where you can follow it into the camera.</p>'
+for line in (R/'specifications.tex').read_text().splitlines():
+    if not line.strip():continue
+    term,n,question=args(line)
+    guide+=f'<p class="entry"><a href="chapter{n}.xhtml"><strong>{inline(term)}</strong> · {n}</a><br/>{inline(question)}</p>'
+page('guide','Camera specifications by name',guide)
+nav+=link('guide','Camera specifications by name')
 page('references','References',bib+'</ol>')
 page('contents','Contents',nav+link('references','References')+'</ol></nav>','nav')
 spine.insert(2,spine.pop())
@@ -144,12 +157,12 @@ h1,h2,h3,.tag,figcaption,table,nav,.subtitle{font-family:sans-serif}
 h1,h2,h3{line-height:1.18;text-align:left;break-after:avoid;page-break-after:avoid;hyphens:none}
 h1{font-size:1.75em;margin:.35em 0 1.2em}
 h2{font-size:1.24em;margin:1.6em 0 .55em;color:#08797e}
-h3,.tag{font-weight:bold;color:#ae492c;font-size:1.04em;margin:1.3em 0 .25em}
-.tag{font-size:.82em;letter-spacing:.09em;text-transform:uppercase;margin-top:2em}
+h3,.tag,.names{font-weight:bold;color:#ae492c;font-size:1.04em;margin:1.3em 0 .25em}
+.names{font-family:sans-serif;margin:-.85em 0 1.5em;line-height:1.35}.walk{margin:1.1em 0}.tag{font-size:.82em;letter-spacing:.09em;text-transform:uppercase;margin-top:2em}
 p{margin:.72em 0;orphans:2;widows:2}
 .subtitle{font-size:1.21em;line-height:1.38;margin-bottom:2em}
 a{color:#007477;text-decoration:underline}
-figure,aside{margin:1.6em 0;break-inside:avoid}
+.entry{break-inside:avoid}.entry a{font-family:sans-serif}figure,aside{margin:1.6em 0;break-inside:avoid}
 aside{border-top:2px solid #08797e;padding:.1em .6em;font-size:.95em}
 img{display:block;width:100%;height:auto;max-width:100%;margin:0 auto}
 .cover img{max-height:94vh;object-fit:contain}
@@ -167,7 +180,7 @@ nav ol ol{padding-left:1em;font-weight:normal}
 nav li{margin:.65em 0}
 nav>ol>li{margin:1em 0;font-weight:bold}
 .refs{padding-left:1.8em}.refs li{margin:1em 0}
-@media (prefers-color-scheme:dark){a,h2,th,figcaption strong{color:#59cfc5}h3,.tag{color:#ffad83}}
+@media (prefers-color-scheme:dark){a,h2,th,figcaption strong{color:#59cfc5}h3,.tag,.names{color:#ffad83}}
 @media (max-width:480px){table{font-size:.73em}.equation math{font-size:.86em}}
 ''','text/css')
 ids={name:'item'+str(j) for j,name in enumerate(items)}
@@ -176,10 +189,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:d673826a-04b8-4799-bc45-a61adc3261a0</dc:identifier>
-<dc:title>From Photons to Pixels (Second Edition)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Second edition.</dc:description>
-<dc:date>2026-12-15</dc:date><meta property="dcterms:modified">2026-12-15T03:30:00Z</meta>
+<dc:identifier id="uid">urn:uuid:ad5a186a-eacf-4b9e-b518-0ce6f6dd3dae</dc:identifier>
+<dc:title>From Photons to Pixels (Third Edition)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Third edition.</dc:description>
+<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T03:30:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)

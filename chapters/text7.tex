@@ -1,5 +1,37 @@
 \chapter{Reset, transfer and correlated sampling}
 
+\names{Read noise, correlated double sampling and multiple sampling}
+
+The noise-reduction switch in a camera menu generally controls processing. The noise reduction we'll examine here happens every time many cameras read a pixel, even if you turn the menu option off. In a sensor paper you'll find it under \emph{correlated double sampling}, usually shortened to CDS. Why would taking two imperfect measurements be better than taking one?
+
+\topic{Why is zero different every time?}
+
+Imagine trying to stop a child on a swing by catching the seat, holding it still and letting go. A switch connected to a reset supply sounds like an even easier case. Leave it connected long enough and surely the measuring point should come to rest at exactly the supply voltage.
+
+At the scale of FD, the switch itself is full of mobile charge in thermal motion. Even after the average voltage has settled, the instantaneous voltage wanders a little. Disconnecting the switch preserves one particular value of that wandering voltage. The next time you do it you may catch a slightly different value. Giving the switch more time to settle cannot freeze thermal motion.
+
+\sketch{resetnoise}{Three imaginary trials in millivolts. Follow each arrow from the initial green reading to the blue reading after transfer. Every trial measures the same drop.}
+
+Cover up the green numbers and try working out the size of the signal from the blue ones. They differ by as much as three millivolts. Uncover the green numbers and the result becomes obvious. Whatever accident made the third starting voltage high also made the third finishing voltage high. That shared accident is what \emph{correlated} means here.
+
+\topic{What if we measured zero afterward?}
+
+A camera designer might reasonably suggest measuring the signal, emptying FD and measuring zero immediately afterward. The two measurements could be extremely close in time. Would they work just as well?
+
+\sketch{wrongreset}{Use the first trial's final value twice. The second calculation borrows the next trial's reference and loses two millivolts of the signal.}
+
+Resetting again has replaced the very error we wanted to measure. If the two reset errors are independent, subtracting the new error actually adds uncertainty. A pair of samples can be very close in time and still belong to different resets. This is one reason the order of switch operations matters so much when we add a second gain or a global shutter.
+
+\topic{Suppose the meter itself is unsteady}
+
+We still have the buffer, a long column wire and a circuit putting a number on the voltage. They can contribute fresh errors each time we sample. If we can afford to wait, we can make several observations before the transfer and several afterward.
+
+\sketch{samples}{Each short mark is a measurement. The one transfer in the middle moves a single packet. Eight samples here still describe one exposure.}
+
+Average the first four, average the last four and take the difference. A brief fluctuation that affects only one sample has less influence. A slow drift affecting all four samples on one side can survive quite well. As we go through the calculation, try to locate each error in this drawing. Was it already present on both sides, did it change during the transfer, or did it arise anew at every mark?
+
+\topic{Which uncertainties survive subtraction?}
+
 Imagine weighing flour in a bowl whose weight you have forgotten. You put the empty bowl on the scale, record the reading, add flour and weigh it again. The bowl could be light or extremely heavy. As long as it is the same bowl, the difference gives the weight of the flour. Now imagine having to weigh the full bowl first, tip out its contents and then pick a clean bowl at random for the second weighing. Even two bowls from the same set may differ by more than the amount of flour you were trying to measure.
 
 The difficulty with a pixel is that every reset supplies a slightly different empty bowl. To see how much this matters we will calculate the uncertainty left on a freshly reset floating diffusion, then follow it through the two readings of Chapter 6. Finally we will ask what happens when the scale itself moves between weighings.
@@ -87,3 +119,7 @@ A common oversimplification is to add every reset pulse in a timing diagram as a
 We now have two samples with a well-defined difference. We can subtract them as voltages and convert the difference into a number, or convert both to numbers first. For an infinitely precise measuring device these procedures would agree. A real converter rounds every measurement and takes time to make it, which is why the next chapter considers both arrangements.
 
 \problem{A bias drifts at 2 mV/ms. The sample spacing is 5 microseconds. What survives subtraction at 50 microvolts per electron?}{The residual is 10 microvolts or 0.2 electron in the corresponding voltage domain. Longer spacing may improve settling while increasing this residual.}
+
+\topic{How quiet was the test chip?}
+
+The 4T experiment we have followed combines column amplification with digital correlated multiple sampling. Chen and colleagues report an input-referred noise of 2.8 electrons rms for their implementation~\cite{chen11}. Imagine working backward from the scatter in the final digital results through the measured gain. A fluctuation of that size at the input would explain the output scatter. It doesn't mean that the photodiode spontaneously created 2.8 electrons per exposure. A measurement in darkness can include uncertainty from several stages downstream.

@@ -1,10 +1,36 @@
 \chapter{How a lens makes an image}
 
-Choose a small white stitch on the runner's vest. Light scattered by that stitch travels toward many parts of the front of the lens. Meanwhile the dark cloth beside it also sends some light toward every one of those places. If we removed the lens and held a bare sensor up to the scene, the light from the stitch and the cloth would overlap almost everywhere. What allows us to tell where one ends and the other begins?
+\names{Focal length, angle of view, minimum focus and image circle}
 
-Try placing an opaque card with a small hole in front of the sensor. The hole selects a narrow set of directions from each point. Follow a line from the stitch through the hole and it reaches one part of the sensor. A line from the cloth takes a slightly different direction and reaches a neighboring part. We have an image, but we have thrown away nearly all the light the vest sent our way.
+When you turn the focus ring on a lens, what exactly moves through the photograph? Try this with a lamp across the room and a pencil at arm's length. Focus on the lamp and the pencil becomes a blur. Focus on the pencil and the outline of the lamp spreads out. The sensor has stayed in the same place the whole time.
 
-A lens admits a much wider bundle from the stitch and bends the rays so they arrive together. To understand how, we will first look at the bending of a single ray, then impose the requirement that all rays from the same point meet. That requirement will give us both the focusing distance and the size of the image.
+\topic{Why do we need glass at all?}
+
+Imagine a dark box with a small hole in the front and a white card at the back. Put a red light near the ceiling and a green light near the floor. If you put your eye where the bottom of the card is, which lamp can you see through the hole? Draw the straight line from your eye through the opening and continue into the room. It goes up toward the red lamp.
+
+\sketch{pinhole}{A point high in the room illuminates a patch low on the card. A low point illuminates a patch high on the card.}
+
+The small hole has done something quite sophisticated. It has sorted light by direction. Unfortunately the image is dim. Make the hole much larger and the picture brightens, but now you can see both lamps from some places on the card. The two patches start to merge.
+
+Could we admit light through the whole opening and still make every ray from the red lamp end up together? At the center we can leave the original path alone. Near the top of the opening the red light needs help bending down. Near the bottom it needs a different correction. A properly curved piece of glass can supply both.
+
+\sketch{focusing}{Compare the central path with the pinhole drawing. A lens allows additional paths from each lamp to arrive near the same destination.}
+
+Look at the place where the two colors cross inside the drawing. Is the image already lost there? The rays still have different directions as they pass one another. The sensor measures light at its own surface and ignores crossings elsewhere. This is also why a speck of dust on the front of a lens seldom makes a sharp black speck in the photograph. Many other routes from each subject point remain open.
+
+\topic{Where should the sensor go?}
+
+Bring the red light closer. Its rays arrive at the lens spreading apart more steeply. With the same bending power the glass will need more space behind it to bring them together. If the sensor stays still, the rays strike it while they're still converging. We can move a simple lens away from the sensor, or rearrange elements inside a more complicated one.
+
+Now put the red light so far away that the rays coming from it are practically parallel. For a thin lens the distance from the lens to their meeting place is the \emph{focal length}. With a compound lens we need a reference plane, so measuring to the front glass with a ruler can give a very different answer from the number printed on the barrel.
+
+\sketch{coverage}{The outer circle marks a usable region of the projected image. The larger sensor asks the same lens for light outside that region.}
+
+The diameter of the usable image matters independently of where the rays come together. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
+
+\topic{Tracing an image from a point on the subject}
+
+Replace our two lamps with a tiny white stitch on the runner's vest and a point on the darker cloth beside it. Each sends a broad bundle toward the front of the lens. We want the glass to bring each bundle to its own small spot. We'll start by finding out how much a surface bends a single ray. Requiring all the rays from the stitch to meet will then tell us where the sensor has to go.
 
 \topic{How a curved surface bends a wave}
 
@@ -75,3 +101,7 @@ An image-space telecentric lens places its exit pupil effectively at infinity so
 The same geometry that determines whether the stitch is in focus tells us what happens to a light behind the runner. Its rays meet at a different distance. At the sensor they cover a disc whose size depends on both the opening of the lens and our position relative to the subject. That gives us a way to answer a familiar portrait question.
 
 \problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}
+
+\topic{Why the RX100 VII has two focal-length scales}
+
+Sony gives the RX100 VII a 13.2 by 8.8 mm sensor and a 9 to 72 mm zoom. You will also see 24 to 200 mm in its description~\cite{rx}. At the wide end, imagine a triangle with a base of 13.2 mm at the sensor and a height of 9 mm. Enlarge it until its base is 36 mm. The height is now about 24.5 mm. The second scale tells you approximately which full-frame lens would include the same scene. For calculating the size of a distant lamp's image on this particular piece of silicon, use the physical focal length.

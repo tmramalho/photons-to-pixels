@@ -1,5 +1,31 @@
 \chapter{Beyond the silicon photodiode}
 
+\names{Foveon X3, layered color, quantum dots and short-wave infrared}
+
+The word \emph{stacked} can be especially misleading here. A designer might put the processing circuits underneath a conventional photodiode. Another might put several light-sensitive regions at different depths so their relative responses tell us something about color. A third might bond an entirely different light-sensitive material to a silicon reader. What do we want the extra layer to tell us?
+
+\topic{Can we use the journey through silicon as a color filter?}
+
+Take three identical pieces of thin silicon and imagine piling them one on top of another with a way to read each separately. Shine blue light on the first. Much of it is absorbed close to the surface, leaving little for the lower pieces. With red light we expect a larger share of the detections to happen farther down.
+
+\sketch{depthcolor}{Illustrative absorption profiles normalized at the surface. The curves overlap. A shallow absorption alone cannot establish a photon's color.}
+
+Suppose the first piece reports 90 and the second 10. Under one lamp that might be an almost pure short-wavelength response. Under a different lamp it could be a mixture of several wavelengths. We can calibrate the layers with known lights and estimate useful color coordinates from their relative readings. If two layers respond almost alike, we will be taking small differences of large, noisy numbers. Collecting more of the light does not automatically make that subtraction precise.
+
+\topic{What if the contrast exists only outside the visible band?}
+
+Imagine a printed label with a second mark made in an ink that matches the first under room light. At a particular infrared wavelength the second ink absorbs strongly while the first remains reflective. We can build a detector with exquisite visible color discrimination and still have no way of seeing the hidden boundary.
+
+\sketch{inks}{The two inks agree in one measurement and separate in the other. Values are illustrative reflected intensities under the two lamps.}
+
+The solution may be to change the material where light makes mobile charge and keep the circuitry we already know how to build. In a thin-film device electrical contacts collect the new material's response. The electronics below them can amplify, measure and address each site much as before.
+
+\sketch{film}{A separate absorbing layer has to deliver its signal to the correct contact. The vertical arrows illustrate transfer into a readout system.}
+
+That interface gives us some new questions. How far does a carrier travel sideways before it enters a contact? Does it get trapped on the way? Does a previous bright letter leave a faint image on the next label? With semiconductor particles called \emph{quantum dots}, changing particle size can help tune the absorption band. We still have to extract the resulting charge and do so repeatedly.
+
+\topic{What extra information can a layer supply?}
+
 Imagine trying to photograph a pattern printed with two inks that look identical under visible light but have different reflectances at 1,550 nm. You could make a better amplifier, collect more color samples or build an exceptionally good denoiser. None of those changes gives ordinary silicon much sensitivity to the light that distinguishes the inks. At that wavelength a photon supplies about 0.80 eV, well below the ordinary room-temperature silicon band gap of Chapter 2.
 
 Changing the absorber is one possible response. For a different task, such as recording fine colored threads in visible light, silicon already absorbs the wavelengths we need and we might change how the light is sorted among pixels. We will examine both kinds of design, then consider a camera that reconstructs an image from deliberately unusual optical measurements. In each case we need an experiment that tells us which new distinctions the camera can actually make.
@@ -69,3 +95,7 @@ A stacked logic layer could transmit a picture, a list of moving regions, a hist
 For a scene $X$, captured data $Y$ and a feature $Z$ computed solely from $Y$, the data processing inequality gives $I(X;Z)\le I(X;Y)$. A compact representation can make a relevant distinction easier to use while discarding other distinctions. Feedback can do something more interesting. If the first reading prompts us to illuminate the inks at a new wavelength, we acquire another observation. In the final chapter we will make similar decisions about what to measure, keep and discard in three complete camera designs.
 
 \problem{Two spectral channels become identical as a coating ages. Can a larger training set recover the original two independent color variables from those channels alone?}{The response matrix has rank one. A predictor can exploit correlations from training, but the measurements alone leave a whole family of possible color pairs.}
+
+\topic{Foveon X3 and SenSWIR solve different problems}
+
+Sigma's sd Quattro documentation illustrates the vertically separated color-sensitive regions of its Foveon X3 design~\cite{sig}. Sony's IMX990 documentation describes a different pairing, an indium gallium arsenide detector with a silicon readout for visible through short-wave infrared imaging~\cite{swir}. For the colored threads earlier in the book you might want several distinct responses at a location. For the label visible only at 1,550 nm, first establish that the detector and lens respond at that wavelength at all. The word layer by itself settles neither question.

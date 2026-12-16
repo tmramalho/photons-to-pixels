@@ -1,5 +1,37 @@
 \chapter{How many pixels are useful?}
 
+\names{Megapixels, pixel pitch, moiré and the optical low-pass filter}
+
+Suppose a camera draws beautiful broad ripples across a fine shirt. You enlarge the picture and the ripples look impeccably sharp. Then you look at the shirt itself, and the only pattern on it is a perfectly regular weave. How can a camera invent a large pattern by having difficulty with a small one?
+
+\topic{Can two fabrics give us the same numbers?}
+
+Lay a transparent strip of paper over a picture of waves. Mark a dot every centimeter and copy the height of the wave at each dot. Give the strip to someone who has never seen the original and ask them to draw the wave. They can draw a perfectly smooth curve through the dots. Would you be prepared to guarantee that it was your curve?
+
+\sketch{aliases}{The upper wave makes three cycles across the page and the lower one makes nine. Compare the heights of the orange dots relative to each centerline.}
+
+Between two samples a wave can take the short route to the next height or travel much farther and still arrive at precisely that height. The two pictures above would give our ideal point sampler identical answers. If the original pattern was the finer one, reconstructing the broader one is called \emph{aliasing}. On fabric you may see bands called moiré. With a color mosaic the bands can acquire colors that were never in the cloth.
+
+\sketch{resample}{Now keep the fabrics exactly where they were and add a measurement halfway between every pair. The new readings disagree.}
+
+This is an argument for more pixels that doesn't require the lens to draw a separate tiny dot inside every pixel. We are taking more measurements of the continuous image the lens already makes. Even if that image is a little soft, the extra positions can help distinguish two possible explanations for it. Of course the difference must be large enough to rise above the noise.
+
+\topic{Couldn't we remove the troublesome frequencies?}
+
+That is the purpose of an optical low-pass filter, sometimes called an anti-aliasing filter. It spreads light over neighboring sites before sampling. At first it seems odd to pay for a sharp lens and then deliberately blur its image. But once the broad false pattern is in the file we may have no reliable way of telling it from a real broad pattern. Softening the input a little can be a better bargain.
+
+\sketch{mosaic}{Follow just the red sites. They have a different sampling interval from the full array. A red thread can present a different problem from a neutral one.}
+
+\topic{Where did the manufacturer put the extra pixels?}
+
+Here are two pieces of silicon made with exactly the same spacing. The larger one contains more sites. Put them behind a lens that covers both, leave the camera in place and ask how many readings describe a particular millimeter at the center. You get the same answer.
+
+\sketch{pitch}{The second strip extends the grid to the sides. A crop taken from its middle can have the same spacing and width as the first.}
+
+Fill both frames with the same subject using suitable lenses and the answer changes. On the larger format the subject's image is physically wider. We should decide which comparison we want before looking at the megapixel count. Next we'll calculate the spacings that can cause confusion and see how much the aperture helps.
+
+\topic{Separating a finer grid from a larger frame}
+
 Suppose you are choosing between a 24-megapixel camera and a much denser one of the same format. You often work at $f/8$. A table tells you that in green light the central disc of a point image is nearly eleven micrometers across. The denser camera has three-micrometer pixels. Is there any point in putting more than three samples across a single blurred spot?
 
 One way to find out is to use the striped fabric from the preceding chapter. We know how to predict the strength of its image just before we sample it. Now we must ask whether the measurements identify the original spacing of the stripes. Even a noiseless array can get this wrong. We will see why by constructing two fabrics that give exactly the same readings on one camera.
@@ -79,3 +111,7 @@ For a practical decision, mark two apertures in your own series. Find where the 
 We have compared formats as if every lens we might want were available for every body. The next constraint is easy to feel in a camera shop. Can the glass required for that picture fit in the camera you want to carry?
 
 \problem{At $f/16$ and 550 nm, will a 45 MP full-frame sensor and a 100 MP one be identical because both reach zero at their grid limits?}{No. Their pixel aperture responses, sampling of different colors, noise, motion sensitivity and processing differ. Pure optical detail above about 114 cycles/mm is absent in this model. The remaining differences lie in how well the lower band is measured.}
+
+\topic{Recognizing a 14,204 by 10,652 file}
+
+Phase One gives those active dimensions for the IQ4 150MP and a width of 53.4 mm~\cite{iq}. Fujifilm's GFX100S II gives 11,648 columns over 43.8 mm~\cite{gfx}. Both come out close to 3.76 micrometers. In a horizontal print of equal width the larger back has about 22 percent more samples across the subject when framing is matched. In a one-millimeter patch of the image plane there is very little difference. These two answers are consistent. They describe different experiments.

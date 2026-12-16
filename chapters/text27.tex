@@ -1,5 +1,37 @@
 \chapter{Counting individual photons}
 
+\names{Photon counting, QIS, SPAD and direct time of flight}
+
+A company says its sensor can detect a single photon. Suppose two photons arrive almost together and both start a response. Will the file say two? Could it tell you which arrived first? Two cameras can both deserve the label \emph{photon counting} and give quite different answers.
+
+\topic{Can we make an ordinary pixel quiet enough?}
+
+Imagine an exceptionally quiet version of the four-transistor pixel. Every electron lowers the voltage by one very well defined step. Read the same uniform dim scene many times. If the circuit adds very little uncertainty, the histogram of results begins to look like a row of small hills. The first hill consists mostly of empty exposures, the second mostly of ones, the next mostly of twos.
+
+A \emph{quanta image sensor}, or QIS, can use tiny collecting sites often called jots. We could ask each jot for just one bit of information at a time. Did you see anything? That makes an appealingly simple decision, but it changes our answer to the two-photon question.
+
+\sketch{onebit}{The highlighted intervals contain two and three electrons. Each contributes just one occupied interval to the binary record.}
+
+In this sequence the bottom row adds up to eight and the middle row to five. Make the observation intervals shorter and simultaneous arrivals become less common. Now we have more empty intervals to read and more chances to mistake a noise fluctuation for an event. The design has to balance both costs.
+
+\topic{What if the first electron could make a much bigger signal?}
+
+Give a mobile carrier enough energy in a strong electric field and a collision can free an additional electron and hole. They in turn can start further collisions. A \emph{single-photon avalanche diode}, or SPAD, is biased so that one carrier can start a self-sustaining avalanche. We can detect the resulting pulse readily. Then we need to stop the avalanche and prepare the diode again.
+
+\sketch{dead}{In this example a pulse makes the detector unavailable for two time units. Five arrival opportunities give three output pulses. Missed arrivals do not extend the wait in this model.}
+
+A second photon during the avalanche may make practically no difference to the recorded pulse. In a time when the detector is still recovering, it may leave no usable record at all. A brighter scene can therefore make the counted rate increase more and more slowly.
+
+\topic{When is one timestamp more useful than a count?}
+
+Send a very short light pulse toward a wall and record when a detection comes back. Light covers about 30 centimeters in a nanosecond. A delay of 20 nanoseconds suggests six meters of travel, including the journey back.
+
+\sketch{tof}{A three-meter distance to the wall requires light to cover six meters. This is the factor of two in direct time of flight.}
+
+An ordinary room also contains light that didn't leave with our pulse. Repeat the experiment and collect a histogram of arrival times relative to each launch. The wall tends to make an excess at one delay, while much of the background is distributed through the interval. A detector that reports when it fired can help us distinguish the two even when a single pulse proves very little.
+
+\topic{Resolving the first electron and the first arrival}
+
 Turn down the laboratory light until a pixel collects less than one electron per exposure on average. A single reading might correspond to no electron, one electron or occasionally several. Imagine being able to lift one uncertainty from this experiment. Would you rather know exactly how many electrons the site stored in the interval, or know the precise instant at which it first responded?
 
 For a faint steady source we might prefer a count. For a short pulse returning from a distant object, a timestamp could tell us how far the light traveled. We will study a quiet integrating pixel and a detector that produces a large pulse in response to a single carrier. Both can operate in this regime. We will see what each reports when two photons arrive close together and why counting detections still leaves some uncertainty about incident light.
@@ -95,3 +127,7 @@ That improvement came from excluding irrelevant arrivals before integration. Inc
 For the steady source at the start of this chapter, a quiet multi-bit measurement can retain how many electrons arrived in one integration. For the wall, the distinguishing observation is the delay after the emitted pulse. In either case a correct calibration must include efficiency, false detections and the time during which new arrivals could be recorded. There is one problem that neither kind of precision can fix. A photon that cannot excite a carrier in the absorbing material leaves no count and no time. The next chapter looks at ways of changing that material.
 
 \problem{In 2,000 binary frames, 100 report a one. How large is the coincidence correction?}{The estimate is $-2000\ln(0.95)=102.59$ detections. About 2.6 more than the raw occupancy sum, neglecting dark events, false positives and finite-sample bias.}
+
+\topic{Two ways of reaching the single-carrier regime}
+
+Canon describes the MS-500's 3.2 megapixel SPAD sensor in its development announcement~\cite{spad}. For a different implementation, look at the electron-number peaks reported for the megapixel QIS by Ma and colleagues~\cite{qs}. Ask what the horizontal axis of each experiment would have to show to establish your claim. Distinct peaks in collected charge demonstrate number resolution. A histogram of delays demonstrates timing. A SPAD camera built to form low-light video need not make individual arrival timestamps available to its user.

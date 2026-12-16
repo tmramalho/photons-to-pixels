@@ -49,13 +49,14 @@ def execute(path):
     return nbformat.writes(n)
 
 run(sys.executable, "figures.py")
+run(sys.executable, "sketches.py")
 for _ in range(3):
     run("pdflatex", "-interaction=nonstopmode", "-halt-on-error", "Photons.tex")
 if "undefined references" in Path("Photons.log").read_text(errors="replace"):
     raise RuntimeError("Unresolved LaTeX reference")
 with fitz.open("Photons.pdf") as pdf:
     urls = {l["uri"] for page in pdf for l in page.get_links() if "uri" in l}
-    assert len(urls)==93 and len(pdf)>=260
+    assert len(urls)>=110 and len(pdf)>=350
     # Check each heading against text on its bookmark destination page.
     import re, unicodedata
     def normalized(s):
@@ -73,6 +74,12 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 100
+    names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
+    assert len(names)==len(set(names))==151
+    assert all('EPUB/'+n.decode() in z.namelist() for n in names)
+    assert data.count(b'<p class="entry">')==47
+    assert data.count(b'<p class="names">') == 29
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
@@ -87,9 +94,15 @@ with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:
     for name in ["labs/README.md","labs/requirements.txt"]:
         z.write(name)
 with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
-    for name in ["README.md","Photons.tex","references.tex","Sensor-References.bib","figures.py","build_epub.py","build.py","requirements.txt",".gitignore"]:
+    for name in ["README.md","Photons.tex","specifications.tex","references.tex","Sensor-References.bib","figures.py","sketches.py","build_epub.py","build.py","requirements.txt",".gitignore"]:
         z.write(name)
-    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt","fig/*.pdf"]:
+    # Only ship figures used by this edition, even after a rebuild in an old checkout.
+    used = {'cover', *('part'+str(n) for n in range(1,7))}
+    used.update(re.findall(r'\\plot\{([^}]+)\}',tex))
+    used.update('intro-'+k for k in re.findall(r'\\sketch\{([^}]+)\}',tex))
+    for name in sorted(used):
+        z.write('fig/'+name+'.pdf')
+    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt"]:
         for p in sorted(Path().glob(pattern)):
             z.write(p)
 assets += ["Camera-Sensor-Labs.zip","Photons-to-Pixels-Source.zip"]

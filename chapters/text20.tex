@@ -1,5 +1,33 @@
 \chapter{Where contrast disappears}
 
+\names{Lens MTF charts, contrast, resolution and corner sharpness}
+
+Open a lens maker's \emph{MTF chart} and you may see a set of lines running across a rectangle. Often the horizontal axis measures distance from the middle of the picture. The very similar graph in a lens test may have the fineness of the detail on that axis. Before asking which curve is higher, look at what the person drawing it changed.
+
+\topic{What is being transferred?}
+
+Imagine printing three rectangles of stripes. The dark ink and the paper are the same in each. Only the spacing changes. Photograph the sheet slightly out of focus. The wide stripes are recognizable from across the room. The narrow ones nearly disappear. Where did the light from every bright stripe go?
+
+\sketch{patterns}{Compare each top rectangle with the one below it. Blurring fills in the dark stripes with light from their neighbors. Mean brightness stays nearly constant.}
+
+Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 50 and the excursion on either side is 30. Suppose the image now swings between 65 and 35. The excursion is down to 15 about the same mean. The camera has preserved half the modulation. Repeat with more tightly spaced stripes and you have begun to measure the \emph{modulation transfer function}.
+
+We divide the excursion by the local mean because a lens can make a corner dim without making it soft. If both 80 and 20 are halved by shading, their relative contrast is unchanged. The corner can still look noisier because it received fewer photons.
+
+\topic{How can a stationary pixel blur the image?}
+
+Suppose the lens has given us perfect stripes on the silicon. Each pixel has one output number for all the light that fell on its sensitive area. If bright and dark portions fall within that area they have already been added together by the time the charge reaches the measuring point.
+
+\sketch{average}{Orange dividers bound the pixel areas. The narrow strip beneath each row shows the average within each area. A whole period in every pixel gives the same gray everywhere.}
+
+Now imagine a small sideways movement of the camera during the exposure. That also makes a pixel collect a mixture of nearby positions. For a pattern that varies smoothly like a sine wave, each of these operations can reduce its excursion without changing the period. This is why an engineer might choose a sine wave even if the real subject is a striped shirt.
+
+\sketch{contrastloss}{Start with the contrast delivered by the preceding stage. The three factors apply at one chosen spacing and direction in a linear model.}
+
+A sharpening operation may raise the measured contrast again. But once every pixel has averaged a whole cycle, a featureless gray wall and our pattern give exactly the same measurements. To tell them apart we would need another observation or an assumption about the scene.
+
+\topic{Predicting contrast at a chosen spacing}
+
 Imagine a fabric with a gradually changing weave. At one end the stripes are a millimeter apart on the sensor. At the other they are only a few micrometers apart. Look at the image as you move toward the fine end. The pale threads gradually get darker, the dark threads get lighter, and at some point it becomes difficult to tell whether the stripes are still there. The Airy diameter from Chapter 19 gives us a length to compare with the weave. We would like a prediction for each contrast along the way.
 
 We will first do this for stripes whose brightness varies smoothly like a sine wave. There is a good reason for choosing such an unusual piece of fabric. When we blur a sine wave in the same way everywhere, its spacing stays the same. Only its strength and position change. That makes it possible to follow one pattern through the lens, the pixel and the motion of the camera with a few multiplications.
@@ -85,3 +113,7 @@ The narrow end of our imaginary fabric has one more surprise in store. If the pa
 Follow the upper left pattern from its dark center toward the fine bands. The broad ripples in the tightly spaced region are easier to see than the individual bars that caused them. Compare the lower left, where the finer grid receives the same optical projection. Now compare across each row. Reducing the aperture has suppressed the fine variation reaching the grid itself. You can distinguish these two effects by asking whether the spacing of the visible pattern changes or just its contrast.
 
 \problem{Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
+
+\topic{Putting a Nikon chart beside a sensor specification}
+
+Nikon's explanation uses the AF-S DX NIKKOR 35 mm f/1.8G and distinguishes 10 and 30 line pairs per millimeter~\cite{nik}. At 30 pairs per millimeter a full cycle occupies about 33 micrometers. On a 3.76 micrometer grid such as the IMX571's~\cite{zpro}, that is nearly nine sample intervals. This comparison is about scale. Even a superb value on the finer of those two lens curves leaves much finer patterns untested. Check the chart's image height and orientation as well as its chosen frequencies before extrapolating to the corner of a particular camera.

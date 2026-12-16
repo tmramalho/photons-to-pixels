@@ -1,5 +1,31 @@
 \chapter{Why cameras differ in size}
 
+\names{Sensor format, crop factor, optical zoom and stabilization}
+
+Pick up a compact camera with a long zoom and look at the front of the lens. Now find a lens with the same advertised reach for a full-frame body. How can a piece of glass you could cover with a thumb do a job that seems to require a much larger lens on the other camera?
+
+\topic{Which dimension did we agree to keep?}
+
+Imagine projecting a slide onto a small card and then onto a larger one. If the image just fills each card, the same tree appears on both, branches and all. But you need a physically wider image of the tree for the larger card. For a camera in a fixed position we make the projected tree wider by increasing the focal length.
+
+\sketch{formats}{A 1.0-type designation is a historical format label. Use the active dimensions in millimeters when drawing the actual rectangles.}
+
+Say the small sensor is half as wide and half as tall. You can photograph the same tree with half the focal length. Keep the f-number and you can halve the diameter of the entrance pupil too. This second reduction is where the pocket camera gets much of its advantage. The large camera needs a greater diameter and space to redirect the bundle across a larger image.
+
+What does the smaller camera pay in return? A given square millimeter of sensor receives roughly the same light at the same f-number and shutter time, allowing for transmission and shading. There are only a quarter as many square millimeters. If we compare the same portion of the tree in equal-sized prints, it was made with roughly a quarter of the photons.
+
+\sketch{tele}{At the long end of a zoom a modest f-number can still require a large opening. These are entrance pupils, so a ruler across the front element need not give these exact values.}
+
+\topic{Would cropping a wider photograph work just as well?}
+
+Suppose you're standing at the edge of a field and the camera has run out of optical zoom. A bird occupies half the width and half the height you wanted. You can enlarge the central rectangle to put the bird in the right place in the final composition.
+
+\sketch{cropbox}{Only the dark rectangle contributes to the enlarged image. Resizing the file can increase the output dimensions but leaves the number of original measurements unchanged.}
+
+If a longer lens at the same f-number had projected the bird across twice as many rows and columns, we'd have four times the area collecting light from it. We'd also be more sensitive to small changes in the direction the camera points. A lens or sensor that moves to compensate can help with your hands. It cannot hold a bird's wing in place during an exposure. This is why an impressive stabilization figure and a noisy photograph of a moving animal can coexist.
+
+\topic{Sizing a portable camera}
+
 A well-used pocket zoom sits in a drawer. Its body is small, the lens disappears almost completely when you turn it off, and one control takes you smoothly from a group portrait to a distant detail. Now imagine replacing the sensor with one of the much larger chips discussed in Chapter 21. The chip itself looks flat enough to fit inside the case. What else would have to change?
 
 We will try to keep the field of view, the maximum aperture and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
@@ -59,3 +85,7 @@ Consider a night scene with a stationary shopfront and a pedestrian. Assume stab
 A phone can tackle this last problem with a sequence of short pictures. It can combine many observations of the stationary lettering and fewer of the moving face. To see what that buys, we need to understand how a camera constructs even one full-color picture from its measured samples before we ask it to combine several.
 
 \problem{A phone crops the middle half of the image width and height for a digital zoom. What is the photon cost for the retained image?}{One quarter of the original area remains. Under uniform illumination the retained signal is down two stops in total, and shot-limited SNR after matching output size halves. Interpolation cannot replace the discarded photons.}
+
+\topic{The long end of the RX100 VII}
+
+At the long setting Sony specifies 72 mm physical focal length and f/4.5 for the RX100 VII~\cite{rx}. The entrance pupil is about 16 mm. A lens actually operating at 200 mm and f/4.5 needs about 44 mm. Divide 200 by 16 and you find that matching the compact's pupil at 200 mm would call for about f/12.5. Keeping the advertised reach, the exposure per unit area and the physical opening all fixed is precisely the impossible request we began with.

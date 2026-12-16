@@ -1,8 +1,40 @@
 \chapter{The energy in an exposure}
 
-Take two photographs of a wall under a steady streetlight. Put the camera on a tripod and keep the exposure fixed. If you could see the numbers the sensor recorded before the camera adjusted the contrast or cleaned up the shadows, you would find that the same tiny patch of wall gave you a slightly different number each time. You might reasonably suspect that something inside the camera was misbehaving. How much variation should we expect even if every component works perfectly?
+\names{Shutter speed, exposure compensation and ISO}
 
-To answer that question we will look at one small collecting site on the sensor, a pixel. Later we will meet the RAW file, a record of the readings from those sites before most of the processing that produces the displayed picture. For now think of it as a square with a counter underneath. Each time the light produces an electron that the site manages to collect, the counter goes up by one. At the end of a timed exposure we read the counter. Chapters 2 and 3 will explain how silicon performs the collection, and Chapter 5 will take up the surprisingly difficult job of reading it. Here we want to predict how far the counter will advance.
+You can often make a photograph look one stop brighter in three different ways. You could leave the shutter open twice as long. You could open the lens by one stop. Or, in manual mode with the other settings fixed, you could double the ISO. If the pictures on the back of the camera look almost identical, why would a photographer care which control you used?
+
+\topic{Imagine that we could hear the light arriving}
+
+Take the camera into a room where a little light is coming in through a crack in the curtains. Aim at the wall and choose one tiny square in the picture. Imagine that we could plug an earphone into the corresponding square on the sensor and hear a click each time a particle of light, a \emph{photon}, arrived. For a moment we'll give the square a perfect detector.
+
+You might have expected a steady whine, rather like the sound of an electric motor running at a fixed speed. If we could slow the recording down enough, what we would hear under ordinary room illumination is a rather irregular patter. There might be two clicks close together, a pause, and then another three.
+
+\sketch{arrivals}{The horizontal distance between ticks tells us how long we waited between photons. Both recordings last equally long.}
+
+What does it mean to say that the wall has a particular brightness, then? If we listened for a long time we could give a fairly reliable answer in clicks per second. With the shutter set to a thousandth of a second we have to guess that rate from a very short piece of the recording.
+
+Now try our three controls. Leaving the shutter open twice as long gives us twice as much recording time. Opening the lens admits light through a larger area and gives us roughly twice as many clicks per second. Raising ISO with both of those fixed leaves us with the original sequence of clicks. It can change how well the electronics preserve a faint signal and how bright the picture looks. It cannot reach back into the room and send us more light.
+
+\topic{What is there to count in a wave?}
+
+Think of the light from a red lamp and a blue lamp passing us. If we could follow the electric field at one point, we would find it changing direction more rapidly for the blue light. Since both travel at essentially the same speed in air, more cycles of blue fit in the same distance.
+
+\sketch{wavelength}{Four cycles of one wave and six of another in the same space. The height here represents an electric field, quite a different quantity from the arrival count above.}
+
+The surprise comes when we ask the lamp to supply energy to the detector. At a given frequency the detector exchanges energy with the light in definite amounts. One such amount is what we have been calling a photon. The more rapidly the field oscillates, the bigger that amount is. A blue photon therefore costs the lamp more energy than a red one. If the lamps deliver the same energy to our square in the same time, we expect fewer arrivals from the blue lamp.
+
+There is a second complication. We can count only the photons that manage to leave a detectable trace. In a silicon camera the trace we look for is an electron that we can collect. Some light bounces off the camera's internal surfaces. Some passes through the sensitive material. Even an electron liberated inside the detector can be lost on the way to the collecting site.
+
+\sketch{losses}{Each blue dot offers a chance of a detection. In this example sixteen out of twenty chances succeed.}
+
+The fraction that succeeds on average is called the \emph{quantum efficiency}, or QE. We shall need both the energy of one photon and the chance of collecting an electron from it to turn a measurement of light into a prediction about a photograph.
+
+\topic{From clicks to a prediction}
+
+Return to the wall, this time lit by a steady streetlight. Take two photographs. Put the camera on a tripod and keep the exposure fixed. If you could see the numbers the sensor recorded before the camera adjusted the contrast or cleaned up the shadows, you would find that the same tiny patch of wall gave you a slightly different number each time. You might reasonably suspect that something inside the camera was misbehaving. How much variation should we expect even if every component works perfectly?
+
+The small square we were listening to is one collecting site on the sensor, a pixel. Later we will meet the RAW file, a record of the readings from those sites before most of the processing that produces the displayed picture. For now think of it as a square with a counter underneath. Each time the light produces an electron that the site manages to collect, the counter goes up by one. At the end of a timed exposure we read the counter. Chapters 2 and 3 will explain how silicon performs the collection, and Chapter 5 will take up the surprisingly difficult job of reading it. Here we want to predict how far the counter will advance.
 
 \topic{How much light reaches one pixel?}
 
@@ -69,3 +101,7 @@ A simple experiment separates the two. Measure a large uniform patch in each fra
 We have described what the counter would report if it worked. To turn it into a physical device we need a material in which a few electron volts can leave a lasting electrical trace. The first puzzle is why light that traveled through several thick pieces of optical glass should so readily give up its energy in a thin layer of silicon.
 
 \problem{Which supplies more photons, 1 mW at 450 nm or 0.8 mW at 650 nm?}{The red beam supplies $0.8(650)/450=1.156$ times as many per second. Its collected signal can be smaller if the efficiency ratio is below $1/1.156$.}
+
+\topic{The efficiency curve of the ASI2600MM Pro}
+
+ZWO gives a peak QE of about 91 percent for its monochrome ASI2600MM Pro, which uses Sony's IMX571~\cite{zman,zpro}. At the peak, a thousand arriving photons would give us roughly 910 collected electrons on average under the stated conditions. Follow the same curve out toward 1,000 nanometers and the response falls sharply. A single headline efficiency would lead you badly astray if you were choosing a camera to photograph through an infrared filter. This is why we kept wavelength in the exposure calculation.

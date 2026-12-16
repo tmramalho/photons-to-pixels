@@ -1,5 +1,33 @@
 \chapter{Stacking silicon}
 
+\names{Stacked CMOS, stacked BSI, two-layer transistor pixels and burst depth}
+
+Suppose you read that a camera has a \emph{stacked sensor}. If you could lift off the top piece of silicon, what would you expect to find on the piece underneath? An image processor, some memory, perhaps the transistors belonging to the very pixel you just lifted off? All three are reasonable possibilities. They would improve different parts of the camera.
+
+\topic{How do we make room for more readers?}
+
+Start with a square of graph paper. Draw an array of photodiodes, then a row of circuits along the bottom to turn their voltages into numbers. To read the photograph twice as fast we might like another row of circuits along the top. Now try to put eight times as many circuits around the same rectangle. We soon run out of edge.
+
+Take a second sheet. Put it directly behind the first and draw the circuits over as much of its area as you like. This is the attraction of a stack. It also leaves us with a practical question. How many holes can we make to connect the sheets, and where can we make them?
+
+\sketch{layers}{Green represents the light-sensitive part, orange the pixel transistors and white the logic. The first layout shows neighboring regions on one surface. The other two are cross sections through joined surfaces.}
+
+Suppose all the useful connections are at the bottom edge. We can make our measuring circuits bigger downstairs, but the top sheet still has to bring every signal down a long column. Now imagine dividing the top sheet into small neighborhoods, each with a connection to a reader immediately beneath it. Several neighborhoods in the same column might be read at once.
+
+\sketch{bonds}{A top view of two possible sets of vertical connections. Each has eight contacts. The locations determine which signals have to travel across the top sheet.}
+
+Take this idea much further and we could move some of the transistors in the pixel itself to another level. That can give a photodiode more room to store charge or let the designer make a quieter transistor. The phrase \emph{two-layer transistor pixel} is useful precisely because it says something about where that boundary runs.
+
+\topic{Would a larger memory cure a slow scan?}
+
+Let's give a camera a memory that can accept ten complete pictures a second. The rest of the camera can only carry away six. Start with sixteen free places and hold the shutter button down.
+
+\sketch{queue}{Four unprocessed frames accumulate each second. The first four seconds can look wonderfully fast to the photographer.}
+
+Once the memory is full the photographer must slow down or lose pictures. Doubling the memory would extend the initial burst to eight seconds. It would do nothing to shorten the time separating the top of each exposure from the bottom. To predict whether a swinging racket bends we need to know how quickly the camera samples the rows. To predict how many swings we can record we need the entire route to storage.
+
+\topic{How the layers communicate}
+
 Two camera specifications describe a sensor as stacked. One camera can scan the image quickly enough to photograph a swinging racket with little distortion. The other can record a short burst at an extraordinary frame rate before slowing almost to a stop. It is tempting to suppose that the same improvement explains both observations. To see why they might be quite different, follow a single row through the sensor.
 
 The photodiodes have to deliver their charge, the columns must measure it, the converters must assign numbers, and the numbers must reach a processor or memory. At 100 million sites and 30 frames per second, three billion results have to make that journey every second. A second piece of silicon might help at several points. To work out which, we need to know where the first piece ends and what crosses the boundary.
@@ -87,3 +115,7 @@ For a moving racket, start with the time between the first and last rows in the 
 One of the most interesting uses of extra circuitry is to make more than one measurement of each pixel before the next exposure. In the buffer calculation we allowed for three separate values per site. We will now work out what those values could contain, starting with a much simpler addition to the pixel, a switch and one extra capacitor.
 
 \problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half of one 14-bit converter step?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}
+
+\topic{What Sony moved into the second layer}
+
+Sony's research on a 0.6 micrometer two-layer pixel describes a buried local connection and the problem of finding room for both a photodiode and sufficiently large pixel transistors~\cite{tier}. At this pitch the entire footprint is only 0.36 square micrometer. Draw the third stack above and imagine widening the transistor without taking the same width out of the diode. This is an advantage even in a camera taking one still photograph. Nothing about that dimension alone tells us its sustained frame rate.
