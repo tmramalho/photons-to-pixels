@@ -74,17 +74,59 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 100
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 124
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
-    assert len(names)==len(set(names))==151
+    assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
-    assert data.count(b'<p class="entry">')==47
-    assert data.count(b'<p class="names">') == 29
+    assert data.count(b'<p class="entry">')==50
+    assert data.count(b'<p class="names">') == 30
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)
+def chapter_excerpt():
+    """Typeset the chapter with its own working citations and bibliography."""
+    from tempfile import TemporaryDirectory
+    title = 'Advanced-HDR-Research'
+    chapter = Path("chapters/text30.tex").read_text()
+    keys = {key for citation in re.findall(r'\\cite\{([^}]+)\}',chapter)
+            for key in citation.split(',')}
+    refs = [s for s in Path("references.tex").read_text().splitlines()
+            if s.startswith(r"\bibitem") and s.split('}',1)[0][9:] in keys]
+    assert len(refs) == len(keys) == 4
+    preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
+    content = preamble + r"""
+\hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
+\begin{document}
+\mainmatter\color{ink}
+\setcounter{chapter}{29}
+\input{chapters/text30}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{99}\small\raggedright
+""" + "\n".join(refs) + r"""
+\end{thebibliography}
+\end{document}
+"""
+    name = title + ".pdf"
+    with TemporaryDirectory(dir=root) as temp:
+        folder=Path(temp)
+        src = folder/(title+".tex")
+        src.write_text(content)
+        for _ in range(2):
+            run('pdflatex','-interaction=nonstopmode','-halt-on-error',
+                '-output-directory='+str(folder.relative_to(root)),str(src.relative_to(root)))
+        assert 'undefined references' not in (folder/(title+'.log')).read_text(errors='replace')
+        with fitz.open(folder/name) as pdf:
+            assert len({l['uri'] for p in pdf for l in p.get_links() if 'uri' in l}) == len(refs)
+            assert 'Advanced HDR research' in pdf[0].get_text()
+            print(len(pdf), "pages in chapter extract")
+        shutil.copyfile(folder/name,dist/name)
+    return name
+
+assets.append(chapter_excerpt())
+
+
 labs = sorted(Path("labs").glob("*.ipynb"))
 assert len(labs)==10
 with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:

@@ -691,3 +691,310 @@ for j in range(2):
             line(x+102,y,x+170,y,R,1.4)
     txt(x+91,162,['Last reset only','All three preserved'][j],T,10.5)
 end()
+
+# Chapter 30. The sample counts, time windows and workloads are teaching
+# examples. Reported numbers are identified separately in the captions.
+start('hdr30-finish',149)
+for j,title in enumerate(('Rows finish in turn','All rows finish together')):
+    x=12+204*j
+    box(x,9,192,130,W,None,5)
+    txt(x+96,26,title,T,11,weight=1)
+    line(x+117,42,x+117,117,D,2)
+    txt(x+117,128,'Finish line',D,10)
+    arr(x+25,47,x+91,47,B,1.5)
+    pts=[(x+100+(i-1)*(0 if j else 28),65+i*21) for i in range(3)]
+    path(pts,R,4)
+    for i,(a,b) in enumerate(pts):
+        line(x+25,b,x+180,b,G,.5,True)
+        dot(a,b,R,5)
+        txt(x+12,b,'ABC'[i],D,10,'left',1)
+end()
+start('hdr30-left',126)
+head(17,'Just before the shutter closes','Electrons')
+for x,s in [(166,'Still in diode'),(318,'Already in overflow')]:txt(x,42,s,D,11,weight=1)
+for y,desc,n,m in [(68,'Cap shade',20,0),(101,'White vest',4000,38000)]:
+    txt(15,y,desc,D,11,'left')
+    tag(166,y,f'{n:,}',118,26,L,T)
+    tag(318,y,f'{m:,}',153,26,Y if m else W,R if m else G)
+end()
+start('hdr30-map',215)
+head(17,'One pixel in the Sony / Tohoku design','Charge paths')
+for x,a,b,bg in [(59,'PD','Photodiode',W),(210,'PST','Pinned store',L),(361,'LOFIC','Capacitor',Y)]:
+    box(x-46,72,92,47,bg,None,4)
+    txt(x,86,a,D,12,weight=1);txt(x,104,b,G,10.5)
+for x,t in [(134,'TRG'),(285,'CPG')]:
+    arr(x-27,96,x+27,96);txt(x,81,t,R,10.5,weight=1)
+txt(59,44,'Light',B,11,weight=1)
+arr(59,54,59,70,B)
+tag(210,49,'STG controls depth',138,25,D,W)
+line(210,62,210,72,D,2)
+for x,a,b in [(59,'OFG','Drain'),(210,'FDG','FD   ·   Sense node')]:
+    arr(x,120,x,160)
+    txt(x+10,140,a,R,10.5,'left',1)
+    tag(x,177,b,92 if x==59 else 148,32,W)
+arr(286,177,311,177,T)
+tag(362,177,'Amplifier',94,32,D,W)
+end()
+
+def inventory30(key,title,rows):
+    start(key,65+len(rows)*35)
+    head(16,title,'Electrons')
+    for x,lab in [(55,'Stage'),(154,'Diode'),(254,'Pocket'),(354,'Capacitor')]:
+        txt(x,42,lab,D,11,weight=1)
+    for i,(desc,*nums) in enumerate(rows):
+        y=69+i*35
+        txt(55,y,desc,D,10.8,weight=1,width=92)
+        for j,(n,limit) in enumerate(zip(nums,(4000,6000,40000))):
+            x=154+100*j
+            box(x-45,y-13,90,26,W,None,2)
+            if n:box(x-45,y-13,90*n/limit,26,(L,L,Y)[j])
+            txt(x,y,f'{n:,}',D,11.4,weight=1)
+    end()
+inventory30('hdr30-fill','As the vest supplies more electrons',[
+    ('3,000 in',3000,0,0),('7,000 in',4000,3000,0),('42,000 in',4000,6000,32000)])
+inventory30('hdr30-stop','Transfer the last packet everywhere',[
+    ('Before',4000,6000,32000),('After',0,6000,36000)])
+start('hdr30-wait',148)
+head(17,'One exposure, three read times','Time →')
+for i,n in enumerate(('Top','Middle','Bottom')):
+    y=48+28*i
+    txt(75,y,n,D,11,'right')
+    box(85,y-9,124,18,T)
+    box(209,y-9,35+60*i,18,Y)
+    box(244+60*i,y-9,36,18,B)
+    txt(262+i*60,y,'Read',W,10)
+line(209,28,209,121,D,1.8,True)
+txt(147,132,'Collect light',T,11,weight=1)
+txt(281,132,'Hold both stores',R,11,weight=1)
+end()
+start('hdr30-read',175)
+head(16,'Where is the signal now?','Electrons')
+for x,title in [(203,'Under the cap'),(341,'On the vest')]:
+    txt(x,43,title,D,11,weight=1)
+for i,(label,a,b) in enumerate([('After shutter','20 in pocket','6,000 in pocket'),('First reading','20 on FD','6,000 on FD'),('Still separate','0 in capacitor','36,000 in capacitor'),('Join the nodes','20 total','42,000 total')]):
+    y=68+28*i
+    txt(13,y,label,D,10.8,'left',width=116)
+    for x,s in [(203,a),(341,b)]:
+        tag(x,y,s,132,24,[W,L,Y,D][i],D if i<3 else W)
+end()
+start('hdr30-order',157)
+head(16,'Two differences, opposite sample order','Time →')
+for y,label,items in [(53,'CDS',('Reset FD','Read reset','Move packet','Read signal')),
+                      (115,'DRS',('Join nodes','Read signal','Reset both','Read reset'))]:
+    txt(12,y,label,D,11,'left',1)
+    for i,s in enumerate(items):
+        x=91+91*i
+        tag(x,y,s,78,29,(Y if s=='Read reset' else L) if i%2 else W)
+        if i:arr(x-51,y,x-40,y,D,1.3)
+    line(182,y+16,182,y+24,G,1)
+    line(182,y+24,364,y+24,G,1)
+    line(364,y+24,364,y+16,G,1)
+    dot(273,y+24,T,3)
+end()
+
+def time30(y,label,segs,mid=None):
+    txt(99,y,label,D,10.8,'right',width=91)
+    line(111,y,399,y,G,.7)
+    for a,b,co in segs:box(111+36*a,y-7,(b-a)*36,14,co)
+    if mid is not None:
+        dot(111+36*mid,y,W,5)
+        dot(111+36*mid,y,D,3.6)
+
+def ticks30(y):
+    for n in range(9):
+        x=111+n*36
+        line(x,y-12,x,y-7,G,1)
+        txt(x,y+3,str(n),G,10)
+start('hdr30-slots',172)
+head(16,'When does each channel accept light?','Time in ms')
+for i,(label,intervals,mid) in enumerate([('Full',[(0,8,T)],4),('Early',[(0,2,R)],1),('Centered',[(3,5,R)],4),('Split',[(.5,1.5,R),(6.5,7.5,R)],4)]):
+    time30(44+27*i,label,intervals,mid)
+ticks30(152)
+end()
+start('hdr30-streak',175)
+head(16,'Image of a moving button','Position in pixels')
+for i,(label,ranges) in enumerate([('Full',[(0,8)]),('Centered',[(3,5)]),('Split',[(.5,1.5),(6.5,7.5)])]):
+    y=50+36*i
+    txt(99,y,label,D,11,'right')
+    box(103,y-15,304,30,D,None,3)
+    for a,b in ranges:
+        box(111+36*a,y-6,36*(b-a),12,L if i==0 else Y,None,5)
+    line(255,y-15,255,y+15,W,1,True)
+ticks30(157)
+end()
+start('hdr30-canon',160)
+head(16,'Two memories in series','One path')
+for i,label in enumerate(['Exposure memory','Readout memory']):
+    txt(147+138*i,44,label,D,11,weight=1)
+for i,(first,second) in enumerate([('Packet A','Free'),('Packet B','Packet A')]):
+    y=75+i*54
+    for x,s,w in [(39,'PD',48),(147,first,111),(285,second,111),(382,'FD',48)]:
+        tag(x,y,s,w,29,L if s=='Packet A' else Y if s=='Packet B' else W)
+    for x,a in [(65,89),(205,227),(343,356)]:arr(x,y,a,y,G,1.4)
+arr(154,91,275,112,T,2)
+end()
+
+
+start('hdr30-ranges',209)
+head(16,'Same charge, different voltage scales','Model')
+for i,(s,lab,co) in enumerate([(1.9,'High gain',T),(0.94,'Middle gain',B),(.44,'Low gain',R)]):
+    y=74+49*i
+    txt(95,y-19,lab,co,11,'right',1)
+    line(108,y,396,y,G,1);line(108,y-42,108,y,G,1)
+    line(108,y-38,396,y-38,G,.7,True)
+    x=108+288*min(1,1/s)
+    path([(108,y),(x,y-38*min(s,1)),(396,y-38*min(s,1))],co,2.1)
+    dot(324,y-38*min(.75*s,1),co,4)
+line(324,27,324,180,D,1.1,True)
+txt(108,192,'More collected charge →',G,10.8,'left')
+txt(324,192,'Same input',D,10.8,weight=1)
+end()
+start('hdr30-work',190)
+head(16,'Work needed for twelve pixels','Time →')
+for i,(n,k,s,co) in enumerate([(4,1,'One reading',T),(4,3,'Three readings',B),(12,3,'Three readings',R)]):
+    x=81+131*i
+    txt(x,43,s,D,11,weight=1)
+    txt(x,62,str(n)+' paths',G,11)
+    grid(x-54,78,12*k//n,n,8,lambda a,b:co)
+    txt(x+22,95,str(12*k//n)+' ticks',co,10.6,'left',1)
+    if i<2:line(x+65,33,x+65,173,L,1.5)
+end()
+start('hdr30-stack',181)
+head(16,'Behind the light-sensitive layer','Cross section')
+for x in range(30,401,30):arr(x,32,x,49,B,1.1)
+box(15,51,390,29,T)
+txt(210,65,'Sensor wafer',W,11,weight=1)
+for i in range(3):
+    x=15+i*135
+    box(x,91,120,39,D)
+    txt(x+60,110,'Logic '+str(i+1),W,11,weight=1)
+    for j in range(5):box(x+7+j*24,80,10,11,R)
+    if i<2:box(x+120,91,15,39,Y)
+arr(142,152,142,123,R)
+txt(132,155,'Gap fill',R,11,'right',1)
+arr(279,152,292,89,R)
+txt(270,155,'Copper contacts',R,11,'right',1)
+end()
+start('hdr30-knee',237)
+head(16,'Readings across the storage limit','Thousands of electrons')
+for x,lab,co in [(20,'Small',T),(118,'Wide, all kept',R),(265,'Wide, 20% lost',B)]:
+    line(x,44,x+18,44,co,2.5,co==B)
+    txt(x+24,44,lab,co,10.7,'left',1)
+def knee30(a,b):return 56+a*22,190-8*b
+for n in range(0,16,3):
+    x,y=knee30(n,n)
+    line(x,70,x,190,L,.8);line(56,y,386,y,L,.8)
+    txt(x,202,n,G,10)
+    txt(44,y,n,G,10,'right')
+line(56,70,56,190,D,1);line(56,190,386,190,D,1)
+line(56,190,386,70,R,2.5)
+line(56,190,188,142,T,2.2)
+line(188,142,386,142,T,2.2)
+line(188,142,386,84.4,B,2.2,True)
+dot(188,142,D,3);txt(68,79,'Output',D,10.8,'left')
+txt(220,223,'Collected charge',D,11,weight=1)
+end()
+start('hdr30-noise',119)
+head(16,'Variance at 5,000 electrons','Approximate shares')
+fraction=5000/(5000/10**(32.3/20))**2
+box(15,40,390*fraction,36,T)
+box(15+390*fraction,40,390*(1-fraction),36,B)
+for x,label,s,co in [(81,'34%','Photon statistics',T),(276,'66%','Other contributions together',B)]:
+    txt(x,58,label,W,12,weight=1);txt(x,95,s,co,11,weight=1)
+end()
+bars('hdr30-spread',[('Full 8 ms',sqrt(64/12),'2.31',T),('Centered',sqrt(4/12),'0.58',R),('Split',sqrt(9+1/12),'3.01',B)],3.1,'RMS pixels','At one pixel per millisecond')
+start('hdr30-flash',173)
+head(16,'Brief flashes and repeated sampling','Time in ms')
+for i,(label,ranges) in enumerate([('Full',[(0,8,T)]),('Short',[(n+.375,n+.625,R) for n in range(8)]),('Pulse seen',[(3.43,3.57,B)]),('Pulse missed',[(3.93,4.07,B)])]):
+    time30(43+i*26,label,ranges)
+for n,y in [(3.5,95),(4,121)]:
+    line(111+36*n,33,111+36*n,y,D,1.1,True)
+ticks30(150)
+end()
+start('hdr30-volts',147)
+head(16,'If the steepest scale never changed','Model')
+for x,lab in [(85,'Electrons'),(210,'Gain per electron'),(341,'Voltage step')]:txt(x,43,lab,D,11,weight=1)
+for i,(n,v) in enumerate([('10','3 mV'),('1,000','0.30 V'),('160,000','48 V')]):
+    y=68+28*i
+    for x,s in [(85,n),(210,'300 µV'),(341,v)]:
+        tag(x,y,s,110,25,Y if i==2 else W,R if i==2 else D)
+    txt(147,y,'×',D,12);txt(276,y,'=',D,12)
+end()
+bars('hdr30-seam',[('Before',1000,'1,000 nm',B),('After',200,'200 nm',T)],1000,'','Height variation at the bonding surface')
+start('hdr30-speed',148)
+head(16,'Fixed number of conversions','Milliseconds')
+for i,(lab,n) in enumerate([('4 paths',6),('12 paths',2)]):
+    y=56+40*i
+    txt(88,y,lab,D,11,'right',1)
+    box(99,y-15,30*n,30,T)
+    txt(99+15*n,y,str(n)+' ms',W,11,weight=1)
+    box(99+30*n,y-15,120,30,D)
+    txt(159+30*n,y,'Other work',W,11,weight=1)
+for n in range(0,11,2):
+    x=99+n*30
+    line(x,116,x,121,G,1)
+    txt(x,132,n,G,10.5)
+end()
+start('hdr30-last',150)
+head(16,'Three changes to the experiment','What to inspect')
+for j,lab in enumerate(('Move the target','Raise the light','Delay the flash')):
+    x=78+132*j
+    box(x-61,35,122,102,W,None,5);txt(x,51,lab,D,11,weight=1,width=116)
+    if j==0:
+        for k in range(4):
+            line(x-28,68+10*k,x+28,68+10*k,L,6)
+            dot(x-8+5*k,68+10*k,T,4)
+        arr(x+11,83,x+38,83,R)
+    elif j==1:
+        for k in range(8):
+            box(x-47+k*12,69,11,29,'#'+('%02x'%(40+28*k))*3)
+        line(x+12,65,x+12,103,R,2)
+    else:
+        for k in range(3):
+            y=73+k*12
+            line(x-42,y,x+42,y,G,1);box(x-28+k*25,y-8,6,8,T)
+        line(x,61,x,104,R,1.5,True)
+    txt(x,119,['Row alignment','Noise at the join','Light during hold'][j],T,10.5,weight=1,width=116)
+end()
+
+
+# Keep the geometry fixed while the active connections change. Solid arrows
+# mark charge paths. A dashed line shows voltage sensing at the input gate.
+def state30(key,rows):
+    start(key,14+len(rows)*126)
+    for j,(title,sub,mode,counts) in enumerate(rows):
+        y=15+126*j
+        head(y,title,sub)
+        for x,dy,n,bg in [(59,40,0,W),(202,40,1,L),(350,40,2,Y),(202,90,3,W)]:
+            box(x-52,y+dy-18,104,36,bg,None,3)
+            txt(x,y+dy-7,('Photodiode','Pocket','Capacitor','Sense node')[n],D,10.2,weight=1)
+            txt(x,y+dy+8,counts[n],D,10.3)
+        if mode=='push':
+            arr(112,y+40,149,y+40,T,2.4);arr(255,y+40,297,y+40,T,2.4)
+        else:
+            switch(130,y+40,False)
+            if mode=='wide':
+                line(254,y+40,298,y+40,T,2.6);dot(276,y+40,T,3)
+            elif mode=='hold':
+                arr(256,y+40,296,y+40,R,1.2,True)
+            else:switch(276,y+40,False)
+        if mode in ('push','hold'):
+            line(202,y+58,202,y+62,D,1.1);line(202,y+70,202,y+72,D,1.1)
+            line(194,y+66,210,y+66,R,2.5)
+        elif mode=='small':arr(202,y+58,202,y+72,T,2)
+        else:line(202,y+58,202,y+72,T,2.6)
+        tag(350,y+90,'Amplifier',104,26,D,W)
+        if mode in ('small','wide'):
+            line(254,y+90,297,y+90,B,1.6,True)
+        else:line(254,y+90,297,y+90,G,.75,True)
+        if mode=='hold':
+            arr(59,y+58,59,y+76,G)
+            tag(59,y+90,'Drain',80,25,W)
+        if j<len(rows)-1:line(14,y+109,406,y+109,L,.9)
+    end()
+state30('hdr30-isolate',[
+    ('1   Empty the diode','End of exposure','push',('4,000 leave','Full','4,000 enter','Isolated')),
+    ('2   Protect the old signal','Waiting for row','hold',('New arrivals','6,000 held','36,000 held','Isolated'))])
+state30('hdr30-route',[
+    ('1   Move the pocket charge','Small reading','small',('Isolated','6,000 leave','36,000 held','6,000 arrive')),
+    ('2   Connect both regions','Wide reading','wide',('Isolated','Bridge','Connected','Connected'))])

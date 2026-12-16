@@ -101,8 +101,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition."/></div>')
-page('intro','How to read this book','<p class="tag">Third edition · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.1."/></div>')
+page('intro','How to read this book','<p class="tag">Third edition, v3.1 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -189,10 +189,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:ad5a186a-eacf-4b9e-b518-0ce6f6dd3dae</dc:identifier>
-<dc:title>From Photons to Pixels (Third Edition)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Third edition.</dc:description>
-<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T03:30:00Z</meta>
+<dc:identifier id="uid">urn:uuid:dfeca10e-dfad-4a66-b0a0-7109226406eb</dc:identifier>
+<dc:title>From Photons to Pixels (Third Edition, v3.1)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Third edition, v3.1.</dc:description>
+<dc:date>2026-12-16</dc:date><meta property="dcterms:modified">2026-12-16T04:20:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)
