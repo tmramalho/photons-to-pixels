@@ -10,7 +10,7 @@ You may already know which shot you'd deliver. I'd happily let a reflection on a
 
 \sketch{ex-controls}{Compare the second frame with the first. Each row changes one setting. The percentages describe the light collected from a stationary patch of the jacket.}
 
-Suppose we decide to keep the sign. In aperture priority with ISO fixed, the camera can respond to minus one EV by halving the shutter time. In manual mode with Auto ISO, if the camera supports compensation and has room to lower ISO, the very same dial can change the readout or rendering while leaving the exposure at the sensor untouched. That distinction will tell us whether the second frame has actually saved the lettering.
+Keep the name of the venue in the photograph. Use \revisit{9A}{choosing-an-iso-at-the-camera}{the test from the gym} to check whether a lower ISO at 1/160 will save it. Suppose this time the answer is no. Only the faster shutter brings it back. Somewhere in the camera the lettering disappears before the gain we can control. Let's find out where.
 
 Let's build a camera out of the pieces we already understand. Each photodiode collects electrons. At the end of its exposure it passes them to a small measuring node. A transistor lets us observe the voltage there. A circuit at the end of the column assigns a number to the voltage. We'll give every column its own circuit, work through the rows in order and use one gain for the whole picture.
 
@@ -44,7 +44,7 @@ Give our camera three electrons of rms read noise. From \revisit{4}{a-noise-budg
 
 Both stripes fluctuate. Using \revisit{4}{estimating-brightness-from-a-single-count}{the test for two patches}, the spread of their difference is $\sqrt{8+12+2(3^2)}\simeq6.2$ electrons. A single pair is poor evidence for a four-electron edge. A stripe running the length of a sleeve is easier. We can follow it over many pixels. A short frayed thread may disappear altogether.
 
-Try increasing the gain after those two noisy values have already been measured. Multiplying by ten makes a four-electron difference look like forty units on the display. It also makes the 4.1-electron uncertainty look like forty-one. An amplifier placed \emph{before} a noisy circuit can help, since the signal arrives at that circuit larger. The position of the amplifier is going to matter when we get to the two ISO settings in Chapter 13.
+In \revisit{9A}{what-can-early-gain-buy}{our jersey test}, early gain let a small signal survive noisy electronics. Here even a perfectly quiet reading of the shorter exposure has less light to work with. We'd like to keep the full six milliseconds for the jacket. The next question is how far apart the jacket and the sign lie on a scale of stops.
 
 There is a useful distinction here. By the \revisit{4}{how-many-stops-fit-between-shadow-and-highlight}{engineering definition of dynamic range}, our upper limit is 20,000 electrons and our lower reference is the dark read noise of three electrons. The ratio is about 6,667, or 12.7 stops. The brightest part of the sign sends only 2,000 times as much light as the dark stripe, about 11 stops. Why are we struggling with a scene that apparently fits?
 
@@ -124,7 +124,7 @@ Keep the jacket, the window and the moving hand in mind as you read the next sev
 
 \study{The piano stays upright but the microphone stand leans when I pan}{Follow the same moving edge from \revisit{11}{what-would-change-in-the-tennis-photograph}{the three Nikon scans} into \revisit{12}{what-has-to-wait-in-the-last-row}{Chapter 12}. Once we have space for more circuits, we can use them to shorten the delay between rows or give each row a memory so they can all finish together. Try firing a flash to see the difference.}
 
-\study{The sign is blown even at base ISO}{\revisit{13}{one-setting-per-shot-what-does-dual-base-iso-give}{Chapter 13} asks when a different gain can protect a highlight and when it helps to keep both readings. If the diode fills first, \revisit{14}{how-soon-do-we-have-to-make-a-decision}{Chapter 14} shows how to divert the overflow to a capacitor during the exposure.}
+\study{The sign is blown at the setting I need for the jacket}{Take two frames with \revisit{13}{when-two-iso-settings-refer-to-different-observations}{different gains in Chapter 13}. If each contains a different part of the photograph we want, could we take both readings at once? If neither contains the lettering, \revisit{14}{how-soon-do-we-have-to-make-a-decision}{Chapter 14} shows how to save the excess charge before it escapes.}
 
 \study{Bracketing gives the pianist two hands on the same key}{This time the hand moved between photographs. Even a global shutter leaves us with two positions. \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 15} compares different ways of making an HDR photograph and follows it through the edit. In \revisit{16}{can-we-save-space-by-sharing-the-bright-store}{Chapter 16} we try to keep focus, timing and highlight detail in the same pixel.}
 

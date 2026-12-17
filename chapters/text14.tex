@@ -2,15 +2,19 @@
 
 \names{LOFIC, single-exposure HDR and triple conversion gain}
 
-Stop the clock at three milliseconds. The two sites on the cafe sign hold 12,000 and 16,000 electrons. You can still read the letter. At four milliseconds the brighter one has filled, but its neighbor has only 16,000. You can still read the letter then, too.
+In \revisit{13}{can-the-second-gain-save-the-cafe-sign}{the last photograph} we found the missing edge of the letter in an unlikely place. The two photodiodes each retained 20,000 electrons. One discarded 4,000 and the other discarded 12,000. The difference between those two losses is exactly the contrast we wanted to photograph.
 
-Keep watching until five milliseconds. Now both sites hold 20,000. For the entire last millisecond they agree even though the light falling on them is different. By the time we take \revisit{13}{can-the-second-gain-save-the-cafe-sign}{either gain reading}, the edge has been gone for a millisecond.
+Imagine we could intercept both streams on their way to the drain. Each site gets a capacitor next to the photodiode, ready to receive excess charge as soon as it spills. This is the idea behind a \emph{lateral overflow integration capacitor}, or LOFIC. The first design decision concerns timing. If we only connect the capacitor during readout, how much of the lost signal will it see?
+
+Run the same six milliseconds again. At three milliseconds we could still have made our short bracket. At four the bright side has filled and the darker one holds 16,000. We can still read the letter, although the difference is already shrinking. At five the second site fills too. For the last millisecond the diodes alone give identical readings.
 
 \sketch{letter-time}{The upper pair of lines shows what stays in the two photodiodes. The lower pair shows what would reach their drains. The edge disappears above just as the difference below becomes the only record of it.}
 
 At constant brightness the faster site gains about 5,333 electrons per millisecond. It starts spilling at $20{,}000/(32{,}000/6)=3.75$ ms, well before we lose the edge. The other starts at 5 ms. Replace each drain with a store large enough to keep the excess. Add 12,000 to the first full well and 4,000 to the second and we have the original 32,000 and 24,000. Meanwhile the jacket has had all six milliseconds.
 
 In \revisit{13}{what-happens-if-we-give-those-electrons-more-room}{the charge-sharing circuit} we could wait until readout to connect the extra capacitance. Here a store must be available during the exposure. The two circuits can look surprisingly similar on paper. Follow the path an electron could take at four milliseconds and you can tell which job the capacitor is doing.
+
+\sketch{hdr42-overflow}{Freeze the two designs just before readout. Both have a second capacitor. In the upper picture it will change the voltage scale later. In the lower picture it has already saved the 12,000 electrons from the bright side of the letter.}
 
 \topic{how-soon-do-we-have-to-make-a-decision}{How soon do we have to make a decision?}
 
@@ -48,7 +52,7 @@ When the second voltage comes from joining the storage regions and completing tr
 
 \topic{where-would-a-third-gain-fit}{Where would a third gain fit?}
 
-Add an amplifier after the source follower and give it two settings. We can measure the small node with plenty of amplification for the darkest folds, then with less amplification for the lit shoulder. Finally we join the large store for the window. That is one way to get three readings out of two physical storage scales. A circuit that actually switches among three capacitances is another possibility. Look for the switch diagram before deciding how many capacitors a claim of triple gain implies.
+Recall the \revisit{13}{why-a-third-measurement-can-be-useful}{change of grain across the sleeve}. We need an intermediate reading before the wide path takes over. In this pixel we already have two physical signals worth measuring, the voltage change on the small node and the voltage change after we join the overflow store. We can send the first of these through two amplifier settings. That gives the sleeve a second scale without asking for another place to store electrons. Later we'll calculate the two amplifier ratios in a published design.
 
 \topic{from-the-spill-level-to-a-working-circuit}{From the spill level to a working circuit}
 
@@ -192,7 +196,7 @@ First remove the overflow capacitor. Once the photodiode fills, where will the e
 
 Now leave the capacitor in place and read everything on the widest scale. We've kept the sign, but a few electrons from the face produce a small voltage. Sony describes an ultra-high-conversion-gain circuit, abbreviated UHCG. The company reports about 30 percent lower random noise in its comparison with the 50-megapixel LYTIA 828. That comparison tells us something useful about a change in circuitry at the same nominal pitch. It doesn't give us the noise of the 200-megapixel 901.
 
-Finally, suppose we keep a sensitive reading for the face and a wide reading for the sign. What happens between them? As the cyclist passes through the light, the brightness of a sleeve moves from one scale to the next. A very noisy wide reading can produce a visible change of grain right at the handover. Triple conversion gain HDR, or TCG-HDR, puts an intermediate scale within reach. Sony describes three conversion gains applied to charge from the same exposure. The three settings needn't imply three independent storage wells.
+Finally look at the cyclist's sleeve as it passes from shade into sunlight. This is where we'd look for the benefit of the \revisit{13}{three-readings-in-one-exposure}{intermediate reading}. Sony specifies three conversion gains on one exposure. The two-state pixel and extra amplifier we studied above show another way of obtaining three measurements. We should resist using that circuit as a wiring diagram for the L910.
 
 \sketch{ly-triple}{Follow one exposure into three measurements. The extra store protects bright detail. The sensitive and intermediate scales help measure the path from the face to the sign. The bars indicate overlapping useful ranges, with illustrative boundaries.}
 

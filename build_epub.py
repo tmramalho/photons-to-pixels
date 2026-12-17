@@ -51,7 +51,7 @@ def math(s,block=False):
 def inline(s):
     s=re.sub(r'\$([^$]+)\$',lambda m:math(m[1]),s)
     s=html.escape(s,quote=False).replace(r'\%','%').replace('--','–')
-    s=re.sub(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}\{([^{}]+)\}',
+    s=re.sub(r'\\revisit\{(\d+A?)\}\{([a-z0-9-]+)\}\{([^{}]+)\}',
              lambda m:f'<a class="revisit" href="chapter{m[1]}.xhtml#s{m[2]}">{m[3]}</a>',s)
     s=re.sub(r'\\cite\{([^}]+)\}',lambda m:'['+', '.join(f'<a href="references.xhtml#ref-{k}">{dest[k]}</a>' for k in m[1].split(','))+']',s)
     s=re.sub(r'\\emph\{([^}]+)\}',r'<em>\1</em>',s)
@@ -106,8 +106,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.1.0."/></div>')
-page('intro','How to read this book','<p class="tag">Fourth edition, v4.1.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.2.0."/></div>')
+page('intro','How to read this book','<p class="tag">Fourth edition, v4.2.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -136,7 +136,10 @@ for line in book.splitlines():
         nav+=chapter_page(x,'intro3','Part III · Introduction','Introduction')
     if line.startswith(r'\chapters{'):
         lo,hi=map(int,args(line))
-        nav+=''.join(chapter(i) for i in range(lo,hi))+'</ol></li>'
+        nav+=''.join(chapter(i) for i in range(lo,hi))
+        if hi == 10:
+            nav+=chapter('9A')
+        nav+='</ol></li>'
 nav+='<li><span>Technical appendices</span><ol>'+''.join(chapter(i,True) for i in range(1,9))+'</ol></li>'
 guide='<h1>Camera specifications by name</h1><p>Choose a term from a menu, review or data sheet to find the chapter where you can follow it into the camera.</p>'
 for line in (R/'specifications.tex').read_text().splitlines():
@@ -199,9 +202,9 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:d71686a7-abb0-4dff-8771-3d2303762f8a</dc:identifier>
-<dc:title>From Photons to Pixels (Fourth Edition, v4.1.0)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.1.0.</dc:description>
+<dc:identifier id="uid">urn:uuid:3ee472d3-e8b2-4856-9233-04169da5e92e</dc:identifier>
+<dc:title>From Photons to Pixels (Fourth Edition, v4.2.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.2.0.</dc:description>
 <dc:date>2026-12-17</dc:date><meta property="dcterms:modified">2026-12-17T00:00:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:

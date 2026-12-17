@@ -86,17 +86,11 @@ For a signal that visits all positions inside a bin with roughly equal probabili
 
 For 2 electrons of analog noise the corresponding combined floors are 3.46, 2.12 and 2.01 electrons. A sensor with exactly 14 engineering stops has $F/r=2^{14}$. Matching it to a linear 14-bit converter gives a step of one read-noise rms, so the floor increases by a factor $\sqrt{1+1/12}=1.041$. Sixteen bits can help in careful averaging and calibration, but cannot create two additional stops of native sensor range. At the brightest levels the shot noise may already be hundreds of electrons.
 
-\topic{what-happens-when-you-turn-the-iso-dial}{What happens when you turn the ISO dial?}
+\topic{what-happens-when-you-turn-the-iso-dial}{Can a code tell us where the gain changed?}
 
-Photograph a stationary night scene twice with aperture and shutter speed locked. Increasing the ISO setting can change where the collected signal sits on the digital scale. To decide whether it will reveal more shadow detail, ask where the uncertainty enters. An error that was present before amplification grows along with the signal. An error added by electronics after amplification occupies a smaller fraction of the amplified result.
+Our 900-electron test signal might occupy twice as many steps because the voltage reaching the converter doubled. It might also occupy twice as many because we halved the width of a step. How would you tell those changes apart just by inspecting the number? We need more than the mean code.
 
-Let $r_1$ represent input noise before a selectable amplifier of gain $A$ and $r_2$ the downstream noise in equivalent input units at unity gain. With a fixed front end,
-
-\begin{equation}r_{\rm in}^2=r_1^2+\frac{r_2^2}{A^2}.\end{equation}
-
-Increasing analog gain suppresses the input-referred contribution of downstream electronics. It does nothing to improve the shot statistics. If the ADC sets the ceiling, doubling analog gain costs one stop of highlight charge. Once $r_1$ dominates, further analog gain buys little. A digital multiplication after digitization scales signal and noise together and cannot restore distinctions lost to rounding.
-
-In a nearly ISO-invariant range, brightening an underexposed-looking RAW in software can resemble a higher ISO capture made with the same shutter and aperture. Keep those settings fixed for the experiment. Automatic exposure often changes photon count along with ISO. At a conversion-gain switch $G_{\rm FD}$ and possibly $r_1$ change. The simple fixed-front-end argument must be restarted.
+Compare repeated readings of a dark patch. Some of the error appears before the signal reaches the converter, and some comes from the converter itself. The relative sizes of those contributions can help us locate a change. Chapter 9 gives us a method of measuring them in equivalent electrons. We'll use those measurements to compare ISO settings in \revisit{9A}{what-happens-when-you-turn-the-iso-dial}{Chapter 9A}. First let's see how an error made by one converter could affect an entire photograph.
 
 \topic{tracing-a-vertical-stripe-to-a-converter}{Tracing a vertical stripe to a converter}
 

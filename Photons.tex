@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Fourth Edition, v4.1.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Fourth Edition, v4.2.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -70,7 +70,7 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily FOURTH EDITION   /   4.1.0\hfill DECEMBER 2026}
+{\noindent\sffamily FOURTH EDITION   /   4.2.0\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
@@ -78,13 +78,13 @@ You know what happens when you photograph a person against a bright window. You 
 
 Bring a few photographs you know well. A RAW file you had to push by three stops, a portrait where only one eye is sharp and a photograph made under artificial light will do nicely. Keep the EXIF data handy. We'll start from the settings you chose, follow the light into silicon and come back to the file to see whether the difference would survive an edit or a print.
 
-\study{If you've come straight from a shoot}{For noisy shadows, start with \revisit{4}{a-noise-budget-for-a-photograph}{the ISO 6400 test}. For highlights that blink on the camera but recover in a RAW editor, see \revisit{8}{what-the-camera-writes-to-the-file}{the red flower}. For a sharp but distorted racket, compare \revisit{11}{what-would-change-in-the-tennis-photograph}{three Nikons} with \revisit{12}{what-has-to-wait-in-the-last-row}{a global shutter}. For a soft landscape, try \revisit{19}{can-a-disc-wider-than-a-pixel-still-convey-detail}{the aperture series}.}
+\study{If you've come straight from a shoot}{If ISO 6400 looks noisy, compare \revisit{4}{a-noise-budget-for-a-photograph}{the shutter speeds} and \revisit{9A}{iso-invariance-and-headroom}{the two RAW files}. For highlights that blink on the camera but recover in a RAW editor, see \revisit{8}{what-the-camera-writes-to-the-file}{the red flower}. For a sharp but distorted racket, compare \revisit{11}{what-would-change-in-the-tennis-photograph}{three Nikons} with \revisit{12}{what-has-to-wait-in-the-last-row}{a global shutter}. For a soft landscape, try \revisit{19}{can-a-disc-wider-than-a-pixel-still-convey-detail}{the aperture series}.}
 
-\study{If you want to follow one HDR photograph}{Begin with \revisit{14}{accounting-for-the-window-and-the-jacket}{what the photodiode saves}. Try lifting the shadows and pulling down the highlights in \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room}. Then compare \revisit{15}{what-changes-on-an-hdr-display}{a print and an HDR screen} and look at \revisit{23}{why-does-my-hdr-photograph-look-overprocessed}{the halos around a shop window}. Lab 11 contains the room and both simulated camera designs.}
+\study{If you want to follow one HDR photograph}{Begin with \revisit{13}{when-two-iso-settings-refer-to-different-observations}{two shots of the same sign} and follow \revisit{14}{accounting-for-the-window-and-the-jacket}{what the photodiode saves}. Try lifting the shadows and pulling down the highlights in \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room}. Then compare \revisit{15}{what-changes-on-an-hdr-display}{a print and an HDR screen} and look at \revisit{23}{why-does-my-hdr-photograph-look-overprocessed}{the halos around a shop window}. Lab 11 contains the room and both simulated camera designs.}
 
 \study{From a camera label to a circuit}{Use the linked specification guide before the references to find a term. Each chapter starts with familiar names and visits a real camera, test chip or sensor. The numbered citations take you to the published evidence.}
 
-\study{Reading from the beginning}{In Chapters 5 to 9, keep track of the 900 electrons from one \revisit{5}{where-does-the-bright-patch-go-in-a-ccd}{bright window}. By the time you have a number in a RAW file you can run the argument backward to measure a camera. Then follow the pianist, the sign and the moving hand through Part III. At the finish line, a single \revisit{17}{calculating-the-image-distance}{stitch on a vest} gives us a test for every stage from the lens to the final print.}
+\study{Reading from the beginning}{In Chapters 5 to 9, keep track of the 900 electrons from one \revisit{5}{where-does-the-bright-patch-go-in-a-ccd}{bright window}. By the time you have a number in a RAW file you can run the argument backward to measure a camera. Use those measurements to \revisit{9A}{choosing-an-iso-at-the-camera}{choose an ISO in Chapter 9A}. Then follow the pianist, the sign and the moving hand through Part III. At the finish line, a single \revisit{17}{calculating-the-image-distance}{stitch on a vest} gives us a test for every stage from the lens to the final print.}
 
 \study{Working with the equations}{Keep the photograph in mind as you work through the numbers. Each chapter includes a question and a worked answer. Appendices A through D extend the derivations, E collects units and F is a glossary.}
 
@@ -92,7 +92,7 @@ Bring a few photographs you know well. A RAW file you had to push by three stops
 
 \study{Keeping track of scale}{Ten thousand three-micrometer pixels fit across a chip three centimeters wide. We use nanometers for wavelengths, micrometers for pixels and millimeters for lenses. Each unit is a thousand times the previous one.}
 
-\study{Trying the experiments}{Appendix G introduces eleven notebooks. The simulations run without camera files. Appendix H guides you to the research. The cameras we design are exercises. For published devices we distinguish measured results from our calculations.}
+\study{Trying the experiments}{Appendix G introduces twelve notebooks. The simulations run without camera files. Appendix H guides you to the research. The cameras we design are exercises. For published devices we distinguish measured results from our calculations.}
 \begingroup
 \makeatletter
 \renewcommand*{\l@chapter}{\@dottedtocline{0}{0em}{1.65em}}
@@ -103,8 +103,15 @@ Bring a few photographs you know well. A RAW file you had to push by three stops
 \mainmatter
 \division{I}{Detecting light}{Shooting a portrait at f/4, you can brighten a face by opening the aperture, slowing the shutter or raising ISO. Which change will leave you with the cleanest skin tones in the print?}{1}
 \chapters{1}{5}
-\division{II}{Reading charge}{The moment you lift the shadows you can see banding across a smooth wall. We'll trace the faint signal from the wall through the pixel and column electronics into the RAW file.}{2}
+\division{II}{Reading charge}{The moment you lift the shadows you can see banding across a smooth wall. We'll trace the signal through the pixel and column electronics into the RAW file. Would you have been better off raising ISO in the camera?}{2}
 \chapters{5}{10}
+% The ISO chapter closes Part II. Retain numbers in existing reading notes.
+\begingroup
+\renewcommand{\thechapter}{9A}
+\renewcommand{\theHchapter}{9A}
+\input{chapters/text9A}
+\clearpage\endgroup
+\setcounter{chapter}{9}
 \division{III}{Modern sensor architectures}{Expose for the pianist and the window blows out. Expose for the window and noise buries the shadow detail in her jacket. What would let us hold both at a shutter speed fast enough to freeze her hands?}{3}
 \begingroup
 \input{chapters/intro3}

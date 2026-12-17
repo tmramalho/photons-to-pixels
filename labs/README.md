@@ -19,6 +19,7 @@ Install the core packages in a fresh Python 3.12 environment with `python -m pip
 | 09 | Event integration with and without a brightness anchor |
 | 10 | Counting errors, dead time and first-arrival bias |
 | 11 | Highlight clipping, overflow storage, HDR bracketing and tone mapping in a real interior |
+| 12 | Fixed-exposure ISO, gain placement, correlated readouts, handoff noise and highlight loss |
 
 Lab 11 uses Greg Zaal's CC0 HDR panorama from Poly Haven, [distributed with Blender](https://github.com/blender/blender/tree/v4.2.0/release/datafiles/studiolights/world). Keep the notebook, hdr_room.py and interior.exr together when unpacking the release. For a Git checkout, the module downloads the pinned EXR once and verifies its checksum. The image is a source of relative radiance for simulated measurements.
 

@@ -330,7 +330,8 @@ for j in range(2):
             if (not j and z==3) or (j and i%2==0 and z%2==0):dot(a+10,b+9,R)
 end()
 bars('queue',[('1 second',4,'4 frames'),('2 seconds',8,'8 frames'),('3 seconds',12,'12 frames'),('4 seconds',16,'16 frames',R)],16,'16 free slots at start','Writing 10, draining 6 per second')
-steps('gainroutes',('Choose one setting for this frame','Select a gain','One exposure','One reading'),('Read one voltage through two amplifiers','One voltage','Two paths','Two readings'),('Change the capacitance after a first reading','Small node','Join capacitor','Read again'))
+steps('gainroutes',('Two amplifier paths','One voltage','Two gains','Two codes'),('Change the conversion gain between reads','Read small node','Join capacitor','Read again'))
+
 start('share',245)
 for j in range(2):
     y=17+120*j;head(y,['1    Switch open','2    Switch closed'][j],'1,000 electrons in total')
@@ -1191,28 +1192,27 @@ for j,(s,h,l,which) in enumerate([('Dark fold','Clear','Too faint','High'),('Win
 end()
 start('iso-histories',220)
 head(16,'Which light supplied the readings?','Time →')
-for j,desc in enumerate(['One packet','Two frames','Two rows']):
+for j,desc in enumerate(['Two frames','Two rows','One packet']):
     y=58+j*60
     txt(12,y,desc,D,11,'left',1)
     for k in range(2):
         cy=y+(k-.5)*21
-        txt(156,cy,'High' if not k else 'Low',D,10,'right')
+        txt(156,cy,'Low' if not k else 'High',D,10,'right')
         box(168,cy-8,238,16,W)
-        x=168+(124*k if j==1 else 0)
-        box(x,cy-8,114,16,T if not k else B)
-        txt(x+57,cy,'Row B' if k and j==2 else 'Row A',W,10)
+        x=168+(124*k if j==0 else 0)
+        box(x,cy-8,114,16,B if not k else T)
+        txt(x+57,cy,'Row B' if k and j==1 else 'Row A',W,10)
     if j<2:line(14,y+30,406,y+30,L,1.3)
 end()
-start('iso-keep',171)
-head(16,'The three circuit designs','Readings per site')
-for j,(label,action,n) in enumerate([('1   Select','Set capacitance first','One'),('2   Amplify','Use two amplifiers','Two'),('3   Share','Change capacitance','Two')]):
-    y=54+j*42
-    txt(15,y,label,D,11,'left',1)
-    tag(204,y,action,178,30,W)
-    arr(297,y,322,y,T)
-    tag(365,y,n,78,30,L if j else Y)
+start('iso-keep',192)
+head(17,'How many scales describe each site?')
+for j,(label,action,n) in enumerate([('S1H','Choose a base','One'),('Canon C70','DGO mode','Two'),('Takayanagi','Figure 10 in the paper','Two'),('Sony L910','TCG-HDR mode','Three')]):
+    y=50+j*39
+    txt(14,y,label,D,11,'left',1)
+    tag(188,y,action,163,29,W)
+    arr(275,y,297,y,G)
+    tag(353,y,n+' scale'+('s' if j else ''),101,29,L if j else Y)
 end()
-
 
 # LYTIA. Diagrams show published modes and hypothetical illumination.
 start('ly-road',185)
@@ -1957,4 +1957,258 @@ for j,lab in enumerate(['Light','Long interval','Short interval']):
 txt(107,161,'Start',G,10.5)
 txt(309,161,'Release reset',G,10.5)
 txt(391,161,'End',G,10.5)
+end()
+
+
+# ISO and HDR. The model has a 4,000-code range above black.
+start('iso42-jersey',192)
+head(16,'A dark jersey at 1/1000 second','Simulated RAW crops')
+# Same expected exposure. The first two versions reuse the identical noisy array.
+rng42=np.random.default_rng(428)
+yy,xx=np.mgrid[:104,:120]
+u=xx-.20*yy-5*np.cos(yy/25)
+texture=16+2*np.cos(u/9)+1.2*np.sin((xx+yy)*1.4)
+for shift in (25,36):
+    texture+=12*np.exp(-((u-shift)/2.15)**2)*(.80+.20*np.cos(yy*1.0))
+texture+=8*np.exp(-((u-80)/10)**2)
+low=rng42.poisson(texture)+rng42.normal(0,np.sqrt(65),texture.shape)
+hi=rng42.poisson(texture)+rng42.normal(0,np.sqrt(2),texture.shape)
+for j,(im,lbl,grade) in enumerate([(low/8,'Low ISO','As shot'),(low,'Same file','Lifted three stops'),(hi,'High ISO','Matched brightness')]):
+    x=12+135*j
+    # Identical tone response for all three renderings.
+    shade=np.clip(im/75,0,1)**(1/2.2)
+    rgb=np.clip(shade[...,None]*np.array([181,213,225]),0,255).astype(np.uint8)
+    c.drawImage(ImageReader(Image.fromarray(rgb)),x,H-140,125,108)
+    txt(x+62,155,lbl,D,10.6,weight=1)
+    txt(x+62,174,grade,G,9.9,width=124)
+end()
+
+start('iso42-triangle',203)
+head(16,'Same scene and aperture','f/2.8')
+for x,title in [(148,'ISO 800'),(325,'ISO 6400')]:
+    txt(x,44,title,D,11,weight=1)
+for i,(speed,charge) in enumerate([('1/1000','100 electrons'),('1/125','800 electrons')]):
+    y=83+i*79
+    txt(34,y,speed,D,10.4,weight=1)
+    for j in range(2-i):
+        x=148+j*177
+        box(x-75,y-25,150,50,W,T if i else B,4)
+        txt(x,y-9,charge,T if i else B,11,weight=1)
+        txt(x,y+10,'Lift 3 stops' if not (i+j) else 'No lift',D,10.5)
+arr(226,83,247,83,B)
+arr(148,111,148,135,T)
+txt(325,146,'Same shutter time above.',G,10.3)
+txt(325,164,'Eight times the light',T,10.3,weight=1)
+txt(325,179,'at left.',T,10.3,weight=1)
+end()
+
+start('iso42-chain',199)
+head(16,'One difference between two folds','Converter error in rust')
+for j in range(2):
+    y=74+j*82
+    txt(12,y-32,['Lift the file after conversion','Amplify before conversion'][j],D,11,'left',1)
+    for i,(x,w,first,second) in enumerate([(58,93,'At the input','2 mV'),(201,134,'At the converter',['2 ± 1 mV','16 ± 1 mV'][j]),(358,99,'Same scale',['16 ± 8','16 ± 1'][j])]):
+        box(x-w/2,y-20,w,40,W,None,4)
+        txt(x,y-8,first,G,9.8)
+        txt(x,y+8,second,D if not i else R,11.4,weight=1)
+    for i,(x,a) in enumerate([(106,132),(270,307)]):
+        arr(x,y+5,a,y+5,T)
+        txt((x+a)/2,y-6,'×8' if i!=j else '×1',T,9.6,weight=1)
+txt(210,187,'The last column uses the same output units in both rows.',G,10.2)
+end()
+
+start('iso42-ruler',176)
+head(16,'Two inputs, 1.1 and 1.4 mV','One step per mV')
+for j in range(2):
+    y=62+j*64
+    txt(12,y-5,['Unity gain','Gain of 8'][j],D,10.6,'left',1)
+    txt(12,y+12,['1 and 1','9 and 11'][j],G,10.1,'left')
+    for i in range(13):
+        x=117+i*23
+        box(x-11,y-9,22,18,W if i%2 else '#D8E8E5')
+        txt(x,y,i,D,10)
+    for k,qv in enumerate([1.1,1.4]):
+        x=117+23*qv*[1,8][j]
+        arr(x,y+(-27 if k==0 else 27),x,y+(-10 if k==0 else 10),[T,R][k],1.4)
+        txt(x+6,y+(-22 if k==0 else 22),f'{qv*[1,8][j]:.1f}',[T,R][k],10,'left',1)
+end()
+
+start('iso42-budget',200)
+head(16,'One thread, 16 electrons','Variance in electrons²')
+for x,co,lab in [(15,B,'Photons'),(115,D,'Early read'),(226,R,'Late read')]:
+    box(x,36,13,11,co)
+    txt(x+19,41,lab,D,10.5,'left')
+txt(370,42,'Total rms',G,10.1)
+for i,a in enumerate([1,2,4,8]):
+    y=72+i*34
+    txt(74,y,f'Gain {a}×',D,10.7,'right',1)
+    x=85
+    for val,co in [(16,B),(1,D),(64/a**2,R)]:
+        box(x,y-10,val*3,20,co)
+        if val>=10:txt(x+val*1.5,y,f'{val:g}',W,10.2,weight=1)
+        x+=val*3
+    txt(370,y,f'{sqrt(17+64/a**2):.2f}',D,11.4,weight=1)
+end()
+
+def scale_table(key,caption,labels,rows,xs,widths,highlight,ht=31):
+    start(key,68+len(rows)*ht)
+    head(17,caption)
+    for x,w,h in zip(xs,widths,labels):
+        txt(x,44,h,G,10.4,weight=1,width=w)
+    for j,row in enumerate(rows):
+        y=70+j*ht
+        for k,(x,w,entry) in enumerate(zip(xs,widths,row)):
+            fill=highlight(j,k)
+            box(x-w/2,y-ht*.45,w,ht*.90,fill,None,2.6)
+            txt(x,y,entry,R if fill==Y else D,10.6,weight=(not k or fill==L),width=w-4)
+    end()
+scale_table('iso42-knee','At what gain does the white number clip?',
+    ['Gain','Thread rms','Ceiling','Number','Clock'],
+    [[f'{a}×',f'{sqrt(17+64/a**2):.2f} e⁻',f'{40000//a:,} e⁻',
+      'Clips' if a>8 else 'Fits','Clips' if a>1 else 'Fits'] for a in [1,2,4,8,16,32]],
+    [38,110,199,286,369],[51,84,86,80,75],
+    lambda j,k:Y if (j>3 and k==3) or (j>0 and k==4) else L if (j==3 and k<=3) or (j==0 and k==4) else W,26)
+
+start('iso42-switch',182)
+for j in range(2):
+    x=10+205*j
+    txt(x+97,18,['High conversion gain','Low conversion gain'][j],T,11.1,weight=1)
+    box(x+3,35,187,107,W,None,4)
+    for dx,w,cell,txtc in [(18,41,'2 fF',B),(97,77,'4 fF',T if j else G)]:
+        v=x+dx
+        box(v,73,w,47,F,txtc)
+        if j or dx==18:box(v+1,119-42/(3 if j else 1),w-2,42/(3 if j else 1),T)
+        txt(v+w/2,59,cell,txtc,10.6,weight=1)
+    switch(x+78,101,j)
+    txt(x+97,131,'100 electrons',G,10.5)
+    txt(x+97,160,['8.01 mV','2.67 mV'][j],D,13,weight=1)
+end()
+scale_table('iso42-step','How a switch can hide behind a smooth ISO dial',
+    ['Camera setting','ISO 400','ISO 800'],
+    [('Node scale','25 µV/e⁻','75 µV/e⁻'),('Column gain','3×','2×'),('At converter','75 µV/e⁻','150 µV/e⁻'),('Follower noise','3 e⁻','1 e⁻')],
+    [89,226,350],[153,114,116],lambda j,k:L if k and j>=2 else W)
+
+start('hdr42-bracket',206)
+head(16,'Two photographs of the empty bench','Time in ms')
+for i in range(0,17,2):
+    x=114+17*i
+    txt(x,40,i,G,10)
+    line(x,51,x,187,L,.8)
+for j,lab in enumerate(['Bracket time','Bracket gain']):
+    y=77+j*77
+    txt(14,y,lab,D,10.7,'left',1)
+    line(114,y,386,y,G,.7)
+    for x,span,co,desc in [(114,3 if not j else 6,B,'3 ms' if not j else '6 ms'),(284,6,T,'6 ms')]:
+        box(x,y-13,17*span,26,co,None,2)
+        txt(x+8.5*span,y,desc,W,10.7,weight=1)
+        txt(x+8.5*span,y+26,'8× gain' if x==284 and j else '1× gain',co,10.4)
+end()
+
+scale_table('hdr42-ledger','Same six milliseconds in each frame',
+    ['Subject','Electrons','1× gain','8× gain'],
+    [('Dark stripe','16','1.6','12.8'),('Light stripe','24','2.4','19.2'),('Letter edge A','24,000','2,400','Clipped'),('Letter edge B','32,000','3,200','Clipped')],
+    [68,176,269,361],[114,95,85,87],lambda j,k:Y if (j>=2 and k==3) else L if (j<2 and k==3) or (j>=2 and k==2) else W)
+
+def keyboard42(center):
+    yy,xx=np.mgrid[0:300,0:330]/3
+    rgb=np.empty((*xx.shape,3))
+    rgb[:]=[239,236,219]
+    rgb[xx%22<1.2]=[60,75,78]
+    rgb[(yy<41)&(np.minimum(xx%22,22-xx%22)<5.8)&(xx<80)]=[31,47,59]
+    samples=np.zeros_like(xx)
+    for offset in np.linspace(-6,6,61):
+        samples+=((xx-center-offset)**2+np.maximum(yy-64,0)**2<12**2)/61
+    return rgb+(np.array([162,87,55])-rgb)*samples[...,None]
+
+start('hdr42-motion',191)
+head(16,'One finger on a white key','Ten ms between starts')
+early42=keyboard42(37)
+late42=keyboard42(57)
+for j,(v,lab,note) in enumerate([(early42,'First frame','Center at 37 px'),(late42,'Second frame','Center at 57 px'),((early42+late42)/2,'Equal blend','Two edges')]):
+    x=12+j*135
+    txt(x+62,42,lab,D,10.6,weight=1)
+    c.drawImage(ImageReader(Image.fromarray(np.uint8(v))),x,H-161,124,108)
+    arr(x+64.25,157,x+64.25,123,T,1.8)
+    txt(x+62,176,note,G,10.4)
+end()
+
+start('hdr42-rows',193)
+head(16,'One exposure per site','Same scene on each side')
+for j,lab in enumerate(['Light at the sensor','What the rows report']):
+    x=87+164*j
+    txt(x+77,42,lab,D,10.5,weight=1)
+    for k in range(12):
+        y=57+10.5*k
+        high=k%4>=2
+        if not j and not k%2:
+            txt(76,y+10,'High gain' if high else 'Low gain',T if high else B,9.7,'right',1)
+        box(x,y,153,10,'#486477')
+        if k in [2,3] or 6<=k<11:
+            for i,shade in enumerate(['#F5B357','#F8DB89']):
+                box(x+21+i*55,y,55,10,W if j and high else shade)
+        if j:box(x+143,y,10,10,T if high else B)
+end()
+
+# Plot the noise cost of each gain change including the common shot term.
+start('hdr42-seam',242)
+head(16,'SNR loss relative to photon noise','dB')
+def seam_x(n):return 66+332*np.log10(n/100)/np.log10(800)
+for j,parts in enumerate([[(100,950,1,B),(950,80000,40,R)],[(100,950,1,B),(950,9500,5,T),(9500,80000,40,R)]]):
+    y=55+j*98
+    txt(15,y-17,['Two readings','Three readings'][j],D,10.7,'left',1)
+    for loss in [0,2,4]:
+        txt(54,y+loss*11,str(loss),G,9.5,'right')
+        line(66,y+loss*11,398,y+loss*11,'#C2D6D9',.6)
+    for n in (950,9500):
+        line(seam_x(n),y-10,seam_x(n),y+56,G,.7,True)
+    for low,high,noise,co in parts:
+        pnts=[(seam_x(n),y+110*np.log10(1+noise**2/n)) for n in np.geomspace(low,high,100)]
+        path(pnts,co,2.2)
+        if low>100:
+            x,yp=pnts[0]
+            dot(x,yp,co,2.5)
+            txt(x+7,yp+(8 if yp<y+20 else 7),f'{(yp-y)/11:.2f} dB',co,9.6,'left',1)
+    for n in [100,950,9500,80000]:
+        txt(seam_x(n),y+67,f'{n:,}',D,9.5)
+txt(220,234,'Electrons in the sleeve pixel',G,10.2)
+end()
+scale_table('hdr42-three','Three amplifiers after one common voltage',
+    ['Input','80×','8×','1×'],
+    [('Range in e⁻','1,000','10,000','80,000'),('16 e⁻','1.6%','0.16%','0.02%'),('4,000 e⁻','Clips','40%','5%'),('32,000 e⁻','Clips','Clips','40%')],
+    [63,166,262,359],[103,92,90,96],lambda j,k:Y if k and j>k else L if k==j and j else W)
+
+start('hdr42-tcg',190)
+head(16,'Read the same 1,000 electrons three times')
+for j,(lab,v) in enumerate([('High','80 mV'),('Middle','27 mV'),('Low','8 mV')]):
+    y=66+45*j
+    txt(66,y,lab,D,10.7,'right',1)
+    line(82,y,314,y,G,.8)
+    for i,(x,w,ff) in enumerate([(82,44,2),(153,49,4),(229,86,14)]):
+        box(x,y-13,w,26,T if i<=j else '#DDE5EB',None,2)
+        txt(x+w/2,y,f'{ff} fF',W if i<=j else G,10.3,weight=1)
+        if i:
+            box(x-26,y-11,25,22,F)
+            line(x-27,y,x-21,y,D,1.1)
+            line(x-5,y,x,y,D,1.1)
+            dot(x-21,y,D,1.9)
+            dot(x-5,y,D,1.9)
+            line(x-21,y,x-5,y if i<=j else y-10,T if i<=j else R,1.55)
+    txt(364,y,v,T,11.3,weight=1)
+txt(198,37,'Connected capacitance in teal',G,10.5)
+txt(364,37,'Drop',G,10.5)
+end()
+
+start('hdr42-overflow',218)
+head(16,'The bright side of the letter','At the end of 6 ms')
+for j,lab in enumerate(['Extra capacitance available only at readout','An overflow path open during exposure']):
+    y=41+91*j
+    txt(14,y,lab,D,10.8,'left',1)
+    tag(71,y+39,'20,000 e⁻',112,29,B,W)
+    txt(71,y+65,'Photodiode',G,10.3)
+    arr(130,y+39,154,y+39,T if j else R)
+    tag(212,y+39,'12,000 e⁻',111,29,T if j else R,W)
+    txt(212,y+65,'Kept in capacitor' if j else 'Lost to drain',G,10.3)
+    tag(347,y+39,'32,000 e⁻' if j else '20,000 e⁻',114,29,L if j else Y)
+    txt(347,y+65,'Available to read',G,10.3)
+    if not j:line(11,y+77,409,y+77,L,1.5)
 end()

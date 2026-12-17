@@ -70,36 +70,43 @@ with fitz.open("Photons.pdf") as pdf:
     # Check actual PDF link targets, including headings that share a page.
     from itertools import groupby
     manuscript = Path('chapters/text30.tex').read_text()
-    backrefs = [(int(ch),sec) for ch,sec in
-                re.findall(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}',manuscript)]
-    assert backrefs and all(0 < ch < 30 for ch,sec in backrefs)
-    intro_title = Path('chapters/intro3.tex').read_text().splitlines()[0].split('{',1)[1][:-1]
-    # Resolve keys by heading, including destinations sharing a page.
+    def chapter_key(s):
+        return '9A' if s == '9A' else int(s)
+    readings = [*range(1,10),'9A','intro3',*range(10,31)]
+    def chapter_text(ch):
+        stem = 'intro3' if ch == 'intro3' else f'text{ch}'
+        return Path('chapters',stem+'.tex').read_text()
+    def cited_sections(raw):
+        return [(chapter_key(ch),sec) for ch,sec in
+                re.findall(r'\\revisit\{(\d+A?)\}\{([a-z0-9-]+)\}',raw)]
+    backrefs = cited_sections(manuscript)
+    assert backrefs and all(ch in readings[:-1] for ch,sec in backrefs)
+    # Validate every section in reading order, including the two insertions.
+    book_chapters = iter([*readings, *range(31,39)])
     keys = {}
-    for ch in range(1,31):
-        raw = Path(f'chapters/text{ch}.tex').read_text()
+    for ch in readings:
+        raw = chapter_text(ch)
         pairs = re.findall(r'^\\topic\{([a-z0-9-]+)\}\{(.+)\}$',raw,re.M)
         assert len(pairs) == raw.count(r'\topic{')
         assert len({slug for slug,_ in pairs}) == len(pairs)
         keys[ch] = iter(pairs)
-    chapter = 0
-    in_intro = False
+    chapter = None
     starts, targets, page_labels = {}, {}, {}
     for level,title,page,dest in pdf.get_toc(simple=False):
         if level==2:
-            in_intro = title == intro_title
-            if in_intro:
-                starts['intro3'] = page-1
-                continue
-            chapter += 1
+            chapter = next(book_chapters, None)
+            if chapter in keys:
+                heading = chapter_text(chapter).splitlines()[0].split('{',1)[1][:-1]
+                assert normalized(heading)==normalized(title), (chapter,heading,title)
             starts[chapter] = page-1
-        if level==3 and not in_intro and chapter in keys:
+        if level==3 and chapter in keys:
             sec,heading = next(keys[chapter])
             assert normalized(heading) == normalized(title), (chapter,heading,title)
             key = (chapter,sec)
             targets[key] = (page-1,round(dest['to'].y,1))
             page_labels[key] = pdf[page-1].get_label()
     assert all(next(it, None) is None for it in keys.values())
+
     def runs(items):
         # A link that wraps onto two lines has more than one annotation.
         return [k for k,_ in groupby(items)]
@@ -107,16 +114,14 @@ with fitz.open("Photons.pdf") as pdf:
               for p in range(starts[30],starts[31]) for a in pdf[p].get_links()
               if 0 <= a.get('page',-1) < starts[30]]
     assert runs(actual) == runs(targets[key] for key in backrefs), "Incorrect PDF section link"
-    assert starts[9] < starts['intro3'] < starts[10]
-    # Verify the links in the new chapter and in the revised numbered chapters.
-    for key in ('intro3',*range(1,30)):
-        path = 'intro3' if key == 'intro3' else 'text'+str(key)
-        earlier = re.findall(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}',Path('chapters/'+path+'.tex').read_text())
-        stop = starts['intro3' if key==9 else 10 if key=='intro3' else key+1]
+    assert starts[9] < starts['9A'] < starts['intro3'] < starts[10]
+    for key,following in zip(readings,readings[1:]):
+        earlier = cited_sections(chapter_text(key))
         links = [(a['page'],round(a['to'].y,1))
-                 for p in range(starts[key],stop) for a in pdf[p].get_links()
+                 for p in range(starts[key],starts[following]) for a in pdf[p].get_links()
                  if 0 <= a.get('page',-1) < starts[31]]
-        assert runs(links) == runs(targets[int(ch),sec] for ch,sec in earlier), key
+        assert runs(links) == runs(targets[ref] for ref in earlier), key
+
     print(len(backrefs), "links to",len(set(backrefs)),"sections in",
           len(set(ch for ch,sec in backrefs)),"earlier chapters")
     print(len(pdf), "pages,", len(urls), "reference URLs")
@@ -127,23 +132,26 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 192
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 208
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
     assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
-    assert data.count(b'<p class="entry">')==68
-    assert data.count(b'<p class="names">') == 31
+    assert data.count(b'<p class="entry">')==72
+    assert data.count(b'<p class="names">') == 32
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
-    links = re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s([a-z0-9-]+)"',
+    links = re.findall(rb'class="revisit" href="chapter(\d+A?)\.xhtml#s([a-z0-9-]+)"',
                        z.read("EPUB/chapter30.xhtml"))
-    assert [(int(ch),sec.decode()) for ch,sec in links] == backrefs
+    assert [(chapter_key(ch.decode()),sec.decode()) for ch,sec in links] == backrefs
     for ch,sec in set(backrefs):
         body = z.read(f"EPUB/chapter{ch}.xhtml")
         assert body.count(f'<h2 id="s{sec}">'.encode()) == 1, (ch,sec)
     assert z.read('EPUB/contents.xhtml').count(b'href="intro3.xhtml"') == 1
-    for ch,sec in re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s([a-z0-9-]+)"',data):
-        assert f'<h2 id="s{sec.decode()}">'.encode() in z.read(f"EPUB/chapter{int(ch)}.xhtml")
+    nav = z.read('EPUB/contents.xhtml')
+    assert nav.index(b'chapter9.xhtml') < nav.index(b'chapter9A.xhtml') < nav.index(b'intro3.xhtml')
+
+    for ch,sec in re.findall(rb'class="revisit" href="chapter(\d+A?)\.xhtml#s([a-z0-9-]+)"',data):
+        assert f'<h2 id="s{sec.decode()}">'.encode() in z.read(f"EPUB/chapter{ch.decode()}.xhtml")
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)
@@ -160,8 +168,8 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.1.0/"+base+".pdf"
-    for ch,sec in sorted(set(backrefs)):
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.0/"+base+".pdf"
+    for ch,sec in sorted(set(backrefs),key=str):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
         physical = targets[ch,sec][0]+1
@@ -173,7 +181,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.1.0.\par}\medskip}
+A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.2.0.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
@@ -213,7 +221,7 @@ shutil.copyfile("labs/Shutter-Lab.html",dist/"Shutter-Lab.html")
 assets.append("Shutter-Lab.html")
 
 labs = sorted(Path("labs").glob("*.ipynb"))
-assert len(labs)==11
+assert len(labs)==12
 with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:
     for p in labs:
         print("Checking",p)

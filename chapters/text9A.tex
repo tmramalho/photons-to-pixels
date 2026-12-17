@@ -1,0 +1,171 @@
+\chapter{What changes when you turn the ISO dial?}
+
+\names{ISO, Auto ISO, analog gain, ISO invariance, dual conversion gain, Dual Native ISO and exposure index}
+
+A basketball player jumps for the rebound. You've already lost a few frames to motion blur, so this time you set 1/1000 second. Your lens is wide open at f/2.8. The meter wants ISO 6400. You know from experience what an ISO 6400 photograph looks like when you zoom in on a dark jersey. Would you get cleaner shadows if you set ISO 800 instead and brought the file up three stops at home?
+
+You can try this without asking the player to repeat the jump. During a timeout, aim at a jersey hanging over the back of a chair. Include the white number on the jersey and something very bright, perhaps the illuminated clock above the court. Leave the shutter and aperture alone, switch off Auto ISO and take both RAW photographs.
+
+Open the two files side by side. At first the ISO 800 frame looks wonderfully clean. It may be so dark you can barely see the stitching. Bring the two jerseys to the same brightness before you decide which one has less noise. Then look at the clock. Can you read the last digit in both?
+
+\sketch{iso42-jersey}{Simulated detail at a common display size. The first two crops are the same low-gain file before and after brightening. The last crop shows what earlier amplification can do when the later electronics are noisy. Look for the two faint seams.}
+
+Depending on your camera, you might see cleaner stitching at ISO 6400. On another camera you may have to keep checking the filenames to tell the two jerseys apart. The clock can lose detail at ISO 6400 in either case. By the end of the chapter you'll be able to predict which part of the picture is worth checking when you change ISO.
+
+\topic{which-exposure-did-we-change}{Which exposure did we change?}
+
+Why does the advice to use a low ISO so often work? A photographer on a tripod can go from 1/1000 at ISO 6400 to 1/125 at ISO 800. If the jersey stays still, I would take the second picture. We've given the camera eight times as long to collect light. At the game I would happily give up those extra photons for a sharp photograph of the jump.
+
+Those are the first two pictures in \revisit{4}{a-noise-budget-for-a-photograph}{the gym experiment}. We're now interested in the other comparison, the two pictures at 1/1000. The expected number of electrons under each stitch is the same. The two exposures will differ a little by chance. Repeating the experiment ten times won't systematically give one setting more photons.
+
+\sketch{iso42-triangle}{Follow either route from the upper left. Going down changes the amount of light. Going across changes the setting used to record it. Only compare grain after matching the output brightness.}
+
+The ISO number lets us predict how the camera will relate a metered exposure to the brightness we expect in the photograph. Double the number and, in the usual metering modes, the camera can aim for the same midtone with half as much light. Lock the aperture and shutter speed instead and you'll usually see the midtone get a stop brighter. Both observations are useful, but neither tells us which circuit moved.
+
+For still cameras, ISO 12232 distinguishes several ways of specifying sensitivity~\cite{isostd42}. A \emph{recommended exposure index} describes the exposure the manufacturer recommends for metering. A \emph{standard output sensitivity} relates exposure at the sensor to a specified level in the processed image. A saturation measurement asks how much exposure the camera can accept before it runs out of range. You can see why these are different questions by changing the tone curve. You can make a gray jersey lighter without moving the point at which the photodiode fills.
+
+That is also why ISO 800 on two cameras need not mean the same number of electrons per RAW code, the same noise, or the same number of stops above middle gray. We can measure all three. Let's start with the code.
+
+\topic{what-happens-when-you-turn-the-iso-dial}{Where could we make the picture brighter?}
+
+Imagine trying to record a quiet conversation. There's a little traffic noise outside the room and a hiss from the recorder. You can turn up a quiet microphone signal before it reaches the noisy recorder, or turn up the finished recording in your headphones. Which would you do?
+
+Turning up the headphones makes the words, the traffic and the hiss louder together. A quiet preamplifier at the microphone can put the words well above the recorder's hiss. You still hear the traffic, because it came in with the words. And if someone suddenly shouts, the recorder can overload. This is the comparison that makes the demonstration by minutephysics~\cite{minute42} so useful for photographers.
+
+\sketch{iso42-chain}{Follow the noise as well as the signal. A disturbance already present at the input grows with the signal. The recorder adds its own error after the analog gain. A digital lift enlarges both errors.}
+
+In the camera the number of photons that arrived has already varied from one exposure to the next. We also accumulate electrical errors as we go. The little transistor driving the column can contribute noise before a column amplifier. A sampling circuit or converter can add more after it. The amplifier itself has noise. The order matters more than what we happen to call the components.
+
+Here's a deliberately small example. A difference between two folds produces a change of two millivolts. At the converter input suppose the reading wanders by about one millivolt rms. A difference twice the size of the uncertainty is going to be difficult to see. Multiply the file by eight after conversion. Our difference is now worth sixteen of the original units and the error is worth eight. We still have the same difficulty.
+
+Instead, let a quiet amplifier multiply the voltage by eight before that last source of uncertainty. The difference reaching the converter is now sixteen millivolts. Its own error is still about one millivolt. We have substantially improved our ability to measure the folds, provided the two millivolts were a reliable record of them in the first place.
+
+\sketch{iso42-ruler}{In this intentionally coarse converter, two input voltages round to the same code. Enlarging that code later gives two equal numbers. Amplifying the voltages first can place them on different steps.}
+
+There are several places a real camera can change the scale. Start at the voltage produced by one electron on the floating diffusion. We called its magnitude $G_{\rm FD}$ in \revisit{6}{how-an-electron-becomes-a-voltage}{the pixel circuit}. Follow that change through a source follower of voltage gain $g$, then an adjustable analog gain $A$. If one step of the analog-to-digital converter is $\Delta V$ volts, the system gain in digital numbers per electron is approximately
+
+\begin{equation}K=\frac{G_{\rm FD}\,g\,A}{\Delta V}.\end{equation}
+
+For the window pixel we followed through Part II, each electron produced 50 microvolts on the node. The follower passed on 85 percent. Give the converter a step of 170 microvolts. At unity amplification four electrons move us one code. At fourfold amplification each electron moves us one code. Our 900-electron packet is now worth 900 steps above black instead of 225.
+
+A change in the size of a converter step can also change $K$. And the manufacturer can multiply the codes digitally, leave instructions for the RAW developer, or combine several of these operations. The label on the dial rarely gives us the breakdown. In particular, an eightfold change in ISO does not guarantee an eightfold change in $A$.
+
+\study{What if the video camera shows gain in dB?}{For a voltage amplifier the gain in decibels is $20\log_{10}A$. A change of about 6 dB doubles the voltage. At 18 dB the factor is about eight. That makes the signal as large as three extra stops of light would have made it, provided everything stays linear. Try the comparison on a still subject. Three more stops of light give you eight times as many electrons. The gain control leaves the count alone. Zero dB names a reference level in that mode. The camera can already be amplifying internally at that setting.}
+
+\topic{what-can-early-gain-buy}{How much noise can early gain remove?}
+
+Take the jersey into the studio and turn down the light until a particularly dark thread yields 16 electrons on average. We'll use a teaching camera with a fairly noisy last stage so that the differences are easy to see. When we photograph the pianist in Chapter 13, we'll use this readout and put a thread with the same brightness on her jacket.
+
+Think of a ruler with the divisions marked in electrons. The front of the camera contributes one electron rms of read noise. At unity gain, the uncertainty of the electronics after the amplifier covers eight more divisions rms. Turn up the amplifier by a factor of eight and the divisions arriving at the measuring circuit are eight times farther apart. Its error now covers just one division. That is what it means to refer a noise measurement back to the input.
+
+\sketch{iso42-budget}{Read each bar as a sum of variances. The light and early electronics contribute the same amount each time. Only the last contribution shrinks. At right the square root gives the visible spread in electrons.}
+
+Let's name the early and late read contributions $r_1$ and $r_2$, both in equivalent electrons at unity gain. For a fixed front end, a linear amplifier and independent errors, the read variance at gain $A$ is
+
+\begin{equation}r_{\rm in}^2=r_1^2+\frac{r_2^2}{A^2}.\end{equation}
+
+We include the amplifier's own input noise in the first term when it is approximately constant. The second can include rounding if the step error behaves like independent noise. The model needs measured values at each setting when the circuit changes. A fixed offset or a stripe tied to a column also deserves its own treatment.
+
+The \revisit{4}{a-noise-budget-for-a-photograph}{noise budget} gives the total variance in our short exposure as $N+r_{\rm in}^2$, with mean signal $N$ in electrons. At unity gain the spread in the dark thread is $\sqrt{16+1+64}=9$ electrons. At eightfold gain it's $\sqrt{16+1+1}=4.24$. If we could remove every last bit of noise after the amplifier, we'd get $\sqrt{17}=4.12$. That's a very small additional improvement.
+
+Look now at the white number on the jersey. Suppose it gives 4,000 electrons. The two spreads are about 63.8 and 63.3 electrons. The very same change that transformed the dark thread has hardly touched the white number. And the bright clock may have become unreadable. We need to put a price on that.
+
+\topic{iso-invariance-and-headroom}{When should I stop turning up ISO?}
+
+Give this camera 4,000 usable converter steps above black and a unity-gain scale of ten electrons per step. Assume the diode and the measuring node can both handle at least 40,000 electrons. With the amplifier at unity we can represent 40,000 electrons. At eightfold gain it takes just 5,000 electrons to reach the last code. At sixteenfold gain a patch of 2,500 electrons does it. Now we've lost the number on the jersey.
+
+\sketch{iso42-knee}{The two right columns describe different parts of the same picture. Follow the thread noise down the page. Then find the last setting that can still record a white number giving 4,000 electrons. The clock gives 32,000.}
+
+Suppose you have no interest in the clock. Of these settings, eightfold amplification looks very attractive. Suppose instead this is the photograph that has to show how little time was left when the player jumped. I would keep the clock at unity gain and accept the rougher jersey. The amplifier hasn't changed. What changed is the photograph we need to deliver.
+
+Call the largest recordable electron count $N_{\max}$. In stops, the headroom above a patch giving $N_{\rm patch}$ electrons is $\log_2(N_{\max}/N_{\rm patch})$. At unity gain the clock has only $\log_2(40{,}000/32{,}000)=0.32$ stop left. At eightfold gain the white number has exactly that same small margin. A third of a stop more light is enough to eat through it. This is why a test that just avoids the blinkies on a seated player can fail when the player stands up under a spotlight.
+
+A useful expression for the highest recordable input is
+
+\begin{equation}N_{\max}=\min\left(F_{\rm PD},F_{\rm FD},\frac{D_{\max}-b}{K}\right).\end{equation}
+
+Here $F_{\rm PD}$ and $F_{\rm FD}$ are the usable charge limits of the photodiode and sense node. The converter has a last linear value $D_{\max}$ and black offset $b$. We've assumed the intermediate stages have sufficient swing. If one runs out sooner, include its limit in electrons too. A later digital crop of the range can further restrict the file.
+
+In the converter-limited region every doubling of analog gain costs a stop of highlight room. If a 20,000-electron photodiode were the first limit at unity, however, going from unity to twice the gain would still leave 20,000 usable electrons. This is why a rule that trades one stop for one stop needs a circuit and an operating range attached to it.
+
+We can also see why some cameras are called \emph{ISO invariant}. Suppose the later stages already contribute very little. At fixed exposure the shadow noise after a careful RAW lift can be almost indistinguishable from the result at the higher setting. You might get this behavior from ISO 800 upward on a camera that behaves quite differently between 100 and 800. It's a description of a comparison over a range, in a particular mode, at a particular brightness.
+
+A good place to look for this behavior is the shadow improvement chart at Photons to Photos~\cite{shadow42}. Select your camera and compare the heights at the two settings you intend to use. A nearly flat interval is a reason to try the matched RAW test. A sudden improvement is a reason to check settings on either side. The chart gives a photographic measure relative to base ISO. It cannot tell us from the shape of the curve alone which switch moved.
+
+\topic{changing-the-voltage-produced-by-an-electron}{Could we turn up the signal before the first transistor?}
+
+Follow the wire back from the amplifier. One source of error we couldn't do much about was the noise of the source follower ahead of it. Could we give that transistor a larger voltage to begin with? This is the idea behind \emph{dual conversion gain}, often abbreviated DCG. You may see the two settings described as high and low conversion gain, HCG and LCG.
+
+Take two photographs of the same dim sleeve. Each time we transfer 100 electrons to the floating diffusion. In one photograph a switch connects a second capacitor to that node. In the other it stays open. A hundred electrons on the smaller capacitance produce the larger voltage change. If the follower has the same voltage uncertainty each time, it's easier to measure the small packet with the switch open.
+
+\sketch{iso42-switch}{Two separate exposures of equal strength. The smaller node has three times the voltage change per electron. On the right, the connected capacitor makes room for three times the charge at a given voltage limit.}
+
+With the switch open the effective capacitance $C_H$ includes the floating diffusion and the devices already attached to it. Close the switch and both capacitors undergo the same voltage change. The charge needed for that change is the sum of what each capacitor would take separately. If the additional capacitance is $C_X$, then $C_L=C_H+C_X$ in our idealization.
+
+\plot{dcg}{Switchable conversion gain. The auxiliary capacitor is initialized with the measuring node. One switch setting is held for the entire reading in this chapter.}
+
+For a charge of magnitude $Nq$ the voltage excursion is $Nq/C$. The subscripts name the conversion gain, so the smaller capacitor gets the $H$. Include the capacitance of the open switch itself in a real design. Assume one volt of linear swing and a fixed voltage noise of 100 microvolts rms at the node. The third column below is the largest packet that fits the measuring node. The final column expresses that voltage noise in electrons.
+
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Effective $C$&$\mu$V/electron&Ceiling at 1 V&Noise in electrons\\\midrule 2 fF&80.11&12,483&1.25\\6 fF&26.70&37,449&3.74\\20 fF&8.01&124,830&12.48\\\bottomrule\end{tabular}\end{center}
+
+Why include a third row in a table about a two-position switch? A designer can choose how much capacitance to add. Starting at 2 fF, adding 4 fF gives the second row. Adding 18 fF instead gives the third. We can compare the consequences before laying out the switch.
+
+At 2 fF the signal from a 20-electron fold is 1.60 millivolts. A 30,000-electron window would need 2.40 volts. At 6 fF the window fits at 0.80 volt, while the fold gives about 0.53 millivolt. If the photodiode can hold only 20,000 electrons, the window has already lost information in all three designs.
+
+Notice something rather awkward. Divide the ceiling in any row by the noise in the same row. Up to rounding, you always get 10,000, about 80 dB. Changing the capacitance moves the useful interval along the brightness scale. It doesn't automatically make the interval wider. Taking the lowest noise in the table and the largest ceiling would give 100 dB, but they belong to different settings. We'll earn the right to combine measurements in \revisit{13}{how-can-a-pixel-be-read-twice}{Chapter 13}.
+
+\topic{design-1-choose-one-gain-and-keep-one-reading}{At what point does the camera choose the gain?}
+
+For one ordinary DCG implementation the camera decides which switch position to use before transferring the charge. Set the switch, reset the node, sample its starting voltage, open the transfer gate and sample the signal. Leave the switch alone throughout. The reference and signal give us one difference, hence one estimate of brightness. Every pixel in our example uses that same setting for the frame.
+
+You may never see a switch in a menu. Turning up ISO can trigger it automatically. Imagine an engineer increasing the column gain in steps and then switching to the smaller sense node. She can turn the column gain back down at the same time so that the image continues to brighten smoothly from one ISO setting to the next. The noise referred to the input can jump downward even while the meter behaves exactly as you expect.
+
+\sketch{iso42-step}{In this hypothetical camera the change from ISO 400 to 800 triples the voltage per electron while the column gain falls. The overall scale still doubles. Follow the contribution of the follower noise at the bottom.}
+
+To read the last row, suppose the follower has unity voltage gain and contributes 75 microvolts rms in both settings. Divide that error by 25 microvolts per electron on the left, then by 75 on the right. Its contribution falls from three electrons to one. The column amplifier multiplies this error and the signal together, so we can leave its gain out of this particular calculation.
+
+That could account for a step on a read-noise graph. A change of amplifier path or processing can also produce a step. We used \revisit{9}{testing-a-gain-transition-on-the-imx571}{the ASI2600 Pro} because ZWO explicitly identifies the HCG switch at gain setting 100~\cite{zpro}. That number is a setting in an astronomical camera driver. It has no necessary correspondence to ISO 100 on a still camera.
+
+\topic{one-setting-per-shot-what-does-dual-base-iso-give}{What do two base ISOs give the photographer?}
+
+You've been hired to film a rehearsal. The stage is bright during the afternoon setup and dim during the evening performance. On a Panasonic Lumix S1H the menu offers \emph{Dual Native ISO}. In V-Log the two bases are 640 and 4000. You can select the lower or higher range or let the camera choose~\cite{pan,panset}. Which would you use for the evening?
+
+\sketch{iso-takes}{The afternoon and evening clips each have one selected base. Both the dark jacket and the bright window are recorded at the base in effect during that take.}
+
+A base ISO is a reference operating point for a recording mode. A second base gives the camera another way to handle a different light level. It can involve a change in conversion gain or a different readout path. The name on the menu describes the choice available to us. The circuit diagram describes how the manufacturer implemented it.
+
+You may hear this called \emph{dual gain ISO}. Why build another starting point if we can already turn up an amplifier? Imagine you want a total scale of 150 microvolts per electron in the camera we just drew. We can reach it from the 25-microvolt node with sixfold column gain, or from the 75-microvolt node with twofold gain. The converter sees the same signal in either case. The follower contributes three electrons of uncertainty in the first case and one in the second. This is a useful reason to offer a high range. The smaller node may also fill sooner, which gives us a reason to keep the low range. This example explains a design choice without assuming that Panasonic uses these particular circuits.
+
+For a fair test before the concert, record a few seconds of the same jacket and window at each base. Use steady light, lock aperture, shutter time, frame rate and white balance, and apply the same log transform. Match the brightness of the jacket in the grade. Compare the folds and check how much color you kept in the sky. The higher base may be useful long before the whole room looks dark, particularly if the part of the subject you care about lies in deep shadow.
+
+If you followed the meter from 1/80 at ISO 640 to 1/500 at ISO 4000, you'd have changed the light by a factor of 6.25, about 2.64 stops. A fold giving 100 electrons on the first take would average only 16 on the second. Even if read noise fell from four electrons to one, the signal-to-noise ratio would go from $100/\sqrt{116}=9.28$ down to $16/\sqrt{17}=3.88$. Those noise values are illustrative. At a fixed 16 electrons the same read-noise improvement would take you from $16/\sqrt{32}=2.83$ up to 3.88. The two tests can lead you to opposite recommendations.
+
+Now delete the first clip. Could you get its lower-base measurement back from the second? The ability to select a base gives you no such promise. The same reasoning applies to \emph{triple base ISO}. Canon lists 800, 3200 and 12800 for the EOS C400 in Canon Log 2, Canon Log 3 and RAW recording~\cite{c40042}. In a single take you may be using just one of those operating points. Count the alternatives in the menu separately from the measurements the camera keeps.
+
+\topic{what-if-the-iso-number-is-metadata}{What if I can change ISO in my RAW editor?}
+
+The ISO slider in a RAW processor can do an excellent job of making a dark recording look right. It can even reproduce exactly what the camera would have done if the camera's adjustment was itself just an instruction to the renderer. Try dragging it down on two neighboring highlights that both reached the final RAW code. They darken together. No instruction in the file tells the editor how much brighter one originally was.
+
+There are recording systems where an instruction really is the point of the control. In RED's KOMODO documentation, the R3D recording keeps RAW data independent of RGB adjustments such as ISO and saves the look as metadata~\cite{red42}. A rendered deliverable from the same shoot may have those decisions already applied. Always ask which recording you're comparing.
+
+In Sony's \emph{Cine EI} workflow, keep the base fixed and change the exposure index used to monitor the shot~\cite{ei42}. Set the index a stop lower. The monitor looks darker. If you open the iris a stop to restore the face on the monitor, the recorded shadows receive twice the light. If you leave the iris, lighting, filtration and shutter alone, you've made a different monitoring decision with the same light. An automatic base switch would complicate the test, so check the mode first.
+
+Even the base numbers can change when you choose another profile. The S1H lists 100 and 640 in its normal range and 640 and 4000 for V-Log~\cite{panspec42}. You can't deduce the voltage gain from those ratios. Log recording places middle gray and reserves room for highlights according to the intended rendering and exposure practice. Keep the profile fixed when testing a gain transition.
+
+\topic{choosing-an-iso-at-the-camera}{How I would set the camera for the second half}
+
+At the gym I would first choose the shutter time that gives me the motion I want, then an aperture that leaves enough of the play in focus. If I change seats and go from 85 to 200 mm, I check the shutter again. For the same angular movement the image now travels farther on the sensor. If I can get more useful light without sacrificing the picture, that comes first.
+
+One dial is particularly easy to misread here. Set exposure compensation to minus one stop in aperture priority with ISO fixed. If the camera responds by going from 1/500 to 1/1000, you've halved the light and reduced motion blur. Now lock both the shutter and aperture and let Auto ISO respond to the same request, on a camera that permits this. Going from ISO 1600 to 800 can darken the preview by the same amount without changing the motion or the light. Check which number moved before concluding that you have saved an overexposed highlight.
+
+Manual exposure with Auto ISO is convenient when a player moves between pools of light. I can hold the shutter and aperture and let the meter choose a starting ISO. A white jersey filling the frame can persuade it to darken the picture. A dark stand behind the player can do the reverse. Use exposure compensation if the mode permits it, then check a test frame for the highlights that matter. The meter has no way to know whether you need the time on the clock.
+
+If the light is steady I often lock ISO as well. I want enough early gain for the shadows, room for a white sleeve moving into the brightest patch, and a preview I can use. When the next stop brings almost no improvement in a matched RAW test, I prefer to keep the headroom. For a JPEG I intend to send straight from the camera, I give more weight to the finished brightness because a large lift later can expose the effects of the tone curve, compression and noise reduction.
+
+\study{A test worth doing once for each camera}{Make pairs at whole ISO stops. Take extra pairs just above and below any abrupt change. Include a gray card, a textured dark fabric, a white towel and a small bright light. Keep the light steady and stay in one RAW mode. Match midtones after black subtraction in a linear workflow, then use the same rendering. Keep sharpening and noise reduction fixed. Check the towel one color channel at a time. The \revisit{8}{what-the-camera-writes-to-the-file}{red flower} shows why the preview alone can mislead you.}
+
+Repeat the important pairs in the electronic shutter or video mode you actually use. Intermediate or extended ISO values can include digital scaling. An extended low setting can even invite more exposure at an unchanged analog setting, followed by a digital reduction. In that case a bright cloud might clip sooner than you expect from the preview. The measured gain, usable clipping point and shadows matter more than whether a setting has a familiar round number. Lab 12 gives you a camera whose noise and limits you can change before doing this test on your own.
+
+\problem{The white number gives 4,000 electrons and you want one stop of safety for the player running into brighter light. Which of our gains of one, two, four, eight or sixteen would you choose?}{Allow for 8,000 electrons. At fourfold gain the ceiling is 10,000. At eightfold it's only 5,000. Four is the largest setting in this list that leaves the requested margin. For the thread, its spread is $\sqrt{16+1+4}=4.58$ electrons. The remaining gap to the eightfold result is small.}
+
+The next job is a concert. At sound check the low setting lets you read the sign outside the window. The high setting makes the weave of the pianist's jacket easier to see. Put the two test frames next to each other. You can point to the photograph you'd like to make, part of it in each file. What would it take to keep both parts while she plays?
