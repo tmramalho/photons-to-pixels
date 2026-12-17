@@ -4,9 +4,11 @@
 
 A company says its sensor can detect a single photon. Suppose two photons arrive almost together and both start a response. Will the file say two? Could it tell you which arrived first? Two cameras can both deserve the label \emph{photon counting} and give quite different answers.
 
-If you shoot the night sky you might hope that a single-photon detector would let you shorten a long exposure until the stars stop trailing. Try the most generous version of that idea. Suppose a faint star supplies an average of four detected photons in the time the camera can sit on an ordinary tripod. Even with zero read noise, the fluctuation is about two. The sky background adds its own noise. The star is still hard to see.
+Go back to the \revisit{7}{why-is-zero-different-every-time}{star-trail photograph}. Suppose a faint star gives us four detected photons before motion becomes visible. Sixteen such intervals give 64 on average. A perfect counter still sees a spread of eight over that total by \revisit{4}{estimating-brightness-from-a-single-count}{Chapter 4}. Its potential advantage is that we could register sixteen short observations on the moving star without adding sixteen substantial read errors.
 
-\topic{Can we make an ordinary pixel quiet enough?}
+The fair comparison is a single tracked exposure of the same total duration. If its read noise is two electrons and we ignore sky and dark current for this test, the spread is $\sqrt{64+4}\simeq8.25$. Sixteen ordinary short exposures with that same noise give $\sqrt{64+16(4)}\simeq11.3$. On a mount that tracks perfectly there is very little to gain from eliminating the one read. On a fixed tripod it could be worth a great deal. What could make a photon counter lose the advantage?
+
+\topic{can-we-make-an-ordinary-pixel-quiet-enough}{Can we make an ordinary pixel quiet enough?}
 
 Imagine an exceptionally quiet version of the four-transistor pixel. Every electron lowers the voltage by one very well defined step. Read the same uniform dim scene many times. If the circuit adds very little uncertainty, the histogram of results begins to look like a row of small hills. The first hill consists mostly of empty exposures, the second mostly of ones, the next mostly of twos.
 
@@ -16,7 +18,7 @@ A \emph{quanta image sensor}, or QIS, can use tiny collecting sites often called
 
 In this sequence the bottom row adds up to eight and the middle row to five. Make the observation intervals shorter and simultaneous arrivals become less common. Now we have more empty intervals to read and more chances to mistake a noise fluctuation for an event. The design has to balance both costs.
 
-\topic{What if the first electron could make a much bigger signal?}
+\topic{what-if-the-first-electron-could-make-a-much-bigger}{What if the first electron could make a much bigger signal?}
 
 Give a mobile carrier enough energy in a strong electric field and a collision can free an additional electron and hole. They in turn can start further collisions. A \emph{single-photon avalanche diode}, or SPAD, is biased so that one carrier can start a self-sustaining avalanche. We can detect the resulting pulse readily. Then we need to stop the avalanche and prepare the diode again.
 
@@ -24,7 +26,7 @@ Give a mobile carrier enough energy in a strong electric field and a collision c
 
 A second photon during the avalanche may make practically no difference to the recorded pulse. In a time when the detector is still recovering, it may leave no usable record at all. A brighter scene can therefore make the counted rate increase more and more slowly.
 
-\topic{When is one timestamp more useful than a count?}
+\topic{when-is-one-timestamp-more-useful-than-a-count}{When is one timestamp more useful than a count?}
 
 Send a very short light pulse toward a wall and record when a detection comes back. Light covers about 30 centimeters in a nanosecond. A delay of 20 nanoseconds suggests six meters of travel, including the journey back.
 
@@ -32,13 +34,13 @@ Send a very short light pulse toward a wall and record when a detection comes ba
 
 An ordinary room also contains light that didn't leave with our pulse. Repeat the experiment and collect a histogram of arrival times relative to each launch. The wall tends to make an excess at one delay, while much of the background is distributed through the interval. A detector that reports when it fired can help us distinguish the two even when a single pulse proves very little.
 
-\topic{Resolving the first electron and the first arrival}
+\topic{resolving-the-first-electron-and-the-first-arrival}{Resolving the first electron and the first arrival}
 
 Turn down the laboratory light until a pixel collects less than one electron per exposure on average. A single reading might correspond to no electron, one electron or occasionally several. Imagine being able to lift one uncertainty from this experiment. Would you rather know exactly how many electrons the site stored in the interval, or know the precise instant at which it first responded?
 
 For a faint steady source we might prefer a count. For a short pulse returning from a distant object, a timestamp could tell us how far the light traveled. We will study a quiet integrating pixel and a detector that produces a large pulse in response to a single carrier. Both can operate in this regime. We will see what each reports when two photons arrive close together and why counting detections still leaves some uncertainty about incident light.
 
-\topic{Looking for one electron on a voltage scale}
+\topic{looking-for-one-electron-on-a-voltage-scale}{Looking for one electron on a voltage scale}
 
 Recall that a floating diffusion of two femtofarads gives a step of about 80 microvolts per electron. A circuit that could measure the change with eight microvolts rms uncertainty would have a read noise of 0.1 electron. There is no need for a fraction of an electron to enter the well. The fraction describes how precisely we measure the voltage corresponding to an integer packet.
 
@@ -52,13 +54,13 @@ How narrow is narrow enough? Suppose the measured error is Gaussian with standar
 
 At $\sigma=0.25$ this is about 2.28\%. At 0.1 it falls to $2.87\times10^{-7}$. A million empty sites would therefore give about 22,750 false positives per read in the first case and just 0.29 on average in the second. The tail of the pixel noise distribution matters as much as the median. At unequal priors an optimal classification threshold need not lie at the midpoint.
 
-\topic{What a million pixels do to a rare error}
+\topic{what-a-million-pixels-do-to-a-rare-error}{What a million pixels do to a rare error}
 
 A detector with a small median noise can still have a significant fraction of sites that cross the counting threshold in darkness. Suppose 99.9\% of sites have 0.1 electron rms noise but the remaining 0.1\% have 0.5. Apply the same half-electron threshold everywhere. In a million empty sites the first group contributes about 0.29 false hits. The thousand noisier sites contribute $1000\cdot0.1587$, nearly 159. A median specification predicts the wrong order of magnitude for this application.
 
 The converse mistake is to miss a real electron. With symmetric Gaussian errors and a midpoint threshold the chance of missing an isolated one equals the chance of falsely counting an empty site. Raising the threshold suppresses false detections while increasing missed detections. If the object is a very faint star covering just a few sites among millions of empty ones, the balance can favor a different threshold from the one we would choose in a more uniformly lit scene.
 
-\topic{A quanta image sensor}
+\topic{a-quanta-image-sensor}{A quanta image sensor}
 
 A quanta image sensor (QIS) can use very small charge-collecting sites called jots, very high conversion gain and rapid repeated sampling. With sufficiently quiet electronics it can resolve a few electrons without avalanche multiplication~\cite{h84,h102,qs}. A binary jot reports whether at least one was detected in a time bin. A multi-bit jot resolves a small range before saturation. Space-time aggregation can later trade temporal resolution for SNR.
 
@@ -86,7 +88,7 @@ So what does a photon counter buy the photographer? Suppose you can align sixtee
 
 A tracking mount gives you another option. A single long exposure with the original camera would pay the three-electron read penalty just once, giving about 8.5 in total. The foreground moves relative to the tracked sky, of course. The value of a very quiet short exposure depends on how much motion you're trying to freeze or correct.
 
-\topic{Making one carrier produce an electrical pulse}
+\topic{making-one-carrier-produce-an-electrical-pulse}{Making one carrier produce an electrical pulse}
 
 We will now change detectors. Up to this point we have made the measurement quiet enough to see the ordinary voltage of one electron. In a single-photon avalanche diode, abbreviated SPAD, the electric field inside the device supplies energy that lets a single carrier initiate a large current. A useful comparison is the multiplication register at the end of the CCD in Chapter 5. There we adjusted the average amplification of a packet during a journey through many stages. Here the multiplication can sustain itself until the circuit intervenes.
 
@@ -96,7 +98,7 @@ The amplitude of a Geiger-mode pulse is a poor measure of how many photons arriv
 
 Take a site that is exposed to a hundred widely separated photons. Suppose 70 reach the active region, 60 generate carriers that enter the multiplication region and 30 actually trigger. Its overall detection probability under those conditions is 0.30. False pulses have to be measured separately with the same bias and temperature. Counting every recorded pulse as a photon would miss both corrections.
 
-\topic{How the detector misses the next arrival}
+\topic{how-the-detector-misses-the-next-arrival}{How the detector misses the next arrival}
 
 Once an avalanche has begun, the circuitry must stop it and restore the field. During this recovery period another photon might arrive without producing a second report. Call the blind interval $\tau$. In one simple model an arrival during recovery has no effect on when the detector becomes ready again. This is called a nonparalyzable detector.
 
@@ -110,7 +112,7 @@ Another difficulty is that an avalanche can leave charge trapped near the active
 
 A simple diagnostic is to condition the waiting-time histogram on a previous event. A Poisson process with fixed nonparalyzable dead time gives an exponential tail after the exclusion interval. Excess detections just after recovery suggest a memory mechanism. Vary the hold-off time and temperature. A reduction in false events at longer hold-off is useful only if the accompanying loss of live time is included in the efficiency comparison.
 
-\topic{Turning a timestamp into a distance}
+\topic{turning-a-timestamp-into-a-distance}{Turning a timestamp into a distance}
 
 A short light pulse reflecting from a wall three meters away travels about six meters on the round trip. At approximately 0.30 meter per nanosecond, it returns after twenty nanoseconds. Repeat the experiment many times, recording the interval from emission to the detected return. A histogram will contain a peak from the wall and a background of detections unrelated to the pulse.
 
@@ -122,18 +124,20 @@ A histogrammer retaining only the first arrival per pulse favors earlier bins. F
 
 For example, let two consecutive bins each receive one expected detection and let all earlier bins be empty. The first wins about 63 percent of trials. The second can win only on the roughly 37 percent with an empty first bin, giving it about 23 percent overall. Equal incident rates have produced quite unequal recorded frequencies.
 
-\topic{Timing information can be worth more than another bit}
+\topic{timing-information-can-be-worth-more-than-another-bit}{Timing information can be worth more than another bit}
 
 Suppose a conventional camera sees a short flash in a long exposure. A dark background contributes 10,000 electrons of ambient light during that interval and the flash adds 100. Neglecting electronic noise, signal against the fluctuating background has SNR near one. A synchronized gate covering one hundredth of the time retains the same flash if its duration and timing permit, but admits only 100 background electrons. SNR becomes $100/\sqrt{200}=7.07$.
 
 That improvement came from excluding irrelevant arrivals before integration. Increasing ADC precision on the original exposure could not supply it. A timing detector can also discard known background intervals after recording their arrival times, provided those detections did not prevent the desired ones through dead time. This is why detection efficiency, jitter, timing window and live fraction must be evaluated as a group.
 
-\topic{Choosing an instrument for the experiment}
+\topic{choosing-an-instrument-for-the-experiment}{Choosing an instrument for the experiment}
 
 For the steady source at the start of this chapter, a quiet multi-bit measurement can retain how many electrons arrived in one integration. For the wall, the distinguishing observation is the delay after the emitted pulse. In either case a correct calibration must include efficiency, false detections and the time during which new arrivals could be recorded. There is one problem that neither kind of precision can fix. A photon that cannot excite a carrier in the absorbing material leaves no count and no time. The next chapter looks at ways of changing that material.
 
 \problem{In 2,000 binary frames, 100 report a one. How large is the coincidence correction?}{The estimate is $-2000\ln(0.95)=102.59$ detections. About 2.6 more than the raw occupancy sum, neglecting dark events, false positives and finite-sample bias.}
 
-\topic{Two ways of reaching the single-carrier regime}
+\topic{two-ways-of-reaching-the-single-carrier-regime}{Two ways of reaching the single-carrier regime}
 
 Canon describes the MS-500's 3.2 megapixel SPAD sensor in its development announcement~\cite{spad}. For a different implementation, look at the electron-number peaks reported for the megapixel QIS by Ma and colleagues~\cite{qs}. Ask what the horizontal axis of each experiment would have to show to establish your claim. Distinct peaks in collected charge demonstrate number resolution. A histogram of delays demonstrates timing. A SPAD camera built to form low-light video need not make individual arrival timestamps available to its user.
+
+Now replace the star by a source at 1,550 nanometers. We could build a flawless clock and a noiseless counter and still get no useful ordinary band-to-band signal from silicon. We met this limit in \revisit{2}{where-a-different-absorber-earns-its-keep}{the infrared camera}. This time let's change the material.

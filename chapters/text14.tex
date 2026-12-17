@@ -2,135 +2,19 @@
 
 \names{Exposure bracketing, HDR merge, staggered HDR, highlight recovery, tone mapping and HDR display}
 
-You have a portrait with a bright window behind the sitter. The camera offers an HDR mode. The RAW editor offers Merge to HDR. Further down the editing panel you find an HDR switch that works even if you've opened just one photograph. Which of these would have let you keep the view through the window?
-
-The camera has the first opportunity. While light is arriving, a pixel may be able to save charge that would otherwise overflow, as we saw in \revisit{13}{7}{Chapter 13}. The second opportunity is to have a shorter exposure available. If you made a bracket, your editor can borrow the view from that photograph. Finally you decide how bright the window should look in the finished portrait. You can make that decision even if you only have one file.
-
-\sketch{ex-chain}{Follow either route to the common edit. One pathway needs extra storage inside a pixel. The other needs a separate observation of the window. Both can lead to a print or an HDR screen.}
-
-We'll try both routes on the same interior photograph later in the chapter. First, consider a subject that might defeat either of them.
-
-Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
-
-HDR stands for high dynamic range. Here we have the shadow detail and the highlight headroom we hoped for. To diagnose the missing letters we need one more piece of information. When did the sensor look at them?
-
-\topic{What makes a short exposure useful?}
-
-Imagine that an ordinary pixel can hold 10,000 electrons. A face in the carriage gives us 200 per millisecond and the bright sky gives us 8,000. At one millisecond both fit. At eight milliseconds the face has a much more comfortable 1,600 electrons but the sky has long since filled the well.
-
-If we keep both photographs we can take the face from the long exposure and the sky from the short one. To put them on the same scale divide each count by the number of milliseconds it had to collect light. The face gives 200 either way, within noise. A clipped sky would appear to give only 1,250 in the long exposure. We know to discard that estimate because it came from a full well.
-
-\sketch{bracket}{The first two bars describe a bracket. The bottom bar illustrates a sensor that can retain highlights throughout one long integration. All three use the same time axis.}
-
-\emph{Exposure bracketing} usually gives the photographer several frames. \emph{Staggered HDR} can schedule different integration lengths within the sensor's row sequence, with much less delay than waiting for one entire file before taking the next. Still, the intervals can have different centers. Even if both end together, the longer one saw something the shorter one missed.
-
-\topic{Which side of the letter belongs here?}
-
-Imagine a dark vertical post outside the window moving across the sign as the train goes by. We align the two photographs so the edges of the sign agree. Now look at the place where the post stood in the first exposure. The short exposure sees a post and the long one sees an illuminated letter. Dividing by the exposure times hasn't made them measurements of the same thing.
-
-\sketch{ghost}{The end posts of the sign line up. An object that changed position between the frames appears twice in an average. Each copy is fainter than the original.}
-
-We can choose just one frame near a moving edge. That avoids the double image, at the cost of losing the other frame's help with noise or saturation in that part of the photograph. An overflow store avoids this particular disagreement by accumulating light over one interval, though the post can still move during the interval.
-
-\topic{What if absolutely nothing moves?}
-
-Some lamps control brightness by changing how much of each cycle they spend switched on. A short exposure may land entirely in the gap. It then reports a dark lamp with immense confidence. There may be no second copy of the letter anywhere in the data.
-
-\sketch{flicker}{The two short windows have the same duration. Only the first contains light. The long window covers four full cycles.}
-
-This is why you may find \emph{LED flicker mitigation} listed separately from HDR. A sensor that can observe for long enough to include a pulse and still avoid filling up while the pulse is on has solved two problems. We need to check both the timing and the charge capacity.
-
-\topic{Which observations can be combined?}
-
-We can compare timing, split pixels and multiple gains on the same scale by asking how many electrons from each instant contribute to the result. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
-
-\topic{One description for several kinds of exposure}
-
-Think of a graph of light level against time at one point on the sensor. The area under the graph during the open shutter interval determines the expected charge. If a pixel receives only half the light because the site is split between two detectors, we should halve that area. If the shutter opens in several short bursts, we should add just the areas under those bursts.
-
-At one site let $r(t)$ be the rate in electrons per second that the full pixel would collect. Path $i$ sees a fraction $a_i$ and a shutter weighting $w_i(t)$. Ignoring dark signal for clarity, the expected charge is
-
-\begin{equation}\mu_i=a_i\int w_i(t)r(t)\dd t.\end{equation}
-
-For a simple rectangular exposure $w_i$ equals one while collecting and zero otherwise. With constant rate $r$ for a duration $t_i$, the integral gives the familiar $a_i r t_i$. These are expectations. Two independent detectors can have exactly the same expectation without receiving exactly the same number of photons.
-
-A staggered exposure changes $w_i$. Splitting a photosite changes $a_i$ and possibly the accepted ray directions. Alternate conversion gains can measure the same realized charge with different noise and saturation. An overflow store changes what happens as charge accumulates. Even when all paths yield a brighter-looking final image, their samples have different physical meanings~\cite{sim,mi,h117}.
-
-\topic{Two exposures of a stationary scene}
-
-Let the train be waiting at the station. Make one picture for the carriage and a second, much shorter one for the sky. This is exposure bracketing. If the sky clips in the long picture we can take its value from the short one. Before making that substitution, both numbers must be on the same scale. In a linear camera we remove the black level, convert codes to electrons, then divide each count by the time available to collect it.
-
-Use a 16 ms exposure for the carriage and 0.25 ms for the sky. In the ideal static case, the ratio of durations is 64 or six stops. If full well is 32,000 electrons and read noise 2 electrons, the nominal span from long-exposure floor to short-exposure ceiling is $64(32000/2)$, about 20 stops. The long exposure saturates where the short one has only 500 electrons. The short branch SNR is then $500/\sqrt{504}=22.3$, or 27 dB. It drops from roughly 45 dB on the nearly full long branch. More range can mean a more obvious seam.
-
-\plot{hdr}{With matched ceilings and a 64 to 1 time ratio, the short exposure enters the composite with far fewer photons at the crossover. The vertical difference is a loss of local precision.}
-
-Imagine viewing a smooth sky close to the brightness at which the two pictures must exchange roles. Multiplying the short exposure by 64 gives it the correct average brightness in long-exposure units. It also magnifies the fluctuations of a 500-electron observation by 64. We have replaced a nearly full measurement by a much less certain one. This is the same visible change of grain we met in Chapter 13, with a different origin. We now have fewer photons in one of the two observations.
-
-\topic{How to combine two valid readings}
-
-Where both exposures are linear, we can use both estimates of the rate. The longer observation usually carries more information. To put that idea into a weight, divide the variance of each charge measurement by the square of its duration, since we have divided the observations themselves by duration.
-
-For independent, unclipped observations of a static rate $r$, each estimate $N_i/t_i$ has variance $(rt_i+r_i^2)/t_i^2$ where $r_i$ denotes rms read noise. Weight by inverse variance, estimate the unknown rate iteratively if needed, and taper off well before saturation. Avoid deriving weights directly from near-black noisy counts without analyzing the resulting bias~\cite{h8,h9,h13}.
-
-Assume two independent brackets with exposure multipliers $t_1=1$ and $t_2=8$, and $r=3$ electrons in both. At a scene rate of 50 electrons per short exposure, rate estimates have variances $50+9=59$ and $(400+9)/64=6.39$. Inverse-variance weighting gives the long estimate about 90.2\% of the weight. If the long exposure clips at 500 electrons, this advantage disappears only a little farther up the scale. A hard switch at the observed 500 gives a biased estimate immediately below the threshold.
-
-To see the selection effect, consider a long measurement whose true mean equals the ceiling. Realizations below the mean survive while positive deviations are censored. If the surviving values alone are averaged they underestimate the rate. In a Gaussian approximation the conditional mean below the true mean is shifted by $-\sigma\sqrt{2/\pi}$. Here $\sigma\simeq\sqrt{509}$ gives a shift near 18 electrons. Division by eight still leaves about 2.25 short-exposure electrons of bias for the retained long values.
-
-One way to avoid discarding useful information is to ask what reaching the last code tells us. Suppose the instrument maps every count of 500 or more to 500. On observing 500 we have evidence for a whole range of possible counts. The probability of that observation under a proposed illumination is the sum of the probabilities of every count in the range.
-
-A principled likelihood treats the maximum code as a tail probability. For an ideal photon counter clipping all $K\ge F$ to $F$, its likelihood contribution at that code is $1-\sum_{k=0}^{F-1}P(K=k\mid rt)$. A nonclipped sample contributes its ordinary mass. One can add read noise by integrating the analog distribution over the appropriate code intervals. In a real-time camera a calibrated taper well before the shoulder is usually easier. Use an independent short-path predictor or a jointly fitted rate when evaluating selection bias.
-
-\topic{What changes when the train starts moving?}
-
-A tree branch now crosses a pixel in the time between pictures. The long exposure may describe a mixture of branch and sky while the short exposure sees only sky. In our rate calculation we have quietly replaced two different quantities by the same $r$. A weighted average, however carefully computed, cannot correct this mistake. The camera must work out which observations belong to the same moving object and where it can trust only one.
-
-The word overlap can be misleading here. A sensor can transmit the data of a short exposure while it is still working on a long exposure elsewhere on the chip. To judge alignment we need to draw the intervals during which light contributed to each picture.
-
-In a staggered or digital-overlap mode, a sensor schedules several integrations and interleaves output lines. The next long integration can overlap readout of previous rows. A line buffer or receiver reconstructs separate planes. Diagrams should distinguish reset times, light-sensitive intervals and data transmission. A time overlap on the output bus says little about the distance between exposure centroids.
-
-A convenient reference time is the center of gravity of the exposure window. For a rectangular window this is just halfway between opening and closing. In the general case, average the time with weights proportional to the shutter response, so $\bar t_i=\int tw_i(t)\dd t/\int w_i(t)\dd t$. A feature traveling uniformly at $v$ pixels per second is displaced between the centers by $|v||\bar t_1-\bar t_2|$.
-
-Start the long and short exposures together at 16 and 0.25 milliseconds. Their centers differ by 7.875 milliseconds. A branch moving at 2,000 pixels per second has traveled 15.75 pixels between those centers. If we manage to center the short exposure inside the long one, that displacement vanishes. The long picture still spreads the branch over 32 pixels, the short one over half a pixel. Even perfect registration of the centers leaves us with different detail.
-
-\topic{Could two detectors look at the same time?}
-
-Put a small and a large photodiode under one microlens and let them collect over exactly the same interval. The small one receives fewer photons and might therefore be able to observe the sky after its partner fills. But a smaller detector may also store fewer electrons. We have to keep track of both changes.
-
-A large and a small photodiode can integrate over the same interval. If the small one receives one sixteenth the signal and has equal storage, it saturates four stops later in irradiance. But if its storage is also one sixteenth, there is no gain in saturation irradiance. The relevant ratio is $F_i/(a_i t_i)$. Filters, separate storage or different conversion capacitance can change it. Different optical footprints can introduce color or angular mismatch.
-
-An alternative gives alternate rows or members of a color tile different exposures. The two planes then sample different locations. Near a highlight boundary, reconstructing one plane may require estimating unknown spatial detail. Patterns aligned with the exposure mosaic can produce artifacts even when there is no motion. Compare the spatial lattice of each exposure with the target resolution before adding their reported megapixels.
-
-\topic{Why the letters disappear}
-
-The train draws level with the sign. Although the letters look steady to a passenger, a driver circuit may be controlling brightness by switching the light on for only part of each cycle. This is pulse-width modulation. For the sky, reducing the exposure by a factor of ten simply reduced the expected count by ten. For a flashing letter, the result depends on where the exposure landed in the cycle.
-
-A pulse-width modulated sign might be lit for only 0.2 ms every 5 ms. A 0.1 ms exposure at a random phase overlaps some light with probability approximately $(0.2+0.1)/5=6\%$. Most short exposures see darkness. A 10 ms integration covers two full cycles regardless of phase if the period is stable. A long exposure that preserves bright charge through an overflow path can retain the sign where short bracketing fails. Repeated short windows spaced across the interval can also help. Synchronization to the same dark phase defeats the latter approach.
-
-\plot{flicker}{The normalized signal of a pulsed light versus start phase. For an integer number of periods the mean is phase independent. A short sample can miss the light entirely.}
-
-To see the six percent directly, draw one five-millisecond period and mark the illuminated portion from zero to 0.2 millisecond. A tenth-millisecond exposure starting just before zero can still catch the leading edge. The successful starts extend from minus 0.1 to plus 0.2 millisecond, an interval of 0.3. Only some of these starts collect the whole exposure's worth of light. Seeing a trace of the letter and measuring its brightness accurately are different requirements.
-
-\topic{Changing the way a single pixel reports brightness}
-
-So far the alternatives have divided light or time or changed the size of a store. We could instead make the electrical scale progressively less sensitive as the light increases. On a logarithmic scale, each doubling of brightness gives the same extra voltage. This can be useful for applications in which relative changes matter over a very wide range.
-
-A transistor operating in weak inversion has approximately exponential current as a function of gate voltage. A feedback pixel that balances photocurrent against such a device can yield a voltage logarithmic in illumination. Threshold mismatch becomes a large fixed offset. At low currents the effective resistance rises and response slows. Calibration and hybrid linear-log responses address some of these limits~\cite{h59,h61,h68,h74}.
-
-Another approach is to empty a small store whenever it fills, keeping track of how often that happens. If a store empties five times after accumulating 2,000 electrons on each occasion, and contains a final 370 at the shutter close, the reconstructed count is 10,370. Any variation in the threshold matters five times over. We also need to know whether the detector was blind during each reset.
-
-A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
-
-\topic{The same hotel room at two shutter speeds}
-
 Imagine you've been asked to photograph a hotel room. The desk is nearly black. Sheer curtains cover the windows. The client wants the warmth of the room, a glimpse of the view outside and enough detail to tell what the curtains are made of. You can use a tripod but you have ten minutes before the room is occupied. How would you expose it?
 
-Let's actually look at the choice. The source is part of Greg Zaal's HDR panorama of a hotel interior~\cite{room33}. It contains relative light levels well above the white of an ordinary screen. We'll use those values as the light entering a model camera. The room is a real photograph. The shutter settings, electron counts, noise and clipping are our experiment. They tell us nothing about which camera Zaal used.
+Look at the two photographs marked A and B. Cover A and decide which parts of the room you would trust B to describe. Now uncover A. Would you be willing to throw either file away?
+
+\topic{the-same-hotel-room-at-two-shutter-speeds}{The same hotel room at two shutter speeds}
+
+The source is part of Greg Zaal's HDR panorama of a hotel interior~\cite{room33}. It contains relative light levels well above the white of an ordinary screen. We'll use those values as the light entering a model camera. The room is a real photograph. The shutter settings, electron counts, noise and clipping are our experiment. They tell us nothing about which camera Zaal used.
 
 \sketch{room-bracket}{A is exposed for the room. In B we give up four stops to hold the view. Look first at the curtains, then at the front of the desk to the left of the yellow chair. Both previews use the same white point.}
 
 I'd be tempted to start with A. The chair is about the right brightness and the white bedding looks inviting. The blown window could easily pass for a deliberate high-key treatment. The problem comes when the client asks for the view. In B the view is there, but I wouldn't send anyone a photograph of the room that dark.
 
-Set f/4 and ISO 100 and change only shutter speed, from 1/125 to 1/2000. Keeping the aperture fixed also keeps the depth of field and the shape of out-of-focus highlights consistent. We'll use a 7,000-electron limit for each ordinary site, as in the \revisit{13}{7}{window calculation}. For this exercise we give every position separate red, green and blue responses so we can study noise without also trying to judge a demosaicing algorithm.
+Set f/4 and ISO 100 and change only shutter speed, from 1/125 to 1/2000. Keeping the aperture fixed also keeps the depth of field and the shape of out-of-focus highlights consistent. We'll use a 7,000-electron limit for each ordinary site, as in the \revisit{13}{accounting-for-the-window-and-the-jacket}{window calculation}. For this exercise we give every position separate red, green and blue responses so we can study noise without also trying to judge a demosaicing algorithm.
 
 What happens if we rescue B with the Exposure slider? Add four stops, then enlarge the darkest part of the desk. To make the comparison visible at book size I've opened up the shadows further by exactly the same amount in both crops.
 
@@ -138,9 +22,9 @@ What happens if we rescue B with the Exposure slider? Add four stops, then enlar
 
 One small patch at the desk supplies about 151 electrons per green sample in A. B gets about 9.4. Assume three electrons rms of read noise. A's typical error is about 13 electrons. The error in B starts at about 4.3, then we multiply it by sixteen along with the signal. On the scale of A that makes nearly 69 electrons. You can bring the brightness back to precisely the right place and still have an objectionable photograph.
 
-\topic{Which curtain folds did the sensor keep?}
+\topic{which-curtain-folds-did-the-sensor-keep}{Which curtain folds did the sensor keep?}
 
-Now try the opposite edit. Take A and pull it down four stops. Compare that with a second version of A made with the \revisit{13}{8}{overflow circuit}. Give the second version the same exposure, the same photon arrivals and the very same edit. The extra store takes the total capacity to 130,000 electrons.
+Now try the opposite edit. Take A and pull it down four stops. Compare that with a second simulation of A using the \revisit{13}{following-a-five-transistor-pixel-through-one-exposure}{overflow circuit}. Give the second version the same exposure, the same photon arrivals and the very same edit. We use the teaching model with 7,000 electrons in the first well and room for 123,000 more.
 
 \sketch{room-white}{Exactly the same light reached both model sensors. On the left the entire bright area has come down from white to a nearly uniform gray. On the right you can see vertical folds and the dark window frame.}
 
@@ -154,7 +38,129 @@ What lands in the RAW file? A readout circuit could supply two streams with diff
 
 If the camera saves only a processed image, the rendering baked into that file matters just as much. A very contrasty picture style could send every curtain fold to white after a flawless HDR capture. There would be no way to undo that decision from the flattened white area alone. By contrast a white preview backed by a file that still contains those differences leaves plenty of room to edit.
 
-\topic{Tone mapping a photograph for a print}
+Now suppose an open door lets in a breeze. Between A and B the curtain moves six pixels to the right. The short frame may describe the glass where the long frame describes fabric. The arithmetic that gave us 42,720 is still impeccable, but it may describe the wrong object. At that edge, I would rather have the extra storage. In the middle of the desk I might prefer to average several frames.
+
+That is why three quite different controls can all be labeled HDR. A sensor can extend the range it records. A RAW editor can make a wider range from a bracket. And an HDR display can show highlights brighter than ordinary white. We have just used the first two routes. Keep both results. We'll give them the same edit after we learn how to tell when merging is safe.
+
+\sketch{ex-chain}{Follow either route to the common edit. One pathway needs extra storage inside a pixel. The other needs a separate observation of the window. Both can lead to a print or an HDR screen.}
+
+On the way back from the hotel, try a much less cooperative subject.
+
+Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
+
+HDR stands for high dynamic range. Here we have the shadow detail and the highlight headroom we hoped for. To diagnose the missing letters we need one more piece of information. When did the sensor look at them?
+
+\topic{what-makes-a-short-exposure-useful}{What makes a short exposure useful?}
+
+Imagine that an ordinary pixel can hold 10,000 electrons. A face in the carriage gives us 200 per millisecond and the bright sky gives us 8,000. At one millisecond both fit. At eight milliseconds the face has a much more comfortable 1,600 electrons but the sky has long since filled the well.
+
+If we keep both photographs we can take the face from the long exposure and the sky from the short one. To put them on the same scale divide each count by the number of milliseconds it had to collect light. The face gives 200 either way, within noise. A clipped sky would appear to give only 1,250 in the long exposure. We know to discard that estimate because it came from a full well.
+
+\sketch{bracket}{The first two bars describe a bracket. The bottom bar illustrates a sensor that can retain highlights throughout one long integration. All three use the same time axis.}
+
+\emph{Exposure bracketing} usually gives the photographer several frames. \emph{Staggered HDR} can schedule different integration lengths within the sensor's row sequence, with much less delay than waiting for one entire file before taking the next. Still, the intervals can have different centers. Even if both end together, the longer one saw something the shorter one missed.
+
+\topic{which-side-of-the-letter-belongs-here}{Which side of the letter belongs here?}
+
+Imagine a dark vertical post outside the window moving across the sign as the train goes by. We align the two photographs so the edges of the sign agree. Now look at the place where the post stood in the first exposure. The short exposure sees a post and the long one sees an illuminated letter. Dividing by the exposure times hasn't made them measurements of the same thing.
+
+\sketch{ghost}{The end posts of the sign line up. An object that changed position between the frames appears twice in an average. Each copy is fainter than the original.}
+
+We can choose just one frame near a moving edge. That avoids the double image, at the cost of losing the other frame's help with noise or saturation in that part of the photograph. An overflow store avoids this particular disagreement by accumulating light over one interval, though the post can still move during the interval.
+
+\topic{what-if-absolutely-nothing-moves}{What if absolutely nothing moves?}
+
+Some lamps control brightness by changing how much of each cycle they spend switched on. A short exposure may land entirely in the gap. It then reports a dark lamp with immense confidence. There may be no second copy of the letter anywhere in the data.
+
+\sketch{flicker}{The two short windows have the same duration. Only the first contains light. The long window covers four full cycles.}
+
+This is why you may find \emph{LED flicker mitigation} listed separately from HDR. A sensor that can observe for long enough to include a pulse and still avoid filling up while the pulse is on has solved two problems. We need to check both the timing and the charge capacity.
+
+\topic{which-observations-can-be-combined}{Which observations can be combined?}
+
+We can compare timing, split pixels and multiple gains on the same scale by asking how many electrons from each instant contribute to the result. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
+
+\topic{one-description-for-several-kinds-of-exposure}{One description for several kinds of exposure}
+
+Think of a graph of light level against time at one point on the sensor. The area under the graph during the open shutter interval determines the expected charge. If a pixel receives only half the light because the site is split between two detectors, we should halve that area. If the shutter opens in several short bursts, we should add just the areas under those bursts.
+
+At one site let $r(t)$ be the rate in electrons per second that the full pixel would collect. Path $i$ sees a fraction $a_i$ and a shutter weighting $w_i(t)$. Ignoring dark signal for clarity, the expected charge is
+
+\begin{equation}\mu_i=a_i\int w_i(t)r(t)\dd t.\end{equation}
+
+For a simple rectangular exposure $w_i$ equals one while collecting and zero otherwise. With constant rate $r$ for a duration $t_i$, the integral gives the familiar $a_i r t_i$. These are expectations. Two independent detectors can have exactly the same expectation without receiving exactly the same number of photons.
+
+A staggered exposure changes $w_i$. Splitting a photosite changes $a_i$ and possibly the accepted ray directions. Alternate conversion gains can measure the same realized charge with different noise and saturation. An overflow store changes what happens as charge accumulates. Even when all paths yield a brighter-looking final image, their samples have different physical meanings~\cite{sim,mi,h117}.
+
+\topic{two-exposures-of-a-stationary-scene}{Two exposures of a stationary scene}
+
+Let the train be waiting at the station. Make one picture for the carriage and a second, much shorter one for the sky. This is exposure bracketing. If the sky clips in the long picture we can take its value from the short one. Before making that substitution, both numbers must be on the same scale. In a linear camera we remove the black level, convert codes to electrons, then divide each count by the time available to collect it.
+
+Use a 16 ms exposure for the carriage and 0.25 ms for the sky. In the ideal static case, the ratio of durations is 64 or six stops. If full well is 32,000 electrons and read noise 2 electrons, the nominal span from long-exposure floor to short-exposure ceiling is $64(32000/2)$, about 20 stops. The long exposure saturates where the short one has only 500 electrons. The short branch SNR is then $500/\sqrt{504}=22.3$, or 27 dB. It drops from roughly 45 dB on the nearly full long branch. More range can mean a more obvious seam.
+
+\plot{hdr}{With matched ceilings and a 64 to 1 time ratio, the short exposure enters the composite with far fewer photons at the crossover. The vertical difference is a loss of local precision.}
+
+Imagine viewing a smooth sky close to the brightness at which the two pictures must exchange roles. Multiplying the short exposure by 64 gives it the correct average brightness in long-exposure units. It also magnifies the fluctuations of a 500-electron observation by 64. We have replaced a nearly full measurement by a much less certain one. This is the same visible change of grain we met in Chapter 13, with a different origin. We now have fewer photons in one of the two observations.
+
+\topic{how-to-combine-two-valid-readings}{How to combine two valid readings}
+
+Where both exposures are linear, we can use both estimates of the rate. The longer observation usually carries more information. To put that idea into a weight, divide the variance of each charge measurement by the square of its duration, since we have divided the observations themselves by duration.
+
+For independent, unclipped observations of a static rate $r$, each estimate $N_i/t_i$ has variance $(rt_i+r_i^2)/t_i^2$ where $r_i$ denotes rms read noise. Weight by inverse variance, estimate the unknown rate iteratively if needed, and taper off well before saturation. Avoid deriving weights directly from near-black noisy counts without analyzing the resulting bias~\cite{h8,h9,h13}.
+
+Assume two independent brackets with exposure multipliers $t_1=1$ and $t_2=8$, and $r=3$ electrons in both. At a scene rate of 50 electrons per short exposure, rate estimates have variances $50+9=59$ and $(400+9)/64=6.39$. Inverse-variance weighting gives the long estimate about 90.2\% of the weight. If the long exposure clips at 500 electrons, this advantage disappears only a little farther up the scale. A hard switch at the observed 500 gives a biased estimate immediately below the threshold.
+
+To see the selection effect, consider a long measurement whose true mean equals the ceiling. Realizations below the mean survive while positive deviations are censored. If the surviving values alone are averaged they underestimate the rate. In a Gaussian approximation the conditional mean below the true mean is shifted by $-\sigma\sqrt{2/\pi}$. Here $\sigma\simeq\sqrt{509}$ gives a shift near 18 electrons. Division by eight still leaves about 2.25 short-exposure electrons of bias for the retained long values.
+
+One way to avoid discarding useful information is to ask what reaching the last code tells us. Suppose the instrument maps every count of 500 or more to 500. On observing 500 we have evidence for a whole range of possible counts. The probability of that observation under a proposed illumination is the sum of the probabilities of every count in the range.
+
+A principled likelihood treats the maximum code as a tail probability. For an ideal photon counter clipping all $K\ge F$ to $F$, its likelihood contribution at that code is $1-\sum_{k=0}^{F-1}P(K=k\mid rt)$. A nonclipped sample contributes its ordinary mass. One can add read noise by integrating the analog distribution over the appropriate code intervals. In a real-time camera a calibrated taper well before the shoulder is usually easier. Use an independent short-path predictor or a jointly fitted rate when evaluating selection bias.
+
+\topic{what-changes-when-the-train-starts-moving}{What changes when the train starts moving?}
+
+A tree branch now crosses a pixel in the time between pictures. The long exposure may describe a mixture of branch and sky while the short exposure sees only sky. In our rate calculation we have quietly replaced two different quantities by the same $r$. A weighted average, however carefully computed, cannot correct this mistake. The camera must work out which observations belong to the same moving object and where it can trust only one.
+
+The word overlap can be misleading here. A sensor can transmit the data of a short exposure while it is still working on a long exposure elsewhere on the chip. To judge alignment we need to draw the intervals during which light contributed to each picture.
+
+In a staggered or digital-overlap mode, a sensor schedules several integrations and interleaves output lines. The next long integration can overlap readout of previous rows. A line buffer or receiver reconstructs separate planes. Diagrams should distinguish reset times, light-sensitive intervals and data transmission. A time overlap on the output bus says little about the distance between exposure centroids.
+
+A convenient reference time is the center of gravity of the exposure window. For a rectangular window this is just halfway between opening and closing. In the general case, average the time with weights proportional to the shutter response, so $\bar t_i=\int tw_i(t)\dd t/\int w_i(t)\dd t$. A feature traveling uniformly at $v$ pixels per second is displaced between the centers by $|v||\bar t_1-\bar t_2|$.
+
+Start the long and short exposures together at 16 and 0.25 milliseconds. Their centers differ by 7.875 milliseconds. A branch moving at 2,000 pixels per second has traveled 15.75 pixels between those centers. If we manage to center the short exposure inside the long one, that displacement vanishes. The long picture still spreads the branch over 32 pixels, the short one over half a pixel. Even perfect registration of the centers leaves us with different detail.
+
+\topic{could-two-detectors-look-at-the-same-time}{Could two detectors look at the same time?}
+
+Put a small and a large photodiode under one microlens and let them collect over exactly the same interval. The small one receives fewer photons and might therefore be able to observe the sky after its partner fills. But a smaller detector may also store fewer electrons. We have to keep track of both changes.
+
+A large and a small photodiode can integrate over the same interval. If the small one receives one sixteenth the signal and has equal storage, it saturates four stops later in irradiance. But if its storage is also one sixteenth, there is no gain in saturation irradiance. The relevant ratio is $F_i/(a_i t_i)$. Filters, separate storage or different conversion capacitance can change it. Different optical footprints can introduce color or angular mismatch.
+
+An alternative gives alternate rows or members of a color tile different exposures. The two planes then sample different locations. Near a highlight boundary, reconstructing one plane may require estimating unknown spatial detail. Patterns aligned with the exposure mosaic can produce artifacts even when there is no motion. Compare the spatial lattice of each exposure with the target resolution before adding their reported megapixels.
+
+\topic{why-the-letters-disappear}{Why the letters disappear}
+
+The train draws level with the sign. Although the letters look steady to a passenger, a driver circuit may be controlling brightness by switching the light on for only part of each cycle. This is pulse-width modulation. For the sky, reducing the exposure by a factor of ten simply reduced the expected count by ten. For a flashing letter, the result depends on where the exposure landed in the cycle.
+
+A pulse-width modulated sign might be lit for only 0.2 ms every 5 ms. A 0.1 ms exposure at a random phase overlaps some light with probability approximately $(0.2+0.1)/5=6\%$. Most short exposures see darkness. A 10 ms integration covers two full cycles regardless of phase if the period is stable. A long exposure that preserves bright charge through an overflow path can retain the sign where short bracketing fails. Repeated short windows spaced across the interval can also help. Synchronization to the same dark phase defeats the latter approach.
+
+\plot{flicker}{The normalized signal of a pulsed light versus start phase. For an integer number of periods the mean is phase independent. A short sample can miss the light entirely.}
+
+To see the six percent directly, draw one five-millisecond period and mark the illuminated portion from zero to 0.2 millisecond. A tenth-millisecond exposure starting just before zero can still catch the leading edge. The successful starts extend from minus 0.1 to plus 0.2 millisecond, an interval of 0.3. Only some of these starts collect the whole exposure's worth of light. Seeing a trace of the letter and measuring its brightness accurately are different requirements.
+
+\topic{changing-the-way-a-single-pixel-reports-brightness}{Changing the way a single pixel reports brightness}
+
+So far the alternatives have divided light or time or changed the size of a store. We could instead make the electrical scale progressively less sensitive as the light increases. On a logarithmic scale, each doubling of brightness gives the same extra voltage. This can be useful for applications in which relative changes matter over a very wide range.
+
+A transistor operating in weak inversion has approximately exponential current as a function of gate voltage. A feedback pixel that balances photocurrent against such a device can yield a voltage logarithmic in illumination. Threshold mismatch becomes a large fixed offset. At low currents the effective resistance rises and response slows. Calibration and hybrid linear-log responses address some of these limits~\cite{h59,h61,h68,h74}.
+
+Another approach is to empty a small store whenever it fills, keeping track of how often that happens. If a store empties five times after accumulating 2,000 electrons on each occasion, and contains a final 370 at the shutter close, the reconstructed count is 10,370. Any variation in the threshold matters five times over. We also need to know whether the detector was blind during each reset.
+
+A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
+
+\topic{returning-to-the-two-files-from-the-hotel}{Returning to the two files from the hotel}
+
+Leave the train and open the \revisit{14}{the-same-hotel-room-at-two-shutter-speeds}{hotel bracket} again. The curtain was still. The short exposure and the overflow measurement agree about the bright fold, and the long exposure tells us about the desk. Both routes have now given us estimates on the same scene scale. We have yet to make a decision about how the room should feel to someone looking at the print.
+
+\topic{tone-mapping-a-photograph-for-a-print}{Tone mapping a photograph for a print}
 
 We have roughly 283 times as much green signal in the bright fold as we do at the desk. In a print we have paper white at one end and the darkest ink we can lay down at the other. Even if our particular paper and viewing light could manage that ratio, would we want the desk so close to black? How bright do we want the yellow chair?
 
@@ -172,13 +178,13 @@ Read $y$ as relative linear output light, with one reserved for white. The desk 
 
 A stop in the deep shadows still gives almost a doubling of output light. Up at the window, doubling the signal from 42,720 to 85,440 takes us only from 0.859 to 0.924. That gradual flattening is the \emph{highlight roll-off} you see when a white dress approaches paper white without losing all its modeling at once.
 
-We have applied the same formula separately to each color channel for transparency. As all three channels approach white, a saturated neon sign can lose color. A more careful rendering might compress luminance, rescale the color channels together and then fit the result into the colors the printer can reproduce. In \revisit{23}{12}{Chapter 23} we'll also use the surroundings of each patch to decide how much contrast to keep.
+We have applied the same formula separately to each color channel for transparency. As all three channels approach white, a saturated neon sign can lose color. A more careful rendering might compress luminance, rescale the color channels together and then fit the result into the colors the printer can reproduce. In \revisit{23}{why-does-my-hdr-photograph-look-overprocessed}{Chapter 23} we'll also use the surroundings of each patch to decide how much contrast to keep.
 
 \sketch{room-merge}{Left, one simulated exposure with overflow storage. Right, a four-stop bracket combined on a common linear scale. Both have exactly the same global tone curve.}
 
 Here the two finished photographs look remarkably alike. They were made from a stationary radiance image. Imagine that the breeze moves the curtain between frames, or that a guest walks past the window. Now you know exactly where to look for the cost of the second exposure. The same edit can reveal a defect in one capture that the other never had.
 
-\topic{What changes on an HDR display?}
+\topic{what-changes-on-an-hdr-display}{What changes on an HDR display?}
 
 Put a print of the room beside a bright window. The brightest part of the printed view can only reflect the light falling on the paper. A suitable screen can make that window appear brighter than a white document on the same screen. This gives us another option. We can keep the bedding near ordinary white and let light pouring through the curtain rise above it.
 
@@ -194,7 +200,7 @@ Now make a bracket and use Photo Merge to HDR~\cite{merge33}. Inspect the deghos
 
 For a simplified example, suppose a patch is meant to produce 0.75 times reference white in SDR and three times reference white in HDR. The required ratio is four, or two stops. At half strength in log gain we multiply by two, giving 1.5. Real gain maps also specify offsets, encoding and limits. The map describes the difference between two finished renditions. The word \emph{gain} here has a different job from the voltage gain of a transistor.
 
-\topic{Try it with your camera}
+\topic{try-it-with-your-camera}{Try it with your camera}
 
 Set up near a window, with a dark textured bag indoors and thin curtains in daylight. Lock focus, aperture, white balance and ISO. Set the shutter so the room looks right, then make successively shorter exposures until the folds stop clipping in the RAW data. Leave a specular glint alone if it has no texture you care about. Making every reflection gray can take the light out of a photograph.
 
@@ -206,6 +212,8 @@ Back on the moving train, a long common integration with overflow capacity would
 
 \problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}
 
-\topic{Two HDR entries for the ISOCELL GN2}
+\topic{two-hdr-entries-for-the-isocell-gn2}{Two HDR entries for the ISOCELL GN2}
 
 Samsung lists Smart-ISO Pro with iDCG and Staggered HDR separately for the GN2~\cite{gn}. Read the first entry with the gain diagrams in Chapter 12 in mind, and the second with the exposure bars above. A useful comparison would put a steady gray card, a moving boundary and a pulsed lamp in the same scene. Inspect each part separately. Even if both modes give beautiful results on the card, only the latter two subjects give much evidence about the timing.
+
+At the edge of the moving curtain two exposures could disagree about which object was there. A single exposure removes that particular disagreement. Yet even one exposure can give the top of the frame a different moment from the bottom. How much of a photograph can we finish at exactly the same time?

@@ -6,7 +6,7 @@ Two black jackets look equally black in daylight. At an evening reception one co
 
 A television remote control makes a useful little lamp. Look at its emitting end through a phone camera while pressing a button. With some cameras you can see a pale blinking spot that your eyes cannot see directly. Another camera, even the one on the opposite face of the same phone, may show almost nothing. What exactly did the first camera see?
 
-\topic{What has to happen inside the crystal?}
+\topic{what-has-to-happen-inside-the-crystal}{What has to happen inside the crystal?}
 
 Think about the difference between warming a piece of silicon and making a photograph on it. Either process can leave the material with more energy. To make a photograph we need something we can move to a particular place, keep for a while and measure. The useful event is one that makes an electron mobile.
 
@@ -16,7 +16,7 @@ In a piece of pure silicon at low temperature, most of the electrons we care abo
 
 Suppose the amount of energy in one photon would take an electron only halfway across the blank stretch. Could the electron wait halfway up for the next photon? That would require a state in which it could wait. For the ordinary one-photon process in clean silicon there is no such state. Increasing the intensity of a sufficiently long-wavelength lamp supplies many more unsuccessful attempts. This is quite different from making a very faint red lamp brighter.
 
-\topic{What did the electron leave behind?}
+\topic{what-did-the-electron-leave-behind}{What did the electron leave behind?}
 
 Picture a row of occupied places with a single vacancy. An electron in the place to the left moves into the vacancy. Ask where the empty place has gone. It has taken one step to the left while an electron went right.
 
@@ -24,7 +24,7 @@ Picture a row of occupied places with a single vacancy. An electron in the place
 
 Repeat that operation many times and the vacancy can travel quite a distance, even though each of the electrons in the row moved only a short way. We call the vacancy a \emph{hole}. Assigning it a positive charge lets us calculate how much charge crossed a boundary without keeping a list of every electron that participated. A photon that promotes one electron leaves behind one hole. Taken together the pair is electrically neutral.
 
-\topic{Why can two silicon cameras disagree about the remote?}
+\topic{why-can-two-silicon-cameras-disagree-about-the-remote}{Why can two silicon cameras disagree about the remote?}
 
 The common near-infrared light of a remote can still supply enough energy to make a pair in silicon. But even a photon with enough energy can travel a long way before it happens to be absorbed. A thin layer may simply end too soon. A filter fitted in front of the sensor can also stop that light before it gets anywhere near the silicon.
 
@@ -34,13 +34,15 @@ Removing the infrared filter can reveal some sensitivity the camera already had.
 
 A black dye can absorb visible light and reflect near infrared. Under a lamp rich in infrared, a weak IR-cut filter can let that second signal reach a color channel. White balance applies one set of gains to the whole photograph. It can't subtract a different amount of infrared for every fabric. The remote is a quick way to look for a response. To investigate the jacket you'd photograph the fabrics under two illuminants, keep the RAW channels below clipping and compare the patches after neutralizing the same gray card. Different visible spectra can also cause a mismatch.
 
-\topic{From individual atoms to a detector}
+A practical check is to photograph a piece of the troublesome fabric beside your gray card, first in daylight and then under the suspect lamp. Match the card in the two files. Any remaining difference in the fabric tells you that one correction for the whole photograph has failed. Infrared leakage is one possible cause. A different balance of visible wavelengths can also separate dyes that matched in daylight. In \revisit{28}{can-we-use-the-journey-through-silicon-as-a-color}{Chapter 28} we'll ask what extra measurement could distinguish them.
+
+\topic{from-individual-atoms-to-a-detector}{From individual atoms to a detector}
 
 Take the green photon from the last chapter. On its way to the sensor it has passed through the glass in a lens, perhaps through a protective window, and finally into silicon. All three materials contain enormous numbers of electrons. Why was the photon able to travel millimeters through the first material and quite likely to disappear within micrometers of entering the last?
 
 The difference lies in what an electron can do with the 2.25 eV on offer. For the ordinary absorption process we are interested in, an electron needs somewhere to start, an available state in which to finish, and a way to make the transition while conserving energy and momentum. We will build a picture of these states first. Then we can ask what becomes of the excited electron and how thick a sensor needs to be.
 
-\topic{Why a crystal has bands of energy}
+\topic{why-a-crystal-has-bands-of-energy}{Why a crystal has bands of energy}
 
 An electron bound to an isolated atom can occupy particular quantum states called orbitals. Each has a characteristic spatial pattern and energy. Imagine two identical atoms a long way apart. An electron in a particular orbital on the left atom has the same energy as one in the corresponding orbital on the right. Bring the atoms close enough for those spatial patterns to overlap and the situation changes. An electron can now be described by a wave spread over both atoms.
 
@@ -48,7 +50,7 @@ There are two especially simple ways to combine the original waves. They can hav
 
 Now line up a very large number of atoms. There are many ways to distribute the signs and phases of the wave along the chain, each with a slightly different energy. The allowed energies become so closely spaced that we describe their range as a \emph{band}. Another set of orbitals can give a second band. If the ranges fail to meet, the interval between them is a band gap. In ordinary transparent optical glass, strong electronic absorption across the gap requires more energy than a green photon supplies. Silicon offers a much smaller gap.
 
-\topic{Working out one band}
+\topic{working-out-one-band}{Working out one band}
 
 A short model will explain the horizontal axis that appears in almost every drawing of this subject. Give each isolated orbital energy $E_0$, space the atoms by $a$, and let an electron couple to either neighboring atom with strength $J$. Write $\psi_j$ for the wave amplitude at site $j$. In this model the energy equation at that site is
 
@@ -60,7 +62,7 @@ Try a wave whose phase advances by the same amount $ka$ at every step. In comple
 
 At $ka=0$ all the sites oscillate together and the energy is $E_0-2J$. At $ka=\pi$ the signs alternate and the energy is $E_0+2J$. For positive $J$ the width is therefore $4J$. This simple example shows how plotting energy against wave vector $k$ distinguishes states with different spatial patterns. Real silicon has several relevant orbitals and three spatial dimensions. Its measured gap must come from a more complete description or an experiment.
 
-\topic{What becomes mobile when light is absorbed?}
+\topic{what-becomes-mobile-when-light-is-absorbed}{What becomes mobile when light is absorbed?}
 
 Silicon contributes four outer, or valence, electrons per atom to the bonding network. In the low-temperature picture of a perfect crystal the bonding states fill a band called the valence band. Quantum mechanics limits how many electrons can occupy each state. In a completely filled band the currents associated with different states cancel, and there are no empty nearby states in that band into which the distribution can adjust to carry an ordinary current.
 
@@ -70,7 +72,7 @@ The departure of an electron from the valence band leaves a vacancy. As neighbor
 
 To see why the vacancy behaves this way, imagine an electron moving right to fill an empty place. The empty place has moved left. Repeat the process and many electrons making small individual moves transport the vacancy a considerable distance. Relative to the filled band, the vacancy represents a missing negative charge. We call the mobile electron and the hole together an electron-hole pair. The crystal as a whole has gained no net electric charge.
 
-\topic{Why exceeding the gap may still give weak absorption}
+\topic{why-exceeding-the-gap-may-still-give-weak-absorption}{Why exceeding the gap may still give weak absorption}
 
 \plot{bands}{Schematic energy against crystal wave vector. A visible photon supplies energy but little crystal momentum on this scale. The horizontal displacement requires lattice participation near the indirect edge.}
 
@@ -84,7 +86,7 @@ In a direct-gap semiconductor the two extrema line up horizontally and the photo
 
 The rough edge $\lambda_g=hc/E_g$ lies near $1.11\um$. Efficiency already falls before that wavelength in thin material because many photons traverse the active thickness. At longer wavelengths lattice-assisted effects and defects complicate the edge. A silicon camera can often see a near-IR remote control through a weak blocking filter. A conventional silicon photodiode is poorly suited to 1550 nm.
 
-\topic{How far a photon travels}
+\topic{how-far-a-photon-travels}{How far a photon travels}
 
 Imagine a stack of identical thin layers, each absorbing one tenth of the photons that enter it. Out of a thousand, the first layer absorbs a hundred. The next absorbs ninety of the nine hundred survivors. After ten layers about 349 are still traveling. Even though each layer has identical properties, more interactions occur near the entrance. This simple observation will matter when we discuss surface damage, color filters and the risk of a carrier straying into a neighboring pixel.
 
@@ -92,7 +94,7 @@ Suppose a surviving photon has absorption probability $\alpha\dd z$ in the next 
 
 A length $1/\alpha$ is often called an absorption length. About 37 percent of the original photons survive one such length and about 14 percent survive two. Wavelengths with different absorption lengths therefore sample different depths of the same piece of silicon. This gives engineers some information about color, even though the collected electrons themselves all carry the same charge.
 
-\topic{Which absorptions appear in the picture?}
+\topic{which-absorptions-appear-in-the-picture}{Which absorptions appear in the picture?}
 
 An excited electron can lose the energy above the band edge to vibrations of the crystal. It can also return to an empty state in the valence band. This second process, called \emph{recombination}, eliminates a mobile electron and a hole. If it occurs before collection, the pixel may have no electrical record of the absorption. A different loss occurs if the electron survives but wanders into the wrong pixel.
 
@@ -110,6 +112,8 @@ We can now explain why ordinary color cameras place different filters in front o
 
 \problem{A layer absorbs 63.2\% on one pass. What fraction survives three identical layers without reflections?}{The optical depth of each layer is about one. The surviving fraction is $\exp(-3)=4.98\%$. Adding three separate 63.2\% probabilities would count some photons more than once.}
 
-\topic{Where a different absorber earns its keep}
+\topic{where-a-different-absorber-earns-its-keep}{Where a different absorber earns its keep}
 
 Compare the long-wavelength end of the IMX571 camera's QE curve~\cite{zman} with Sony's IMX990. Sony specifies a range extending to 1,700 nm for its SenSWIR family~\cite{swir}. A 1,550 nm photon supplies about 0.80 electronvolt. Put that on our energy ruler and it falls short of silicon's roughly 1.12 electronvolt gap. The IMX990 uses indium gallium arsenide to detect the light. Silicon electronics can still read the result. Chapter 28 returns to the engineering involved in joining those two materials.
+
+Return to the jackets. If the fabric sends infrared light toward us, an electron generated by that light could change the apparent color. There are two ways it could fail to register. A photon could pass through the silicon without being absorbed. Or it could free an electron that recombines before we manage to collect it. We've just worked out where the second kind of loss begins. Could we put an electric field there to pull the two carriers apart?

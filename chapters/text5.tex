@@ -1,12 +1,14 @@
 \chapter{CCD and CMOS}
 
-\names{CCD, CMOS and active-pixel sensors}
+\names{CCD, active-pixel CMOS, mechanical shutter, electronic first curtain, rolling and global electronic shutter}
 
-When people talk about the look of an old CCD camera, they often have a particular blue sky or skin tone in mind. If I gave you a monochrome sensor, took the lens off and switched off all the color processing, could you still tell a CCD from a CMOS camera? You could, if you knew where to watch while the camera emptied the image.
+You lift the shadows on that photograph of the wall and find a thin vertical line. Draw a pencil down the line. You have just picked out several thousand pixels that may all have passed their signals through a single faulty amplifier. To test that idea we need to know which parts of a camera those pixels share.
+
+The names CCD and CMOS give us our first clue. They turn up in arguments about the color of old cameras, yet we could tell our two designs apart even in a monochrome camera with the lens cap on. Watch how each one empties the image.
 
 A \emph{charge-coupled device}, or CCD, can hand a group of electrons from one storage site to the next. \emph{CMOS}, short for complementary metal-oxide-semiconductor, names a way of making electronic circuits. In camera specifications it usually means an active-pixel sensor in which a circuit at the pixel can put an electrical reading onto a wire. We'll build one of each. The distinction becomes surprisingly easy to see if we use a camera small enough to draw every electron count.
 
-\topic{Where does the bright patch go in a CCD?}
+\topic{where-does-the-bright-patch-go-in-a-ccd}{Where does the bright patch go in a CCD?}
 
 We have six places to collect light, in two rows of three. The bottom middle square looks at a bright window. It has collected 900 electrons. The one to its left has just 12. Imagine that we're standing at the bottom left corner with the only meter in the camera. How can we get the window to our meter without passing its electrons through the 12 that are already in the way?
 
@@ -20,7 +22,7 @@ For the next operation we leave the main image alone. Move everything in the ext
 
 If we forgot to empty it, the next answer would correspond to 912. With an empty meter we get 900. Repeat once more and we get 40. By now we can see why a CCD designer worries about a few electrons staying behind. When the window moved out of its original site, any stragglers could have joined the 60. The next group could carry evidence of an entirely different part of the photograph.
 
-\topic{How does CMOS read the picture in place?}
+\topic{how-does-cmos-read-the-picture-in-place}{How does CMOS read the picture in place?}
 
 Put the six original counts back. This time give each square a little electrical circuit, and run a wire down each column. At first leave every circuit disconnected from its wire. Choose the bottom row and let those three circuits tell us their voltages. Three meters along the bottom edge can now look at the wall, the window and the third square at the same time.
 
@@ -34,13 +36,13 @@ You can see why the distinction matters by photographing a single streetlamp aga
 
 To separate them from camera shake or a lens flare, put the camera on a tripod and move the lamp to several places in the frame. A stubbornly bright column stays put. A transfer trail follows the lamp along the direction of charge transfer. Flare usually changes with the position of the lamp relative to the optical axis. These are clues to test, since other faults can mimic each one.
 
-\topic{Does a CMOS pixel ever move electrons?}
+\topic{does-a-cmos-pixel-ever-move-electrons}{Does a CMOS pixel ever move electrons?}
 
 Yes. In the common design we'll study, they travel from the collecting well to a nearby measuring point. Imagine watching just the boundary between the two rows. In the CCD a packet has to cross it. In our CMOS example the packet stays on its own side and a wire carries the result past the boundary. This is why finding a transfer gate inside a CMOS pixel doesn't turn the camera into a CCD.
 
 We can now tackle the part we glossed over when we moved whole numbers around on the page. How does the silicon move a group of electrons without a single mechanical part, and how does the meter know how many arrived?
 
-\topic{What a measuring circuit can see}
+\topic{what-a-measuring-circuit-can-see}{What a measuring circuit can see}
 
 An electronic circuit can compare two voltages quite conveniently. We can take advantage of that by letting the electrons arrive on an isolated piece of conductor. As negative charge accumulates, the electrical potential of the conductor falls. If we know the potential before and after delivery, we can infer the size of the delivery. The little region where we do this is called a \emph{sense node}. A node is simply a set of connected points that we treat as having the same voltage.
 
@@ -50,17 +52,15 @@ Suppose our node gives a drop of 50 microvolts per electron. A microvolt is a mi
 
 How could the same node measure both deliveries? After measuring the first, we briefly connect the node to a supply to bring it back to a known neighborhood of voltage. We then disconnect it, measure its actual starting voltage and deliver the second packet. This operation of preparing the node again is called \emph{reset}. We will see in Chapter 7 why we bother to measure the starting voltage every time.
 
-\topic{CCD readout through a shared measuring circuit}
+\topic{ccd-readout-through-a-shared-measuring-circuit}{CCD readout through a shared measuring circuit}
 
 Return to the two rows of three that we read by hand. In the row nearest the bottom edge the counts from left to right are 12, 900 and 40. The upper row contains 7, 60 and 25. The electrons in any one location form a \emph{packet}. They stay together because the surrounding silicon presents energy barriers, just as it did in the photodiode in Chapter 3. The clever step in a CCD is to make the positions of these barriers electrically adjustable~\cite{cc}.
 
-Below the bottom row we provide three extra storage sites, initially empty. They form a \emph{register}, a row of places whose contents we can shift along in unison. Just to its left is our single sense node. For the moment imagine that all six packets can move down exactly one place at the same time. The bottom row enters the register. The upper row takes over the places the bottom row has vacated. It is safe for the 60 electrons to occupy the very spot where the 900 used to be, provided the entire packet of 900 has already moved on.
-
-Now hold the image area still and shift only the register to the left. The 12 electrons arrive at the sense node. We measure them and reset the node. The next left shift delivers the 900, and a third delivers the 40. The register is empty again. One more downward shift loads it with the second row, and three more left shifts finish the job.
+The extra row in the drawing is called a \emph{serial register}. The packet at its left end can reach the sense node we have just designed. Put yourself at that node with a voltmeter. Suppose the first two drops are 0.60 and 45 millivolts. You can tell that you have seen a shadow followed by the window. How do you know where to put them in the file?
 
 The six readings arrive in the order 12, 900, 40, 7, 60, 25. Nothing in a packet labels it as having come from the window. The controller reconstructs the location from the sequence of shifts. It knows, for instance, that the second output following the first downward shift belongs in the middle of the bottom row. We could have drawn the output on the other side and obtained the reverse order across each row.
 
-\topic{How to move electrons without mixing the picture}
+\topic{how-to-move-electrons-without-mixing-the-picture}{How to move electrons without mixing the picture}
 
 So far we have assumed the very operation that needs explaining. A wire between neighboring packets would allow charge to redistribute. How can we make the entire packet move one way, then close the path before the next packet arrives?
 
@@ -76,7 +76,7 @@ In a three-phase CCD we repeat groups of three gates along a channel. All the fi
 
 The strip drawing simplifies what happens in depth. By controlling which impurities are introduced during fabrication, designers can arrange for the electrons to travel a little below the silicon surface. This \emph{buried channel} reduces their encounters with defects at the boundary between silicon and insulator. The benefit becomes clear when we go back to the window.
 
-\topic{What would a poor transfer look like?}
+\topic{what-would-a-poor-transfer-look-like}{What would a poor transfer look like?}
 
 Suppose a defect temporarily captures an electron from the packet of 900. If it releases that electron when the packet of 60 occupies the same place, the camera assigns light from the window to the wall above it. In an image of a bright star against a dark sky this kind of delay can be remarkably conspicuous. A line of faint copies extends behind the star in the sequence of readout.
 
@@ -86,7 +86,7 @@ We also quietly assumed that the shutter was closed. Imagine that the spot of li
 
 A frame-transfer CCD provides a second, shielded area large enough to hold a picture. It shifts the exposed image into shelter quickly, then takes its time measuring the rows while another exposure can begin. An interline CCD brings the shelter closer by putting masked transfer channels beside the light-sensitive columns. A short sideways transfer can protect the picture very quickly, though the channels occupy area that could otherwise collect light. This is one reason to put a tiny lens over each pixel to concentrate light onto its sensitive portion.
 
-\topic{CMOS readout at the photodiode}
+\topic{cmos-readout-at-the-photodiode}{CMOS readout at the photodiode}
 
 We will now put the CCD aside and build a different sensor for exactly the same picture. Remove the register at the bottom and the machinery for shifting the image down. Leave the six photodiodes where they are, and put a small measuring circuit beside each one. Give each column a vertical wire leading to its own reading circuit at the bottom. The immediate puzzle is how to let two pixels share a wire without their readings interfering.
 
@@ -98,7 +98,7 @@ In the active pixel, the local sense voltage controls a transistor. Current from
 
 A second transistor acts as the switch that connects the buffer to the column. We join the controls of all three switches along a row. A circuit called the row decoder takes a row number and turns on just that row's switches. Each column wire is now connected to exactly one buffer. The upper and lower pixels of a column still share the wire, but only one can drive it at a time.
 
-\topic{Reading the six pixels again}
+\topic{reading-the-six-pixels-again}{Reading the six pixels again}
 
 Select the bottom row and prepare its three sense nodes. The three column circuits record their starting voltages. In a common modern design, we now open a small gate in each selected pixel, allowing the photodiode's electrons to move into its nearby sense node. The column circuits read the new voltages through the same buffers. Ignoring buffer losses, they see drops of 0.60, 45 and 2.0 millivolts. All three measurements can take place side by side.
 
@@ -108,7 +108,43 @@ Disconnect that row and select the upper one. Its 7, 60 and 25 electrons have be
 
 There is a subtle point here. The CMOS device we just built \emph{also transfers charge}. Its 900 electrons crossed a gate, much as they did under the CCD electrodes. What changed was the destination. Once those electrons reached the sense node beside the window pixel, they had completed their journey. In the CCD they still had to reach the output at the edge. Even the same type of pinned photodiode can appear in both families~\cite{e2}.
 
-\topic{What changes when the array grows?}
+\topic{what-ends-the-exposure}{What ends the exposure?}
+
+We have our 900 electrons. The 12 next door may take a little while to measure. During that time the sun is still shining through the window. What keeps a reading taken ten milliseconds later from being larger than 900?
+
+Try a photograph in a completely dark studio. Open the shutter, fire one short flash and leave the shutter open for another second. To a good approximation the photograph of the subject ended when the flash went out. Every site saw the same brief interval. We could take our time shifting packets in the CCD or selecting rows in the CMOS array. Waiting would still cost us some dark current. It would add hardly any light from the subject.
+
+Outdoors we have to do the equivalent of turning off the sun. We can block the rays, move the collected charge somewhere dark, or make a measurement and keep the result. The \emph{shutter} determines when light contributes to a picture. \emph{Readout} gets the measurements out of the array. In the moving packets of the CCD and the selected rows of the CMOS sensor we have seen two ways of doing the second job. Either can be used with a mechanical shutter.
+
+\topic{why-a-sharp-racket-can-lean-at-1-4000-second}{Why a sharp racket can lean at 1/4000 second}
+
+Take the mechanical \emph{focal-plane shutter} in an interchangeable-lens camera. One curtain uncovers the sensor and a second covers it again. Suppose it takes each curtain four milliseconds to cross the frame. Set an exposure time of 1/4000 second. That's a quarter of a millisecond. By the time the trailing curtain sets off, the leading one has traveled only a sixteenth of the way across. A narrow slit sweeps over the picture.
+
+Trace one point on the sensor with your finger. It really does see the scene for only a quarter of a millisecond. Now compare the top of a racket with the bottom. If they span the frame in the direction of curtain travel, the camera photographs them about four milliseconds apart. A fast swing can leave the strings crisp while the shaft leans.
+
+\sketch{time-map}{Three rows of a larger array. Each colored bar is the time that light can affect this photograph. A mechanical slit and an electronic scan can give identical intervals. The last drawing lets every row finish together.}
+
+Select \emph{silent shutter} on a typical mirrorless camera. The curtains can stay open throughout. In our CMOS design we clear the first row of photodiodes and, a quarter millisecond later, transfer their packets to their measuring nodes. The next row starts a little later and finishes that same amount later. The column circuits have time to serve each row in turn. This is a \emph{rolling electronic shutter}. Releasing the diode from reset starts the interval and a transfer ends it. We'll find the switches in \revisit{6}{the-sequence-for-a-single-exposure}{the timing sequence for one pixel}.
+
+I chose the same four milliseconds for both scans in the drawing. If the image of the racket moves sideways by one pixel every millisecond, it moves a quarter pixel during each row's exposure and four pixels from the top row's turn to the bottom row's. Changing to 1/8000 halves the first distance. To halve the second we have to make the scan twice as fast. Real cameras can have very different curtain travel and electronic scan times. That is why changing shutter mode at the same indicated speed sometimes straightens the racket.
+
+\sketch{lean}{The first two posts move by the same distance between rows. The third is observed everywhere at once. The shutter still has a finite duration.}
+
+Now try the \revisit{1}{a-source-that-looks-steady}{flickering lamp}. Each row samples a slightly different phase of its cycle. Along a smooth wall that variation over time becomes a pattern of horizontal bands. Compare this with the vertical line tied to one column in our earlier test.
+
+There is a useful halfway setting. With \emph{electronic first-curtain shutter} (EFCS), the camera starts the rows electronically and a physical curtain ends their exposures. The electronic start must follow the motion the first curtain would have made. Start all the rows at once and let the second curtain run across them and the last row gets more light than the first.
+
+\topic{can-every-row-finish-before-we-read-the-first-one}{Can every row finish before we read the first one?}
+
+Go back to the CCD. Once the second curtain has covered the whole frame, the window can no longer add charge to any packet. We can shift them safely. With the shielded channels of an interline CCD we can instead move all the packets sideways into darkness in a common transfer. This gives a way to freeze the whole frame electronically even though the meter will see just one packet at a time.
+
+A CMOS designer can also put a protected store next to every collecting site. Clear the sites together, collect together, then transfer into the stores together. This is a \emph{global electronic shutter}. With both ends of the exposure shared, even the last row in the queue has finished seeing the subject. There is no obligation to digitize a whole picture in a quarter of a millisecond.
+
+\sketch{wait-map}{The window finishes at the same instant in both rows. The lower row reaches the meter later. In daylight the signal must be protected throughout the blue interval.}
+
+If your camera has an electronic shutter, try panning past a door frame in daylight. Keep the shutter speed fixed, use the same focal length and pan in the same direction with each available shutter mode. Compare the width of the blurred edge with the offset between its top and bottom. A straight door in one slow pan tells us very little. A slant that reverses when we reverse the pan is much better evidence of a scan. We will use measured scan times in \revisit{11}{what-would-change-in-the-tennis-photograph}{the Nikon comparison}. The harder question for a global shutter is what to keep in the blue interval. We will need to understand the measuring circuit before we can answer it.
+
+\topic{what-changes-when-the-array-grows}{What changes when the array grows?}
 
 The comparison below uses the common four-transistor (4T) CMOS pixel. An output tap is a separate measuring circuit serving part of a CCD.
 
@@ -124,9 +160,9 @@ Consider a perfectly uniform exposure. If a single CCD amplifier consistently re
 
 \study{Could I recognize a CCD portrait from the color?}{If you love the blues of an older compact, try to reproduce them first with the same exposure, white balance and tone curve. Inserting a color filter in front of a pixel can change which wavelengths contribute to the blue channel. Moving the resulting packet through a register says little about that filter.}
 
-A camera also chooses how to turn those three channels into a skin tone and where to start rolling off highlights on a forehead. You can often get closer by comparing RAW conversions than by comparing the default JPEGs. Even after matching a gray card, two cameras can disagree about a blue shirt because their filters have different spectral responses. We'll return to that problem in \revisit{23}{5}{Chapter 23}.
+A camera also chooses how to turn those three channels into a skin tone and where to start rolling off highlights on a forehead. You can often get closer by comparing RAW conversions than by comparing the default JPEGs. Even after matching a gray card, two cameras can disagree about a blue shirt because their filters have different spectral responses. We'll return to that problem in \revisit{23}{what-does-a-red-pixel-measure}{Chapter 23}.
 
-\topic{Why someone might still choose a CCD}
+\topic{why-someone-might-still-choose-a-ccd}{Why someone might still choose a CCD}
 
 Imagine a scientific exposure so short that a pixel may contain just one electron, with an output amplifier whose uncertainty is several electrons. One attractive feature of the CCD path is that we can insert a special register just before that amplifier. Every packet will pass through it. In an electron-multiplying CCD, or EMCCD, an electron accelerated by a strong field occasionally gives another electron enough energy to join the signal. The new electrons can do the same on later steps.
 
@@ -134,12 +170,12 @@ If the mean multiplication is $G$, dividing the measured result by $G$ reduces t
 
 If arrivals are very rare, we can instead ask whether a packet exceeded a threshold. An unusually large family of descendants then earns one count just like a smaller family. Two original electrons arriving together can also earn just one count, and an electron generated by the clocking operation itself can earn a false count. Chapter 27 returns to these compromises when we discuss detectors designed explicitly for counting.
 
-Before leaving the comparison, try pointing to the place where the 900 electrons waited, the place where their number first became a voltage, and the wire on which the voltage was observed. If those three places are clear, the next chapter should feel familiar. We will enlarge just one of the six CMOS pixels and identify the four transistors that carried out its part of the sequence.
-
 \study{How a missing pixel would look}{Suppose the output circuit of the six-pixel CCD fails to record the second reading but the clocks continue normally. If the controller knows a reading was missed, it can mark the window pixel as missing and leave the other five in place. In our CMOS design, a failure of the middle column amplifier throughout the frame affects both 900 and 60. A failure in just the bottom middle buffer affects 900 alone. Looking at the shape of a defect can therefore help locate the shared circuit.}
 
 \problem{How high must per-transfer efficiency be to retain 99\% after 8,000 shifts?}{Require $\eta_t\geq 0.99^{1/8000}\simeq0.999998744$. The allowed loss is about 1.26 parts per million per transfer in this model.}
 
-\topic{Finding the extra storage in an iXon Ultra}
+\topic{finding-the-extra-storage-in-an-ixon-ultra}{Finding the extra storage in an iXon Ultra}
 
 Andor's iXon Ultra 897 has a 512 by 512 imaging array and supports frame transfer~\cite{ixon,ixonft}. Imagine adding a shielded storage area large enough to accept the entire photograph above our serial register. The sensor can move the image there quickly and spend longer measuring the packets while the exposed region starts again. The EM in EMCCD refers to electron multiplication along the readout path. That feature changes how small packets are amplified. The 900 still have to travel through the register.
+
+Return to the other camera on the bench. The CMOS window pixel has to stop collecting for this picture, put a voltage on the column wire and then get out of the way of its neighbor. Let's enlarge that one pixel until we can see which switch does each job.

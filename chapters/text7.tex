@@ -6,7 +6,11 @@ Have you ever made a thirty-second night exposure and then had to wait another t
 
 A much faster subtraction can still take place inside every frame. In a typical four-transistor pixel the camera measures the sense node just before transferring the light signal and again just afterward. The two readings can be microseconds apart even when the shutter was open for half a minute. A sensor paper calls this \emph{correlated double sampling}, or CDS. What can those two samples have in common that a whole new dark exposure wouldn't?
 
-\topic{Why is zero different every time?}
+Put a mark just before and just after the transfer pulse in \revisit{6}{the-sequence-for-a-single-exposure}{the previous timing sequence}. Suppose the window gives column readings of 1,200.00 and 1,161.75 millivolts. In the next exposure the starting level is two millivolts higher and we happen to collect the same 900 electrons. We expect 1,202.00 and 1,163.75. Subtract within either pair and we recover 38.25 millivolts. Take the first reference and the second signal and we get 36.25. Both readings were accurate. We paired the signal with the wrong zero.
+
+\sketch{cds-window}{Two exposures with identical signal charge. Subtract along either row to recover the window. The diagonal combines levels that never belonged to the same reset.}
+
+\topic{why-is-zero-different-every-time}{Why is zero different every time?}
 
 With the lens cap on, all we want is the same black level every time. A switch connected to a reset supply seems a promising way to get it. Leave it connected long enough and surely the measuring point should come to rest at exactly the supply voltage.
 
@@ -16,7 +20,7 @@ At the scale of FD, the switch itself is full of mobile charge in thermal motion
 
 Cover up the green numbers and try working out the size of the signal from the blue ones. They differ by as much as three millivolts. Uncover the green numbers and the result becomes obvious. Whatever accident made the third starting voltage high also made the third finishing voltage high. That shared accident is what \emph{correlated} means here.
 
-\topic{What if we measured zero afterward?}
+\topic{what-if-we-measured-zero-afterward}{What if we measured zero afterward?}
 
 A camera designer might reasonably suggest measuring the signal, emptying FD and measuring zero immediately afterward. The two measurements could be extremely close in time. Would they work just as well?
 
@@ -24,7 +28,7 @@ A camera designer might reasonably suggest measuring the signal, emptying FD and
 
 Resetting again has replaced the very error we wanted to measure. If the two reset errors are independent, subtracting the new error actually adds uncertainty. A pair of samples can be very close in time and still belong to different resets. This is one reason the order of switch operations matters so much when we add a second gain or a global shutter.
 
-\topic{Suppose the meter itself is unsteady}
+\topic{suppose-the-meter-itself-is-unsteady}{Suppose the meter itself is unsteady}
 
 We still have the buffer, a long column wire and a circuit putting a number on the voltage. They can contribute fresh errors each time we sample. If we can afford to wait, we can make several observations before the transfer and several afterward.
 
@@ -32,7 +36,7 @@ We still have the buffer, a long column wire and a circuit putting a number on t
 
 Average the first four, average the last four and take the difference. A brief fluctuation that affects only one sample has less influence. A slow drift affecting all four samples on one side can survive quite well. As we go through the calculation, try to locate each error in this drawing. Was it already present on both sides, did it change during the transfer, or did it arise anew at every mark?
 
-\topic{Which uncertainties survive subtraction?}
+\topic{which-uncertainties-survive-subtraction}{Which uncertainties survive subtraction?}
 
 Imagine weighing flour in a bowl whose weight you have forgotten. You put the empty bowl on the scale, record the reading, add flour and weigh it again. The bowl could be light or extremely heavy. As long as it is the same bowl, the difference gives the weight of the flour. Now imagine having to weigh the full bowl first, tip out its contents and then pick a clean bowl at random for the second weighing. Even two bowls from the same set may differ by more than the amount of flour you were trying to measure.
 
@@ -44,7 +48,7 @@ It also brings its own noise. If the light frame and dark frame each contain fou
 
 \sketch{ex-dark}{The top sequence is repeated at every readout. The lower one costs another full exposure. On a star trail the second shutter interval can show up as a gap.}
 
-\topic{Why a switch leaves a random voltage}
+\topic{why-a-switch-leaves-a-random-voltage}{Why a switch leaves a random voltage}
 
 In a circuit diagram a closed switch is a solid connection. In silicon it is a channel containing carriers in thermal motion. Even when the average current through the switch has fallen to zero, the instantaneous current fluctuates. Those fluctuations move small amounts of charge onto and off the capacitance of the floating diffusion. When we open the switch, we trap whatever deviation happens to be present at that instant.
 
@@ -58,7 +62,7 @@ A smaller resistance improves settling but widens the noise bandwidth by the sam
 
 Notice the different effects of reducing $C$. The random voltage increases, but the voltage due to one signal electron increases faster. If we quote noise in electrons, a small node helps. Even so, 18 electrons would be an uncomfortable uncertainty for a pixel that just collected 12. The timing of the measurement gives us a much stronger remedy.
 
-\topic{Subtracting the same fluctuation}
+\topic{subtracting-the-same-fluctuation}{Subtracting the same fluctuation}
 
 Suppose we intend to reset a node to 2.4000 volts, and on this particular occasion it comes to rest at 2.4012 volts. A packet of twelve electrons then lowers the level by 0.0006 volt at our illustrative gain of 50 microvolts per electron. We measure 2.4006 volts. Comparing this with the intended reset voltage would suggest a change in precisely the wrong direction.
 
@@ -78,7 +82,7 @@ The difference $R-S$ contains $AG_{\rm FD}N+n_R-n_S$. The same $u$ disappeared a
 
 The procedure is called correlated double sampling (CDS). In a new design we check for the correlation by identifying the random fluctuation that both samples carry. A pair of samples from the same transistor can still come from two independent resets~\cite{e2,a11,h99}.
 
-\topic{Which other errors will cancel?}
+\topic{which-other-errors-will-cancel}{Which other errors will cancel?}
 
 Suppose two errors each have standard deviation $\sigma$. Let $\rho$ be their correlation coefficient, which measures how much the two tend to move together. A value of one means equal deviations in our equal-variance example. Zero means no linear tendency to move together, and minus one means opposite deviations. Expanding the square of the difference gives
 
@@ -96,7 +100,7 @@ Slow offset drift changes little between samples and is strongly rejected. Noise
 
 \plot{cds}{Normalized power weighting for a pair of instantaneous samples and for two rectangular averages of duration $0.4\Delta t$. The latter adds a squared sinc envelope.}
 
-\topic{What repeated readings can improve}
+\topic{what-repeated-readings-can-improve}{What repeated readings can improve}
 
 We can use part of the available row time to take several readings on each plateau in the timing plot. Suppose our unwanted amplifier fluctuations change quickly enough that the individual readings are independent. Taking four measurements of each level and averaging before subtraction halves the amplifier's standard deviation in the result.
 
@@ -108,7 +112,7 @@ Small MOS channels can contain a trap whose occupancy changes the current measur
 
 \study{A detector test that separates mechanisms}{Collect 200 dark frames at a fixed gain. Subtract each pixel's temporal mean before estimating its temporal standard deviation. Plot the median and 99.9th percentile. Then average across columns for each row and frame. Independent noise falls in the row mean. A shared row disturbance remains. Inspect traces of the worst pixels for switching levels, slow drift and isolated transients. A single spatial standard deviation cannot make these distinctions.}
 
-\topic{Why the transfer pulse can resemble light}
+\topic{why-the-transfer-pulse-can-resemble-light}{Why the transfer pulse can resemble light}
 
 There is an awkward interval between the two measurements when we deliberately disturb the circuit. The transfer gate must change voltage to admit the electrons. Because it is so close to FD, it also forms one plate of a small unintended capacitor. It is worth asking what the two samples would show if we went through the motions with no light at all.
 
@@ -116,7 +120,7 @@ Take a pulse that raises TX, moves charge and returns TX low. Even with the PPD 
 
 Run a dark clock experiment in a simulation. Begin with a dark pixel, include the full TX pulse and wait for a settled signal. Repeat with TX held low. The difference measures the combined effects of transfer clocking, any residual dark packet and changed electrical history. Change the pulse amplitude while keeping the reference and signal sample windows fixed. An approximately linear trend suggests capacitive coupling. A sharp transition may indicate the opening of a charge path. Repeat after a bright frame to distinguish a history-dependent trap contribution.
 
-\topic{Can we read the same pixel again?}
+\topic{can-we-read-the-same-pixel-again}{Can we read the same pixel again?}
 
 Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. One can also fan a buffered voltage out to two amplifiers. A later connection to another capacitor redistributes charge. Reset drains it. These operations differ physically even when all are called a read. Chapters 12 and 13 keep a separate ledger for each.
 
@@ -124,10 +128,10 @@ Take the example of two reset pulses, one before the exposure and another just b
 
 A common oversimplification is to add every reset pulse in a timing diagram as an independent $k_BT/C$ term. For a capacitor repeatedly reconnected to the same source and allowed to equilibrate, each new equilibration replaces the previous voltage state. The measured result depends on which realizations appear in the saved samples. Sampling onto another capacitor may preserve an old realization even after FD loses it. Appendix D gives a matrix method for keeping these states straight.
 
-We now have two samples with a well-defined difference. We can subtract them as voltages and convert the difference into a number, or convert both to numbers first. For an infinitely precise measuring device these procedures would agree. A real converter rounds every measurement and takes time to make it, which is why the next chapter considers both arrangements.
-
 \problem{A bias drifts at 2 mV/ms. The sample spacing is 5 microseconds. What survives subtraction at 50 microvolts per electron?}{The residual is 10 microvolts or 0.2 electron in the corresponding voltage domain. Longer spacing may improve settling while increasing this residual.}
 
-\topic{How quiet was the test chip?}
+\topic{how-quiet-was-the-test-chip}{How quiet was the test chip?}
 
-The 4T experiment we have followed combines column amplification with digital correlated multiple sampling. Chen and colleagues report an input-referred noise of 2.8 electrons rms for their implementation~\cite{chen11}. Imagine working backward from the scatter in the final digital results through the measured gain. A fluctuation of that size at the input would explain the output scatter. It doesn't mean that the photodiode spontaneously created 2.8 electrons per exposure. A measurement in darkness can include uncertainty from several stages downstream.
+Chen and colleagues combined column amplification with digital correlated multiple sampling in their 4T pixel experiment. They report 2.8 electrons rms of input-referred noise~\cite{chen11}. Work backward through the measured gain and that much fluctuation at the input would explain the output scatter. Some of it arose much later in the circuit.
+
+We can subtract our two voltages and digitize the difference, or digitize both voltages first. Will we get the same answer when the converter rounds each reading?

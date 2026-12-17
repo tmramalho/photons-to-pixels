@@ -4,9 +4,15 @@
 
 You have a photograph of a tennis player, taken with the silent shutter on a Nikon Z6. The edge of the racket is sharp, but the shaft looks bent. Someone suggests a Z6III because it has a \emph{partially stacked} sensor. A friend who shoots sports recommends a Z8, which has a \emph{stacked} sensor. Then you notice Sony advertising a \emph{two-layer transistor pixel} in a phone. If the Z8 already has layers, what could that last description possibly add?
 
-Let's ask two questions. First look at the whole camera sensor. Where is there room to put the circuits that read the array? Then zoom in until a single pixel fills the page. Which devices in that pixel still have to share a piece of silicon with the photodiode? You can answer the first question and still know very little about the second.
+We can use \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{the shutter drawing} to make a prediction before looking up a single specification. Halve the time between successive rows and the top-to-bottom displacement halves. A shorter exposure alone leaves it unchanged. Where could we find the time?
 
-\topic{What is partial about a partial stack?}
+Look down \revisit{6}{how-the-column-acquires-its-charge}{one column wire}. The top and bottom pixels cannot independently set its voltage at the same instant. Even if we put two converters at the end, both would see whatever is on that one wire. Give the upper and lower halves separate wires and separate readers, however, and two rows can be measured at once. For a fixed settling and conversion time we could finish twice as many rows per millisecond. We have to find room for the extra circuits and a route to each of them.
+
+\sketch{bus-split}{One column, four sites. The two halves on the right have independent wires. Select one site in each half and both voltages can settle together. This is an illustrative layout.}
+
+That is the first scale on which to read the word \emph{stacked}. At the scale of a single pixel there is a different question. How much silicon does the amplifier have to share with the photodiode? We'll try the three cameras on the same moving subject before looking inside the phone.
+
+\topic{what-is-partial-about-a-partial-stack}{What is partial about a partial stack?}
 
 Imagine holding the sensor with its long sides horizontal and looking at it from the lens mount. The grid in each drawing represents all the light-sensitive sites. We'll make that rectangle transparent so we can see where an additional piece of high-speed circuitry could sit.
 
@@ -14,7 +20,7 @@ Imagine holding the sensor with its long sides horizontal and looking at it from
 
 \study{The original Nikon Z6}{Use this 24.5-megapixel camera as our example of a conventional, non-stacked, backside-illuminated sensor~\cite{nikfirst}. At the edge of an ordinary array, each column can already have a reader of its own. Thousands can work at once. The limitation we are interested in comes when we want more circuitry than we can conveniently fit alongside those columns.}
 
-Remember \revisit{10}{1}{how backside illumination works}. Turning the light-sensitive silicon over gives photons a clearer route to the diode. We can make that change while leaving the diodes, pixel transistors and peripheral circuitry on a single die. A die is one chip cut from the processed wafer. Lens elements, filters and the many layers of metal wiring in the chip don't make this a stacked sensor in the sense used here.
+Remember \revisit{10}{can-light-get-through-the-wiring}{how backside illumination works}. Turning the light-sensitive silicon over gives photons a clearer route to the diode. We can make that change while leaving the diodes, pixel transistors and peripheral circuitry on a single die. A die is one chip cut from the processed wafer. Lens elements, filters and the many layers of metal wiring in the chip don't make this a stacked sensor in the sense used here.
 
 \study{The Nikon Z6III}{Nikon describes additional high-speed processing circuitry stacked along the top and bottom of the imaging region~\cite{nikpartial,z6}. Think of giving the column wires much more capable destinations at the two long edges. Signals from the middle of the picture can travel to those destinations too. The middle of the photograph has exactly as much reason to benefit as the top and bottom.}
 
@@ -24,7 +30,7 @@ For instance, a designer could take two groups of rows, provide independent rout
 
 The available area is one part of that design. The places where signals can cross into it are another. If all connections are at the edges, a designer still has to route signals there. Knowing that a camera is fully stacked gives us no count of converters, no guarantee of a connection beneath each pixel and no guarantee that all rows are exposed at once.
 
-\topic{What would change in the tennis photograph?}
+\topic{what-would-change-in-the-tennis-photograph}{What would change in the tennis photograph?}
 
 We can check the prediction without opening the cameras. Thom Hogan reports the following full-sensor readout times for still pictures made with the electronic shutter and the largest RAW files~\cite{ztime}. That last qualification matters. Video, reduced resolution and the modes used for very fast bursts can have different timings.
 
@@ -38,11 +44,11 @@ To see what those numbers mean, imagine a vertical white stripe that fills the h
 
 On a 1,000-pixel-wide display the stripe's image is moving at one pixel per millisecond. During a row exposure it moves a quarter of a pixel. During the scan it moves about 51, 14 or 4 pixels, respectively. If the racket spans just a quarter of the frame height, use roughly a quarter of each scan interval for its two ends. A rotating racket is more complicated because its tip can move faster than its handle.
 
-The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{15}{1}{Chapter 15} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
+The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{15}{what-has-to-wait-in-the-last-row}{Chapter 15} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
 
 You might reasonably ask whether buying a faster telephoto would solve the problem for less money. At a fixed focal length, moving from f/4 to f/2.8 lets you go from 1/2000 to 1/4000 at the same ISO and exposure. You'll cut the blur along each slice of the racket in half. The lean between slices is still set by the scan. A player whose racket looks sharp but bent is an excellent reason to check the readout speed before spending the money on glass.
 
-\topic{What is the second layer inside a pixel?}
+\topic{what-is-the-second-layer-inside-a-pixel}{What is the second layer inside a pixel?}
 
 Leave the racket for a moment. Put the camera on a tripod and photograph a dim room with sunlight on the windowsill. Even if we were happy to spend a whole second reading this photograph, there would be a reason to stack silicon.
 
@@ -54,21 +60,7 @@ In Sony's two-layer transistor pixel, the reset, amplifier and select devices ca
 
 The word \emph{two} here counts layers involved in making the pixel. There may also be a logic chip below them. So we can describe the same sensor as stacked when looking at the whole array and as having two-layer pixels when looking through a microscope. We would need separate evidence to make that second claim about any particular Nikon.
 
-\topic{How do we make room for more readers?}
-
-Start with a square of graph paper. Draw an array of photodiodes, then a row of circuits along the bottom to turn their voltages into numbers. To read the photograph twice as fast we might like another row of circuits along the top. Now try to put eight times as many circuits around the same rectangle. We soon run out of edge.
-
-Take a second sheet. Put it directly behind the first and draw the circuits over as much of its area as you like. This is the attraction of a stack. It also leaves us with a practical question. How many holes can we make to connect the sheets, and where can we make them?
-
-\sketch{layers}{Green marks the photodiodes and orange marks pixel transistors. The first sketch is a plan view of one die. The other two are cross sections. A separate layer for the orange devices changes the pixel itself.}
-
-Suppose all the useful connections are at the bottom edge. We can make our measuring circuits bigger downstairs, but the top sheet still has to bring every signal down a long column. Now imagine dividing the top sheet into small neighborhoods, each with a connection to a reader immediately beneath it. Several neighborhoods in the same column might be read at once.
-
-\sketch{bonds}{A top view of two possible sets of vertical connections. Each has eight contacts. The locations determine which signals have to travel across the top sheet.}
-
-Take this idea much further and we could move some of the transistors in the pixel itself to another level. That can give a photodiode more room to store charge or let the designer make a quieter transistor. The phrase \emph{two-layer transistor pixel} is useful precisely because it says something about where that boundary runs.
-
-\topic{Would a larger memory cure a slow scan?}
+\topic{what-a-buffer-can-do-for-the-next-shot}{What a buffer can do for the next shot}
 
 Let's give a camera a memory that can accept ten complete pictures a second. The rest of the camera can only carry away six. Start with sixteen free places and hold the shutter button down.
 
@@ -76,15 +68,13 @@ Let's give a camera a memory that can accept ten complete pictures a second. The
 
 Once the memory is full the photographer must slow down or lose pictures. Doubling the memory would extend the initial burst to eight seconds. It would do nothing to shorten the time separating the top of each exposure from the bottom. To predict whether a swinging racket bends we need to know how quickly the camera samples the rows. To predict how many swings we can record we need the entire route to storage.
 
-\topic{How the layers communicate}
-
-Two camera specifications describe a sensor as stacked. One camera can scan the image quickly enough to photograph a swinging racket with little distortion. The other can record a short burst at an extraordinary frame rate before slowing almost to a stop. It is tempting to suppose that the same improvement explains both observations. To see why they might be quite different, follow a single row through the sensor.
+\topic{from-the-column-wire-to-a-second-die}{From the column wire to a second die}
 
 The photodiodes have to deliver their charge, the columns must measure it, the converters must assign numbers, and the numbers must reach a processor or memory. At 100 million sites and 30 frames per second, three billion results have to make that journey every second. A second piece of silicon might help at several points. To work out which, we need to know where the first piece ends and what crosses the boundary.
 
-\topic{What is stacked on what?}
-
 Silicon circuits are processed on a large round wafer that will eventually be divided into individual chips, called dies. Imagine taking the layout of a conventional sensor die and coloring the photodiodes green, the pixel transistors orange and the circuitry around the array blue. In a monolithic sensor these functions are fabricated together. We can illuminate the wafer from the back, as in Chapter 10, and still have all three colors in the same device layer.
+
+\sketch{layers}{Green marks the photodiodes and orange marks pixel transistors. The first sketch is a plan view of one die. The other two are cross sections. A separate layer for the orange devices changes the pixel itself.}
 
 Now move the blue circuits to a second die underneath the first. We have gained room for converters, timing logic and memory, and we can choose a manufacturing process suited to each job. The process that provides excellent control of leakage in a photodiode need not be the most economical way of making millions of small digital gates. Bonding the two dies lets them share a package footprint, at the cost of processing both areas and successfully joining them~\cite{h112,oik}.
 
@@ -92,7 +82,11 @@ We could leave the orange transistors with the green photodiodes, or we could se
 
 Think back to the Z6III. Fast circuits at the edges can serve a column of pixels because the column already has a route to the edge. To put a separate amplifier under every individual diode instead, we would have to connect the two planes much more frequently. How many connections would we need?
 
-\topic{How closely can the two layers communicate?}
+Imagine the detector die and the circuit die as two sheets of graph paper. The bonds are the places where signals can cross from one sheet to the other. Suppose all the useful connections are at the bottom edge. We can make our measuring circuits bigger downstairs, but the top sheet still has to bring every signal down a long column. Now imagine dividing the top sheet into small neighborhoods, each with a connection to a reader immediately beneath it. Several neighborhoods in the same column might be read at once.
+
+\sketch{bonds}{A top view of two possible sets of vertical connections. Each has eight contacts. The locations determine which signals have to travel across the top sheet.}
+
+\topic{how-closely-can-the-two-layers-communicate}{How closely can the two layers communicate?}
 
 Suppose the extra die has room for a million measuring circuits, but the connection between dies consists of only a thousand analog wires. Without additional local storage or routing, we cannot present a million independent voltages to those circuits simultaneously. The spacing of the connections may matter as much as the area of the new die.
 
@@ -104,13 +98,13 @@ Read the drawing from the least dense scheme to the most dense. In the first cas
 
 A square array of pitch $p$ with one connection per $k\times k$ tile gives the optimistic contact density $1/(kp)^2$. At $p=1\um$, one per site needs a million contacts per square millimeter. One per $4\times4$ tile needs 62,500. The tiled choice frees interconnect area but needs local multiplexing. If all 16 sites share one analog output, the lower circuit must settle 16 times or store signals internally.
 
-\topic{Choosing which part of the circuit crosses the bond}
+\topic{choosing-which-part-of-the-circuit-crosses-the-bond}{Choosing which part of the circuit crosses the bond}
 
 Return to the four-transistor diagram. Try cutting it at three different places. If we separate the floating diffusion from the gate of its follower, the bond becomes part of the sensitive node. A single extra femtofarad on a two-femtofarad node changes the voltage per electron from about 80 to 53 microvolts. Eighty microvolts of voltage noise, formerly the equivalent of one electron, now corresponds to one and a half.
 
 Cut after the source follower and the additional capacitance now loads a driven output. We can often tolerate it if we have time and current to settle the signal. Cut after the converter and the bond carries digital information, which is less sensitive to a small voltage error. We then have to find room for the entire converter on the imaging side. These options all look much the same in a photograph of two bonded chips.
 
-\topic{Moving the transistors away from the photodiode}
+\topic{moving-the-transistors-away-from-the-photodiode}{Moving the transistors away from the photodiode}
 
 In an ordinary stacked layout the photodiode may still share its plane with the reset, follower and row-select devices. A two-layer pixel approach separates some pixel transistors from the photodiode plane itself. The 2021 sequential-integration work describes deep contacts and thermally stable bonding, with more room for the amplifier~\cite{cx}. In a conceptual three-function stack we can identify a detector plane, a pixel transistor plane and system logic. A manufacturer's layer count may group them differently.
 
@@ -120,7 +114,7 @@ To see the benefit in the final photograph we must refer the voltage noise back 
 
 Sequential processing has a thermal budget. An anneal appropriate for a new layer might diffuse an implant, change a contact or degrade a previously formed interface. Wafer flatness, alignment, mechanical stress and contamination all matter. A device that works on a tiny test tile may still suffer poor array yield or spatial nonuniformity at full scale.
 
-\topic{How a stack can shorten the scan}
+\topic{how-a-stack-can-shorten-the-scan}{How a stack can shorten the scan}
 
 Suppose we distribute converters underneath the image so that several regions can be read concurrently. To decide how much faster the camera can run, we need to know whether each measurement must finish its entire journey before the next can start. A pipeline lets a new input occupy the first stage while the previous one is still in a later stage. That requires somewhere to hold intermediate results.
 
@@ -130,7 +124,7 @@ Now double the link speed. The serial design saves 9.6 microseconds, whereas the
 
 This difference between the time to get one result and the interval between successive results explains why adding memory deep inside a processing chain can help even if it holds only a few rows. It also explains why measuring the scan of a moving target can tell us something that timing a burst cannot. A shorter delay between the first and last rows reduces distortion within a frame. A large memory after the last stage can improve burst duration without changing that delay at all.
 
-\topic{How long can the camera sustain a burst?}
+\topic{how-long-can-the-camera-sustain-a-burst}{How long can the camera sustain a burst?}
 
 A second type of memory is large enough to hold whole images. It lets the sensor finish a sequence even when the processor cannot absorb data at the acquisition rate. Suppose it starts empty. In each second it receives $R_{\rm in}$ bytes and releases $R_{\rm out}$. Only the difference occupies new space. If the input rate is the larger, dividing the available memory $M$ by the difference gives the time we have before the sensor must slow down.
 
@@ -146,7 +140,7 @@ What happens after you release the shutter? In this example a full buffer drains
 
 Before a match I'd try two bursts with the card, RAW format and autofocus settings I intend to use. Shoot the serve, let go for a second and shoot the return. If the second burst slows down while the first holds its frame rate, some of the first sequence is probably still waiting to be written. Changing cards can help with that. To check for rolling shutter, compare the shape of a straight post during a pan in both bursts. A faster card has no reason to straighten the post.
 
-\topic{When a faster sensor warms up}
+\topic{when-a-faster-sensor-warms-up}{When a faster sensor warms up}
 
 Every time a digital line changes voltage, a circuit has to move charge onto or off its capacitance. At a given voltage, doubling the number of transitions per second roughly doubles the energy spent per second. That gives us a first estimate of an important cost of parallel operation.
 
@@ -160,15 +154,13 @@ Now suppose dark generation follows an illustrative activation model $I(T)=K T^2
 
 A practical camera test alternates short dark exposures that measure read offsets with longer dark exposures that also accumulate thermal signal. Repeat before and after a sustained high-frame-rate sequence. A changed short-frame pedestal suggests electronics or black calibration. A change proportional to integration time implicates accumulated dark current. Comparing both maps with the direction of readout can reveal localized heating or column circuitry. The test cannot determine the exact tier that generated the heat, but it can locate the visible effect.
 
-\topic{Reading a specification for a particular photograph}
+\topic{reading-a-specification-for-a-particular-photograph}{Reading a specification for a particular photograph}
 
 For a moving racket, start with the time between the first and last rows in the intended resolution and precision mode. For a bird about to take flight, ask how many full-resolution pictures can be held before the frame rate falls and how quickly the buffer recovers. For repeated long exposures, compare dark maps before and after warm-up. Each observation tests a different promise that a more elaborate stack might help fulfill.
 
-One of the most interesting uses of extra circuitry is to make more than one measurement of each pixel before the next exposure. In the buffer calculation we allowed for three separate values per site. We will now work out what those values could contain, starting with a much simpler addition to the pixel, a switch and one extra capacitor.
-
 \problem{One vertical analog link has 6 pF total load and an effective 2 kilohm drive resistance. How long to settle a full step within half of one 14-bit converter step?}{For a first-order response $t\geq RC\ln(2^{15})$. With $RC=12$ ns the answer is 125 ns. Sixteen serial selections consume about 2 microseconds even before conversion.}
 
-\topic{Two ways to find a real two-layer pixel}
+\topic{two-ways-to-find-a-real-two-layer-pixel}{Two ways to find a real two-layer pixel}
 
 On the Xperia 1 V, select the main 24 mm-equivalent camera. Sony identifies the sensor behind that particular lens as Exmor T for mobile with two-layer transistor pixels~\cite{xperiat}. Switching to a different camera module on the phone can change the architecture along with the angle of view.
 
@@ -176,4 +168,4 @@ Now compare two entries in Sony's catalogue. The 52 MP LYTIA T808 and the 50 MP 
 
 At $0.6\um$ pitch, Sony's experimental two-layer pixel has just $0.36\um^2$ to work with~\cite{tier}. Even on a tripod, you might appreciate being able to widen the amplifier transistor without shrinking the diode.
 
-For the tennis match, measure scan time. For the quiet room, measure saturation and read noise.
+Suppose that we use the extra room to give a pixel two measurements instead of one. In the quiet room, could we arrange for one to show the folds in a black jacket and the other the lettering on the bright sign outside? That sounds a little like a camera with two base ISOs. Before buying one for the job, find out how many of those measurements you get to keep.

@@ -2,9 +2,11 @@
 
 \names{Focal length, angle of view, minimum focus and image circle}
 
-When you turn the focus ring on a lens, what exactly moves through the photograph? Try this with a lamp across the room and a pencil at arm's length. Focus on the lamp and the pencil becomes a blur. Focus on the pencil and the outline of the lamp spreads out. The sensor has stayed in the same place the whole time.
+Freeze the runner halfway across the line. Sunlight scattered by a single stitch reaches the whole front of our 200 mm lens. Light from the gap beside it reaches the very same glass. How does the lens send those two overlapping bundles of rays to two different places on the sensor?
 
-\topic{Why do we need glass at all?}
+Make the stitch a small lamp so we can move it around the room. For a second point use the tip of a pencil held nearer to you. Focus on the lamp and the pencil becomes a blur. Focus on the pencil and the outline of the lamp spreads out. The sensor has stayed in the same place the whole time.
+
+\topic{why-do-we-need-glass-at-all}{Why do we need glass at all?}
 
 Imagine a dark box with a small hole in the front and a white card at the back. Put a red light near the ceiling and a green light near the floor. If you put your eye where the bottom of the card is, which lamp can you see through the hole? Draw the straight line from your eye through the opening and continue into the room. It goes up toward the red lamp.
 
@@ -18,7 +20,9 @@ Could we admit light through the whole opening and still make every ray from the
 
 Look at the place where the two colors cross inside the drawing. Is the image already lost there? The rays still have different directions as they pass one another. The sensor measures light at its own surface and ignores crossings elsewhere. This is also why a speck of dust on the front of a lens seldom makes a sharp black speck in the photograph. Many other routes from each subject point remain open.
 
-\topic{Where should the sensor go?}
+\topic{finding-focus-by-moving-the-screen}{Finding focus by moving the screen}
+
+Hold a magnifying glass between a lamp and a sheet of white paper. Move the paper until the image of the lamp is as small and sharp as you can make it. Mark that position. Where will you have to put the paper if you bring the lamp closer?
 
 Bring the red light closer. Its rays arrive at the lens spreading apart more steeply. With the same bending power the glass will need more space behind it to bring them together. If the sensor stays still, the rays strike it while they're still converging. We can move a simple lens away from the sensor, or rearrange elements inside a more complicated one.
 
@@ -28,11 +32,11 @@ Now put the red light so far away that the rays coming from it are practically p
 
 The diameter of the usable image matters independently of where the rays come together. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
 
-\topic{Tracing an image from a point on the subject}
+\topic{tracing-an-image-from-a-point-on-the-subject}{Tracing an image from a point on the subject}
 
 Replace our two lamps with a tiny white stitch on the runner's vest and a point on the darker cloth beside it. Each sends a broad bundle toward the front of the lens. We want the glass to bring each bundle to its own small spot. We'll start by finding out how much a surface bends a single ray. Requiring all the rays from the stitch to meet will then tell us where the sensor has to go.
 
-\topic{How a curved surface bends a wave}
+\topic{how-a-curved-surface-bends-a-wave}{How a curved surface bends a wave}
 
 In Chapter 1 we described light by an oscillation that repeats after a wavelength. At any instant we can draw a surface joining all the places where the oscillation has reached the same peak. Such a surface is called a wavefront. A ray in an ordinary uniform material points perpendicular to the wavefront, in the direction the pattern advances.
 
@@ -40,7 +44,7 @@ Let a tilted wavefront enter a piece of glass from air. The part reaching the gl
 
 The component of the wave vector along the surface is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
 
-\topic{Two rules for tracing rays}
+\topic{two-rules-for-tracing-rays}{Two rules for tracing rays}
 
 Draw a horizontal line through the center of a thin lens. We will call it the optical axis. A ray at height $y$ traveling at a small angle $\theta$ to the axis moves up by about $d\theta$ when it travels a distance $d$. We have used $\tan\theta\simeq\theta$ with the angle in radians. Restricting the calculation to small angles and rays close to the axis is called the paraxial approximation.
 
@@ -52,7 +56,7 @@ The rest of the calculation uses only those two rules. If we write the height an
 
 Readers unfamiliar with matrices can follow the next calculation by tracking one height and one slope. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
 
-\topic{Where should the sensor go?}
+\topic{calculating-the-image-distance}{Calculating the image distance}
 
 Let a ray leave our stitch at height $y_0$ and slope $\theta_0$. The lens is a distance $u$ away. By the time the ray reaches it, the height is $y_0+u\theta_0$. The lens changes the slope to $\theta_0-(y_0+u\theta_0)/f$. Travel another distance $v$ and collect the terms in the final height.
 
@@ -74,7 +78,11 @@ If the stitch is a millimeter across in the one-meter example, its image is abou
 
 Our thin 50 mm lens forms an image of a very distant point about 50 mm behind it. Focus at half a meter and the image distance becomes about 55.6 mm. If we focus by moving the whole lens, even the projection of the defocused background changes size on the fixed sensor. A real internal-focus lens can also change its effective focal length. The number on the barrel alone won't tell you how much to crop when you stack the files.
 
-\topic{Why a lens can be shorter than its focal length}
+\study{How big is the stitch?}{Give the runner a row of stitches one millimeter apart across the vest. For a round-number experiment put the vest 20.2 meters from a thin 200 mm lens. In millimeters, $v=fu/(u-f)=202$. The magnitude of the magnification is $202/20{,}200=0.01$. The centers of the stitches land just $0.01$ mm, or ten micrometers, apart. We'll carry this measurement through the next four chapters.}
+
+\sketch{vest-scale}{One repeat of the stitching projects to ten micrometers. The lower drawing enlarges the image plane. At three micrometers per pixel, a repeat covers a little more than three sites.}
+
+\topic{why-a-lens-can-be-shorter-than-its-focal-length}{Why a lens can be shorter than its focal length}
 
 Where would you place the thin lens in a photographic lens with a dozen elements? There may be no single physical position that makes both distance measurements work. In the paraxial description we use two reference planes called principal planes. Measure the object distance to the first and the image distance from the second. They are constructed from the effect of the entire optical system on rays and can lie outside the glass.
 
@@ -86,7 +94,7 @@ For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm
 
 A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
 
-\topic{Which opening limits the light?}
+\topic{which-opening-limits-the-light}{Which opening limits the light?}
 
 Look through the front of a camera lens while changing the aperture. The opening you see may look larger than the physical hole between the diaphragm blades because you are looking at it through glass. The apparent size and position of that opening determine which rays from the subject can enter. Looking back through the rear elements generally gives a different view.
 
@@ -96,7 +104,7 @@ A mirror telephoto folds a long path into a short tube. The secondary mirror blo
 
 You can see the entrance pupil by looking into the front of a zoom stopped to a known aperture. At 24 mm and f/4 its apparent diameter should be about 6 mm. At 70 mm and the same f/4 it has to be about 17.5 mm. If the long end of a different zoom only opens to f/5.6, a photographer in manual mode with Auto ISO may see ISO 800 climb to about 1600 as the lens reaches that end. The light loss comes from the changing maximum aperture. A constant f/4 zoom has no such requirement.
 
-\topic{Will the lens cover the corners?}
+\topic{will-the-lens-cover-the-corners}{Will the lens cover the corners?}
 
 A rectilinear lens maps a field angle $\theta$ approximately to $y=f\tan\theta$. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
 
@@ -108,6 +116,8 @@ The same geometry that determines whether the stitch is in focus tells us what h
 
 \problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}
 
-\topic{Why the RX100 VII has two focal-length scales}
+\topic{why-the-rx100-vii-has-two-focal-length-scales}{Why the RX100 VII has two focal-length scales}
 
 Sony gives the RX100 VII a 13.2 by 8.8 mm sensor and a 9 to 72 mm zoom. You will also see 24 to 200 mm in its description~\cite{rx}. At the wide end, imagine a triangle with a base of 13.2 mm at the sensor and a height of 9 mm. Enlarge it until its base is 36 mm. The height is now about 24.5 mm. The second scale tells you approximately which full-frame lens would include the same scene. For calculating the size of a distant lamp's image on this particular piece of silicon, use the physical focal length.
+
+Our calculation places the center of each stitch. Try it again with a fold a little closer to the camera. The two distances call for slightly different sensor positions. The sensor has to stay put. How much freedom can the aperture give us?

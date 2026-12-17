@@ -4,7 +4,7 @@ Use cycles per unit distance throughout. With this convention the transform has 
 
 A crop at 100 percent and a print at arm's length can give different verdicts about the same lens. To predict the print, work back from the paper. A 360 mm print made from a 36 mm sensor magnifies tenfold. Fine lines at five pairs per millimeter on paper require fifty pairs per millimeter at the sensor before any resampling.
 
-\topic{Transform pairs}
+\topic{transform-pairs}{Transform pairs}
 
 \begin{equation}\widehat g(f)=\int_{-\infty}^{\infty}g(x)\e^{-i2\pi fx}\dd x .\end{equation}
 
@@ -12,7 +12,7 @@ A shift by $x_0$ multiplies the transform by $\exp(-i2\pi f x_0)$. Scaling the a
 
 Convolution sums shifted copies of one function weighted by another. Substituting $z=x-u$ in the transform of $\int h(x-u)g(u)\dd u$ separates the integrals into $\widehat h(f)\widehat g(f)$. If the PSF varies with position, write the general kernel $h(x,u)$ instead. A single product no longer describes the entire field.
 
-\topic{Why intensity transfer is a pupil correlation}
+\topic{why-intensity-transfer-is-a-pupil-correlation}{Why intensity transfer is a pupil correlation}
 
 Let $U$ be the Fourier transform of complex pupil $P$ in normalized coordinates. Expand $U U^*$ as an integral over two pupil positions $u$ and $v$. The exponential depends only on $u-v$. Transform again, and the resulting delta constrains $u-v$ to a displacement $s$ up to sign convention. The normalized result is
 
@@ -20,13 +20,13 @@ Let $U$ be the Fourier transform of complex pupil $P$ in normalized coordinates.
 
 In two dimensions $s$ is a vector. For a uniformly clear real aperture the numerator is overlap area. For an aberrated pupil, different parts of that overlap contribute complex vectors with different phases. Cancellation lowers the magnitude. A pure pupil tilt adds a common phase to the overlap and shifts the PSF without changing its MTF.
 
-\topic{Sampling and the FFT}
+\topic{sampling-and-the-fft}{Sampling and the FFT}
 
 For $M$ samples spaced by $p$, the domain length is $Mp$ and frequency steps are $1/(Mp)$. With a 1,024-site crop at 4 micrometers, the bin spacing is 0.244 cycles/mm and Nyquist is 125 cycles/mm. Zero-padding to 4,096 points evaluates the same finite-window spectrum at closer frequencies. It does not create a larger physical field or reveal an unrecorded pattern.
 
 FFT convolution treats opposite edges as adjacent. For a finite kernel of length $K$ and data of length $M$, pad to at least $M+K-1$ for a full linear convolution. A diffraction PSF has infinite tails, so choose a truncation and check convergence. Use a centered impulse as a unit test. A bright spot wrapping into the far corner often means an origin or shift convention is inconsistent.
 
-\topic{How to simulate an optical image}
+\topic{how-to-simulate-an-optical-image}{How to simulate an optical image}
 
 Choose a latent grid finer than both the smallest pixel and the highest retained optical frequency. Render a synthetic target on this grid. Multiply its spectrum by the optical OTF and the continuous pixel aperture transform, then inverse transform. Sample at site centers with a specified offset. Draw photon counts from nonnegative mean intensities only after optical integration. Add read noise and conversion effects afterward. Blurring an already independent noisy image would correlate its shot fluctuations differently.
 

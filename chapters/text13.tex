@@ -2,23 +2,25 @@
 
 \names{LOFIC, single-exposure HDR and triple conversion gain}
 
-You are pointing a phone through the window of a cafe. A cyclist goes past the bright sign across the road. In the glass you can also see a friend sitting in the dim room behind you. The phone has two ways to disappoint you. It can lose the letters on the sign, or it can keep the letters and leave a faint second edge along the cyclist's face.
+Stop the clock at three milliseconds. The two sites on the cafe sign hold 12,000 and 16,000 electrons. You can still read the letter. At four milliseconds the brighter one has filled, but its neighbor has only 16,000. You can still read the letter then, too.
 
-Now compare two Sony LYTIA sensors. The 50-megapixel L910 advertises 100 dB from one exposure. The 200-megapixel 901 also has a figure above 100 dB in its announcement, but follow the footnote and you find a different way of making the picture~\cite{ly,ly901}. Before we compare the numbers, let's ask when the phone acquired the light that drew the edge of the face.
+Keep watching until five milliseconds. Now both sites hold 20,000. For the entire last millisecond they agree even though the light falling on them is different. By the time we take \revisit{12}{can-the-second-gain-save-the-cafe-sign}{either gain reading}, the edge has been gone for a millisecond.
 
-\sketch{ly-road}{The cyclist moves to the right. One option holds on to the extra charge while the exposure continues. The other can add a short observation in which the sign is still legible. The two outlines show why time matters.}
+\sketch{letter-time}{The upper pair of lines shows what stays in the two photodiodes. The lower pair shows what would reach their drains. The edge disappears above just as the difference below becomes the only record of it.}
 
-Think back to the two containers in \revisit{12}{4}{Chapter 12}. We connected them after the exposure to give a large signal more room. That works if the electrons we want are still somewhere in the pixel. What if some of them have already escaped while light was arriving?
+At constant brightness the faster site gains about 5,333 electrons per millisecond. It starts spilling at $20{,}000/(32{,}000/6)=3.75$ ms, well before we lose the edge. The other starts at 5 ms. Replace each drain with a store large enough to keep the excess. Add 12,000 to the first full well and 4,000 to the second and we have the original 32,000 and 24,000. Meanwhile the jacket has had all six milliseconds.
 
-\topic{How soon do we have to make a decision?}
+In \revisit{12}{what-happens-if-we-give-those-electrons-more-room}{the charge-sharing circuit} we could wait until readout to connect the extra capacitance. Here a store must be available during the exposure. The two circuits can look surprisingly similar on paper. Follow the path an electron could take at four milliseconds and you can tell which job the capacitor is doing.
 
-Suppose a window will supply 42,000 electrons over six milliseconds and the photodiode can hold 7,000. Imagine we could pause the light and inspect the pixel after half a millisecond. It contains 3,500 electrons on average. At one millisecond it's already full. The musician's jacket, meanwhile, may need every bit of the six milliseconds to produce a useful reading.
+\topic{how-soon-do-we-have-to-make-a-decision}{How soon do we have to make a decision?}
+
+Let's test the same idea on a much smaller well. We'll use this second example for the circuit drawings that follow. Suppose a window will supply 42,000 electrons over six milliseconds and the photodiode can hold 7,000. Imagine we could pause the light and inspect the pixel after half a millisecond. It contains 3,500 electrons on average. At one millisecond it's already full. The musician's jacket, meanwhile, may need every bit of the six milliseconds to produce a useful reading.
 
 \sketch{spillclock}{The orange interval begins when the well fills. A change of gain made in the gray interval can only act on charge that survived the exposure.}
 
-We could shorten the exposure for everyone. That would preserve the view through the window at the expense of the jacket. We could also build an enormously wide first container. But then the water from a dark fold barely wets the bottom. Can we arrange for the extra container to help only a pixel that needs it, without putting a little computer in every pixel to make that decision?
+We could shorten the exposure for everyone. That would preserve the view through the window at the expense of the jacket. We could also build an enormous measuring node. The voltage change from a dark fold would become difficult to measure. Can we arrange for the extra container to help only a pixel that needs it, without putting a little computer in every pixel to make that decision?
 
-\topic{How can charge cross a barrier that is still in place?}
+\topic{how-can-charge-cross-a-barrier-that-is-still-in}{How can charge cross a barrier that is still in place?}
 
 Imagine two gardens separated by a low wall. On a damp morning all the water stays where it falls. In heavy rain water eventually runs over the wall into the second garden. Nobody has to open a gate at the exact moment that happens.
 
@@ -30,7 +32,7 @@ The name \emph{lateral overflow integration capacitor} describes this arrangemen
 
 \sketch{overflowpath}{In one published layout the path passes the transfer gate TX, floating diffusion FD and storage gate SG. The reset path stays blocked while the charge is needed.}
 
-\topic{Can we still reset FD just before we read the diode?}
+\topic{can-we-still-reset-fd-just-before-we-read-the}{Can we still reset FD just before we read the diode?}
 
 This is where the water drawing needs a correction. We have drawn two cleanly separated stores. In a real five-transistor design the route between them may itself hold part of the signal. FD could already contain electrons from the window. Resetting every node in preparation for the first reading could drain exactly the light we worked so hard to preserve.
 
@@ -44,17 +46,15 @@ We have to know which switches conduct when we observe a voltage. Suppose a desi
 
 When the second voltage comes from joining the storage regions and completing transfer, it already represents the total. The earlier reading remains useful because a change of just a few electrons is easier to see on the small node. We can choose between two estimates or blend them where both work. We have no license to count a group of electrons twice.
 
-\topic{Where would a third gain fit?}
+\topic{where-would-a-third-gain-fit}{Where would a third gain fit?}
 
 Add an amplifier after the source follower and give it two settings. We can measure the small node with plenty of amplification for the darkest folds, then with less amplification for the lit shoulder. Finally we join the large store for the window. That is one way to get three readings out of two physical storage scales. A circuit that actually switches among three capacitances is another possibility. Look for the switch diagram before deciding how many capacitors a claim of triple gain implies.
 
-We will now replace the low wall with the actual sequence of barriers in a published pixel. The most revealing moment is the first attempt to empty the diode. Even a transfer that leaves electrons behind can be useful if we have arranged a second chance to collect them.
-
-\topic{From the spill level to a working circuit}
+\topic{from-the-spill-level-to-a-working-circuit}{From the spill level to a working circuit}
 
 There are three checks to make on our design. First we will account for the electrons at any brightness without worrying about the exact transistor layout. Next we will follow the clock sequence of a published pixel, including a case where the first attempt to empty the photodiode is deliberately allowed to fall short. Finally we will examine the readout electronics. It is possible to conserve every electron and still produce a band of conspicuous noise across the middle of the picture.
 
-\topic{Choosing where the charge will spill}
+\topic{choosing-where-the-charge-will-spill}{Choosing where the charge will spill}
 
 Recall how the potential of the buried photodiode changed as electrons accumulated in Chapter 3. Imagine looking in every direction from the well and recording the height of the energy barrier an electron would have to surmount to escape. There will be one barrier in the direction of the transfer gate, others toward adjacent pixels, and possibly one toward a drain. As the well fills, the easiest route out becomes important.
 
@@ -64,7 +64,7 @@ The extra capacitor consists of conductors separated by an insulator, or dielect
 
 \plot{lofic}{Conceptual charge ledger. First fill the PPD, then route excess toward the additional store. The low-gain measurement in this example senses the total after reconnection.}
 
-\topic{Accounting for the window and the jacket}
+\topic{accounting-for-the-window-and-the-jacket}{Accounting for the window and the jacket}
 
 Let $N$ be the number of collected electrons, $P$ the effective spill threshold and $O$ the usable auxiliary capacity, all in electrons. A deliberately sharp model is
 
@@ -80,11 +80,13 @@ For $P=7{,}000$ and $O=123{,}000$, a dim 300-electron site has $(N_P,N_X)=(300,0
 
 What would that give you in Lightroom? Imagine two neighboring folds in a white curtain delivering 28,000 and 42,000 electrons. The ordinary 7,000-electron diode would render both as featureless white. To get the brighter fold inside its range by shutter speed alone, you'd need six times less exposure. Starting at 1/125 second, 1/800 would just do it. Your 300-electron shadow would now get only about 47.
 
-With the overflow path the two readings can still differ by a factor of 1.5 at 1/125 second. That's a little over half a stop of real texture for the Highlights control to work with. The shadows still have all 300 electrons. Whether the difference survives into your file depends on how the camera combines, encodes and renders the readings. We'll try exactly this edit on a window in \revisit{14}{12}{Chapter 14}.
+With the overflow path the two readings can still differ by a factor of 1.5 at 1/125 second. That's a little over half a stop of real texture for the Highlights control to work with. The shadows still have all 300 electrons. Whether the difference survives into your file depends on how the camera combines, encodes and renders the readings. We'll try exactly this edit on a window in \revisit{14}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 14}.
 
 This last distinction is easy to miss when a paper labels two outputs high gain and low gain. A low-gain number might describe the excess alone, or a voltage measured after all the stored charge has been brought together. To tell which, we must see what was connected to the sensing circuit at the moment of measurement. Let us do that for an actual design.
 
-\topic{Following a five-transistor pixel through one exposure}
+\topic{following-a-five-transistor-pixel-through-one-exposure}{Following a five-transistor pixel through one exposure}
+
+Look again at the \revisit{10}{a-back-illuminated-pixel-with-two-separate-design-problems}{back-illuminated pixel}. The optical cross section tells us how the light gets to the diode even with wiring and storage nearby. Turn the page mentally through ninety degrees. We now want the electrical route, from the collecting region under the light to the reset contact. There is an important complication. In the following circuit the overflow passes through the very node we have been resetting just before every transfer.
 
 Takayanagi and colleagues~\cite{h35} describe a useful concrete sequence for a 2.8 micrometer backside-illuminated pixel. Starting with the usual four functions, insert a storage gate SG between FD and a storage node with an extra capacitor $C_S$. Put reset beyond that storage node. During integration the designed barriers provide a route from PPD through TX to FD, and onward across SG to the additional store. This cascade matters. In bright light FD itself may already contain part of the signal before the first scheduled transfer.
 
@@ -96,13 +98,13 @@ It helps to mark the connections that would destroy a signal. Opening TX while t
 
 Before the exposure we want all three storage regions empty of signal. With the reset path available, the appropriate TX and SG pulses clear them. During integration we remove the direct path to reset. We also set the barriers under TX and SG so that they hold back the desired packet yet permit overflow at the chosen levels. A cartoon of a switch that either conducts perfectly or blocks all motion cannot describe this intermediate function of a gate.
 
-\topic{Reading the weak exposure}
+\topic{a-shadow-site}{A shadow site}
 
-Begin with the jacket. Its 20 electrons remain in the diode. FD has received no overflow. Near the end of the exposure the circuit can observe the starting voltage on the isolated small sense node. We save that reading, pulse TX and save the level after the packet moves. Since the node was small, the step is large compared with the voltage error of the readout. The two samples have the common starting condition needed for correlated double sampling.
+Choose a fold of the jacket in the same frame as the 42,000-electron window. Its 20 electrons remain in the diode. FD has received no overflow. Near the end of the exposure the circuit can observe the starting voltage on the isolated small sense node. We save that reading, pulse TX and save the level after the packet moves. Since the node was small, the step is large compared with the voltage error of the readout. The two samples have the common starting condition needed for correlated double sampling.
 
 An obvious temptation would be to reset everything immediately before this measurement, as in the familiar four-transistor sequence. That would work beautifully for the jacket. Unfortunately, the controller is operating on a whole row that also includes the window. Clearing the overflow store would erase exactly the information we have been trying to preserve. We need a sequence safe for both pixels before we know which is which.
 
-\topic{Reading the bright exposure}
+\topic{a-highlight-site-in-the-same-exposure}{A highlight site in the same exposure}
 
 At high light the first FD level may include overflow. The first pulse may also fail to move every electron out of the diode because the small receiving node has insufficient remaining headroom. Opening SG increases the available capacitance and merges the stored charge. A second TX pulse now retrieves charge left behind in the diode. The combined signal is observed before the final reset. This explains how a second transfer can be useful even though reading a fully emptied PPD twice would produce no second packet.
 
@@ -114,7 +116,7 @@ We can now say what the very first FD sample meant in the bright case. It measur
 
 Notice the order at the right of the drawing. We take the combined signal first and only then reset the joined nodes to measure a reference. Subtracting the signal voltage from that fresh reference gives a positive estimate for collected electrons in our convention. A circuit that always subtracts the later sample from the earlier one would reverse the sign on changing between the two paths. The different order has a more serious consequence for the noise.
 
-\topic{Why the combined reading can have a much higher floor}
+\topic{why-the-combined-reading-can-have-a-much-higher-floor}{Why the combined reading can have a much higher floor}
 
 The new reset brings its own thermal uncertainty. Even if the new reference has the right mean, we have no guarantee it has the same fluctuation as the reset that began the exposure. This is the second bowl in the weighing experiment of Chapter 7. We can calibrate away a stable difference between the two bowls, but an independent random difference survives.
 
@@ -130,15 +132,17 @@ It becomes small when $N$ is large compared with both read variances. Put $r_H=1
 
 Imagine displaying a smooth gradient that crosses this boundary. Careful calibration can make its average brightness continuous, yet a viewer may still see a line because the texture changes abruptly. A useful test plots variance as well as mean against exposure, as we did with the photon transfer curve.
 
-\topic{How large a signal can this pixel really hold?}
+\topic{how-large-a-signal-can-this-pixel-really-hold}{How large a signal can this pixel really hold?}
 
-Before trying to fix the transition, let us check the capacitances against the published result. Takayanagi and colleagues report linear full wells of approximately 7,000 and 120,000 electrons for the two paths~\cite{h35}. Interpreting the reported high conversion gain of 160 microvolts per electron as a node gain gives about one femtofarad. A packet of 7,000 would then give a nominal 1.12 volt change. Applying that same gain to 120,000 electrons would require a 19.2 volt swing. The large full well belongs to the joined system with its very different capacitance.
+Pause before comparing the numbers. We gave our teaching model 7,000 electrons of primary capacity \emph{plus} 123,000 of overflow capacity. A paper may instead list a separate saturation value for each readout path. If the second path measures the joined system, adding the first value to it counts part of the storage twice.
+
+Takayanagi and colleagues report linear full wells of approximately 7,000 and 120,000 electrons for the two paths~\cite{h35}. Interpreting the reported high conversion gain of 160 microvolts per electron as a node gain gives about one femtofarad. A packet of 7,000 would then give a nominal 1.12 volt change. Applying that same gain to 120,000 electrons would require a 19.2 volt swing. The large full well belongs to the joined system with its very different capacitance.
 
 Returning to the 2.8 micrometer pixel, Takayanagi and colleagues~\cite{h35} describe a deep n region extending below the capacitor footprint and graded doping to support collection. With backside entry the optical collection area can extend beneath structures that would obstruct illumination from the interconnect side. They report a peak efficiency of about 70\% through a cover transmitting about 93\%. Dividing gives a first-order estimate of 75.3\% without that cover, assuming other optical effects stay fixed. The second figure comes from moving the reference surface in our calculation.
 
 A spill path into a neighbor would contaminate the neighboring color. Comparing normalized spectral curves before and after the spill threshold can therefore be more informative than measuring total signal from a broad monochrome field. Check horizontal and vertical angle sweeps too. A spatially uniform scene can hide symmetric leakage, while asymmetry between the two green phases can reveal it.
 
-\topic{Adding an intermediate reading without adding a third well}
+\topic{adding-an-intermediate-reading-without-adding-a-third-well}{Adding an intermediate reading without adding a third well}
 
 Consider a different problem. Suppose the pixel can deliver a perfectly useful high-sensitivity signal up to 7,000 electrons, but we amplify it so much on the way to the converter that its digital output clips around 735 electrons. We are giving up the quiet measurement at exactly the place where the noisy measurement is least attractive. We could turn down the amplifier, but that would make the faintest signals harder to resolve. What if we sent the same pixel step through the readout at two scales?
 
@@ -156,7 +160,7 @@ Sharing has a subtle cost. A voltage disturbance stored while one ratio was sele
 
 \plot{seam}{Total shot plus read SNR from the illustrative design estimates in Otani et al.~\cite{tc}. The dashed continuation shows the early high-to-low switch. The plotted quantity includes photon noise.}
 
-\topic{Reading the decibels in the paper}
+\topic{reading-the-decibels-in-the-paper}{Reading the decibels in the paper}
 
 In the initial comparison the estimated input floors are 0.96, 2.85 and 53.3 electrons rms. At the first switch the low branch has a signal-to-read-floor ratio of $735/53.3$, about 22.8 dB. Include shot noise and it becomes $20\log_{10}(735/\sqrt{735+53.3^2})=21.8$ dB. The middle path gives about 28.6 dB including shot noise. Even an ideal readout at 735 electrons tops out at 28.7 dB under Poisson illumination. When reading a paper, check whether a quoted transition number includes the photons' own variance.
 
@@ -166,7 +170,7 @@ It is worth reconciling the different improvements one could calculate here. The
 
 The conversion time has consequences for a camera. With a fixed number of converters and otherwise identical scheduling, going from 32 to 40 microseconds increases the time spent per conversion sequence by a quarter. If that were the limiting stage, the corresponding maximum rate would fall to four fifths of its previous value. The designer has to decide whether the reduction in the visible transition is worth that price for the intended mode.
 
-\topic{Fitting the additional store into a small pixel}
+\topic{fitting-the-additional-store-into-a-small-pixel}{Fitting the additional store into a small pixel}
 
 For 120,000 electrons of additional capacity in a 1.2 V swing, the ideal capacitance is $120000q/1.2=16.0$ fF. With areal density 5 fF per square micrometer this takes $3.2\um^2$, before contacts and spacing. That is larger than a square $1.4\um$ pixel. A folded dielectric or trench exploits vertical surface. Increasing dielectric constant and reducing thickness improve density but complicate leakage, voltage dependence and process reliability.
 
@@ -174,7 +178,13 @@ A leakage current of only 1 fA over 10 ms corresponds to 62.4 electrons. If stab
 
 A useful geometric exercise is to compare that capacitor with one standing vertically along the sides of a trench. A single straight wall a micrometer long and two micrometers deep already offers two square micrometers of surface while occupying very little width in plan view. The actual dielectric needs two electrodes, spacing and reliable access. A published two-stage trench approach illustrates how designers exploit this third dimension for additional storage~\cite{h45}.
 
-\topic{What the LYTIA L910 does with a bright sign}
+\topic{what-the-lytia-l910-does-with-a-bright-sign}{What the LYTIA L910 does with a bright sign}
+
+You are pointing a phone through the window of a cafe. A cyclist goes past the bright sign across the road. In the glass you can also see a friend sitting in the dim room behind you. The phone has two ways to disappoint you. It can lose the letters on the sign, or it can keep the letters and leave a faint second edge along the cyclist's face.
+
+Now compare two Sony LYTIA sensors. The 50-megapixel L910 advertises 100 dB from one exposure. The 200-megapixel 901 also has a figure above 100 dB in its announcement, but follow the footnote and you find a different way of making the picture~\cite{ly,ly901}. Before we compare the numbers, let's ask when the phone acquired the light that drew the edge of the face.
+
+\sketch{ly-road}{The cyclist moves to the right. One option holds on to the extra charge while the exposure continues. The other can add a short observation in which the sign is still legible. The two outlines show why time matters.}
 
 The window calculation now lets us read Sony's LYTIA L910 announcement~\cite{ly}. Three changes to the pixel and readout are doing different jobs. Imagine removing them one at a time.
 
@@ -190,7 +200,7 @@ For the L910, Sony gives about 50 million effective sites, a $1.22\um$ pitch and
 
 Now check the operating modes. The full-resolution row says 30 frames per second. At 12.5 megapixels the table includes 60 frames per second with TCG-HDR and LOFIC. For 4K at 60 frames per second the same HDR option uses two-by-two binning. The 100 dB claim is explicitly for a single exposure. We shouldn't promise that every speed, resolution and signal-processing option reaches that number simultaneously.
 
-\topic{Why give the LYTIA 901 four times as many sites?}
+\topic{why-give-the-lytia-901-four-times-as-many-sites}{Why give the LYTIA 901 four times as many sites?}
 
 Turn the phone towards the cafe across the street. You can't step into traffic to fill the frame with the menu. You can, however, cut away the outer half of the image width and the outer half of the height, keeping the central quarter of the area. On a 200-megapixel grid that leaves about 50 million sites. Start with 50 megapixels and the corresponding crop has only 12.5 million. This is a considerable attraction of the denser sensor when the lens can deliver the detail.
 
@@ -208,9 +218,9 @@ In fact the comparison looks quite different if we ask both sensors for a 12.5-m
 
 This is a comparison of geometric footprints. Color filters, the point at which the signals are combined, charge capacity and read noise determine what comes out. Recall the four small readings in the introduction to Part III. The word \emph{binning} alone doesn't tell us how many independent noise contributions to include.
 
-\topic{Which dynamic range belongs to which exposure?}
+\topic{which-dynamic-range-belongs-to-which-exposure}{Which dynamic range belongs to which exposure?}
 
-The 901 offers dual conversion gain HDR, or DCG-HDR. The sensor can combine readings on two scales from a single frame. In \revisit{12}{2}{Chapter 12} we followed the way this can rescue highlights that a sensitive measurement would clip, provided the original signal has survived. Sony lists DCG-HDR for the 901 and TCG with LOFIC for the L910 in the single-frame column of its catalogue~\cite{lylist}.
+The 901 offers dual conversion gain HDR, or DCG-HDR. The sensor can combine readings on two scales from a single frame. In \revisit{12}{two-gain-readings-of-one-exposure}{Chapter 12} we followed the way this can rescue highlights that a sensitive measurement would clip, provided the original signal has survived. Sony lists DCG-HDR for the 901 and TCG with LOFIC for the L910 in the single-frame column of its catalogue~\cite{lylist}.
 
 To get the 901's headline figure of \emph{over 100 dB}, Sony describes Hybrid Frame HDR, or HF-HDR. A processor combines the dual-gain data with additional short-exposure data. The footnote specifies a mode that adds sixteen pixels. This is quite a different experiment from reading all 200 million sites separately, or asking what one continuous exposure at one site can preserve.
 
@@ -228,10 +238,10 @@ A fair single-exposure test would match the framing, illumination, integration t
 
 \problem{At what signal is the handoff penalty below 1 dB for 1 and 50 electrons rms?}{Solve $(N+2500)/(N+1)<10^{0.1}$. The crossing is approximately 9,650 electrons. A diode limited to 7,000 needs a quieter low path, another overlap strategy or a relaxed specification.}
 
-\topic{Which LYTIA mode would you use?}
+\topic{which-lytia-mode-would-you-use}{Which LYTIA mode would you use?}
 
 For the distant stationary menu, I would start with the 901's dense grid and inspect the letters at the crop I actually need. Its full RAW mode is listed at 200 MP and 10 frames per second. A separate two-by-two mode delivers 50 MP at 30 frames per second. The 12.5 MP modes offer other combinations of speed and HDR~\cite{ly901}. A phone maker decides which of these choices its camera app exposes.
 
 For the cyclist and the bright sign, I would first try the L910's 12.5 MP, 60 fps TCG-HDR mode with LOFIC~\cite{ly}. The attraction is that the three readings at a site share a history. Motion during that history can still blur the edge. Different rows may still start at different times. What we have avoided is the need to reconcile the sleeve with an extra short observation of the sign at that same pixel.
 
-The next chapter asks when the extra observation is worth making. The answer depends on what changes in the scene while we take it.
+A cyclist is a demanding subject on which to begin an HDR comparison. Let's give the second observation every possible advantage. Put the camera on a tripod in a quiet hotel room. Through the window we can see daylight. Inside, the folds of the curtain fall into shadow. Could two ordinary exposures give us as much freedom in the edit as a single exposure with overflow storage?

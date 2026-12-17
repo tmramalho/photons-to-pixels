@@ -4,7 +4,7 @@ The circuits in the main chapters are functional diagrams. Here we check what ha
 
 A dark stripe beside a bright sign in a fast burst might come from the voltage left by a previous reading. Compare it with a slower drive mode at the same ISO and exposure. Shortening the settling time in the calculation below shows why a small electrical error can appear only in the fast mode.
 
-\topic{Charge conservation at a floating node}
+\topic{charge-conservation-at-a-floating-node}{Charge conservation at a floating node}
 
 Write the charge of a node connected by capacitances $C_j$ to voltages $V_j$ as $Q=\sum_j C_j(V-V_j)$. Holding capacitances fixed during a small perturbation,
 
@@ -14,13 +14,13 @@ A nearby clock can move the measured voltage even if it injects no mobile signal
 
 When a MOS switch opens, the channel's inversion charge must also go somewhere. Its partition depends on impedance, terminal voltage and edge shape. Clock feedthrough through capacitance and channel charge injection are distinct mechanisms. A dummy switch can partially compensate a predictable injection. Differential sampling helps only to the extent that the two samples experience matched disturbances.
 
-\topic{Noise and bandwidth belong together}
+\topic{noise-and-bandwidth-belong-together}{Noise and bandwidth belong together}
 
 If an amplifier has white input voltage density $e_n$ in V per square root Hz and a first-order low-pass response at $f_c$, its one-sided integrated noise is $e_n\sqrt{\pi f_c/2}$. At 10 nV per square root Hz and 5 MHz that is 28 microvolts rms. A first-order full step settles to fractional error $\epsilon$ after $-\ln(\epsilon)/(2\pi f_c)$. Lowering bandwidth reduces noise but increases required waiting time. The combined CDS result still depends on the sample spacing.
 
 For a follower loaded by a long column, available current can impose a slew limit before exponential settling begins. A 2 pF load changing by 0.6 V in 100 ns requires average current 12 microamps. Across 8,000 simultaneous columns that is 96 mA before other loads. Biasing every column for the fastest possible large step raises power even when most actual steps are small.
 
-\topic{Reading the triple-gain circuit twice}
+\topic{reading-the-triple-gain-circuit-twice}{Reading the triple-gain circuit twice}
 
 Return to Otani et al.~\cite{tc}. Their initial design comparison in Section 2 uses plausible noise numbers to choose a middle path. Later they measure a readout chip, refer its measured output noise to the input, and estimate performance using a pixel model. Reading these two stages as if they were a single sensor characterization would produce inconsistent results.
 
@@ -32,7 +32,7 @@ For the high branch, a sampled autozero term and the final amplifier error can s
 
 The paper's final estimate combines circuit measurements with theoretical shot and reset contributions. It gives drops of 0.40 and 4.02 dB versus a 12.07 dB dual-path comparison, a largest-drop improvement of 8.05 dB. That is why Chapter 13's simpler early calculation should not reproduce that exact improvement. The experiment evaluates the readout block. Full optical performance of a complete array would require another measurement.
 
-\topic{Where references go wrong}
+\topic{where-references-go-wrong}{Where references go wrong}
 
 Construct a matrix with a row for each saved voltage and a column for each independent random disturbance. Let $A$ be that coefficient matrix and $K$ the covariance of the primitive disturbances. For a digital difference vector $w$ the residual variance is $w^TAKA^Tw$. A disturbance cancels if its coefficient in $w^TA$ is zero. Applying this rule to the four voltage memories of Chapter 16 can reveal a missing reset sample before drawing a single transistor.
 

@@ -4,7 +4,7 @@
 
 Imagine sending two versions of a photograph to a friend who is trying to read the price of a secondhand lens in the shop window. One version has a crisp white border around the price tag. The other looks slightly gentler, but you can tell an eight from a three. Which one should score higher in a camera test?
 
-\topic{Why would anyone photograph a crooked black card?}
+\topic{why-would-anyone-photograph-a-crooked-black-card}{Why would anyone photograph a crooked black card?}
 
 We'd like to know how the camera draws a sharp step from black to white. Set the card exactly upright. If its edge happens to run between two columns of pixels, every row meets it at the same place between samples. We get a lot of repetitions of one observation.
 
@@ -14,7 +14,7 @@ Measure the distance of each pixel center from the fitted edge. When we put read
 
 A broad transition suggests that a narrow dark line between two bright patches may fill in. By finding how rapidly the edge rises and decomposing that response into spatial frequencies, we can estimate what fraction of the original contrast survives at each spacing. \emph{MTF50} is a frequency where the normalized response has fallen to half. Look at the units before comparing two such numbers.
 
-\topic{How could a camera improve the score without helping us read?}
+\topic{how-could-a-camera-improve-the-score-without-helping-us}{How could a camera improve the score without helping us read?}
 
 Suppose the processor locates the boundary, makes the bright side brighter and the dark side darker, and leaves the flat parts alone. Now the edge rises very quickly. Zoom in far enough and you may notice a pale outline alongside the dark card.
 
@@ -26,11 +26,11 @@ Try that same operation on gray noise. A random bump can acquire a bright side a
 
 This is why we'll use three kinds of evidence. The card reveals what happened near a strong boundary. A blank patch tells us which scales contain noise. A known piece of writing or texture lets us ask whether the extra detail is in the right place.
 
-\topic{Measuring the evidence in the file}
+\topic{measuring-the-evidence-in-the-file}{Measuring the evidence in the file}
 
-Let's turn the edge of the price tag into a measurement we could reproduce on a laboratory bench. We'll use a uniform field to put noise on the same frequency axis, then turn to texture and compare the result against a known original. The first step is to connect our measurement of an edge to the stripes in Chapter 20.
+Let's turn the edge of the price tag into a measurement we could reproduce on a laboratory bench. We'll use a uniform field to put noise on the same frequency axis, then turn to texture and compare the result against a known original. The first step is to connect our measurement of an edge to the \revisit{20}{adding-camera-movement-to-the-calculation}{stitches in Chapter 20}.
 
-\topic{Why a single edge contains so many frequencies}
+\topic{why-a-single-edge-contains-so-many-frequencies}{Why a single edge contains so many frequencies}
 
 Imagine an ideal black card against an evenly illuminated gray background. Walk across its boundary in the image and the ideal signal jumps from one brightness to another in a single step. Our measured signal makes a gradual transition. The graph of brightness against perpendicular distance is called the edge spread function. A sharper system makes the transition over a shorter distance.
 
@@ -38,7 +38,7 @@ There is a useful relationship between this graph and the point images of Chapte
 
 An ideal straight edge is a step in radiance. Blur it with the imaging system. Differentiating perpendicular to the edge converts the step into the response to a line, the line spread function (LSF). Integrating a two-dimensional PSF along the edge direction gives the same LSF. Its one-dimensional Fourier transform is a slice through the two-dimensional OTF. Divide its magnitude by the DC magnitude for an estimate of the modulation transfer in that direction~\cite{m23,mt}.
 
-\topic{Why tilt the card?}
+\topic{why-tilt-the-card}{Why tilt the card?}
 
 Imagine an exactly vertical edge passing a quarter of the way between two columns. Every row samples the edge at the same fractional positions. Averaging rows reduces noise but gives us no new positions along the transition. Now tilt the edge so that it advances about a quarter of a pixel per row. The next row samples a different part of the transition. Four nearby rows between them can give readings roughly a quarter of a pixel apart.
 
@@ -50,7 +50,9 @@ To work through the numerical steps, suppose the dark plateau reads 100 DN and t
 
 Next transform the slope curve and divide by its zero-frequency value. We want the response perpendicular to this edge. A second, roughly perpendicular edge tests the other direction. There is a reason to record the full profile before turning it into a single score. A bright fringe outside the transition can produce a strikingly high score even when that fringe is absent from the original target.
 
-\topic{Sources of measurement bias}
+We can now make a prediction with units. In the \revisit{20}{adding-camera-movement-to-the-calculation}{three-micrometer example}, look for 100 cycles/mm at 0.30 cycles per pixel. Dividing the predicted 5.8 percent by the original 20 percent gives about 0.29. A linear edge measurement of the same system in the same direction should be near that value at that frequency. For a moving test target reproduce the two-micrometer smear too. Remove the motion or sharpen the JPEG and you are testing a different prediction.
+
+\topic{sources-of-measurement-bias}{Sources of measurement bias}
 
 Linearize the input. An uncorrected display gamma changes the shape of the edge. Estimate black and white levels and verify exposure independence. Window the LSF to reduce truncation ringing. If central differences with spacing $\Delta$ approximate the derivative, the response relative to an exact derivative is $\sin(2\pi f\Delta)/(2\pi f\Delta)$. Correct it only where stable. A finite-quality target contributes its own MTF. Dividing by a very small target response amplifies uncertainty~\cite{m26,m31}.
 
@@ -62,7 +64,7 @@ Try a comparison that resembles an evening portrait session. Focus carefully on 
 
 A sharpening pass can steepen the black border while noise reduction erases the serifs of the letters. If you're comparing camera bodies, also report whether sharpening radius is fixed in pixels or relative to the output width. A radius of two pixels means something different on a 24 MP file and a 96 MP file. I'd keep the readable letters beside the measured edge in the published test.
 
-\topic{Where on the graph does the noise fall?}
+\topic{where-on-the-graph-does-the-noise-fall}{Where on the graph does the noise fall?}
 
 Suppose the two cameras reproduce the same modulation on the lettering, but one overlays a pattern of vertical stripes at almost the same spacing as the strokes. The stripes make the characters difficult to recognize. The other camera has equally large fluctuations concentrated at very fine scales. A small reduction in image size removes most of them. The overall pixel variance would have predicted a tie.
 
@@ -78,7 +80,7 @@ Take a mean of 1,000 DN, a transfer of 0.4 and noise power of 100 in a discrete 
 
 This cancellation holds for a linear sharpening filter wherever its gain is nonzero, provided there is no subsequent noise or clipping. Nonlinear denoisers require more care because a flat patch may be treated differently from a textured one~\cite{m21}.
 
-\topic{How far can we take the information calculation?}
+\topic{how-far-can-we-take-the-information-calculation}{How far can we take the information calculation?}
 
 To combine results across many frequencies we need a model of what the photographs contain. A set of portraits and a set of photographs of woven fabrics put very different amounts of signal into fine scales. If we specify a distribution of scenes, we can estimate how much observing an image reduces uncertainty about the scene that produced it.
 
@@ -86,7 +88,7 @@ For a real stationary Gaussian scene, known linear blur and independent Gaussian
 
 As a check, a mode with $S/N=3$ contributes one bit under these assumptions, while $S/N=15$ contributes two. Doubling the megapixel count can help if it supplies additional modes with appreciable signal. Adding many modes whose signal is far below the noise gives little improvement in this calculation. The particular strokes that distinguish two letters may nevertheless matter greatly to a reader, which brings us back to the shop.
 
-\topic{Testing whether sharp detail agrees with the original}
+\topic{testing-whether-sharp-detail-agrees-with-the-original}{Testing whether sharp detail agrees with the original}
 
 Build a three-way test using one high-quality source. In the first branch retain the original. In the second, low-pass and reduce each dimension by two, then return it to original size with a documented interpolator. In the third, sharpen the second branch until the average contrast across broad edges roughly matches the first. Any score that claims to measure recovered fine detail should be tested on all three.
 
@@ -100,7 +102,7 @@ To interpret the sum, think about the phase of the fine weave in each patch. If 
 
 An alignment error also rotates phases. Before blaming an algorithm for inventing detail, register the pictures to the same geometry and test how a known fractional-pixel shift affects the statistic. If the experiment contains moving subjects, use regions for which correspondence is actually established.
 
-\topic{Ranking a collection with different image sizes}
+\topic{ranking-a-collection-with-different-image-sizes}{Ranking a collection with different image sizes}
 
 For a large mixed-resolution collection, store three separate measurements. First measure local noise, compression and edge behavior on native samples. Second measure retained texture over a fixed angular field or common output crop. Third evaluate usefulness for the task, such as reading a label or recognizing a face. Use a fixed saliency location or a set of corresponding regions across degradations. Allowing the model to move to a new patch changes the content under test.
 
@@ -110,7 +112,7 @@ For instance, take a 12-megapixel original and a four-megapixel version made by 
 
 For most real photographs we lack the original scene. Use the controlled pairs to calibrate a model that will have to run without a reference. Keep all crops and degradations of a given source in the same training or validation partition. Otherwise an evaluator can appear to generalize simply because it has seen nearly the same picture before.
 
-\topic{Reporting a comparison others can reproduce}
+\topic{reporting-a-comparison-others-can-reproduce}{Reporting a comparison others can reproduce}
 
 State the size and orientation of the target in the scene, magnification on the sensor, the region used, exposure and processing. Preserve an edge profile, its transfer curve and the noise spectrum from a matching flat. Include a native crop and an equal-output comparison with a named resampling filter. Report the variation across several focus attempts. Show the best frame if the question is optical potential, and the distribution if the question is how often a handheld camera succeeds.
 
@@ -120,6 +122,8 @@ We can now say which of the two shop pictures preserves the lettering, how much 
 
 \problem{An unsharp mask doubles contrast at one frequency but also doubles noise amplitude there. How does ideal linear detectability change?}{The squared response and noise power are both multiplied by four. Their ratio stays the same. Display limitations or later quantization can change a viewer's result.}
 
-\topic{A fair test for the GFX100S II}
+\topic{a-fair-test-for-the-gfx100s-ii}{A fair test for the GFX100S II}
 
 Fujifilm lists a 4 by 3 image size of 11,648 by 8,736 for the GFX100S II~\cite{gfx}. Suppose a carefully prepared test at that size gave 0.20 cycles per pixel at MTF50. Across the picture height that would be about 1,747 line pairs, or 3,494 individual line widths. This is a conversion example, not a measurement of the camera. Downsample the file and repeat the test. The cycles-per-pixel figure may rise even when the line pairs per picture height fall. Report both dimensions, the processing and the optical setup with the result~\cite{mt,m23}.
+
+Return the two files to the friend who wanted to know the price. If they can reliably tell an eight from a three, the camera has answered a useful question. If both fail, use the evidence before specifying the next camera. Was the fine stroke already missing in the optical image? Did the RAW samples preserve it? Did noise reduction erase it? Only some of those answers justify spending money on a new sensor.

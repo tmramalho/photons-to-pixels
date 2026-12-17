@@ -4,7 +4,7 @@
 
 Suppose you're shooting a portrait at 50 mm, f/4, 1/250 second and ISO 400. The face looks a stop too dark. You know what you'd risk by going to 1/125 with a restless sitter. At f/2.8 the nearer eye might be the only thing in focus. So you leave both settings alone and go to ISO 800. The preview looks right. If you made all three versions and matched their brightness in a print, would you see any difference in the skin tones?
 
-\topic{Imagine that we could hear the light arriving}
+\topic{imagine-that-we-could-hear-the-light-arriving}{Imagine that we could hear the light arriving}
 
 Take the camera into a room where a little light is coming in through a crack in the curtains. Aim at the wall and choose one tiny square in the picture. Imagine that we could plug an earphone into the corresponding square on the sensor and hear a click each time a particle of light, a \emph{photon}, arrived. For a moment we'll give the square a perfect detector.
 
@@ -20,7 +20,7 @@ The word \emph{exposure} does double duty in digital photography. In the camera 
 
 \sketch{ex-portrait}{Each alternative can brighten the face by one stop. The expected photon counts assume a small evenly lit patch of cheek. Look at the catchlight or the eyelashes to see where those options cease to be interchangeable.}
 
-\topic{What is there to count in a wave?}
+\topic{what-is-there-to-count-in-a-wave}{What is there to count in a wave?}
 
 Think of the light from a red lamp and a blue lamp passing us. If we could follow the electric field at one point, we would find it changing direction more rapidly for the blue light. Since both travel at essentially the same speed in air, more cycles of blue fit in the same distance.
 
@@ -34,21 +34,21 @@ There is a second complication. We can count only the photons that manage to lea
 
 The fraction that succeeds on average is called the \emph{quantum efficiency}, or QE. We shall need both the energy of one photon and the chance of collecting an electron from it to turn a measurement of light into a prediction about a photograph.
 
-\topic{From clicks to a prediction}
+\topic{from-clicks-to-a-prediction}{From clicks to a prediction}
 
 Return to the wall, this time lit by a steady streetlight. Take two photographs. Put the camera on a tripod and keep the exposure fixed. If you could see the numbers the sensor recorded before the camera adjusted the contrast or cleaned up the shadows, you would find that the same tiny patch of wall gave you a slightly different number each time. You might reasonably suspect that something inside the camera was misbehaving. How much variation should we expect even if every component works perfectly?
 
 The small square we were listening to is one collecting site on the sensor, a pixel. Later we will meet the RAW file, a record of the readings from those sites before most of the processing that produces the displayed picture. For now think of it as a square with a counter underneath. Each time the light produces an electron that the site manages to collect, the counter goes up by one. At the end of a timed exposure we read the counter. Chapters 2 and 3 will explain how silicon performs the collection, and Chapter 5 will take up the surprisingly difficult job of reading it. Here we want to predict how far the counter will advance.
 
-Does putting an 85 mm lens on the camera give that square more light? From the same position the longer lens spreads a cheek over more pixels. At the same f-number it also has a larger entrance pupil, the apparent aperture seen through the front of the lens. To first order the two effects cancel for a uniform patch of distant subject. We can meter a landscape at f/4 on one lens and use the reading at f/4 on another. Transmission, vignetting and close focus are reasons for small or sometimes substantial departures. We'll work through that cancellation in \revisit{18}{5}{Chapter 18}.
+Does putting an 85 mm lens on the camera give that square more light? From the same position the longer lens spreads a cheek over more pixels. At the same f-number it also has a larger entrance pupil, the apparent aperture seen through the front of the lens. To first order the two effects cancel for a uniform patch of distant subject. We can meter a landscape at f/4 on one lens and use the reading at f/4 on another. Transmission, vignetting and close focus are reasons for small or sometimes substantial departures. We'll work through that cancellation in \revisit{18}{why-both-lenses-can-use-the-same-exposure}{Chapter 18}.
 
-\topic{How much light reaches one pixel?}
+\topic{how-much-light-reaches-one-pixel}{How much light reaches one pixel?}
 
 Suppose a laboratory source delivers one trillionth of a watt to our square. Although this is an awkwardly small quantity in everyday life, the units are familiar. A watt means one joule of energy delivered every second. If we leave the shutter open for a hundredth of a second, the energy we expect to arrive is $10^{-12}\times 10^{-2}=10^{-14}$ joule. Twice as much power for half as long would deliver the same energy.
 
 What should we divide that energy by to obtain a count? It depends on the color of the light. Start with a source that emits in a very narrow range around green, so we can assign it a single wavelength. We can then get quite far with two properties of light, one that describes how it travels and another that describes how it exchanges energy with matter.
 
-\topic{The wave that reaches the camera}
+\topic{the-wave-that-reaches-the-camera}{The wave that reaches the camera}
 
 Imagine measuring the electric field at a point in a beam of light. Its direction and strength oscillate extremely rapidly. The number of complete cycles each second is the frequency, $\nu$, measured in hertz. Now freeze time and move along the beam. The distance over which the same pattern repeats is the wavelength, $\lambda$. In vacuum the pattern travels at the speed of light $c$, so in one second $\nu$ waves of length $\lambda$ pass the point. This gives $\lambda\nu=c$. Unless we say otherwise, wavelengths quoted in this book are vacuum wavelengths.
 
@@ -56,7 +56,7 @@ There is a useful shorthand for this picture. For a simple wave traveling along 
 
 For this wave, doubling the field amplitude quadruples the average power reaching a given area. That square matters when two paths through a lens bring light to the same point. If both oscillations reach their peaks together, their fields add. If the peak of one always meets the trough of the other, equal fields cancel. Chapter 19 will use precisely this observation to work out why a lens spreads the light from a distant point over a small disc.
 
-\topic{What the silicon can absorb}
+\topic{what-the-silicon-can-absorb}{What the silicon can absorb}
 
 So far nothing prevents us from turning the power down continuously. We can indeed make the average power as small as we please. The surprise comes when we watch individual transfers of energy to a detector. At a given frequency, making the beam very dim leads to long waits between transfers, while the energy exchanged in a single ordinary absorption stays the same.
 
@@ -72,7 +72,7 @@ We can now finish the laboratory calculation. Dividing $10^{-14}$ joule by the e
 
 \plot{photon}{At fixed incident energy, red light supplies more photons. A real sensor weights this curve by its spectral response.}
 
-\topic{From one color to a spectrum}
+\topic{from-one-color-to-a-spectrum}{From one color to a spectrum}
 
 Let our detector collect one electron for an incident photon with probability 0.60 at 550 nm. Some photons reflect, some pass straight through, and some create an excitation whose electron never reaches storage. The expected reading in the green experiment is about $0.60\times27{,}700=16{,}620$ electrons. This expectation is the average we would approach by repeating the experiment many times. We need a separate calculation to describe the spread around it.
 
@@ -88,26 +88,24 @@ A light meter reports a different weighting. For daylight-adapted human vision, 
 
 \study{A daylight exposure with a defined spectrum}{Take a sunlit surface of luminance $4{,}000\unit{cd/m^2}$ imaged on axis at $f/8$ with transmission 0.8. The distant-object approximation derived in Chapter 18 gives about $\pi(0.8)(4000)/(4\cdot64)=39.3$ lux at the focal plane. To make the count definite, replace the spectrum by 555 nm light of the same illuminance. The irradiance is $0.0575\unit{W/m^2}$. A $4\um$ square site exposed for 1/250 s receives $3.68\times10^{-15}$ J, or about 10,300 photons. At 60\% external efficiency expect 6,170 electrons. This is a monochromatic equivalent. Daylight through a red filter calls for the integral.}
 
-\topic{Why the two photographs differ}
+\topic{can-we-predict-the-next-photograph}{Can we predict the next photograph?}
 
-Consider slowing the arrival rate until you expect only ten detections in a second. If you count in successive windows one second long, you might obtain eight, eleven, seven and fourteen. A constant rate means the same long-run average in equivalent windows. It gives no timetable for individual events. When events occur independently with a constant rate, their count follows a distribution called the \emph{Poisson distribution}. Its typical spread, measured by the standard deviation, is the square root of the expected count. This fluctuation is called shot noise.
+Consider slowing the arrival rate until you expect only ten detections in a second. If you count in successive windows one second long, you might obtain eight, eleven, seven and fourteen. A constant rate means the same long-run average in equivalent windows. It gives no timetable for individual events.
 
-For the green experiment, $\sqrt{16{,}620}$ is about 129 electrons. That sounds large until we compare it with the signal. It amounts to less than one percent. In a shadow receiving one hundredth as much light the fluctuation is only about 13 electrons, but it is now nearly eight percent of the signal. When we lighten the shadow to make it visible, we enlarge those variations along with it.
+This is where I would put the three portrait prints on the table. Two exposures should give us about twice as many electrons from the cheek as the original, and the higher ISO exposure should give us about the same number. If the skin is smooth, how much more even should the extra light make it look? The energy calculation alone leaves that question open. We first need to know what happens to a photon in the camera and which of the resulting electrons make it into the count.
 
-Independence is a physical assumption worth checking. An ideal coherent state of light has Poisson counting statistics. Thermal radiation can arrive in bunches. A camera usually gathers many modes, each contributing its own fluctuations. For $M$ independent equally populated thermal modes with total mean $\mu$, the variance, or mean squared departure from the mean, is $\mu+\mu^2/M$. Dividing the extra term by the first gives $\mu/M$, the mean occupancy per mode. When this is small, independent counting is a useful approximation.
-
-\topic{A source that looks steady}
+\topic{a-source-that-looks-steady}{A source that looks steady}
 
 There is a more ordinary way for our experiment to go wrong. A streetlight driven by a periodic electrical supply can brighten and fade too fast for us to notice. Then two exposures with identical settings might sample different parts of the lamp's cycle. Lengthening the exposure to include one complete cycle makes the starting point immaterial. We can calculate how quickly this averaging sets in.
 
-For a useful counterexample take a lamp whose instantaneous emission follows $I_0[1+0.5\cos(2\pi f t)]$. Integrating over a rectangular exposure $T$ centered at $t_c$ multiplies the fluctuating term by $\sinc(fT)$, where $\sinc x=\sin(\pi x)/(\pi x)$. With $f=100$ Hz and $T=10$ ms the variation averages to zero. At 1 ms most of the variation remains. Successive exposures at different phases can therefore have a variance much larger than the photon model predicts.
+For a useful counterexample take a lamp whose instantaneous emission follows $I_0[1+0.5\cos(2\pi f t)]$. Integrating over a rectangular exposure $T$ centered at $t_c$ multiplies the fluctuating term by $\sinc(fT)$, where $\sinc x=\sin(\pi x)/(\pi x)$. With $f=100$ Hz and $T=10$ ms the variation averages to zero. At 1 ms most of the variation remains. Successive exposures at different phases can therefore have a variance much larger than independent arrivals alone would predict.
 
-A simple experiment separates the two. Measure a large uniform patch in each frame. Independent fluctuations average down with the number of sites. A coherent change in illumination appears strongly in the patch mean. Compare the time series of two separated patches. If their deviations track each other, a shared source or electronic fluctuation deserves investigation before invoking unusual photon statistics. In a rolling shutter the time series can even be written across a single picture as horizontal bands.
-
-We have described what the counter would report if it worked. To turn it into a physical device we need a material in which a few electron volts can leave a lasting electrical trace. The first puzzle is why light that traveled through several thick pieces of optical glass should so readily give up its energy in a thin layer of silicon.
+A simple experiment separates the two. Measure a large uniform patch in each frame. Independent fluctuations average down with the number of sites. A coherent change in illumination appears strongly in the patch mean. Compare the time series of two separated patches. If their deviations track each other, a shared source or electronic fluctuation deserves investigation before invoking unusual photon statistics. Keep the lamp in mind. Once we know how the camera times different rows we can explain why a single photograph sometimes has bands across it.
 
 \problem{Which supplies more photons, 1 mW at 450 nm or 0.8 mW at 650 nm?}{The red beam supplies $0.8(650)/450=1.156$ times as many per second. Its collected signal can be smaller if the efficiency ratio is below $1/1.156$.}
 
-\topic{The efficiency curve of the ASI2600MM Pro}
+\topic{the-efficiency-curve-of-the-asi2600mm-pro}{The efficiency curve of the ASI2600MM Pro}
 
 ZWO gives a peak QE of about 91 percent for its monochrome ASI2600MM Pro, which uses Sony's IMX571~\cite{zman,zpro}. At the peak, a thousand arriving photons would give us roughly 910 collected electrons on average under the stated conditions. Follow the same curve out toward 1,000 nanometers and the response falls sharply. A single headline efficiency would lead you badly astray if you were choosing a camera to photograph through an infrared filter. This is why we kept wavelength in the exposure calculation.
+
+We have described what the counter would report if it worked. To turn it into a physical device we need a material in which a few electron volts can leave a lasting electrical trace. The first puzzle is why light that traveled through several thick pieces of optical glass should so readily give up its energy in a thin layer of silicon.

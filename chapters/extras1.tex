@@ -2,9 +2,9 @@
 
 The formulas below are a bridge from a doping profile to a collecting well. They use one dimension, uniform temperature, equilibrium unless stated, and silicon with nondegenerate carrier densities. Real pinned photodiodes are three-dimensional structures with several implants. The approximations are most useful for checking orders of magnitude and signs.
 
-In the photograph of the lace in \revisit{3}{9}{Chapter 3}, the exposure that clips the shoulder depends in part on the size and shape of a collecting region. Here we calculate how far an electric field can extend into the silicon. The result is a length. To predict the number of stops before clipping we would also need the geometry, charge distribution and readout limits of the actual pixel.
+In the photograph of the lace in \revisit{3}{what-happens-at-the-two-ends-of-an-exposure}{Chapter 3}, the exposure that clips the shoulder depends in part on the size and shape of a collecting region. Here we calculate how far an electric field can extend into the silicon. The result is a length. To predict the number of stops before clipping we would also need the geometry, charge distribution and readout limits of the actual pixel.
 
-\topic{Equilibrium and built-in voltage}
+\topic{equilibrium-and-built-in-voltage}{Equilibrium and built-in voltage}
 
 For a nondegenerate semiconductor with intrinsic level $E_i$, write $n=n_i\exp[(E_F-E_i)/k_BT]$ and $p=n_i\exp[(E_i-E_F)/k_BT]$. Multiplication gives $np=n_i^2$. In the neutral n region $n\simeq N_D$. In the neutral p region $n\simeq n_i^2/N_A$. The ratio of the two equilibrium densities is $N_DN_A/n_i^2$. Since $E_F$ is constant and $E_i$ shifts by $-q\phi$,
 
@@ -12,7 +12,7 @@ For a nondegenerate semiconductor with intrinsic level $E_i$, write $n=n_i\exp[(
 
 With $N_A=10^{16}$, $N_D=10^{15}$ and an illustrative $n_i=10^{10}$ in inverse cubic centimeters, $V_{\rm bi}$ at 300 K is $0.02585\ln(10^{11})=0.655$ V. The built-in potential is internal. Equilibrium contact potentials prevent using the junction as a free voltage supply.
 
-\topic{Integrating Poisson's equation}
+\topic{integrating-poisson-s-equation}{Integrating Poisson's equation}
 
 Let the metallurgical junction be at zero, with depleted regions $[-x_p,0]$ and $[0,x_n]$. Replace the charge density there by $-qN_A$ and $+qN_D$ respectively. Outside, assume neutrality and zero field. Integrating $\dd E/\dd x=\rho/\epsilon_s$ inward from the edges gives
 
@@ -28,7 +28,7 @@ Substitute $x_p=WN_D/(N_A+N_D)$ and $x_n=WN_A/(N_A+N_D)$. Solving yields Chapter
 
 \study{When the small-signal approximation fails}{For a 1 pF zero-bias junction with $V_{\rm bi}=0.7$ V, the charge difference between zero and 2.1 V reverse bias is $2C_0V_{\rm bi}(\sqrt4-1)=1.4$ pC. Using the final capacitance of 0.5 pF throughout would predict 1.05 pC. A real FD also has wiring and gate terms that do not follow the same law.}
 
-\topic{Transport toward a collecting region}
+\topic{transport-toward-a-collecting-region}{Transport toward a collecting region}
 
 The conventional electron current density combines a drift term and a diffusion term.
 
@@ -40,7 +40,7 @@ At equilibrium the two terms cancel. Inserting the equilibrium exponential conce
 
 At steady state away from a localized source, the decaying solution has scale $\sqrt{D_n\tau}$. As a numerical example, $D_n=25\unit{cm^2/s}$ and $\tau=10$ ns give $L=5\um$. The same diffusion coefficient gives an rms one-dimensional displacement $\sqrt{2Dt}=2.24\um$ after one nanosecond. In an extremely small pixel, geometry and drift fields must steer charge on this scale.
 
-\topic{Why detailed device simulation is iterative}
+\topic{why-detailed-device-simulation-is-iterative}{Why detailed device simulation is iterative}
 
 A fixed electrostatic solution predicts where a small packet should go. Filling the well changes $n$ and therefore the charge density $\rho=q(p-n+N_D^+-N_A^-)$ appearing in Poisson's equation. A practical model updates potential and carrier continuity together with generation, recombination and boundary conditions. To evaluate lag, initialize the storage state, integrate the actual gate waveform and count the residual after transfer. A static diagram with a favorable slope can miss a short-lived barrier during the clock edge.
 

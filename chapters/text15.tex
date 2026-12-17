@@ -2,9 +2,9 @@
 
 \names{Sony Alpha 9 III, electronic shutter, rolling shutter, global shutter and phase-detection AF}
 
-At the tennis match in \revisit{11}{1}{Chapter 11}, we tried to keep the racket straight by getting from the first row of the picture to the last as quickly as possible. Suppose we now replace the Nikon Z8 with Sony's Alpha 9 III. Both cameras use stacked sensors. What does the Sony's \emph{global shutter} buy us that we didn't already get from the fast stack?
+At the tennis match in \revisit{11}{what-would-change-in-the-tennis-photograph}{Chapter 11}, we tried to keep the racket straight by getting from the first row of the picture to the last as quickly as possible. Suppose we now replace the Nikon Z8 with Sony's Alpha 9 III. Both cameras use stacked sensors. What does the Sony's \emph{global shutter} buy us that we didn't already get from the fast stack?
 
-Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor~\cite{a9model}. A DSLR uses a reflex mirror to direct light into an optical finder between photographs. Here the finder is electronic. You can make the exposure without a pair of mechanical curtains sweeping over the sensor. The interesting question is how the electronics decide when each part of the photograph is finished.
+Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor~\cite{a9model}. Both cameras let us leave the curtains open. At the same focal length, from the same seat and with the same exposure time, what would you look for in a photograph to tell the shutters apart?
 
 \sketch{gs-stripe}{Read the three strips as narrow crops of the same moving stripe. A faster rolling scan reduces the lean. A global exposure removes the difference in timing between rows. Lengthening that global exposure still lets the stripe move.}
 
@@ -12,21 +12,15 @@ Dial in 1/4000 second. Each point on the Sony sensor can collect light for the s
 
 \sketch{gs-nikon}{Three representative rows at 1/4000 second. The rolling example uses the approximately 3.7 ms full-height RAW stills scan from Chapter 11. The horizontal widths of the green marks are identical. The global shutter aligns both ends.}
 
-Perhaps the easiest way to understand the engineering problem is to design a camera only three rows high. We'll find out why reading those rows in turn is so attractive, what we have to save to expose all three together and why the photographer may care even when the subject is perfectly still.
+Pause the clock just as all three rows on the Sony finish collecting light. How much of the photograph has reached the card? It could be almost none of it. Follow the bottom row until it can safely give up its signal.
 
-\topic{Why don't all the rows start together?}
+\topic{what-has-to-wait-in-the-last-row}{What has to wait in the last row?}
 
-Give each column one measuring circuit. We can connect the top pixel in every column at the same time, so the whole top row presents no difficulty. Try connecting the bottom row too. We're back to two source followers trying to drive one wire. We can put the rows in a queue, but while they wait the photodiodes are still collecting light.
+Return to \revisit{5}{can-every-row-finish-before-we-read-the-first-one}{the two rows waiting for one meter}. Even when all the light collection ends together, the column wire can still carry only one pixel voltage at a time. We could give the lower row a second reader, as in \revisit{11}{what-is-partial-about-a-partial-stack}{a parallel readout}. Extend that argument to thousands of rows and you see the attraction of giving each site a little memory instead.
 
-One economical solution is to give each row its own start time. If the next row has to finish a little later, let it start exactly that much later. Each one now has the promised exposure time. The camera can run continuously with a wave of resets ahead of a wave of reads. This is a \emph{rolling shutter}.
+\sketch{rowclock}{In this three-millisecond scan each green bar has the same length. Read horizontally for duration and compare starting positions vertically for the difference in time across the picture. The orange bar is a global alternative.}
 
-\sketch{rowclock}{Each green bar has the same length. Read horizontally for duration and compare starting positions vertically for the difference in time across the picture. The orange bar is a global alternative.}
-
-Imagine a thin vertical post moving to the right. When we take the first row the post is on the left. By the last row it's on the right. Join those slices of the world together and the post leans. Make the exposure a tenth as long without changing the scan. Each slice now has a crisper edge, so you might actually notice the lean more clearly.
-
-\sketch{lean}{The first two posts move by the same distance between rows. The third is observed everywhere at once. The shutter still has a finite duration.}
-
-\topic{Couldn't we move every packet to FD at once?}
+\topic{couldn-t-we-move-every-packet-to-fd-at-once}{Couldn't we move every packet to FD at once?}
 
 That's a perfectly sensible proposal. Put a transfer gate at each photodiode and pulse all the gates together. Suppose we can keep the light out of every FD afterward and leave it electrically isolated. The last row can wait with its voltage already established. We have just sketched a form of global capture.
 
@@ -42,29 +36,17 @@ We could read all the reset voltages before the transfer and keep them in an ext
 
 A shielded charge store is particularly instructive. Pulse all the transfer gates into those stores together. The last row waits with its \emph{packet} intact. When it's finally that row's turn, reset FD, read the reference, move the waiting packet onto FD and read the signal. The two voltage readings can be close together even though the exposure ended quite a while ago.
 
-\topic{What about the capacitor we added for HDR?}
+\topic{what-about-the-capacitor-we-added-for-hdr}{What about the capacitor we added for HDR?}
 
 Try using that capacitor as the waiting room. During a bright exposure it's already busy collecting overflow. When the exposure ends we would have to isolate everything belonging to that picture, including what remains on the diode, from the next picture. If we use the capacitor to hold a voltage instead, ask whether it holds the signal or the reference. One joined pair of plates at one voltage cannot independently remember two arbitrary voltages.
 
 With enough switches, shielding and a suitable schedule it is possible to reuse storage. We shall examine a real example. The reason a global shutter can cost dynamic range is now easier to picture. The extra region must be large enough for the bright packet, quiet enough for the small one and well protected during the wait. Its area, leakage, capacitance and the space taken by its controls affect those requirements in different ways. There is no universal loss measured in stops.
 
-\topic{How does the camera know which way to focus?}
+\topic{drawing-the-exposure-on-a-time-axis}{Drawing the exposure on a time axis}
 
-Now put a tiny lens over a pair of collecting regions. Arrange them to favor light from different sides of the main lens opening. Follow the two bundles from one bright point. They meet at the correct focus and exchange sides as you move through it.
+Before we choose the memory, let's work out which instants it must preserve. Picture a clock near each edge of the frame. Our test array has four rows starting one millisecond apart. With a quarter-millisecond exposure the top clock contributes between 0 and 0.25 ms, the bottom clock between 3 and 3.25 ms. Both can be legible. By how much do their readings disagree?
 
-\sketch{pupil}{The two colored paths represent different parts of the lens opening. Compare which one is higher at each dashed line.}
-
-Across many pixels we can form two faint views of the same edge. The direction in which one must slide to match the other tells the camera which way to move the lens. This is the idea behind on-sensor \emph{phase-detection autofocus}, or PDAF. It also gives us a new reason to worry about time. A perfectly measured focus correction can be out of date by the time the shutter fires.
-
-\topic{Timing a moving photograph}
-
-We are ready to predict how far the windows of a building will lean as we pan past them. Start with one more row than we used in the opening drawing. We'll work out the precise instants at which the rows see the building, compare the electronic scan with moving curtains and then follow the contents of three different kinds of shutter memory. Finally we'll calculate how far apart the two views used for focus will be.
-
-\topic{Drawing the exposure on a time axis}
-
-Imagine an array of just four rows. The first starts at zero milliseconds, the second at one, the third at two and the fourth at three. Give each an exposure of a quarter of a millisecond. A clock visible at the top of the picture is recorded between zero and 0.25 milliseconds. An identical clock near the bottom is recorded between 3 and 3.25. Each clock can be perfectly legible and the two can disagree.
-
-This is a rolling shutter. In a larger array let $\tau$ be the time between the starts of consecutive rows, $H$ the number of rows and $T$ the integration time for each. Counting from row zero, row $j$ starts at $t_0+j\tau$. Its middle instant is $t_0+j\tau+T/2$. The last row starts $(H-1)\tau$ after the first because there are only $H-1$ gaps between them.
+For the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{rolling shutter} in a larger array let $\tau$ be the time between the starts of consecutive rows, $H$ the number of rows and $T$ the integration time for each. Counting from row zero, row $j$ starts at $t_0+j\tau$. Its middle instant is $t_0+j\tau+T/2$. The last row starts $(H-1)\tau$ after the first because there are only $H-1$ gaps between them.
 
 For a vertical feature moving laterally at speed $v$, the center of its image on row $j$ is $x_0+v(t_0+j\tau+T/2)$. Its within-row smear is $|v|T$. The total lateral lean is $v(H-1)\tau$. At 2,000 pixels/s, 1/4000 s contributes 0.5 pixel of blur while a 20 ms scan contributes 40 pixels of skew.
 
@@ -74,15 +56,13 @@ For the sloping boundaries in the drawing, compare the time coordinates of the f
 
 A global reset begins all rows together. Suppose we now finish them in sequence. In the four-row example the first exposure would last a quarter of a millisecond and the last would last 3.25. Even a uniform wall could show a gradient. To make a genuine global exposure we have to control both ends of the interval.
 
-\topic{How a moving curtain compares}
+\topic{when-will-one-flash-reach-the-whole-frame}{When will one flash reach the whole frame?}
 
-A focal-plane shutter moves a leading and trailing curtain across the frame. At short exposures a slit sweeps the sensor. Mechanical capture can also skew a moving subject. Below the usual flash synchronization speed there is a time when the entire frame is uncovered. A short flash then determines exposure timing for the flash-lit component. At higher speeds a single short pulse may illuminate only a band.
-
-It is easy to visualize the slit by giving each curtain a travel time of four milliseconds and starting the second a quarter of a millisecond after the first. Each point sees light for a quarter of a millisecond. The last point waits nearly four milliseconds longer than the first for its turn. Replacing the moving slit with electronic row control changes the mechanism while leaving the same two times relevant.
+In the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{four-millisecond curtain example}, the earliest row closes at $T$ and the latest opens at 4 ms. Their common open time is $\max(0,T-4\,{\rm ms})$. At 1/125 second we have about four milliseconds in which a very brief flash can light every row. At 1/4000 we have none. A product's specified sync speed allows for real travel times, trigger delay and margins. The same overlap test works for an electronic scan.
 
 Electronic first-curtain shutter starts integration by row reset and ends it mechanically. The electronic start lives at the sensor plane while the physical curtain casts a shadow from a different plane. With a fast cone and a narrow effective slit, rays from different pupil positions can receive different exposure times. Clipped blur discs and unevenness can result. An electronic global reset plus a physical shutter that stops illumination everywhere can also be useful for slowly read detectors.
 
-\topic{A flash on the Alpha 9 III}
+\topic{a-flash-on-the-alpha-9-iii}{A flash on the Alpha 9 III}
 
 Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. What motion could possibly have bent a band of light across a stationary person?
 
@@ -108,11 +88,11 @@ Suppose the sky behind a portrait is two stops too bright at f/2.8 and 1/250. Yo
 
 If the face gets darker too, repeat at lower flash power with the light closer to the subject, checking the duration and timing for that flash. A pulse with a long tail may already be spilling outside the shutter interval. Also check how much daylight was falling on the face. The ambient part of that exposure fell by two stops as well.
 
-\topic{Finishing together and reading later}
+\topic{finishing-together-and-reading-later}{Finishing together and reading later}
 
 If every site is to stop collecting at the same instant, we need somewhere to keep its result until the rest of the camera is ready. We can store a packet of electrons, a pair of voltages or a digital word. Each choice moves the boundary between operations that must occur everywhere at once and those that can proceed one row at a time.
 
-\topic{Storing the electrons}
+\topic{storing-the-electrons}{Storing the electrons}
 
 Add a shielded memory node between PPD and FD. During exposure, keep the memory empty or complete the previous readout. At a common end time transfer every PPD into its local store through a first gate. Row by row reset FD, sample it, transfer from memory through a second gate and sample the signal. The stored packet carries the exposure time with it. The FD reads can remain sequential and still support CDS~\cite{h108}.
 
@@ -126,7 +106,7 @@ The memory must accept the useful full well and transfer it almost completely tw
 
 Besides shielding, we need a second high-quality transfer. If each transfer delivers 99.9 percent of its signal to the intended store, two successive transfers deliver about 99.8 percent. For a 10,000-electron packet the deficit is about 20 electrons. A test that alternates a brief bright exposure with dark frames can reveal whether part of that deficit reappears later.
 
-\topic{Storing the voltages}
+\topic{storing-the-voltages}{Storing the voltages}
 
 Move the transfer to FD forward in time so that every pixel performs it together. We would like to keep the noise advantage of correlated sampling, so we have to preserve the starting voltage as well as the level after transfer. Connect each level in turn to a local capacitor through a switch and disconnect it after the capacitor has charged. Such a circuit is called a sample and hold. A lower silicon tier can supply room for the two memories~\cite{h113}.
 
@@ -134,7 +114,7 @@ For a 100 fF hold capacitor at 300 K the equilibrium rms is about 204 microvolts
 
 For example, ten femtoamperes for ten milliseconds on 100 fF changes the voltage by one millivolt. The same leakage in both stored levels might disappear in the subtraction. If one drifts faster than the other by only a tenth of that amount, the residual is about two thirds of an electron at the stated gain. Compare early and late rows in a dark exposure and the dependence on waiting time can become visible.
 
-\topic{Can those two voltages also preserve highlights?}
+\topic{can-those-two-voltages-also-preserve-highlights}{Can those two voltages also preserve highlights?}
 
 Xhakoni~\cite{h113} describes a stacked voltage-domain global shutter implementation with 2.79 micrometer sites. It uses two sample capacitors to obtain both a shadow measurement and a highlight measurement. The price of sharing the storage is that bright and dark parts of the picture may represent different intervals of time.
 
@@ -152,7 +132,7 @@ Finally, let the diode fill before the short window even starts. The early exces
 
 Compare this with Chapter 13. Both can use charge crossing a barrier and both can deliver an HDR image. In the combined-store example the objective is to retain all integrated excess. Here discarding early overflow defines a shorter bright observation. Global timing across sites does not make the temporal weighting of the two branches identical. A moving bright feature that exists only during the first part of the integration exposes the difference.
 
-\topic{Storing digital numbers}
+\topic{storing-digital-numbers}{Storing digital numbers}
 
 Put a comparator and memory under a pixel or a small tile. A voltage can be compared against a shared ramp. Each pixel latches a digital count at crossing. The array may then be scanned without analog hold droop on the stored words. All pixels must observe the intended time interval. A converter operating on a still-changing photodiode would encode different effective times. Pixel-parallel conversion and global exposure describe separate properties.
 
@@ -162,23 +142,33 @@ To see why a counter code matters, consider the ordinary binary change from 0111
 
 \study{The 100 MP calculation}{At 30 fps and 14 bits, $100\times10^6\cdot30\cdot14=42$ Gbit/s or 5.25 GB/s. With 8,000 rows the row budget is 4.17 microseconds. With 12,500 columns each column must deliver 240,000 results/s. Two fully serialized conversions per row would have under 2.09 microseconds each including settling. An interface with 80\% payload efficiency needs at least 52.5 Gbit/s of gross link capacity.}
 
-\topic{How the sensor can tell which way to focus}
+\topic{how-the-sensor-can-tell-which-way-to-focus}{How the sensor can tell which way to focus}
 
-We have been following an object moving sideways across the image. Suppose it now comes toward us. We need to move a focusing group in the lens to keep its image sharp. The quicker the camera can supply measurements, the more often it can correct the focus. But a stream of slightly blurred pictures presents a puzzle. A point focused in front of the sensor and one focused behind it can both appear as small discs. Which way should the motor turn?
+The player runs straight toward us. We can keep the racket upright and still miss focus. A point focused in front of the sensor and one focused behind it can both appear as small discs. Which way should the motor turn?
 
 Try covering the left half of the lens opening and taking a picture of an out-of-focus vertical edge, then covering the right half instead. The rays from opposite sides travel at different slopes. They meet at the correct image plane. On one side of that plane the left bundle lands farther to the left, and on the other side the ordering reverses. Compare the positions of the edge in the two pictures and the sign of the shift tells us which way we missed.
 
+\topic{measuring-focus-from-a-pair-of-views}{Measuring focus from a pair of views}
+
+Now replace the two photographs with a single exposure. Put a small lens over two collecting regions as in \revisit{10}{how-a-curved-collection-path-helps-autofocus}{the split pixel}. Can we obtain the two views simultaneously?
+
+\sketch{pupil}{The two colored paths represent different parts of the lens opening. Compare which one is higher at each dashed line.}
+
+Across many pixels we can form two faint views of the same edge. The direction in which one must slide to match the other tells the camera which way to move the lens. This is the idea behind on-sensor \emph{phase-detection autofocus}, or PDAF. It also gives us a new reason to worry about time. A perfectly measured focus correction can be out of date by the time the shutter fires.
+
 \plot{focus}{Separated pupil samples coincide at the focus plane and separate on either side. The sign changes across focus. The geometry shows the centroids of two angular bundles.}
 
-A split photodiode under a microlens performs a version of this experiment simultaneously. Recall the angular responses in Chapter 10. The left and right collecting regions favor different parts of the lens opening, or pupil. Gather the left readings across a patch of the image and we obtain one view of the edge. Gather the right readings and we obtain the other. Measuring their displacement is called phase-detection autofocus. A camera relying only on overall contrast often has to move the lens and see whether sharpness improves.
+A camera relying on contrast alone often has to try moving the lens to see whether sharpness improves. A calibrated displacement can tell the motor both the direction and the approximate size of its first move.
 
 If the centroids of the two ray sets have slopes $u_L$ and $u_R$, a small axial error $\Delta z$ produces a disparity $\Delta x\simeq(u_R-u_L)\Delta z$. At a slope separation 0.12, 20 micrometers of defocus gives 2.4 micrometers of disparity, 0.6 pixel on a 4 micrometer grid. Correlating many samples permits fractional-pixel estimates. Lens pupil position, vignetting, microlens geometry and aberrations change the calibration.
 
 Why use a patch of pixels when each site already gives us two numbers? A disagreement at one site could mean that the two readings sampled different sides of a dark stripe. We need the shape of that stripe across its neighborhood to measure a displacement. One way is to slide the two sets of samples past one another in software, calculating the agreement at each trial shift and interpolating near the best match.
 
+Consider the edge of the white vest as the athlete runs toward us. Both halves of a split pixel fill. Suppose their extra electrons spill into a single \revisit{13}{accounting-for-the-window-and-the-jacket}{overflow store}. We may know the total brightness very accurately. What information about which side was brighter has survived? We will test this proposal with numbers in \revisit{16}{can-we-recover-focus-after-the-halves-spill}{the runner's camera}.
+
 Horizontal disparity requires local variation along the horizontal axis. A uniformly lit wall or purely horizontal stripes give weak information. Orthogonal subdivisions and more elaborate photodiode geometries address directionality~\cite{af}. Masked phase sites sacrifice some light and may need interpolation. A dual-pixel design can add the halves for imaging, with noise depending on whether addition occurs before or after independent reads.
 
-\topic{Why low-light autofocus hunts}
+\topic{why-low-light-autofocus-hunts}{Why low-light autofocus hunts}
 
 Take a very small shift $d$ of a smooth image profile $I(x)$. To first order the change at a sample is $d\,I'(x)$. A steep edge produces a large, detectable change for a small shift. On a flat wall the derivative is nearly zero. Under independent Gaussian noise of variance $\sigma_i^2$, the information about a small shift scales with the sum of $I'(x_i)^2/\sigma_i^2$ over the patch, with the noise of both views included as appropriate. This explains why hundreds of almost uniform samples can say less than a few well-lit edges.
 
@@ -188,7 +178,7 @@ To investigate a low-light complaint, compare a stationary high-contrast target 
 
 \problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}
 
-\topic{The racket, the ball and the gaps between frames}
+\topic{the-racket-the-ball-and-the-gaps-between-frames}{The racket, the ball and the gaps between frames}
 
 Bring the Alpha 9 III back to the court. Sony quotes up to 120 frames per second with autofocus and autoexposure tracking~\cite{a9,a9flash}. At that rate the starts of successive frames are about 8.33 milliseconds apart. At 1/4000 second each exposure lasts only 0.25 millisecond. The camera is observing three percent of the elapsed time in this example, even though it is producing 120 pictures every second.
 

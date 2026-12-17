@@ -2,11 +2,11 @@
 
 \names{Active-pixel CMOS, 4T pixels and shared readout}
 
-On a long exposure of a city skyline, when does a pixel actually have to make a measurement accurate enough to distinguish the two darkest buildings? You might imagine an amplifier listening to the photodiode for the whole thirty seconds. A common design can spend almost all that time collecting light with its connection to the column switched off. The critical voltage measurement happens in the brief interval after the shutter closes for that row.
+Find the window in the lower middle of \revisit{5}{how-does-cmos-read-the-picture-in-place}{our six-pixel camera}. In a thirty-second photograph of a skyline it might spend nearly thirty seconds collecting its 900 electrons with the column wire disconnected. At the end of its turn we have to stop the exposure accurately, measure the packet and let the next row use the wire. How much of that work can we prepare while the shutter is still open?
 
 A camera box may say simply CMOS. A circuit paper might call the same family of designs \emph{4T}, short for four transistors. If one transistor can turn the voltage from a little group of electrons into a reading, what are the other three doing? Let's try to use just the one and add the others when we get stuck.
 
-\topic{What goes wrong when we connect a wire?}
+\topic{what-goes-wrong-when-we-connect-a-wire}{What goes wrong when we connect a wire?}
 
 A wire looks almost costless in a drawing. The moment you build one across several thousand pixels it becomes quite a substantial electrical object. Electric charge has to move onto or off it whenever its voltage changes. Try connecting the tiny measuring point directly to this long wire. The packet that would have made a very visible voltage change on its own now has to change the voltage of the wire too. The larger the wire's capacitance, the smaller the change.
 
@@ -16,7 +16,7 @@ Instead we let the small measuring point control a transistor called a \emph{sou
 
 We've immediately run into a second problem. What if the top buffer wants the wire at one volt and the bottom one wants it at two? Connect both and the result depends on how hard each transistor drives the wire. We want a clean choice, so we put a switch after each buffer. All the switches across a row can share one instruction. This is the \emph{row select} transistor.
 
-\topic{How do you prepare the meter while the photograph is still forming?}
+\topic{how-do-you-prepare-the-meter-while-the-photograph-is}{How do you prepare the meter while the photograph is still forming?}
 
 At the end of Chapter 5 we had to empty the measuring point after each group of electrons. A third transistor, the \emph{reset} switch, connects it to a supply to do that. We could use the photodiode itself as the measuring point. But try resetting it just before you take a reading. You've emptied the very place where the photograph was waiting.
 
@@ -32,11 +32,11 @@ Suppose the starting voltage was a little lower today than yesterday. Since we m
 
 There is an apparent inconsistency in the drawings. If a transistor is a switch, why have we drawn one of them as a buffer? To answer that, we have to look at what its gate does between fully off and fully on.
 
-\topic{One device in four positions}
+\topic{one-device-in-four-positions}{One device in four positions}
 
-Return to the middle site of the lower row in Chapter 5. We want to follow its 900 electrons all the way to a change on the column wire. We'll do the calculation for two versions of the circuit, first with the collecting diode doing its own measuring and then with a separate FD. Watch what happens to the signal from one electron when we make the measuring point smaller.
+We can now name the jobs. One device clears the measuring point, one lets charge cross to it, one drives the column and one decides when the column belongs to us. A transistor can serve as a switch or as an amplifier. To see how it does both, we'll try a circuit with three devices before giving the measuring point its own transistor-controlled entrance.
 
-\topic{One transistor, two jobs}
+\topic{one-transistor-two-jobs}{One transistor, two jobs}
 
 A metal-oxide-semiconductor field-effect transistor (MOSFET) has a gate separated from silicon by an insulator. In an n-channel device a sufficiently positive gate relative to the source attracts electrons and forms a conducting path between source and drain. The gate draws very little steady current but requires charge to change voltage.
 
@@ -52,7 +52,7 @@ Here $C_{\rm ox}$ is oxide capacitance per area, $W/L$ the channel aspect ratio,
 
 For example, doubling the amount by which $V_{GS}$ exceeds threshold quadruples the predicted current. If we only change that excess by one percent, the current changes by about two percent. The small-change slope $g_m$ has units of amperes per volt. It will tell us how vigorously the buffer responds when a signal arrives.
 
-\topic{What three transistors can do}
+\topic{what-three-transistors-can-do}{What three transistors can do}
 
 Draw a line from the photodiode to the gate of our buffer transistor. Call this line the measuring node. Add a switch from the node to a voltage supply so we can reset it. Finally put a switch between the buffer output and the column. The buffer is connected so that its source voltage follows its gate voltage, hence the name \emph{source follower}. Count the reset transistor, follower and row selector and we have a three-transistor, or 3T, pixel.
 
@@ -62,7 +62,7 @@ This is quite a sensible design if the area needed for collecting light happens 
 
 There is a second difficulty. The reset switch leaves a slightly different voltage each time it opens. We could record that voltage at the beginning of the exposure, but we would have to remember it accurately until the exposure ended. Resetting again after measuring the signal tells us where the next exposure would start. It cannot tell us exactly where the previous one started.
 
-\topic{What the fourth transistor changes}
+\topic{what-the-fourth-transistor-changes}{What the fourth transistor changes}
 
 Insert a transfer gate TX between a pinned photodiode and a small n-type floating diffusion (FD). Move the reset and follower gate connections to FD. The four devices are TX, reset RST, source follower SF and select SEL. The PPD can now be designed for collection and storage while FD can be designed for voltage sensitivity.
 
@@ -72,17 +72,19 @@ There are two different sorts of line to follow in this drawing. RST, TX and SEL
 
 Find the photodiode on the drawing and trace the route toward the right. Until you reach FD, you are following the motion of the original electrons. At FD the line also leads to the insulated gate of SF. This is the point at which to stop tracing the electrons. To follow the effect of their voltage, start again at the source of SF and go through SEL to the column.
 
-\topic{The sequence for a single exposure}
+\topic{the-sequence-for-a-single-exposure}{The sequence for a single exposure}
 
 To clear out the previous picture, turn on RST and open the transfer gate TX together. The stored electrons now have a path away from the diode. Close the transfer path to begin integration. While the 900 electrons are collecting behind that barrier, we can do almost anything we like to FD within its operating limits. In particular we can wait until the last moment to reset it.
 
 Select the row, hold TX shut and turn RST on briefly. After RST opens, wait for the column to settle and record the reset reading. Next pulse TX. Provided the energy profile falls toward FD, the 900 electrons move across. Shut TX, allow the column to settle again and record the signal reading. We can now release the column for another row.
 
+Put the two operations on the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{shutter diagram}. For this rolling electronic exposure the left edge of the colored bar is the end of clearing the diode. The right edge is the transfer that takes the image charge out of it. Resetting FD just before that transfer leaves the picture intact because TX is shut. A mechanical curtain can end illumination earlier, leaving a packet waiting in the diode. That is why a timing diagram of the switches alone can be an incomplete account of a photograph.
+
 This time the two readings can be separated by microseconds even if the exposure took a full second. Both refer to the same initial condition on FD. That change of timing is as important for low noise as the freedom to choose the size of FD. It is the subject of the next chapter.
 
 The word \emph{floating} means that, while the switches are off, the node has no intended low-impedance connection to a supply. Its voltage is still affected by capacitance to every nearby conductor. Coupling to the transfer gate makes clock edges visible at the sense node. Gate overlap, junction depletion, interconnect, reset diffusion and amplifier input all consume part of a budget measured in femtofarads.
 
-\topic{How an electron becomes a voltage}
+\topic{how-an-electron-becomes-a-voltage}{How an electron becomes a voltage}
 
 Write $V_R$ for the reset level at FD and $V_S$ for its level after the transfer. Since each electron carries charge $-q$, adding $N$ electrons to an approximately constant capacitance gives
 
@@ -94,11 +96,11 @@ To obtain the 50 microvolts per electron that we assumed in Chapter 5, FD needs 
 
 Could we divide the capacitance by ten? The same packet would give a very convenient 450 millivolt swing. But if the node has just one volt of useful swing, it would reach its limit at 2,000 electrons. A photodiode able to store 20,000 electrons would be hard to exploit. Chapter 12 will revisit this problem with a switch that can change the capacitance partway through the read.
 
-On a camera this tradeoff shows up when you push a RAW file. A bright sign may clip even if the photodiode stored the whole exposure. The voltage swing needed to read the charge may simply be too large. That's a different failure from the blown lace in \revisit{3}{9}{Chapter 3}. Enlarging the diode would leave this sign exactly as white as it was.
+On a camera this tradeoff shows up when you push a RAW file. A bright sign may clip even if the photodiode stored the whole exposure. The voltage swing needed to read the charge may simply be too large. That's a different failure from the blown lace in \revisit{3}{what-happens-at-the-two-ends-of-an-exposure}{Chapter 3}. Enlarging the diode would leave this sign exactly as white as it was.
 
 Imagine doing the test again one stop lower on the ISO dial, with aperture and shutter time unchanged. If the sign comes back in the RAW data, we must have changed something in the measurement or encoding. If it stays white, we still have more than one suspect. In a camera whose ISO control operates after the sense node, both an overfull diode and an out-of-range node can defeat that test.
 
-\topic{Why the follower gain is below one}
+\topic{why-the-follower-gain-is-below-one}{Why the follower gain is below one}
 
 Imagine a circuit at the foot of the column that continually draws a prescribed current. It is called a current sink. When the packet arrives, the follower gate voltage falls. For an instant the transistor supplies less current than the sink removes. The column then loses charge, lowering its voltage. Since that column is attached to the source through the select switch, lowering it restores some of the gate-to-source voltage and hence the current. The column comes to rest near the point where the two currents agree again.
 
@@ -110,7 +112,7 @@ Body effect contributes $g_{mb}$, the finite output resistance contributes $g_{d
 
 There is also feedback through the gate-source capacitance. As the source follows the gate, the voltage across $C_{gs}$ changes by only $(1-A_{\rm SF})\Delta V_g$. Its effective contribution can be smaller than the bare capacitance. During settling the source may not yet follow, so the dynamic load can differ from the static one. These details matter when a designer tries to squeeze tens of microvolts more from a single electron~\cite{ph,h86}.
 
-\topic{How the column acquires its charge}
+\topic{how-the-column-acquires-its-charge}{How the column acquires its charge}
 
 A useful distinction in a pixel schematic is between the conversion capacitance and the capacitance that must be driven. Suppose a column route contributes 2 pF and FD contributes 2 fF. If the signal charge were simply shared across these capacitors, a thousand electrons would give about 80 microvolts. Isolate the same packet on FD and the step is 80 millivolts. A source follower of gain 0.85 can present 68 mV to the much larger column. The charge required there, 136 femtocoulombs, exceeds the original packet charge by a factor of about 850. The bias circuit provides it. This is a useful sanity check on the purpose of the active pixel.
 
@@ -122,7 +124,7 @@ A large follower is attractive for noise and drive. To see why an optimum size c
 
 Differentiation puts the minimum at $A=C_0/c$. In this toy model the gate contribution at the optimum equals the remaining capacitance. A smaller fixed capacitance moves the optimum toward a smaller transistor. This result relies on a single noise scaling law. Real source followers have thermal, flicker and discrete trap terms with different bias and geometry dependencies~\cite{ph}. Still, it shows why an engineer designing a new tier must optimize signal gain and noise together.
 
-\topic{Distinguishing two kinds of memory}
+\topic{distinguishing-two-kinds-of-memory}{Distinguishing two kinds of memory}
 
 If the dark row following our 900-electron pixel looks too bright, slow column settling is one possible cause. Another is that some electrons never reached FD. These errors have different remedies. Waiting longer after closing TX can help a column reach its final level, but it gives a stranded electron no new path across the closed gate.
 
@@ -130,7 +132,7 @@ As electrons enter FD its voltage falls. The receiving well becomes less attract
 
 A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary TX width if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
 
-\topic{When four detectors share a reader}
+\topic{when-four-detectors-share-a-reader}{When four detectors share a reader}
 
 Four PPDs can have four separate transfer gates feeding one FD, reset, follower and select. This is seven transistors for four detectors, or 1.75 per site in this simplified count. Reset and sample between transfers for full resolution. Transfer several packets before measuring for charge-domain binning. The latter saves reads if the node accepts the combined charge. Extra junctions and routes enlarge FD capacitance. Shared geometry can produce a repeating sensitivity map.
 
@@ -142,6 +144,8 @@ For a preview of the next two chapters, here is the entire calculation with a la
 
 \problem{What would adding 1 fF of routing to a 2 fF node do to a 100 microvolt rms noise source referred to the node?}{Conversion gain falls from 80.1 to 53.4 microvolts per electron. The same voltage noise rises from 1.25 to 1.87 electrons. Reducing node area can be as important as reducing amplifier voltage noise.}
 
-\topic{What a four-transistor specification leaves open}
+\topic{what-a-four-transistor-specification-leaves-open}{What a four-transistor specification leaves open}
 
 The test chip built by Chen and colleagues used a conventional 4T pinned-photodiode pixel in a 0.18 micrometer process~\cite{chen11}. Their extra high-gain amplifier sits in the column. Adding it changes the voltage presented to the converter without adding a fifth transistor to every collecting site. When two papers both report 4T, draw a boundary around the four devices above. A surprisingly large part of the camera's noise and speed still depends on what lies outside that boundary.
+
+We expect the window to lower the column voltage by 38.25 millivolts. If the starting level wanders, a single reading at the end leaves us guessing how large the drop was. We have time for a second reading. When should we make it?

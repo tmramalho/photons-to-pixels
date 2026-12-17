@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Third Edition, v3.3.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Fourth Edition, v4.0.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -52,13 +52,12 @@
 {\large #3\par}\vfill
 \noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
 \newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
-% Section numbers follow the per-chapter order used by the EPUB navigation.
-\newcounter{booktopic}[chapter]
-\newcommand{\topic}[1]{\par\Needspace{5\baselineskip}\stepcounter{booktopic}\phantomsection
-\label{topic:\thechapter:\arabic{booktopic}}\addcontentsline{toc}{section}{#1}\section*{#1}}
+% Stable keys are shared with the EPUB and independent of heading order.
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\phantomsection
+\label{topic:\thechapter:#1}\addcontentsline{toc}{section}{#2}\section*{#2}}
 \newcommand{\revisit}[3]{\hyperref[topic:#1:#2]{\textcolor{teal}{#3}}}
 \newcommand{\introchapter}[1]{%
-\clearpage\renewcommand{\thechapter}{III}\setcounter{booktopic}{0}\setcounter{equation}{0}%
+\clearpage\renewcommand{\thechapter}{III}\setcounter{equation}{0}%
 \renewcommand{\theHequation}{introIII.\arabic{equation}}%
 \chapter*{#1}\markboth{#1}{}\phantomsection\addcontentsline{toc}{chapter}{#1}}
 \begin{document}
@@ -71,7 +70,7 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily THIRD EDITION   /   3.3.0\hfill DECEMBER 2026}
+{\noindent\sffamily FOURTH EDITION   /   4.0.0\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
@@ -79,27 +78,27 @@ You know what happens when you photograph a person against a bright window. You 
 
 Bring a few photographs you know well. A RAW file you had to push by three stops, a portrait where only one eye is sharp and a photograph made under artificial light will do nicely. Keep the EXIF data handy. We'll start from the settings you chose, follow the light into silicon and come back to the file to see whether the difference would survive an edit or a print.
 
-\study{If you've come straight from a shoot}{For noisy shadows, start with \revisit{4}{6}{the ISO 6400 test}. For highlights that blink on the camera but recover in a RAW editor, see \revisit{8}{12}{the red flower}. For a sharp but distorted racket, compare \revisit{11}{2}{three Nikons} with \revisit{15}{1}{a global shutter}. For a soft landscape, try \revisit{19}{8}{the aperture series}.}
+\study{If you've come straight from a shoot}{For noisy shadows, start with \revisit{4}{a-noise-budget-for-a-photograph}{the ISO 6400 test}. For highlights that blink on the camera but recover in a RAW editor, see \revisit{8}{what-the-camera-writes-to-the-file}{the red flower}. For a sharp but distorted racket, compare \revisit{11}{what-would-change-in-the-tennis-photograph}{three Nikons} with \revisit{15}{what-has-to-wait-in-the-last-row}{a global shutter}. For a soft landscape, try \revisit{19}{can-a-disc-wider-than-a-pixel-still-convey-detail}{the aperture series}.}
 
-\study{If you want to follow one HDR photograph}{Begin with \revisit{13}{7}{what the photodiode saves}. Try lifting the shadows and pulling down the highlights in \revisit{14}{12}{the hotel room}. Then compare \revisit{14}{15}{a print and an HDR screen} and look at \revisit{23}{12}{the halos around a shop window}. Lab 11 contains the room and both simulated camera designs.}
+\study{If you want to follow one HDR photograph}{Begin with \revisit{13}{accounting-for-the-window-and-the-jacket}{what the photodiode saves}. Try lifting the shadows and pulling down the highlights in \revisit{14}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room}. Then compare \revisit{14}{what-changes-on-an-hdr-display}{a print and an HDR screen} and look at \revisit{23}{why-does-my-hdr-photograph-look-overprocessed}{the halos around a shop window}. Lab 11 contains the room and both simulated camera designs.}
 
-\study{From a camera label to a circuit}{Use the linked guide to camera specifications immediately before the references to find a term. Under each chapter title you will find terms from menus, specifications, reviews or detector data sheets. Some of the underlying physics has no menu name. Read the opening drawings in sequence, then follow the same ideas into the equations. The introduction to Part III links the practical problems to the chapters that follow. Chapter 30 links back to the earlier explanations of each technique. The last section takes you to a documented camera, sensor or test chip. Use the numbered link there to see what the manufacturer or researcher actually disclosed.}
+\study{From a camera label to a circuit}{Use the linked specification guide before the references to find a term. Each chapter starts with familiar names and visits a real camera, test chip or sensor. The numbered citations take you to the published evidence.}
 
-\study{Where to begin}{If circuits are unfamiliar, read Chapters 3 through 7 in order. In Chapter 5 we will follow the same six pixels through two different cameras. It is worth drawing the six numbers on a piece of paper and moving them as you read. For a question about diffraction, begin with Chapters 17 through 21. Chapters 1 and 4 supply the background in light and noise.}
+\study{Reading from the beginning}{In Chapters 5 to 9, keep track of the 900 electrons from one \revisit{5}{where-does-the-bright-patch-go-in-a-ccd}{bright window}. By the time you have a number in a RAW file you can run the argument backward to measure a camera. Then follow the pianist, the sign and the moving hand through Part III. At the finish line, a single \revisit{17}{calculating-the-image-distance}{stitch on a vest} gives us a test for every stage from the lens to the final print.}
 
-\study{Working with the equations}{The argument usually begins with a picture or a numerical example. If a derivation is hard to follow, keep the example in mind and try the result with its numbers. Appendices A through D take several derivations further. Appendix E collects units and symbols, and Appendix F is a glossary. Each chapter includes a question and a worked answer.}
+\study{Working with the equations}{Keep the photograph in mind as you work through the numbers. Each chapter includes a question and a worked answer. Appendices A through D extend the derivations, E collects units and F is a glossary.}
 
-\study{Reading the drawings}{Look first for the direction in which light enters. In a cross section, the vertical dimension represents depth into the device. In a potential diagram the same direction on the page can represent energy. If you are unsure which way an electron should move, draw a downward arrow on a graph of its potential energy. In a circuit diagram a connecting line represents a common electrical potential, even if the physical wiring follows a complicated path through the chip.}
+\study{Reading the drawings}{In a cross section, the vertical direction represents depth. In a potential diagram it can represent energy. Electrons tend to move downhill in potential energy. In a circuit, a continuous wire marks a common electrical potential however far it travels.}
 
-\study{Keeping track of scale}{A camera chip three centimeters wide could fit ten thousand three-micrometer pixels across one row. A micrometer is a thousandth of a millimeter. A nanometer is a thousandth of a micrometer. We will use nanometers for visible wavelengths, micrometers for pixels and millimeters for lenses. When two appear in one formula, it is worth converting them to the same unit before doing anything else.}
+\study{Keeping track of scale}{Ten thousand three-micrometer pixels fit across a chip three centimeters wide. We use nanometers for wavelengths, micrometers for pixels and millimeters for lenses. Each unit is a thousand times the previous one.}
 
-\study{Trying the experiments}{Appendix G introduces eleven companion notebooks. You can run the simulations without camera files. Appendix H gives routes into the research literature. Numbered citations lead to the bibliography, where each title links to a paper, technical document or specification. The proposed cameras and illustrative circuit values are design exercises. When we examine published work, we distinguish the authors' measurements from calculations made here.}
+\study{Trying the experiments}{Appendix G introduces eleven notebooks. The simulations run without camera files. Appendix H guides you to the research. The cameras we design are exercises. For published devices we distinguish measured results from our calculations.}
 \begingroup
 \makeatletter
 \renewcommand*{\l@chapter}{\@dottedtocline{0}{0em}{1.65em}}
 \makeatother
-\setlength{\parskip}{2.0pt}
-\tableofcontents
+\setlength{\parskip}{0.35pt}
+\small\tableofcontents
 \endgroup
 \mainmatter
 \division{I}{Detecting light}{Shooting a portrait at f/4, you can brighten a face by opening the aperture, slowing the shutter or raising ISO. Which change will leave you with the cleanest skin tones in the print?}{1}
@@ -111,7 +110,7 @@ Bring a few photographs you know well. A RAW file you had to push by three stops
 \input{chapters/intro3}
 \clearpage\endgroup
 \chapters{10}{17}
-\division{IV}{Lenses and spatial detail}{Stopping down can sharpen the far eye in a portrait and soften the eyelashes on the near one. We'll follow the image from the entrance pupil to a crop on screen to see what sets the best aperture.}{4}
+\division{IV}{Lenses and spatial detail}{One stitch on the runner's vest is in bright sun. A second lies in the shadow of a fold. Can the lens still separate them when we stop down, and will the camera record the right spacing?}{4}
 \chapters{17}{22}
 \division{V}{The complete camera}{The pocket zoom, the phone and the studio camera can all fill the same print. What happens to detail in the shadows, the texture of a coat and the glow of a sign along the way?}{5}
 \chapters{22}{26}

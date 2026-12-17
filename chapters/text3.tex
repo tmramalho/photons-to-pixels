@@ -6,7 +6,7 @@ Zoom in on a sunlit wedding dress. As you open the aperture in third stops, the 
 
 A specification such as 3.76 micrometers tells you how far it is from one pixel center to the next. A detector data sheet may also give the \emph{full well capacity} in electrons. What is the well, and how can a flat piece of silicon have a depth that we measure in electrons?
 
-\topic{Who owns an electron born between two pixels?}
+\topic{who-owns-an-electron-born-between-two-pixels}{Who owns an electron born between two pixels?}
 
 Suppose you and I draw a line down the middle of a photograph. We agree that you'll count every electron generated to the left of the line and I'll count the ones on the right. We can put two electrical contacts on the silicon. How will an electron know which one to go to?
 
@@ -20,7 +20,7 @@ What if we could arrange for all those little movements to favor one direction s
 
 Notice that the field helps us twice. It guides the electron and it sweeps its partner away from it, making an early reunion less likely. A junction arranged to collect charge from light is a \emph{photodiode}.
 
-\topic{How do we close the door after each arrival?}
+\topic{how-do-we-close-the-door-after-each-arrival}{How do we close the door after each arrival?}
 
 Imagine drawing a map showing how much energy an electron would have at each position. Make a low spot surrounded by higher ground. An electron that loses energy as it settles into the low spot now needs an extra push to get out. This is the well. We can change its shape electrically because voltage changes the energy of a charged particle.
 
@@ -30,19 +30,19 @@ If the walls were permanent we would have a good collector and a terrible camera
 
 Every electron we add repels the next one a little. Eventually it becomes easy for additional electrons to escape by some route. That is one way of reaching full well. Another part of the camera may reach its limit earlier. As we work out how to shape the well, keep those two meanings of a full pixel separate.
 
-\topic{How the field forms and the well empties}
+\topic{how-the-field-forms-and-the-well-empties}{How the field forms and the well empties}
 
 Suppose the sensor absorbs a green photon exactly where we hoped. An electron is now free to move through the crystal, leaving a hole behind. In a uniform piece of silicon, nothing tells that electron which part of the camera it belongs to. It can wander, meet a hole and disappear from our count. Even if it survives, several neighboring pixels might have an equal claim on it.
 
 We would like to arrange a force that sends electrons one way and holes the other, then provide a place where the electrons can wait until the shutter closes. The first part can be accomplished with a junction between two kinds of silicon. The second will require us to modify that junction so that we can fill and empty it repeatedly.
 
-\topic{Adding carriers without charging the whole chip}
+\topic{adding-carriers-without-charging-the-whole-chip}{Adding carriers without charging the whole chip}
 
 Each silicon atom normally contributes four electrons to bonds with its neighbors. Replace one with a phosphorus atom, which has five outer electrons. The extra electron is weakly bound and can readily become mobile at room temperature. The phosphorus atom, called a \emph{donor}, is then a positively charged ion fixed into the lattice. Its charge balances that of the mobile electron. A region made this way is called n-type because the more numerous mobile carriers are negative.
 
 Boron has three outer electrons. When a boron impurity accepts an electron from a nearby bond, it leaves a mobile hole and becomes a fixed negative ion. Silicon containing an excess of these acceptors is p-type. The controlled introduction of impurities is called doping. Both regions can be electrically neutral in bulk. The distinction that will matter is that the mobile charges can cross from one region to the other while the ions stay behind.
 
-\topic{Why an electric field appears at the boundary}
+\topic{why-an-electric-field-appears-at-the-boundary}{Why an electric field appears at the boundary}
 
 Imagine making the left part of a wafer n-type and the right part p-type. Electrons jostle randomly on both sides. Since there are far more mobile electrons on the left, more cross from left to right than from right to left. This net spreading from high to low concentration is called \emph{diffusion}. Holes diffuse in the opposite direction.
 
@@ -54,7 +54,7 @@ As more carriers diffuse across, the field strengthens until motion driven by th
 
 Now let our photon be absorbed inside that region. The new electron and hole are an extra pair, above the equilibrium population. The existing field drives them apart. If we connect the sides through an external measuring circuit we can observe a photocurrent. If we isolate a suitable collecting region, we can let the electron change the charge stored there. This second arrangement is particularly useful in a camera because it adds up arrivals over the exposure.
 
-\topic{Reading the same story on an energy diagram}
+\topic{reading-the-same-story-on-an-energy-diagram}{Reading the same story on an energy diagram}
 
 There is a compact way of describing equilibrium that explains why device drawings show bent bands. At temperature $T$, the probability that a single allowed electron state of energy $E$ is occupied is
 
@@ -66,7 +66,7 @@ For ordinary moderate doping the electron density is approximately $n=N_C\exp[-(
 
 \study{Which direction is downhill?}{Electrostatic potential is $\phi$. An electron's potential energy is $-q\phi$. Higher electrostatic potential means lower electron energy. Device papers sometimes plot one and sometimes the other, occasionally with the vertical axis reversed. Before interpreting any transfer diagram, mark the direction an electron would move. All energy sketches here place lower electron energy lower on the page.}
 
-\topic{How much silicon helps collect the light?}
+\topic{how-much-silicon-helps-collect-the-light}{How much silicon helps collect the light?}
 
 We can widen the depleted region by connecting the n side to a more positive voltage relative to the p side. This arrangement, called reverse bias, pulls the abundant mobile carriers farther away from the junction. A larger volume now contains a field that promptly separates a photogenerated pair. How much extra volume do we get for another volt?
 
@@ -82,7 +82,7 @@ There is no sharp optical boundary at the end of this width. A photon absorbed j
 
 In one dimension the root-mean-square displacement after time $t$ is $\sqrt{2Dt}$, where $D$ measures how rapidly the population spreads. When generation is continuous and the mean lifetime is $\tau$, the steady excess population away from a localized source falls on a length scale $L=\sqrt{D\tau}$. These expressions answer different questions about the same motion. A long lifetime can improve the response to red photons absorbed deep in the wafer while making the boundaries between neighboring pixels less distinct.
 
-\topic{The pinned photodiode in a camera}
+\topic{the-pinned-photodiode-in-a-camera}{The pinned photodiode in a camera}
 
 A simple way to use a junction as an integrator is to charge it to a reverse voltage, disconnect the supply and watch the photogenerated carriers gradually discharge it. There are two practical difficulties. We have to decide how to measure a small change on the same structure whose area we chose to catch light. We also have to contend with the places where the junction meets the surface. Imperfect bonds there introduce states in the gap that can generate carriers even in darkness.
 
@@ -94,7 +94,7 @@ Trace one exposure across the drawing. First a receiving region beside the diode
 
 Raise the barrier again. As the exposure proceeds, electrons accumulate in the well and modify its potential. When it is time to read, the gate opens a route to the separate receiving region marked floating diffusion. Floating means that during measurement no supply fixes its voltage. The amount delivered can therefore change that voltage. Separating the collecting area from the measuring region will give us considerable freedom in Chapter 6.
 
-\topic{What happens at the two ends of an exposure?}
+\topic{what-happens-at-the-two-ends-of-an-exposure}{What happens at the two ends of an exposure?}
 
 A well has a finite capacity, called its full well. As electrons accumulate, the barrier to escape becomes smaller relative to the stored population. If the easiest route out leads into a neighboring pixel, a small bright light can grow a conspicuous streak, called blooming. Engineers often arrange an easier route to a drain. Chapter 13 explores a design that collects the overflow and measures it too.
 
@@ -106,10 +106,14 @@ We could measure a long series of dark pictures and subtract the mean for each l
 
 \problem{What changes if you double reverse bias on a junction with a 0.7 V built-in potential, from 1 to 2 V?}{Width scales by $\sqrt{2.7/1.7}=1.26$. The built-in potential matters. The approximate junction capacitance falls to 79\% of its original value.}
 
-Go back to the lace. Suppose the shoulder sends 12,000 and 15,000 electrons to neighboring sites at f/5.6, with room for 20,000 in each. Open one stop to f/4 and both sites fill. Stop down again and the pattern returns. A drop of one stop in ISO at f/4 could make the JPEG darker, yet both sites still hold the same 20,000 electrons. This is a physical limit on highlight recovery.
+At f/5.6 two threads on the shoulder give us 12,000 and 15,000 electrons. Open to f/4. Both sites now hit their 20,000-electron limit. Lowering ISO might darken the JPEG. What happened to the difference between the threads?
 
-Check the surrounding dark stitches too. A white patch confined to the brightest threads suggests clipping. If charge spills into adjacent sites it can make the patch grow beyond its optical image, a defect called blooming. An anti-blooming drain protects the neighboring stitches. In \revisit{13}{7}{Chapter 13} we'll see why an HDR designer might want to keep the charge that drain throws away.
+If the white patch grows into adjacent dark stitches, excess charge may be spilling into neighboring sites. This is \emph{blooming}. A drain protects the neighbors. In \revisit{13}{accounting-for-the-window-and-the-jacket}{Chapter 13} we'll put the discarded charge to work.
 
-\topic{Finding the photodiode in a circuit paper}
+\sketch{lace-drain}{The difference between the threads went down the drain.}
 
-Chen and colleagues built a test imager with a pinned photodiode and four transistors per pixel~\cite{chen11}. The pinning layer helps control the potential at the surface, where defects can otherwise generate electrons even in darkness. Look at what the authors could change in the columns while leaving that photodiode in place. Their experiment lets us follow the same physical detector into Chapters 6 and 7 and see why cameras built around similar collecting sites can have quite different read noise.
+\topic{finding-the-photodiode-in-a-circuit-paper}{Finding the photodiode in a circuit paper}
+
+Chen and colleagues used a pinned photodiode with four transistors~\cite{chen11}. The pinning layer helps suppress surface dark current. We'll follow their circuit in Chapters 6 and 7.
+
+Stop back down to f/5.6 to save the sunlit lace. Why does the shaded fold look rougher when you brighten it in the edit?

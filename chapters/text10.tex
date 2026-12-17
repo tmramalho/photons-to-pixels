@@ -4,9 +4,11 @@
 
 At 1/320 second the dark stripe on the pianist's jacket gave us just eight electrons. Now recompose with the pianist near the edge of the frame. The corner is a stop darker. You switch on the lens profile, the jacket brightens again, and suddenly there's more shadow noise on that side of the photograph. Where did we lose the light?
 
+Use our measured noise floor. A patch that gave eight electrons now gives four. Multiply by two in the editor and the patch has the right average again, but the three-electron read error now looks like six on the original scale. Including photon noise, the spread is $2\sqrt{4+9}\simeq7.2$ instead of 4.1. We have a practical reason to follow the light through the last few micrometers of the camera.
+
 When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
 
-\topic{Can light get through the wiring?}
+\topic{can-light-get-through-the-wiring}{Can light get through the wiring?}
 
 The column wire we drew in Chapter 6 has to be made of something. So do the lines that operate the transfer gates, carry power and choose a row. Look straight down on this little neighborhood and you will find gaps through which light can reach the diode. Look from one side and the gaps in the different floors of wiring may no longer line up.
 
@@ -16,7 +18,7 @@ You could put a tiny lens over each opening to gather the incoming bundle and st
 
 Why can't we simply shine light into the back of an ordinary thick wafer? Think of the blue photon from Chapter 2. It may be absorbed almost as soon as it enters, leaving an electron a very long way from the intended collector. A back-illuminated device needs careful thinning and surface treatment. Success depends as much on where the electron goes after absorption as on getting the light through.
 
-\topic{Why shift a perfectly centered lens?}
+\topic{why-shift-a-perfectly-centered-lens}{Why shift a perfectly centered lens?}
 
 Imagine standing in the center of the sensor and looking back through the main lens. The bright opening will usually be centered over you. Walk toward a corner and look again. In many lens designs the opening is now off to one side. A bundle aimed straight down through the middle of a microlens is a poor model for what arrives here.
 
@@ -28,13 +30,13 @@ A ray can reach the neighboring pixel before it is absorbed. Alternatively, the 
 
 A camera measuring the whole pair would call this a success. Someone trying to distinguish the stripes would disagree. This explains why we shall need a test with a pattern as well as a test with uniform light.
 
-\topic{Following light through the stack}
+\topic{following-light-through-the-stack}{Following light through the stack}
 
 Suppose two sensors give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
 
 There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
 
-\topic{Which photons enter the count?}
+\topic{which-photons-enter-the-count}{Which photons enter the count?}
 
 Consider 100 photons incident over the footprint of one red-filtered site. Suppose 70 pass the filter and coatings, 60 enter active silicon under that site, 50 are absorbed there and 46 carriers reach the intended diode. The external efficiency for this site and wavelength is 46\%. The collection efficiency of the absorbed population in that volume is 92\%. If six of the other photons cause a neighboring response, summing the entire array counts useful energy but hides a spatial and color error.
 
@@ -42,13 +44,13 @@ Imagine drawing a square around our pixel on a plan of the array. Its width is t
 
 Geometric fill factor is the projected fraction of a cell occupied by its photosensitive region. Effective optical collection can exceed that fraction because a microlens redirects light. It can also fall below it for oblique incidence. In a camera, measure the response as a function of angle, wavelength, aperture and field position~\cite{h1,a15}.
 
-\topic{The route through a front-illuminated pixel}
+\topic{the-route-through-a-front-illuminated-pixel}{The route through a front-illuminated pixel}
 
 The side of the wafer on which transistors and their connections are made is called the front. In a front-side illuminated sensor, or FSI sensor, light approaches from that side. Looking down from the camera lens, we may first encounter a tiny lens covering the site, then a color filter, then a stack of insulating material with several levels of metal lines embedded in it. Only after threading a way between those lines does light reach the silicon.
 
 The microlens bends the incoming bundle toward an opening in the wiring. A transparent channel with a higher refractive index than its surroundings can help guide light down through the insulator. The difficulty is much like looking through a deep window recess from an angle. Even if the window looks wide open from straight ahead, one wall of the recess can hide much of it from the side. Adding another metal layer for electrical routing can make that problem worse.
 
-\topic{What changes when we illuminate the back}
+\topic{what-changes-when-we-illuminate-the-back}{What changes when we illuminate the back}
 
 In backside illumination, abbreviated BSI, the wiring can stay where fabrication put it. The manufacturer supports the finished structures, thins the silicon from the opposite side and prepares that newly exposed surface to receive light. The color filters and microlenses now face a route into the silicon that avoids the front wiring. Looking from the camera lens, you encounter the absorbing material before the metal.
 
@@ -56,9 +58,13 @@ Why go to the trouble of thinning? Chapter 2 gave us two reasons. An electron ge
 
 \plot{stack}{Sections from the incident-light side downward. In the two-layer pixel example, active pixel devices have moved to a dedicated plane. The photodiode plane can retain transfer structures.}
 
-\topic{Why the corners of the sensor are different}
+\topic{why-the-corners-of-the-sensor-are-different}{Why the corners of the sensor are different}
 
 A lens whose opening is large in relation to its focal length is often called a fast lens because it admits enough light to allow a shorter exposure. The f-number expresses the focal length divided by the apparent diameter of that opening. Chapter 17 develops this geometry. For now consider one point near the corner of the scene. Rays from it can enter through different parts of the lens opening and converge on the same point of the image. A convenient representative is the chief ray, which passes through the center of the aperture stop, the opening limiting the bundle. At the sensor it can be appreciably tilted relative to the surface normal, the line perpendicular to the chip.
+
+If you look into the lens from the sensor side, the image of the limiting opening is called the \emph{exit pupil}. A corner pixel sees it off to one side. Draw a line back toward its center and you have the image-side chief ray. Draw lines toward its rim to get the spread of directions a microlens must accept.
+
+\sketch{pupil-corner}{Looking back toward the lens. The same exit pupil sends a centered bundle to the middle and an inclined bundle to the corner. A split detector can also keep track of which side the rays came from.}
 
 Inside a transparent layer of refractive index $n$, Snell's law gives $\sin\theta_{\rm layer}=\sin\theta_{\rm air}/n$ for a flat boundary from air. Picture a right triangle with vertical side equal to the layer thickness $h$. Its horizontal side is the distance the ray travels sideways while crossing the layer. Thus
 
@@ -76,7 +82,7 @@ Take the one-stop corner falloff literally. Eight expected electrons have become
 
 To investigate, try the same focal length wide open and two stops down. Lengthen the shutter time by a factor of four to match the center. Compare the uncorrected corner-to-center ratios in each color channel. Lens vignetting often eases when stopped down. A persistent color cast suggests checking the angle of the light at the sensor as well. Two lenses of the same focal length can have different exit pupils, so their rays needn't meet the corner microlenses at the same angles.
 
-\topic{Two ways to give an electron the wrong address}
+\topic{two-ways-to-give-an-electron-the-wrong-address}{Two ways to give an electron the wrong address}
 
 Suppose a photon passes the red filter and then crosses the boundary into the silicon under a green-filtered neighbor. If that neighbor collects the electron, it reports a red photon as part of its green response. This is optical crosstalk. Alternatively, the photon might be absorbed squarely under red and the electron might diffuse across the boundary before collection. That is electrical crosstalk. Both processes can produce exactly the same wrong number in the file.
 
@@ -86,23 +92,19 @@ A deep trench etched between sites can confine light by refractive-index contras
 
 \plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. The total signal stays fixed while the contrast of fine patterns falls.}
 
-\topic{How much of the shirt pattern survives?}
+\topic{how-much-of-the-shirt-pattern-survives}{How much of the shirt pattern survives?}
 
 Let the true signal alternate between 100 and zero along a row, one bright stripe and one dark stripe for every two pixels. Let each site give eight percent of its signal to the neighbor on each side and keep 84 percent. A bright site now records 84. A dark site receives eight from the left and eight from the right, giving 16. The mean remains 50, but the difference has fallen from 100 to 68. On the wall, where every site had the same neighbors as itself, there would have been no change at all.
 
-To predict the result for wider stripes, write the ideal values as $x_i$ and the measured values as $y_i$. With leakage $a$ to either side, $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. For a cosine that completes $f$ cycles per pixel, the two neighbors are shifted by opposite phases $2\pi f$. Adding them cancels the sine terms and gives $2\cos(2\pi f)$ times the original cosine. The ratio of measured to original amplitude is therefore
+If we know that eight percent leaks each way, restoring a difference of 68 to 100 seems easy. But that correction also magnifies any noise added later. Would we have to apply the same correction to a much broader stripe? Save the numbers 84 and 16 for \revisit{20}{how-neighbors-reduce-the-contrast-of-a-stripe}{the contrast calculation}.
 
-\begin{equation}H(f)=1-4a\sin^2(\pi f).\end{equation}
-
-At $f=0$ this gives one, as expected for the wall. At $f=1/2$, the fastest alternating pattern the grid can represent, it gives $1-4a$. This frequency is called the Nyquist frequency. Our answer of 0.68 means a software correction would need to multiply that component by 1.47. It would also amplify any noise added to that component after mixing. Where adjacent sites have different filters, the calculation must couple colors as well as positions.
-
-\topic{When a ray drawing is insufficient}
+\topic{when-a-ray-drawing-is-insufficient}{When a ray drawing is insufficient}
 
 A pitch of $0.8\um$ is only about one and a half green wavelengths in air. At that scale the wave from Chapter 1 can spread at an opening and interfere with reflections from nearby structures. A practical calculation needs to determine where the electromagnetic field deposits energy and, separately, where the carriers generated at each location end up.
 
 One approach solves Maxwell's equations over a repeating color tile. In a passive nonmagnetic material represented by a complex relative permittivity $\epsilon_r$, the imaginary part describes absorption for the $\exp(-i\omega t)$ convention. With peak field amplitude $E$ and vacuum permittivity $\epsilon_0$, the local time-averaged absorbed power per volume is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$. Dividing by photon energy gives an absorption rate per volume. Weight it by the chance of reaching each diode, or use it as a source in a device calculation of drift and diffusion. High intensity in an electrically inaccessible region contributes little to a photograph.
 
-\topic{How a curved collection path helps autofocus}
+\topic{how-a-curved-collection-path-helps-autofocus}{How a curved collection path helps autofocus}
 
 A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 15 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
 
@@ -120,10 +122,10 @@ For matched halves illuminated by a symmetric cone we expect a zero near the int
 
 If ten percent of each half leaks symmetrically into the other, the sum stays fixed while the difference shrinks by a factor 0.8. The angular slope falls by the same factor. A conventional flat-field efficiency test could miss nearly the entire failure. An angle sweep on both sides of the array, repeated at several wavelengths, is a better diagnostic.
 
-We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
+\problem{Suppose a site keeps half its signal and gives a quarter to each neighbor. What happens to alternating sites of 100 and zero?}{The bright sites retain 50. The dark ones receive 25 from each side. Every site reads 50. Knowing the mixing fractions cannot distinguish this fabric from a gray wall.}
 
-\problem{At $a=0.25$ in the one-dimensional model, what happens to an alternating black and white test pattern?}{Every measured site becomes the same gray. The transfer function is zero at Nyquist. Exact calibration cannot recover that component from this single observation.}
-
-\topic{A back-illuminated pixel with two separate design problems}
+\topic{a-back-illuminated-pixel-with-two-separate-design-problems}{A back-illuminated pixel with two separate design problems}
 
 Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 13 we will follow the same device through a bright exposure.
+
+We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?

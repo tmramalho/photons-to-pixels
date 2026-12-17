@@ -66,14 +66,22 @@ with fitz.open("Photons.pdf") as pdf:
     assert len(topics)==sum(p.read_text().count(r'\topic{') for p in Path("chapters").glob("*.tex"))
     for title,n in topics:
         assert n>0 and normalized(title) in page_text[n-1], (title,n)
-    # The same numbered headings serve the book, the EPUB and the excerpt.
+    # The same named headings serve the book, the EPUB and the excerpt.
     # Check actual PDF link targets, including headings that share a page.
     from itertools import groupby
     manuscript = Path('chapters/text30.tex').read_text()
-    backrefs = [(int(ch),int(sec)) for ch,sec in
-                re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',manuscript)]
+    backrefs = [(int(ch),sec) for ch,sec in
+                re.findall(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}',manuscript)]
     assert backrefs and all(0 < ch < 30 for ch,sec in backrefs)
     intro_title = Path('chapters/intro3.tex').read_text().splitlines()[0].split('{',1)[1][:-1]
+    # Resolve keys by heading, including destinations sharing a page.
+    keys = {}
+    for ch in range(1,31):
+        raw = Path(f'chapters/text{ch}.tex').read_text()
+        pairs = re.findall(r'^\\topic\{([a-z0-9-]+)\}\{(.+)\}$',raw,re.M)
+        assert len(pairs) == raw.count(r'\topic{')
+        assert len({slug for slug,_ in pairs}) == len(pairs)
+        keys[ch] = iter(pairs)
     chapter = 0
     in_intro = False
     starts, targets, page_labels = {}, {}, {}
@@ -85,12 +93,13 @@ with fitz.open("Photons.pdf") as pdf:
                 continue
             chapter += 1
             starts[chapter] = page-1
-            sec = 0
-        if level==3 and not in_intro:
-            sec += 1
+        if level==3 and not in_intro and chapter in keys:
+            sec,heading = next(keys[chapter])
+            assert normalized(heading) == normalized(title), (chapter,heading,title)
             key = (chapter,sec)
             targets[key] = (page-1,round(dest['to'].y,1))
             page_labels[key] = pdf[page-1].get_label()
+    assert all(next(it, None) is None for it in keys.values())
     def runs(items):
         # A link that wraps onto two lines has more than one annotation.
         return [k for k,_ in groupby(items)]
@@ -102,12 +111,12 @@ with fitz.open("Photons.pdf") as pdf:
     # Verify the links in the new chapter and in the revised numbered chapters.
     for key in ('intro3',*range(1,30)):
         path = 'intro3' if key == 'intro3' else 'text'+str(key)
-        earlier = re.findall(r'\\revisit\{(\d+)\}\{(\d+)\}',Path('chapters/'+path+'.tex').read_text())
+        earlier = re.findall(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}',Path('chapters/'+path+'.tex').read_text())
         stop = starts['intro3' if key==9 else 10 if key=='intro3' else key+1]
         links = [(a['page'],round(a['to'].y,1))
                  for p in range(starts[key],stop) for a in pdf[p].get_links()
                  if 0 <= a.get('page',-1) < starts[31]]
-        assert runs(links) == runs(targets[int(ch),int(sec)] for ch,sec in earlier), key
+        assert runs(links) == runs(targets[int(ch),sec] for ch,sec in earlier), key
     print(len(backrefs), "links to",len(set(backrefs)),"sections in",
           len(set(ch for ch,sec in backrefs)),"earlier chapters")
     print(len(pdf), "pages,", len(urls), "reference URLs")
@@ -118,23 +127,23 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 171
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 184
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
     assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
-    assert data.count(b'<p class="entry">')==66
+    assert data.count(b'<p class="entry">')==68
     assert data.count(b'<p class="names">') == 31
     assert data.count(b"<math ") == tex.count('$')//2 + tex.count(r'\begin{equation}') >= 950
     assert data.count(b'<h2 id="s') == tex.count(r'\topic{') >= 200
-    links = re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s(\d+)"',
+    links = re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s([a-z0-9-]+)"',
                        z.read("EPUB/chapter30.xhtml"))
-    assert [(int(ch),int(sec)) for ch,sec in links] == backrefs
+    assert [(int(ch),sec.decode()) for ch,sec in links] == backrefs
     for ch,sec in set(backrefs):
         body = z.read(f"EPUB/chapter{ch}.xhtml")
         assert body.count(f'<h2 id="s{sec}">'.encode()) == 1, (ch,sec)
     assert z.read('EPUB/contents.xhtml').count(b'href="intro3.xhtml"') == 1
-    for ch,sec in re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s(\d+)"',data):
-        assert f'<h2 id="s{int(sec)}">'.encode() in z.read(f"EPUB/chapter{int(ch)}.xhtml")
+    for ch,sec in re.findall(rb'class="revisit" href="chapter(\d+)\.xhtml#s([a-z0-9-]+)"',data):
+        assert f'<h2 id="s{sec.decode()}">'.encode() in z.read(f"EPUB/chapter{int(ch)}.xhtml")
 assets = [base+".pdf",base+".epub","Sensor-References.bib"]
 for name in assets:
     shutil.copyfile(name,dist/name)
@@ -151,7 +160,7 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v3.3.0/"+base+".pdf"
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.0.0/"+base+".pdf"
     for ch,sec in sorted(set(backrefs)):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
@@ -164,7 +173,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-Teal links open the book. Raised numbers give the page in v3.3.0.\par}\medskip}
+A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.0.0.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}

@@ -4,7 +4,7 @@
 
 Try taking a photograph of a dark room, then lift the shadows until you can see the books on a shelf. Some of the speckles move from picture to picture, and a pale vertical line may stay in one place. If we could replace every transistor in the camera with a perfect one, how much of that mess would go away?
 
-\topic{What does a perfectly quiet camera see?}
+\topic{what-does-a-perfectly-quiet-camera-see}{What does a perfectly quiet camera see?}
 
 Let's keep just one patch of dark paint on the shelf and let our imaginary camera count the detected electrons without ever making a mistake. We have time to make eight short exposures. These are possible results.
 
@@ -18,7 +18,7 @@ You can see why it becomes so troublesome in a shadow. One additional electron t
 
 A useful way to remember the result is to imagine combining four equal exposures. Their signals all add. The errors sometimes go in the same direction and sometimes in opposite directions. Over many trials the size of the combined random error grows by a factor of two, while the signal grows by four. So we are twice as sure of the brightness in relative terms. You pay four times as much light for that factor of two.
 
-\topic{What changes when we put the electronics back?}
+\topic{what-changes-when-we-put-the-electronics-back}{What changes when we put the electronics back?}
 
 Cover the camera and take the shortest exposure it allows. There should be hardly any electrons from light. But the electronics still have to decide on a voltage and assign a number to it. A tiny uncertainty in that voltage may look to us exactly like an extra electron or two. This contribution is called \emph{read noise}. In a very deep shadow it can matter a great deal whether we incur that uncertainty once in a long exposure or four times in four short ones.
 
@@ -28,33 +28,37 @@ A streak that sits in exactly the same column is a different clue. If one measur
 
 Think about how you would assign this camera a dynamic range. At the bright end two different inputs eventually turn into the same output. At the dark end there is no equally abrupt event. Would you be satisfied if you could just detect the presence of the shelf, or do you need to read the titles? We will calculate what that choice does to a specification in stops.
 
-\topic{How confident can we be about a shadow?}
+\topic{how-confident-can-we-be-about-a-shadow}{How confident can we be about a shadow?}
 
 Two adjacent patches of a shadow give us four electrons and two electrons. A tempting description of the photograph is that the first patch is twice as bright as the second. Suppose a perfect instrument has counted both packets for us, so there is no possibility of a mistake in either number. How strong is the evidence that the patches differ at all?
 
 This question will help us separate three kinds of uncertainty. There is the randomness of the light and its detection, the uncertainty introduced when the camera reads what it collected, and the uncertainty we are willing to accept for a particular purpose. A photographer trying to see a star and a photographer trying to reproduce two very similar shades of gray can reasonably have different requirements for the same camera.
 
-\topic{Estimating brightness from a single count}
+\topic{estimating-brightness-from-a-single-count}{Estimating brightness from a single count}
 
 A useful way to test our intuition is to assume the patches actually have equal brightness, equal area and the same detection efficiency. Suppose we know that six detections occurred between them. Each one then has an equal chance of landing on either side. We could simulate the assignment by tossing six coins. Of the 64 equally likely sequences, 20 put three on each side. The other 44 give a difference at least as large as the one we observed. A four-to-two split hardly calls for a difference in the illumination.
 
 Repeat the experiment in brighter light and suppose we see 400 and 200. Again the ratio is two to one. In six hundred tosses, though, an imbalance of two hundred is extraordinarily unlikely. What we want from our noise model is a way to express this difference in confidence without having to simulate every photograph.
 
-Let $\mu$ denote the average count we would get from many equal exposures of one patch, and $K$ the result in one exposure. We can imagine dividing the exposure into so many short intervals that a second event in any one interval becomes negligible. If the $M$ intervals are independent and each has probability $\mu/M$ of one event, the count has a binomial distribution. Taking the limit of very many intervals gives the Poisson law introduced in Chapter 1.
+Let $\mu$ denote the average count we would get from many equal exposures of one patch, and $K$ the result in one exposure. We can imagine dividing the exposure into so many short intervals that a second event in any one interval becomes negligible. If the $M$ intervals are independent and each has probability $\mu/M$ of one event, the count has a binomial distribution. Taking the limit of very many intervals gives the \emph{Poisson distribution}.
 
 \begin{equation}P(K=k\mid\mu)=\e^{-\mu}\frac{\mu^k}{k!},\qquad \mathbb E K=\operatorname{var}K=\mu .\end{equation}
 
 On the left, $P(K=k\mid\mu)$ means the chance of observing exactly $k$ events if the mean is $\mu$. The factorial $k!$ is the product of the integers from one through $k$, with $0!=1$. At the right are the two most useful properties. The average count is $\mu$ and the variance is also $\mu$. Variance is the average of the squared deviations from the mean. Taking its square root gives the standard deviation in the same units as our original measurement.
 
+We can see why taking the square root works by going back to those short intervals. Each short interval contributes variance $(\mu/M)(1-\mu/M)$. Adding $M$ such contributions gives $\mu(1-\mu/M)$, which tends to $\mu$. So the standard deviation tends to $\sqrt{\mu}$ and the fraction of the signal it represents is $1/\sqrt{\mu}$. Appendix B considers light whose arrivals have an extra tendency to cluster.
+
+Apply this to \revisit{1}{from-one-color-to-a-spectrum}{the green light from Chapter 1}. For the illuminated patch, $\sqrt{16{,}620}$ is about 129 electrons. That sounds large until we compare it with the signal. It amounts to less than one percent. In a shadow receiving one hundredth as much light the fluctuation is only about 13 electrons, but it is now nearly eight percent of the signal. When we lighten the shadow to make it visible, we enlarge those variations along with it.
+
 For two independent counts the variances add even when we subtract the counts. Either patch can fluctuate in a way that exaggerates their difference. Estimating the variance of each from its count gives a standard deviation for the difference of $\sqrt{4+2}=2.45$ in the first photograph and $\sqrt{400+200}=24.5$ in the second. The observed differences are about 0.82 and 8.2 of these respective standard deviations. With only six detections, the exact coin argument is more informative than a normal approximation.
 
-\topic{What if the detector misses half the photons?}
+\topic{what-if-the-detector-misses-half-the-photons}{What if the detector misses half the photons?}
 
 Suppose exactly one hundred photons arrive and each independently has a one-half chance of producing a collected electron. We expect fifty electrons with a variance of 25, the same experiment as counting heads on a hundred coins. Now suppose the source sends a Poisson number of photons with a mean of one hundred. On a trial with 110 arrivals the conditional mean is 55, while on a trial with 90 it is 45. The moving mean contributes another variance of 25. Altogether the electron count has mean 50 and variance 50.
 
 A photon produces a collected carrier with probability $\eta$. Conditional on $K$ photons, the electron count is binomial. Averaging over a Poisson photon source gives a Poisson count of mean $\eta\mu$. Multiplying every realized photon count by $\eta$ would instead give variance $\eta^2\mu$ and incorrectly remove the randomness of detection. Appendix B works the conditional variance out explicitly.
 
-\topic{A noise budget for a photograph}
+\topic{a-noise-budget-for-a-photograph}{A noise budget for a photograph}
 
 When you look at a dim object through a telescope, the pixel containing the object also receives light from the sky. Even with the lens cap on, the photodiode contributes dark charge. Finally, the electronics that estimate the packet size introduce some uncertainty. Suppose we present an identical packet to the measuring circuit many times and express each result in electrons. If these results have a standard deviation of two electrons, we say the input-referred read noise is two electrons rms. The abbreviation rms means root mean square, which equals the standard deviation for errors of zero mean. Describing an electrical uncertainty in equivalent electrons lets us compare all these effects on the same scale.
 
@@ -72,7 +76,9 @@ Now keep 1/1000 and f/2.8 for both shots. Take one at ISO 800 and push it three 
 
 \sketch{ex-gym}{Compare A and B to see the price of freezing the jump. Compare B and C to see what the ISO setting does. Normalize all three to the same brightness before judging grain.}
 
-\topic{When a quieter camera makes a difference}
+\study{Which portrait would you print?}{Take the \revisit{1}{imagine-that-we-could-hear-the-light-arriving}{50 mm portrait} again. Suppose a smooth patch of cheek gives us 400 electrons at f/4 and 1/250. At ISO 800 instead of 400 the count still fluctuates by about 20, or five percent. With ISO back at 400, opening to f/2.8 or lengthening to 1/125 gives roughly 800 electrons and a relative fluctuation of 3.5 percent. Match the brightness of all three prints. In this light the last two should have equally smooth skin if the sitter holds still and the cheek remains in focus. If the sitter turns, you may prefer the grainier photograph with sharp eyes.}
+
+\topic{when-a-quieter-camera-makes-a-difference}{When a quieter camera makes a difference}
 
 Set aside background and dark charge for a moment. If $S$ is much smaller than $r^2$, the bottom of the fraction is nearly constant. Twice as much light gives almost twice the SNR. At high signal $S$ itself dominates the variance, so the SNR approaches $S/\sqrt S=\sqrt S$. We now need four times the light to double it. The crossover occurs where the two contributions to variance are equal. A read noise of three electrons places that crossover at nine electrons of signal.
 
@@ -80,7 +86,7 @@ Set aside background and dark charge for a moment. If $S$ is much smaller than $
 
 \study{Why an impressive read-noise improvement can vanish}{At $S=4$, lowering $r$ from 4 to 1 changes SNR from 0.89 to 1.79. At $S=10{,}000$ it changes SNR from 99.92 to 100. In the second case improving optical transmission by one percent would do more. In the first, removing even a few electrons of background can be valuable.}
 
-\topic{How many stops fit between shadow and highlight?}
+\topic{how-many-stops-fit-between-shadow-and-highlight}{How many stops fit between shadow and highlight?}
 
 One stop is a factor of two in exposure. If a camera can handle a thousand times more light in its brightest usable pixel than in its darkest usable one, the span is almost ten stops because $2^{10}=1024$. Most of the disagreement about a quoted dynamic range comes from what counts as usable at either end.
 
@@ -96,9 +102,9 @@ To interpret those figures, picture a gray staircase descending from the brighte
 
 That distinction is also the idea behind \emph{exposing to the right}, or ETTR. If the subject is still and there's room for a longer exposure, giving the shadows another stop of light improves their shot-noise-limited signal-to-noise ratio by about 1.41. Doubling ISO can also move a histogram to the right while leaving that ratio unchanged. In a real landscape watch the brightest color channel in the clouds. I'd leave room for a changing patch of sunlight before spending the last third of a stop on shadow quality.
 
-\topic{Does a larger pixel always give a cleaner print?}
+\topic{does-a-larger-pixel-always-give-a-cleaner-print}{Does a larger pixel always give a cleaner print?}
 
-Take one patch of the image and decide in advance how big it will appear in the print. One sensor covers it with a single large site. Another divides the same area into four equal sites, whose readings we will add. If the large site receives 100 electrons, each smaller one gets 25 on average under uniform light. Viewed alone each small site has half the shot-limited SNR. Viewed together, they contribute a total variance of $4\times25=100$, exactly what the large site gives.
+Keep the print size fixed. If four small sites cover the same patch as one large site, adding independent Poisson counts gives the same variance for the same total light. Where could an advantage for the large site come from? Count how many times we had to consult a measuring circuit. In Part III we'll photograph fine pinstripes and see what is lost if we add up the four numbers too soon.
 
 The electronics can change the comparison. If the small sites each have independent read uncertainty $r_s$, their sum has read variance $4r_s^2$. To match a single large site with read uncertainty $r_L$, we need $r_s=r_L/2$. A smaller measuring node can sometimes achieve this. Alternatively a sensor might combine the charges physically before a single read. The two approaches can produce the same number of output pixels and different shadow quality.
 
@@ -110,6 +116,8 @@ You can often see the distinction by comparing a single exposure with an average
 
 \problem{What exposure multiplier doubles SNR from a starting signal of 4 electrons with $r=4$ and negligible background?}{Initial SNR is $4/\sqrt{20}$. Set $s=8/\sqrt{20}$ in the threshold equation. The target signal is about 8.93 electrons, a factor of 2.23. The answer lies between the read-limited factor two and shot-limited factor four.}
 
-\topic{Looking for a change in the noise floor}
+\topic{looking-for-a-change-in-the-noise-floor}{Looking for a change in the noise floor}
 
 The ASI2600 Pro's gain control is particularly instructive. ZWO describes a change to high conversion gain at a setting of 100~\cite{zpro}. Compare points just below and above that setting on the read-noise curve, then look at the capacity and dynamic-range curves. A quieter reading in units of electrons can make a faint object easier to distinguish even though the number of photons from the object has stayed the same. The control value 100 belongs to this camera's gain scale. It has no general equivalence to ISO 100.
+
+Two clues in our dark room still need explaining. The first is that change in noise at a particular dial setting. We'll measure it for ourselves in \revisit{9}{testing-a-gain-transition-on-the-imx571}{Chapter 9} and look for a switch that could cause it in \revisit{12}{design-1-choose-one-gain-and-keep-one-reading}{Chapter 12}. The second is the pale stripe on the wall. Take another photograph. The grain has moved, but the stripe runs down exactly the same column. What part of the camera could every pixel in that column have in common?

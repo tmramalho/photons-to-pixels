@@ -2,9 +2,11 @@
 
 \names{Megapixels, pixel pitch, moiré and the optical low-pass filter}
 
+None of the blur operations we just applied can turn our pure ten-micrometer sinusoid into a fifteen-micrometer one. There is one step left. The camera knows the brightness only at the places where it took a sample. What if two different fabrics give identical readings at all those places?
+
 Suppose a camera draws beautiful broad ripples across a fine shirt. You enlarge the picture and the ripples look impeccably sharp. Then you look at the shirt itself, and the only pattern on it is a perfectly regular weave. How can a camera invent a large pattern by having difficulty with a small one?
 
-\topic{Can two fabrics give us the same numbers?}
+\topic{can-two-fabrics-give-us-the-same-numbers}{Can two fabrics give us the same numbers?}
 
 Lay a transparent strip of paper over a picture of waves. Mark a dot every centimeter and copy the height of the wave at each dot. Give the strip to someone who has never seen the original and ask them to draw the wave. They can draw a perfectly smooth curve through the dots. Would you be prepared to guarantee that it was your curve?
 
@@ -16,13 +18,13 @@ Between two samples a wave can take the short route to the next height or travel
 
 This is an argument for more pixels that doesn't require the lens to draw a separate tiny dot inside every pixel. We are taking more measurements of the continuous image the lens already makes. Even if that image is a little soft, the extra positions can help distinguish two possible explanations for it. Of course the difference must be large enough to rise above the noise.
 
-\topic{Couldn't we remove the troublesome frequencies?}
+\topic{couldn-t-we-remove-the-troublesome-frequencies}{Couldn't we remove the troublesome frequencies?}
 
 That is the purpose of an optical low-pass filter, sometimes called an anti-aliasing filter. It spreads light over neighboring sites before sampling. At first it seems odd to pay for a sharp lens and then deliberately blur its image. But once the broad false pattern is in the file we may have no reliable way of telling it from a real broad pattern. Softening the input a little can be a better bargain.
 
 \sketch{mosaic}{Follow just the red sites. They have a different sampling interval from the full array. A red thread can present a different problem from a neutral one.}
 
-\topic{Where did the manufacturer put the extra pixels?}
+\topic{where-did-the-manufacturer-put-the-extra-pixels}{Where did the manufacturer put the extra pixels?}
 
 Here are two pieces of silicon made with exactly the same spacing. The larger one contains more sites. Put them behind a lens that covers both, leave the camera in place and ask how many readings describe a particular millimeter at the center. You get the same answer.
 
@@ -30,13 +32,13 @@ Here are two pieces of silicon made with exactly the same spacing. The larger on
 
 Fill both frames with the same subject using suitable lenses and the answer changes. On the larger format the subject's image is physically wider. We should decide which comparison we want before looking at the megapixel count. Next we'll calculate the spacings that can cause confusion and see how much the aperture helps.
 
-\topic{Separating a finer grid from a larger frame}
+\topic{separating-a-finer-grid-from-a-larger-frame}{Separating a finer grid from a larger frame}
 
 Suppose you are choosing between a 24-megapixel camera and a much denser one of the same format. You often work at $f/8$. A table tells you that in green light the central disc of a point image is nearly eleven micrometers across. The denser camera has three-micrometer pixels. Is there any point in putting more than three samples across a single blurred spot?
 
 One way to find out is to use the striped fabric from the preceding chapter. We know how to predict the strength of its image just before we sample it. Now we must ask whether the measurements identify the original spacing of the stripes. Even a noiseless array can get this wrong. We will see why by constructing two fabrics that give exactly the same readings on one camera.
 
-\topic{How one pattern can impersonate another}
+\topic{how-one-pattern-can-impersonate-another}{How one pattern can impersonate another}
 
 Imagine a row of pixels four micrometers apart. There are 250 centers in a millimeter. Project a cosine pattern with 160 cycles per millimeter onto it. Between one center and the next, the phase advances by $160/250=0.64$ of a turn. On a clock face, moving forward 0.64 of a turn puts the hand in the same place as moving backward 0.36 of a turn. The sensor sees the hand only at the end of each move.
 
@@ -46,13 +48,15 @@ A backward step of 0.36 turn corresponds to 90 cycles per millimeter in the othe
 
 This ambiguity is called aliasing. It can produce the broad false bands known as moiré on a textile or roof. Sharpening the 90-cycle pattern can make the wrong answer look more convincing. On a three-micrometer grid the 160-cycle pattern advances by only 0.48 turn per sample. Within the range of patterns advancing by less than half a turn, it has an unambiguous place.
 
-\topic{Why half the sampling rate matters}
+\topic{why-half-the-sampling-rate-matters}{Why half the sampling rate matters}
 
 For pitch $p$ the row contains $1/p$ samples per unit length. Frequencies separated by $1/p$ add an extra whole turn at every sample and therefore give the same phases. In a Fourier description, sampling makes repeated copies of the image spectrum separated by $1/p$. If the original lies strictly between $-1/(2p)$ and $1/(2p)$, these copies stay separate. In the ideal band-limited, noiseless case we can recover the continuous image by taking the central copy and transforming back.
 
 The positive boundary $f_N=1/(2p)$ is the Nyquist frequency. It corresponds to exactly two samples per cycle. At that precise spacing the result depends on phase. Samples landing on the peaks and troughs alternate strongly. Shift the pattern by a quarter cycle so the samples all land on mean crossings and they report no contrast. That is why we will approach the boundary from below when comparing modulation.
 
-\topic{Which aperture makes extra samples unnecessary?}
+We have met this boundary once already. The \revisit{10}{how-much-of-the-shirt-pattern-survives}{bright and dark shirt stripes} alternated every site. That was exactly one cycle per two pitches. The 84 and 16 we calculated assumed the stripes lined up with the sites. A phase shift would change the numbers even with identical leakage.
+
+\topic{which-aperture-makes-extra-samples-unnecessary}{Which aperture makes extra samples unnecessary?}
 
 In the ideal monochrome model with a clear circular lens, we have a sharp mathematical answer to a narrow question. When does the optical cutoff fall to the grid boundary, so that the lens removes frequencies that could fold back across that boundary? Chapter 20 gave the cutoff as $1/(\lambda N)$. Compare it with $1/(2p)$ and rearrange.
 
@@ -66,9 +70,9 @@ Consider the interval from $f/4.47$ to $f/10.91$. Throughout much of it the Airy
 
 What about a bird that fills only the central half of the picture's width and height? A 24 MP file leaves 6 MP after that crop. A 96 MP file leaves 24 MP. You may see more feather detail even at an aperture where individual pixels no longer look crisp. Compare the two birds at the same size, with similar sharpening, before deciding the denser sensor has gone soft.
 
-Now lengthen the lens instead, keeping the camera position fixed. Twice the focal length can put the bird across the entire width at capture. At the same f-number the lens also needs twice the entrance pupil diameter. That's why a crop and a long telephoto can give you the same framing yet differ so much in the quality of the feathers. \revisit{22}{5}{Chapter 22} follows the cost of that pupil into the camera bag.
+Now lengthen the lens instead, keeping the camera position fixed. Twice the focal length can put the bird across the entire width at capture. At the same f-number the lens also needs twice the entrance pupil diameter. That's why a crop and a long telephoto can give you the same framing yet differ so much in the quality of the feathers. \revisit{22}{what-happens-at-the-long-end}{Chapter 22} follows the cost of that pupil into the camera bag.
 
-\topic{Reading a table of sensor pitches}
+\topic{reading-a-table-of-sensor-pitches}{Reading a table of sensor pitches}
 
 The following calculation uses rounded representative pitches, 550 nm light, a perfect pupil, full-width square pixels and an axial sine wave approaching each grid's own Nyquist from below. Entries are percentage modulation remaining before sampling. The notebook recomputes the curves. The 41 and 180 MP examples are design scenarios. No undisclosed camera specification is needed.
 
@@ -84,7 +88,7 @@ Give both arrays a pattern just below 83.3 cycles per millimeter. The pixel fact
 
 What does a zero mean in the table? It says that in our model no intensity modulation survives at that row's particular boundary. A photograph of a face, a tree or a building contains a whole range of lower frequencies. Look at their response before deciding whether two of these zeros imply identical photographs.
 
-\topic{Two medium-format comparisons}
+\topic{two-medium-format-comparisons}{Two medium-format comparisons}
 
 The repeated pitch of 3.76 micrometers in the table is deliberate. It lets us separate a finer grid on the same piece of silicon from a larger piece of silicon carrying more sites at the old spacing. First consider what happens if we increase the physical format.
 
@@ -96,17 +100,21 @@ On the 180 MP grid, $p=\sqrt{43.8\cdot32.9/180000000}$ mm, about 2.83 micrometer
 
 To judge the size of the difference at a common frequency, try 100 cycles per millimeter. At $f/11$ the lens passes about 0.28 in green. The pixel factors for 3.76 and 2.83 micrometers are about 0.78 and 0.87. The products are roughly 0.22 and 0.24. For texture already visible on the coarser grid the change may be modest. In a repeating pattern that would otherwise alias, a small improvement in contrast can matter less than recording the right pattern.
 
-\topic{What if the stripes are red?}
+\topic{what-if-the-stripes-are-red}{What if the stripes are red?}
 
-Most of the examples so far have treated every pixel as a measurement of the same optical quantity. A common color camera instead repeats a two-by-two tile with one red, two green and one blue filter. This arrangement is called a Bayer mosaic. If a target reflects almost entirely in a range passed by the red filters, many of our nominal samples tell us very little about its pattern.
+Return to the \revisit{8}{which-color-does-the-number-825-describe}{Bayer tile}. Replace our white thread with saturated red thread on cloth of the same brightness in the green and blue bands. In the limiting case only the red sites report the pattern. On our three-micrometer grid there is now a red sample every six micrometers along a red row.
+
+The sampling frequency for red is about 166.7 samples/mm. Our 100 cycles/mm lies above half that rate. At those red positions a cosine repeating 100 times/mm gives exactly the same samples as one repeating $166.7-100=66.7$ times/mm, with an appropriate phase. Its apparent spacing is fifteen micrometers. We have found the extra five micrometers without moving a single ray.
+
+\sketch{vest-alias}{The original weave and a coarser impostor agree at every red site. Green measurements could help if the pattern also changed the green signal.}
 
 In a Bayer mosaic the red and blue sites repeat every two pitches in both axes. Each of those subgrids has half the full axial Nyquist. The two green phases form a staggered grid called a quincunx with a diamond-shaped region of uniquely sampled frequencies. A neutral pattern can use correlations across the channels. A saturated red textile may supply little evidence to the green samples. Demosaicing algorithms exploit assumptions about edge alignment and smooth color differences. The same chart can yield different results for luminance and color.
 
-A four-site group under one filter can be summed before digitization, after conversion or after reconstruction. Summing four independent digitized values includes four read variances. Combining four packets on one node may use one read but requires capacity and suitable routing. A remosaiced file with the full sample count cannot turn four same-color neighbors into four independent spectra.
+With four adjacent sites under the same filter, ask \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{the binning question} from the 24 versus 96 MP comparison. Where were the signals added? For color we have a second question. Which measurements could contradict a false red pattern? A remosaiced file with the full sample count cannot turn four same-color neighbors into four independent spectra.
 
 Picture the two green sets as a checkerboard with a sample on every light square. Along each individual row there is a gap of two pitches. The next row fills the alternate positions. Combining those rows can recover horizontal variation well when the pattern changes slowly vertically. A diagonal pattern can challenge that assumption. The direction of the stripes on a resolution target is consequently part of the test specification.
 
-\topic{Running a comparison you can interpret}
+\topic{running-a-comparison-you-can-interpret}{Running a comparison you can interpret}
 
 Use a static, finely textured target and repeat focus several times. Preserve a raw mosaic and process through one documented pipeline. At each aperture inspect a fixed physical patch, then compare images at the same print size using an antialiased resampler. Record texture contrast, aliases and noise. A 100\% crop enlarges the higher-count file more, changing the question. A full-size comparison can favor high count for alias control even when per-site contrast looks weak. The check should include a moving subject if the slower frame or smaller exposure budget is relevant.
 
@@ -116,6 +124,8 @@ We have compared formats as if every lens we might want were available for every
 
 \problem{At $f/16$ and 550 nm, will a 45 MP full-frame sensor and a 100 MP one be identical because both reach zero at their grid limits?}{No. Their pixel aperture responses, sampling of different colors, noise, motion sensitivity and processing differ. Pure optical detail above about 114 cycles/mm is absent in this model. The remaining differences lie in how well the lower band is measured.}
 
-\topic{Recognizing a 14,204 by 10,652 file}
+\topic{recognizing-a-14-204-by-10-652-file}{Recognizing a 14,204 by 10,652 file}
 
 Phase One gives those active dimensions for the IQ4 150MP and a width of 53.4 mm~\cite{iq}. Fujifilm's GFX100S II gives 11,648 columns over 43.8 mm~\cite{gfx}. Both come out close to 3.76 micrometers. In a horizontal print of equal width the larger back has about 22 percent more samples across the subject when framing is matched. In a one-millimeter patch of the image plane there is very little difference. These two answers are consistent. They describe different experiments.
+
+Take the crop you would actually print. A faint weave may disappear when the print gets smaller, while a broad band of false color stays obvious. Suppose the print is fixed and we would like the camera to fit in a coat pocket. How small a lens and sensor could still put enough samples across the right part of the subject?

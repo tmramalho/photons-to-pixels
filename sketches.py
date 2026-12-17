@@ -1538,3 +1538,199 @@ txt(315,41,'Bright glass',G,10.1)
 line(32,153,55,153,T,2.2);txt(61,153,'Global contrast',T,10.6,'left',1)
 line(203,153,226,153,R,2.2);txt(232,153,'Local contrast with halo',R,10.6,'left',1)
 end()
+
+# Photographic comparisons across the book. All times, levels and pitches are
+# teaching examples. Keep these on the same units as labs 04, 05 and 06.
+start("time-map",242)
+head(16,"1/4000 second per row","Time in milliseconds")
+for i in range(5):
+    xx=147+55*i
+    txt(xx,37,i,G,10)
+    line(xx,46,xx,207,L,.8)
+for i,(s,co) in enumerate([("Mechanical",R),("Rolling",B),("Global",T)]):
+    y=70+54*i
+    txt(12,y-6,s,co,11,'left',1)
+    txt(12,y+8,["Moving slit","Electronic","Electronic"][i],G,10,'left')
+    for j,label in enumerate(['Top','Mid','Last']):
+        z=y+14*(j-1)
+        txt(139,z,label,D,9.5,'right')
+        line(147,z,400,z,G,.45)
+        box(147+(110*j if i<2 else 0),z-3.5,55/4,7,co)
+txt(210,222,'Each bar lasts 0.25 ms. Only the bottom set lines up.',D,10.8)
+end()
+
+start('wait-map',146)
+head(16,'Common stop, sequential readout','Time increases to the right')
+for y,label,delay in [(62,'Top',28),(97,'Bottom',133)]:
+    txt(62,y,label,D,11,'right',1)
+    for xx,ww,co,s in [(71,121,T,'Collect'),(192,delay,B,'' if delay<40 else 'Wait in storage'),(192+delay,70,R,'Read')]:
+        box(xx,y-11,ww,22,co)
+        txt(xx+ww/2,y,s,W,10.1,weight=1)
+line(192,32,192,117,D,1,True)
+txt(192,131,'Both signals leave the photodiodes here',D,10.7,weight=1)
+end()
+
+start('bus-split',194)
+head(16,'One signal at a time','Two independent routes')
+for xx,split in [(45,False),(267,True)]:
+    line(xx+54,39,xx+54,143,G,1.5)
+    if split:
+        box(xx+50,86,8,10,F)
+        arr(xx+54,72,xx+54,41,T)
+        tag(xx+54,34,'Reader A',84,18,T,W)
+    arr(xx+54,113,xx+54,147,B)
+    tag(xx+54,156,'Reader B' if split else 'Reader',84,18,B,W)
+    for i in range(4):
+        y=54+i*24
+        co=T if i==0 and split else B if i==2 else G
+        box(xx-24,y-9,42,18,co if co!=G else W,None,2)
+        txt(xx-3,y,'Site '+str(i+1),W if co!=G else G,10)
+        line(xx+18,y,xx+26,y,co)
+        line(xx+26,y,xx+46,y if co!=G else y-8,co)
+        line(xx+46,y,xx+54,y,co)
+        dot(xx+54,y,co,2.1)
+    txt(xx+54,181,'Sites 1 and 3 together' if split else 'Site 3 selected',D,10.5,weight=1)
+line(207,27,207,183,L,1)
+end()
+
+start("letter-test",169)
+head(16,"Two sides of the same letter","Electron equivalents")
+for j,(s,xx) in enumerate([("What survives",77),("Sensitive scale",222),("Wide scale",350)]):
+    txt(xx,40,s,G,10.8,weight=1)
+for i,(s,v) in enumerate([('All charge kept','24,000   32,000'),('Both wells full','20,000   20,000')]):
+    y=69+48*i
+    txt(77,y,s,D,11,weight=1)
+    for j,(xx,co,t) in enumerate([(222,G,'20,000   20,000'),(350,T if not i else G,v)]):
+        box(xx-60,y-16,120,32,co,None,4)
+        txt(xx,y,t,W,10.6,weight=1)
+txt(210,151,"The edge survives only in the green pair.",T,10.8,weight=1)
+end()
+
+start("letter-time",256)
+head(15,"Electrons in thousands","Constant illumination")
+a0=64
+def sx(t):return a0+54*t
+for a,top,label in [(114,20,"In the diode"),(211,12,"Sent to the drain")]:
+    txt(66,a-top*3.1-11,label,D,10.7,'left',1)
+    for v in [0,top]:
+        txt(51,a-3.1*v,v,G,10,'right')
+        line(a0,a-3.1*v,sx(6),a-3.1*v,G,.55)
+    for t in [3.75,5]:
+        line(sx(t),a-3.1*top-2,sx(t),a+3,G,.85,True)
+    for rate,co in [(4,B),(32/6,R)]:
+        points=[]
+        for t in np.linspace(0,6,241):
+            v=min(t*rate,20) if top==20 else max(t*rate-20,0)
+            points.append((sx(t),a-3.1*v))
+        path(points,co,2.0)
+    for v in ([20] if top==20 else [4,12]):
+        txt(394,a-3.1*v,v,D,10,'left',1)
+for t in [0,1,2,3,3.75,5,6]:
+    txt(sx(t),225,t,G,10)
+txt(208,244,"Time in milliseconds",G,10.7,weight=1)
+txt(112,67,"Brighter",R,10,weight=1)
+txt(223,97,"Darker",B,10,weight=1)
+end()
+
+start('lace-drain',157)
+head(16,'White lace at f/4','Electrons per site')
+for i,(val,y) in enumerate([(24000,55),(30000,97)]):
+    txt(84,y,f'{val:,}',D,11,'right',1)
+    box(95,y-13,200,26,T)
+    box(295,y-13,(val-20000)/100,26,R)
+    txt(195,y,'20,000',W,11,weight=1)
+    txt(295+(val-20000)/200,y,f'{val-20000:,}',W,10.4,weight=1)
+line(295,29,295,117,D,1,True)
+txt(195,133,'Kept',T,11,weight=1)
+txt(345,133,'Drained',R,11,weight=1)
+end()
+
+start('cds-window',150)
+head(15,'One subtraction per exposure','Millivolts')
+for xx,s in [(73,'Before TX'),(229,'After TX'),(351,'Difference')]:
+    txt(xx,40,s,G,10.5,weight=1)
+for i,y in enumerate([67,121]):
+    tag(73,y,['1,200.00','1,202.00'][i],91,27,W,D)
+    tag(229,y,['1,161.75','1,163.75'][i],91,27,W,D)
+    arr(118,y,182,y,T)
+    tag(351,y,'38.25',79,27,T,W)
+arr(116,75,186,113,R,1.3,True)
+txt(239,93,'Wrong pair gives 36.25',R,10.3,'left',1)
+end()
+
+start('tile-raw',165)
+head(16,'One Bayer tile','12-bit RAW example')
+for i,(s,co) in enumerate([('R   825',R),('G   953',T),('G   942',T),('B   698',B)]):
+    tag(58+91*(i%2),66+51*(i//2),s,86,46,co,W)
+for i,(a,b) in enumerate([('White','4,000'),('Red site','825'),('Black','512')]):
+    txt(230,51+27*i,a,G,11,'left')
+    txt(397,51+27*i,b,D,11,'right',1)
+line(231,121,397,121,G,1)
+txt(314,139,'825 − 512 = 313 DN',T,11,weight=1)
+end()
+
+start('pupil-corner',180)
+head(16,'A view from behind the lens','Simplified ray paths')
+line(35,151,393,151,D,3)
+line(45,48,156,48,D,5);line(264,48,384,48,D,5)
+txt(210,37,'Exit pupil',D,10.7,weight=1)
+for pos,co in [(210,T),(355,R)]:
+    for k in [156,210,264]:
+        line(k,48,pos,150,co,1.9 if k==210 else .85,k==210)
+    dot(pos,150,co,4)
+    txt(pos,167,'Center' if pos==210 else 'Corner',co,10.8,weight=1)
+txt(54,135,"Sensor",D,10.5,'left')
+end()
+
+start('race-verdict',165)
+head(15,'What can our design keep?')
+for j,s in enumerate(['Interior mode','Race mode']):
+    txt(236+114*j,41,s,D,10.5,weight=1)
+for i,(s,vals) in enumerate([('Extra highlight capacity',['Yes','No']),('Common stop for diode',['No','Yes']),('Common stop for excess',['No','No store'])]):
+    y=69+35*i
+    txt(13,y,s,D,10.5,'left',1)
+    for j,v in enumerate(vals):
+        tag(236+114*j,y,v,102,28,L if v=='Yes' else Y,D)
+end()
+
+start('vest-scale',179)
+head(14,'One repeat, viewed at two scales')
+for i,(y,label,unit) in enumerate([(66,'Vest','1 mm'),(123,'Sensor','10 µm')]):
+    txt(90,y,label,G,11,'right',1)
+    for k in range(3):
+        box(105+100*k,y-10,53,20,T if not i else B,None,3)
+    arr(132,y-20,232,y-20,D,1);arr(232,y-20,132,y-20,D,1)
+    tag(182,y-20,unit,53,17,F,D)
+for i in range(10):
+    box(101+i*30,138,28,10,L if i%2 else G)
+txt(246,163,'One site every 3 µm',G,10.6)
+end()
+
+start('vest-contrast',179)
+head(15,'From thread to sensor','One repeat in 10 µm')
+for v in [80,100,120]:
+    txt(39,89-(v-100)*2.35,v,G,10,'right')
+    line(50,89-(v-100)*2.35,400,89-(v-100)*2.35,L,1)
+for k,(val,s,co) in enumerate([(20,'Original',G),(9.16,'Lens',R),(7.36,'Pixel + motion',B),(5.82,'Mixing',T)]):
+    path([(50+350*t,89-2.35*val*cos(2*pi*t))for t in np.linspace(0,1,240)],co,1.8)
+    xx=[16,108,183,321][k]
+    line(xx,161,xx+17,161,co,2.4)
+    txt(xx+22,161,s,co,10,'left',1)
+end()
+
+start('vest-alias',186)
+head(15,'Red sites every 6 µm','Distance on sensor')
+for ii in range(6):
+    xx=37+ii*69
+    line(xx,39,xx,128,L,1.3)
+    txt(xx,141,str(6*ii),G,10.1)
+for period,co in [(10,T),(15,R)]:
+    path([(37+11.5*t,81-37*cos(2*pi*t/period)) for t in np.linspace(0,30,401)],co,1.8)
+for ii in range(6):
+    dot(37+69*ii,81-37*cos(2*pi*6*ii/10),D,3.4)
+for k,(a,co) in enumerate([('10 µm weave',T),('15 µm alias',R),('Red samples',D)]):
+    xx=16+135*k
+    if k==2:dot(xx+9,166,D,3.4)
+    else:line(xx,166,xx+17,166,co,2.1)
+    txt(xx+23,166,a,co,10.1,'left',1)
+end()

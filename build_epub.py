@@ -51,7 +51,7 @@ def math(s,block=False):
 def inline(s):
     s=re.sub(r'\$([^$]+)\$',lambda m:math(m[1]),s)
     s=html.escape(s,quote=False).replace(r'\%','%').replace('--','–')
-    s=re.sub(r'\\revisit\{(\d+)\}\{(\d+)\}\{([^{}]+)\}',
+    s=re.sub(r'\\revisit\{(\d+)\}\{([a-z0-9-]+)\}\{([^{}]+)\}',
              lambda m:f'<a class="revisit" href="chapter{m[1]}.xhtml#s{m[2]}">{m[3]}</a>',s)
     s=re.sub(r'\\cite\{([^}]+)\}',lambda m:'['+', '.join(f'<a href="references.xhtml#ref-{k}">{dest[k]}</a>' for k in m[1].split(','))+']',s)
     s=re.sub(r'\\emph\{([^}]+)\}',r'<em>\1</em>',s)
@@ -66,13 +66,13 @@ for line in (R/'references.tex').read_text().splitlines():
     bib+=f'<li id="ref-{key}">{inline(author)} <a href="{html.escape(url)}">{inline(title)}</a>. <em>{inline(venue)}</em>.</li>'
 def render(s,num):
     result=''
-    eq=fig=topic=0
+    eq=fig=0
     for ln in s.splitlines():
         l=ln.strip()
         if not l:continue
         if l.startswith(r'\topic'):
-            topic+=1
-            result+=f'<h2 id="s{topic}">'+inline(args(l)[0])+'</h2>'
+            topic,title=args(l)
+            result+=f'<h2 id="s{topic}">'+inline(title)+'</h2>'
         elif l.startswith(r'\study'):
             a,b=args(l)
             result+=f'<h3>{inline(a)}</h3><p>{inline(b)}</p>'
@@ -106,8 +106,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Third edition, v3.3.0."/></div>')
-page('intro','How to read this book','<p class="tag">Third edition, v3.3.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.0.0."/></div>')
+page('intro','How to read this book','<p class="tag">Fourth edition, v4.0.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -120,10 +120,10 @@ def chapter_page(x,code,tag,label):
     title=args(x[0])[0]
     body=f'<p class="tag">{tag}</p><h1>{inline(title)}</h1>'+render('\n'.join(x[1:]),label)
     page(code,title,body)
-    headings=[args(l)[0] for l in x if l.startswith(r'\topic')]
+    headings=[args(l) for l in x if l.startswith(r'\topic')]
     anchor=link(code,label+'  '+title)
     if not headings:return anchor
-    sections=''.join(f'<li><a href="{code}.xhtml#s{i}">{inline(h)}</a></li>' for i,h in enumerate(headings,1))
+    sections=''.join(f'<li><a href="{code}.xhtml#s{i}">{inline(h)}</a></li>' for i,h in headings)
     return anchor[:-5]+'<ol hidden="hidden">'+sections+'</ol></li>'
 for line in book.splitlines():
     if line.startswith(r'\division{'):
@@ -199,9 +199,9 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:ac49da08-071c-42ae-8a3e-078195a36ddd</dc:identifier>
-<dc:title>From Photons to Pixels (Third Edition, v3.3.0)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Third edition, v3.3.0.</dc:description>
+<dc:identifier id="uid">urn:uuid:be73d72d-36a6-4a3f-851b-3ee9fb598e7b</dc:identifier>
+<dc:title>From Photons to Pixels (Fourth Edition, v4.0.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.0.0.</dc:description>
 <dc:date>2026-12-17</dc:date><meta property="dcterms:modified">2026-12-17T00:00:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:

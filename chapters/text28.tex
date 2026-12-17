@@ -4,9 +4,11 @@
 
 You've made a careful product shot of a red textile. The gray card is neutral and the white stitching holds detail. The fabric is still wrong. A second camera sees it quite differently, even with both files developed to the same white balance. Does it help to record several colors at every position?
 
+There are two clues to separate. Move the camera toward the cloth. A false-colored weave that changes spacing or direction invites the \revisit{21}{what-if-the-stripes-are-red}{red-thread test}. A broad patch that stays wrong even when thrown well out of focus suggests we should revisit \revisit{2}{why-can-two-silicon-cameras-disagree-about-the-remote}{the two black jackets}. Two dyes can produce the same three camera responses under one lamp and different responses under another. Measuring all three at exactly the same position would remove one spatial ambiguity. It would still leave the question of what wavelengths those three channels distinguish.
+
 The word \emph{stacked} can be especially misleading here. A designer might put the processing circuits underneath a conventional photodiode. Another might put several light-sensitive regions at different depths so their relative responses tell us something about color. A third might bond an entirely different light-sensitive material to a silicon reader. What do we want the extra layer to tell us?
 
-\topic{Can we use the journey through silicon as a color filter?}
+\topic{can-we-use-the-journey-through-silicon-as-a-color}{Can we use the journey through silicon as a color filter?}
 
 Take three identical pieces of thin silicon and imagine piling them one on top of another with a way to read each separately. Shine blue light on the first. Much of it is absorbed close to the surface, leaving little for the lower pieces. With red light we expect a larger share of the detections to happen farther down.
 
@@ -14,7 +16,7 @@ Take three identical pieces of thin silicon and imagine piling them one on top o
 
 Suppose the first piece reports 90 and the second 10. Under one lamp that might be an almost pure short-wavelength response. Under a different lamp it could be a mixture of several wavelengths. We can calibrate the layers with known lights and estimate useful color coordinates from their relative readings. If two layers respond almost alike, we will be taking small differences of large, noisy numbers. Collecting more of the light does not automatically make that subtraction precise.
 
-\topic{What if the contrast exists only outside the visible band?}
+\topic{what-if-the-contrast-exists-only-outside-the-visible-band}{What if the contrast exists only outside the visible band?}
 
 Imagine a printed label with a second mark made in an ink that matches the first under room light. At a particular infrared wavelength the second ink absorbs strongly while the first remains reflective. We can build a detector with exquisite visible color discrimination and still have no way of seeing the hidden boundary.
 
@@ -26,13 +28,13 @@ The solution may be to change the material where light makes mobile charge and k
 
 That interface gives us some new questions. How far does a carrier travel sideways before it enters a contact? Does it get trapped on the way? Does a previous bright letter leave a faint image on the next label? With semiconductor particles called \emph{quantum dots}, changing particle size can help tune the absorption band. We still have to extract the resulting charge and do so repeatedly.
 
-\topic{What extra information can a layer supply?}
+\topic{what-extra-information-can-a-layer-supply}{What extra information can a layer supply?}
 
 Imagine trying to photograph a pattern printed with two inks that look identical under visible light but have different reflectances at 1,550 nm. You could make a better amplifier, collect more color samples or build an exceptionally good denoiser. None of those changes gives ordinary silicon much sensitivity to the light that distinguishes the inks. At that wavelength a photon supplies about 0.80 eV, well below the ordinary room-temperature silicon band gap of Chapter 2.
 
 Changing the absorber is one possible response. For a different task, such as recording fine colored threads in visible light, silicon already absorbs the wavelengths we need and we might change how the light is sorted among pixels. We will examine both kinds of design, then consider a camera that reconstructs an image from deliberately unusual optical measurements. In each case we need an experiment that tells us which new distinctions the camera can actually make.
 
-\topic{Can the depth of absorption tell us the color?}
+\topic{can-the-depth-of-absorption-tell-us-the-color}{Can the depth of absorption tell us the color?}
 
 Begin with ordinary silicon and illuminate the same small area with blue and red light in turn. Recall the stack of thin slices in Chapter 2. Blue photons tend to disappear nearer the entrance, while red photons penetrate farther on average. Suppose we can collect electrons from a shallow region separately from those generated deeper down. Even before adding a pigment filter, we have made two detectors whose responses to color differ.
 
@@ -42,7 +44,7 @@ Foveon-type approaches exploit vertically separated collection regions to make s
 
 \plot{spectra}{An ideal layered absorber with three collection depths. Horizontal position is absorption length, a proxy for how far light penetrates. Broad overlaps explain why color separation can amplify noise.}
 
-\topic{Why separating overlapping responses costs noise}
+\topic{why-separating-overlapping-responses-costs-noise}{Why separating overlapping responses costs noise}
 
 Take two broad channels $y_1=0.6B+0.4R$ and $y_2=0.4B+0.6R$. Their sum measures $B+R$ accurately. Their difference measures $0.2(B-R)$. Recovering the color difference multiplies the measured difference noise by five. Three co-located samples can eliminate one spatial interpolation problem while leaving a poorly conditioned spectral inverse. A good design measures the singular values of the response matrix and the covariance after color correction.
 
@@ -54,7 +56,7 @@ Try the comparison again with the fabric filling most of the frame, defocused en
 
 Then refocus and photograph at two distances. Colored ripples that change spacing or vanish with a small change of magnification point to a sampling problem. A detector that measures several colors at the same position has an advantage here. The noise cost we just calculated can still be visible in the darker parts of the cloth, particularly after a large white-balance correction.
 
-\topic{Putting an absorbing film above the circuitry}
+\topic{putting-an-absorbing-film-above-the-circuitry}{Putting an absorbing film above the circuitry}
 
 Consider replacing the photosensitive region with a thin film above a CMOS readout. Light creates mobile charge in the film, and electrodes collect the charge for delivery to the circuit below. A photoconductive film changes its conductivity under illumination, while a photodiode uses a junction that can separate carriers. Either architecture allows us to choose the absorber and the transistor process with some independence.
 
@@ -62,7 +64,7 @@ An organic film can cover area occupied by wiring below. If a change of electric
 
 A simple model explains why making a film thicker can create a timing problem. Apply voltage $V$ across thickness $d$. The average field is $V/d$. If the material has mobility $\mu$, the drift speed in the low-field model is $\mu V/d$. Divide the travel distance $d$ by that speed and the traversal time is $d^2/(\mu V)$. Doubling the thickness at constant voltage quadruples the time. We must measure the improvement in absorption alongside dark current, lag, spatial uniformity, operating lifetime and the effects of depositing the film on the existing circuit.
 
-\topic{Quantum dots and the infrared pattern}
+\topic{quantum-dots-and-the-infrared-pattern}{Quantum dots and the infrared pattern}
 
 The phrase quantum dot refers to a crystal so small that its dimensions restrict the wave patterns available to an electron. Think back to the atomic orbitals at the start of Chapter 2. A large crystal supplies a great many closely spaced states. If a carrier is confined to a small region, only particular spatial patterns fit. Reducing the dimension generally raises the energy needed for confinement in a given material. This lets designers tune optical transitions through particle size as well as chemical composition.
 
@@ -70,19 +72,19 @@ A colloidal suspension contains such nanocrystals dispersed in a liquid. It offe
 
 Transport through the completed film is a separate problem. An electron may have to move between many particles before reaching the electrode. Molecules attached to their surfaces, called ligands, affect the coupling between particles. Surface defects can trap carriers, and selective layers near the electrodes can suppress unwanted injection. A gap small enough to admit longer wavelengths also makes it harder to limit carriers generated thermally. Test the contrast of the two inks under the intended spectrum and integration time, including the fluctuations of the dark signal.
 
-\topic{How an absorber can remember its history}
+\topic{how-an-absorber-can-remember-its-history}{How an absorber can remember its history}
 
 Metal-halide perovskites offer strong absorption and tunable spectral behavior. A reported $640\times512$ integrated demonstration~\cite{ps} is evidence of array integration. For quantitative imaging one must also characterize ion migration, bias history, thermal stability and encapsulation. A slowly changing electric field can produce hysteresis. Illuminate a gray step after prolonged darkness and again after bright saturation. A difference at the same irradiance reveals history dependence that a static response curve hides.
 
 Imagine measuring the same sequence of light levels twice, once going from dark to light and once returning from bright to dark. If each level has a unique response, the two curves should coincide after settling. A loop between them is hysteresis. Repeating the sweep at different speeds and temperatures helps to distinguish slow changes from a fixed response curve that we could simply calibrate and invert.
 
-\topic{Sending the colors to different pixels}
+\topic{sending-the-colors-to-different-pixels}{Sending the colors to different pixels}
 
 A conventional red filter rejects much of the light that a nearby blue site could use. Can we steer some of that light into the blue site instead? A nanophotonic color router uses small structures that affect the phase and scattering of different wavelengths. As in the pupil calculation of Chapter 19, the designer tries to make contributions reinforce at some positions and cancel at others. Here the desired positions are different detectors a fraction of a pixel or a few pixels away.
 
 For an initial test, illuminate one narrow wavelength at one angle and measure the fraction reaching each destination. Those numbers form one column of a response matrix. Repeat for other wavelengths, angles, positions and polarizations. A device can steer a normally incident plane wave beautifully and perform poorly when an open lens presents an entire cone. A manufacturing error in a small structure can change the phase and move the favored location. We should evaluate spectral separation and total throughput together.
 
-\topic{Designing the optics and reconstruction together}
+\topic{designing-the-optics-and-reconstruction-together}{Designing the optics and reconstruction together}
 
 A metasurface imaging lens can also encode an unusual PSF that a computational reconstruction knows how to invert. Tseng and colleagues demonstrate joint optical and algorithmic design~\cite{meta}. For a credible comparison examine raw efficiency, field dependence, chromatic range, conditioning and noise amplification. A thin optical element can shift cost from glass to computation. The end-to-end optical path, packaging, stop and required reconstruction time still matter.
 
@@ -94,14 +96,16 @@ One can probe identifiability more directly. Find two candidate objects that dif
 
 In plain terms, try to find the equivalent of our two colors whose difference barely affected either reading. The hard case may now be a fine stripe at a particular field position or a colored edge against an unfamiliar background. Two reconstructed pictures can look equally plausible to a viewer. The question is whether swapping them would have changed any measured number by more than its uncertainty.
 
-\topic{What should leave the sensor?}
+\topic{what-should-leave-the-sensor}{What should leave the sensor?}
 
 A stacked logic layer could transmit a picture, a list of moving regions, a histogram or a set of features. If the only task is to detect which ink is present, it might suffice to send a decision and an uncertainty for each sample. If someone later wants to inspect a scratch between the printed patches, those stored decisions may be useless.
 
-For a scene $X$, captured data $Y$ and a feature $Z$ computed solely from $Y$, the data processing inequality gives $I(X;Z)\le I(X;Y)$. A compact representation can make a relevant distinction easier to use while discarding other distinctions. Feedback can do something more interesting. If the first reading prompts us to illuminate the inks at a new wavelength, we acquire another observation. In the final chapter we will make similar decisions about what to measure, keep and discard in three complete camera designs.
+For a scene $X$, captured data $Y$ and a feature $Z$ computed solely from $Y$, the data processing inequality gives $I(X;Z)\le I(X;Y)$. A compact representation can make a relevant distinction easier to use while discarding other distinctions. Feedback can do something more interesting. If the first reading prompts us to illuminate the inks at a new wavelength, we acquire another observation.
 
 \problem{Two spectral channels become identical as a coating ages. Can a larger training set recover the original two independent color variables from those channels alone?}{The response matrix has rank one. A predictor can exploit correlations from training, but the measurements alone leave a whole family of possible color pairs.}
 
-\topic{Foveon X3 and SenSWIR solve different problems}
+\topic{foveon-x3-and-senswir-solve-different-problems}{Foveon X3 and SenSWIR solve different problems}
 
-Sigma's sd Quattro documentation illustrates the vertically separated color-sensitive regions of its Foveon X3 design~\cite{sig}. Sony's IMX990 documentation describes a different pairing, an indium gallium arsenide detector with a silicon readout for visible through short-wave infrared imaging~\cite{swir}. For the colored threads earlier in the book you might want several distinct responses at a location. For the label visible only at 1,550 nm, first establish that the detector and lens respond at that wavelength at all. The word layer by itself settles neither question.
+Sigma's sd Quattro uses vertically separated color-sensitive regions in silicon~\cite{sig}. Sony's IMX990 pairs an indium gallium arsenide detector with a silicon readout~\cite{swir}. For a colored thread, ask which colors we can separate at one position. For an ink visible at 1,550 nm, ask whether the detector and lens respond there at all.
+
+An event stream, a photon counter or a new absorber? Take the three options to three photographers. Which missing photograph would justify the extra hardware?

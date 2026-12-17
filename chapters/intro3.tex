@@ -18,7 +18,7 @@ Let's build a camera out of the pieces we already understand. Each photodiode co
 
 For the arithmetic we'll round 1/160 and 1/320 second to six and three milliseconds. Assume the pianist holds still for the first pair and the stage lighting is steady. Our example camera has invented but consistent limits. We can change its design and shoot the same photograph again.
 
-\topic{Are the highlights really blown?}
+\topic{are-the-highlights-really-blown}{Are the highlights really blown?}
 
 Say the exposure is six milliseconds. A dark stripe of the jacket supplies an average of 16 electrons to one pixel. Across the street, two neighboring parts of the sign would supply 24,000 and 32,000 electrons to their respective pixels if we could keep them all. The difference between those bright regions draws the edge of a letter.
 
@@ -26,27 +26,27 @@ Our photodiodes can each hold 20,000 electrons. Once a diode fills, we send the 
 
 This is what overexposure looks like in the sensor data. Think of dragging Highlights all the way down and watching a patch of white turn a uniform gray. The whole patch moves, yet the edge never appears. Lowering ISO can save a highlight if the amplifier or converter was clipping first. Once the photodiode has thrown the difference away, a lower gain gives the same shade of gray on both sides.
 
-There is a good reason to check a RAW file before trusting the blinkies. Many cameras judge the rendered preview. The white balance and tone curve can push a channel to white even when the underlying samples are distinct. In that case the letters really can come back when you reduce exposure in the editor. \revisit{8}{12}{Chapter 8} shows how to tell the two cases apart.
+There is a good reason to check a RAW file before trusting the blinkies. Many cameras judge the rendered preview. The white balance and tone curve can push a channel to white even when the underlying samples are distinct. In that case the letters really can come back when you reduce exposure in the editor. \revisit{8}{what-the-camera-writes-to-the-file}{Chapter 8} shows how to tell the two cases apart.
 
 \sketch{p3-limit}{Each bar ends where collection would have ended in a deep enough well. The part beyond the vertical line goes to the drain. Only the green part reaches our meter.}
 
 Let's halve the exposure. At three milliseconds the two white regions supply 12,000 and 16,000 electrons. We have recovered the edge quite easily. We also halved the time available to collect light from the jacket. Its dark stripe now gives us eight electrons on average. Is that enough?
 
-\topic{Why does lifting the shadows reveal so much noise?}
+\topic{why-does-lifting-the-shadows-reveal-so-much-noise}{Why does lifting the shadows reveal so much noise?}
 
 Suppose the neighboring stripe reflects half as much light again. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
 
-In the short exposure the face is a stop underexposed for our original rendering. Add a stop in the RAW converter to match the two faces and zoom in on the jacket. A patch that looked like smooth black cloth on the rear screen now breaks up into speckle. We need to explain both why the noise became visible and why some shadow detail is genuinely harder to recover.
+The shorter exposure leaves the face a stop underexposed for our original rendering. Add that stop back in the RAW converter. The face recovers. Does the weave?
 
-You know from \revisit{4}{1}{the repeated exposures in Chapter 4} that even a perfect counter won't oblige. Some trials happen to get more photons than others. On top of that, our electrical measurement has an uncertainty equivalent to three electrons rms. We incur that uncertainty every time we turn a packet into a reading, even if the packet is empty.
+Give our camera three electrons of rms read noise. From \revisit{4}{a-noise-budget-for-a-photograph}{the noise budget}, the darker stripe alone has a spread of $\sqrt{8+3^2}\simeq4.1$ electrons. That is already as large as the entire four-electron difference we want to see.
 
 \sketch{p3-shadows}{The dots mark average readings for two adjacent stripes. Each whisker extends one standard deviation to either side. With less light the centers move closer together faster than the whiskers shrink.}
 
-The eight-electron stripe has photon noise of about 2.8 electrons. The readout contributes another three. For independent sources we add the variances, so the combined fluctuation is $\sqrt{8+3^2}\simeq4.1$ electrons. The entire difference between our two stripes is four electrons. And the neighboring reading fluctuates too. A single pair of pixels gives us very little confidence about which one saw the lighter thread.
+Both stripes fluctuate. Using \revisit{4}{estimating-brightness-from-a-single-count}{the test for two patches}, the spread of their difference is $\sqrt{8+12+2(3^2)}\simeq6.2$ electrons. A single pair is poor evidence for a four-electron edge. A stripe running the length of a sleeve is easier. We can follow it over many pixels. A short frayed thread may disappear altogether.
 
 Try increasing the gain after those two noisy values have already been measured. Multiplying by ten makes a four-electron difference look like forty units on the display. It also makes the 4.1-electron uncertainty look like forty-one. An amplifier placed \emph{before} a noisy circuit can help, since the signal arrives at that circuit larger. The position of the amplifier is going to matter when we get to the two ISO settings in Chapter 12.
 
-There is a useful distinction here. For the usual engineering definition of dynamic range, our upper limit is 20,000 electrons and our lower reference is the dark read noise of three electrons. The ratio is about 6,667, or 12.7 stops. The brightest part of the sign sends only 2,000 times as much light as the dark stripe, about 11 stops. Why are we struggling with a scene that apparently fits?
+There is a useful distinction here. By the \revisit{4}{how-many-stops-fit-between-shadow-and-highlight}{engineering definition of dynamic range}, our upper limit is 20,000 electrons and our lower reference is the dark read noise of three electrons. The ratio is about 6,667, or 12.7 stops. The brightest part of the sign sends only 2,000 times as much light as the dark stripe, about 11 stops. Why are we struggling with a scene that apparently fits?
 
 The lower reference asks whether we can detect a signal against darkness. The photograph asks whether we can tell two similar dark signals apart. At the exposure that saves the sign we may see a jacket perfectly well and still miss the weave. A camera designer has to ask what detail the photographer wants to preserve at each end of the range.
 
@@ -54,7 +54,7 @@ You might be thinking that you could put an f/2 prime on the camera and shoot at
 
 This is where the sensor designer comes in. Suppose we can't change the stage lighting, the framing or the moment. Can we give the photographer the shadow quality of the longer exposure and still hold the highlights?
 
-\topic{How much highlight headroom would a bigger well buy?}
+\topic{how-much-highlight-headroom-would-a-bigger-well-buy}{How much highlight headroom would a bigger well buy?}
 
 It is tempting to draw a bigger capacitor and declare the problem solved. There are two places to put it. We could enlarge the region that holds charge during the exposure, or we could give the measuring node more capacitance when we transfer the charge. Cover the right half of the next drawing and think about what is being lost on the left.
 
@@ -68,7 +68,9 @@ What price did we pay? Suppose the circuitry following that node contributes 150
 
 Now we have a good reason to want two scales in one picture. We would like to read a faint packet on the sensitive scale and a large packet on the other. That requires us to preserve the large packet until we have finished with it. It also raises a question about time. If the circuit has two readings to make, how long will the other rows have to wait?
 
-\topic{The pianist starts playing again}
+\topic{the-pianist-starts-playing-again}{The pianist starts playing again}
+
+Put the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{racket test} on the same clock as this exposure. We can change which key the pianist seems to be playing without changing the exposure time of a single row.
 
 Our camera has 6,000 columns and 4,000 rows. All 6,000 column circuits work together, taking four microseconds to finish a row and become available for the next one. By the time the last row begins its exposure, the first began almost 16 milliseconds ago. We arranged for each row to collect light for three milliseconds. Both statements can be true because the rows are exposing at overlapping times.
 
@@ -84,7 +86,7 @@ There is another reason your usual minimum shutter speed may let you down. From 
 
 If you cropped the original 85 mm image to the same field of view and enlarged it to the same print size, you would enlarge its blur too. The six-versus-three comparison describes sensor pixels before cropping. Image stabilization can steady the stage and the window frame. It can't stop the pianist's hand.
 
-\topic{Can we solve the jacket problem with more pixels?}
+\topic{can-we-solve-the-jacket-problem-with-more-pixels}{Can we solve the jacket problem with more pixels?}
 
 Perhaps the pinstripes were sharp and well exposed, but just too fine for a 24 MP sensor. That calls for a different test. Keep the lens, sensor dimensions, exposure and lighting fixed, and double both pixel dimensions of the file. At 96 MP four new pixels cover the patch of cloth that used to fall on one.
 
@@ -92,7 +94,7 @@ Perhaps the pinstripes were sharp and well exposed, but just too fine for a 24 M
 
 If the patch is uniform, each new site sees about four of the sixteen electrons. If the lens draws a stripe across the patch, the distribution among the four sites can tell us something the old camera couldn't record. This is an excellent reason to increase resolution. To find the cost, let's first compare the cameras at the same output size by adding the four readings.
 
-With only photon noise, four independent counts of mean four have a total mean of sixteen and total variance of sixteen. That's exactly what the old pixel gave us. Now restore the three-electron read noise. If we read the four sites separately, we have four independent read errors. Their combined rms is six electrons. If we could add the four packets before a single equally quiet read, we'd have only one three-electron error.
+The \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{equal-area comparison} tells us what happens to the photon count. Now count the reads in each design. Our four sites see independent read errors if they use independent electronics. Their sum has six electrons of read noise. Combine the charge before one equally quiet measurement and we pay only three, provided the receiving node can hold it.
 
 \begin{equation} \sigma_{\rm one}=\sqrt{16+3^2}=5\el,\qquad \sigma_{\rm four}=\sqrt{16+4(3^2)}\simeq7.2\el . \end{equation}
 
@@ -104,7 +106,7 @@ What about saturation? If capacity scales exactly with area, a 20,000-electron p
 
 The difficulty is ensuring that capacity and noise scale that favorably. A transfer gate, an isolation trench and a wire may each need a minimum width. Lose a little space from the edge of a small square and you lose a larger fraction of its area. Changes to the depth of the diode, the position of the transistors and the size of the sense node can change the result in either direction.
 
-\topic{How much faster must the new camera work?}
+\topic{how-much-faster-must-the-new-camera-work}{How much faster must the new camera work?}
 
 Suppose we double the number of column circuits to match our new 12,000 columns. At the old row time of four microseconds we still have to visit twice as many rows. Our scan now takes about 32 milliseconds. If the finger travels the same distance across the sensor per second as before, it also crosses twice as many of the new, smaller pixels each millisecond. Compare its displacement as a fraction of the picture width to avoid confusing a finer ruler with a longer delay.
 
@@ -114,18 +116,18 @@ At 30 frames per second with one 12-bit value per site, the old camera produces 
 
 We could ask each converter to finish sooner. Now the column voltage has less time to settle and we have fewer chances to average out a noisy reading. We could use more converters instead. They take space and power, and the extra heat can become visible in a long exposure. These are choices we can investigate by following a signal through an actual design.
 
-\topic{Which change would help this photograph?}
+\topic{which-change-would-help-this-photograph}{Which change would help this photograph?}
 
 Keep the jacket, the window and the moving hand in mind as you read the next seven chapters. They give us a way to decide whether a design has actually addressed the problem we care about.
 
-\study{The shadows look noisy after a one-stop lift}{\revisit{10}{1}{Chapter 10} follows the light through the wiring and microlenses. Better light collection helps even a perfect amplifier. \revisit{11}{1}{Chapter 11} asks how stacking can make room for a quieter amplifier or enough readers to shorten the scan.}
+\study{The shadows look noisy after a one-stop lift}{\revisit{10}{can-light-get-through-the-wiring}{Chapter 10} follows the light through the wiring and microlenses. Better light collection helps even a perfect amplifier. \revisit{11}{what-is-partial-about-a-partial-stack}{Chapter 11} asks how stacking can make room for a quieter amplifier or enough readers to shorten the scan.}
 
-\study{The sign is blown even at base ISO}{\revisit{12}{1}{Chapter 12} asks when a different gain can protect a highlight and when it helps to keep both readings. If the diode fills first, \revisit{13}{1}{Chapter 13} shows how to divert the overflow to a capacitor during the exposure.}
+\study{The sign is blown even at base ISO}{\revisit{12}{one-setting-per-shot-what-does-dual-base-iso-give}{Chapter 12} asks when a different gain can protect a highlight and when it helps to keep both readings. If the diode fills first, \revisit{13}{how-soon-do-we-have-to-make-a-decision}{Chapter 13} shows how to divert the overflow to a capacitor during the exposure.}
 
-\study{Bracketing gives the pianist two hands on the same key}{\revisit{14}{1}{Chapter 14} follows an HDR photograph from capture to the edit. \revisit{15}{1}{Chapter 15} separates ghosting between frames from rolling shutter within one frame and explains what autofocus needs. Finally \revisit{16}{1}{Chapter 16} tries to fit these ideas into a camera fast enough for the performance.}
+\study{Bracketing gives the pianist two hands on the same key}{\revisit{14}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 14} follows an HDR photograph from capture to the edit. \revisit{15}{what-has-to-wait-in-the-last-row}{Chapter 15} separates ghosting between frames from rolling shutter within one frame and explains what autofocus needs. Finally \revisit{16}{can-we-save-space-by-sharing-the-bright-store}{Chapter 16} tries to fit these ideas into a camera fast enough for the performance.}
 
 \problem{We can afford one improvement. The photodiode holds 20,000 electrons and our test source supplies 32,000. Even a perfect meter would lose the letter. Should we spend our budget on a second amplifier, a faster column converter or a way of storing overflow?}{Storage is the first constraint. Save the excess 12,000 electrons and then check whether the meter can use that extra signal. If the diode already held 40,000 and the meter clipped at 20,000, we would investigate the gain path instead.}
 
-\topic{Try the same test on a real sensor}
+\topic{try-the-same-test-on-a-real-sensor}{Try the same test on a real sensor}
 
 Sony lists a full-resolution mode and a 12.5-megapixel mode for its 200-megapixel LYTIA 901~\cite{ly901}. The ratio of the counts suggests sixteen sites per output sample. Sony's table confirms a four-by-four grouping for one of the modes. Does it tell you how many independent read errors appear in the result? Only if you also know at which stage the signals are combined. We'll return to this sensor in Chapter 13. First let's work out how many photons make it through the front of our camera.

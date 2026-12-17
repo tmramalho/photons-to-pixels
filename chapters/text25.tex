@@ -2,9 +2,11 @@
 
 \names{Full frame, medium format, partially stacked and stacked CMOS}
 
+At the shop the stationary lettering may be perfectly legible while a moving reflection leans. Imagine paying for a faster electronic scan like the improvement we measured \revisit{11}{what-would-change-in-the-tennis-photograph}{across the three Nikons}. What would it cost to make more room for converters? We can compare layouts using the same assumptions about manufacturing. The price labels in the window won't tell us what Nikon paid for silicon.
+
 A camera company puts fast readout in a phone-sized sensor. A year later a much more expensive camera still uses a conventional chip. If the larger pixels give the engineer more space to fit the electronics, why can't the manufacturer simply enlarge the phone design?
 
-\topic{How many chances do we get to build a good one?}
+\topic{how-many-chances-do-we-get-to-build-a-good}{How many chances do we get to build a good one?}
 
 Imagine receiving a circular sheet of polished silicon, a \emph{wafer}. The machines that handle it cost money to run whether we put small or large pictures on it. The finished rectangles cut out of it are called dies. Let's lay out a few before we worry about any transistors.
 
@@ -12,7 +14,7 @@ Imagine receiving a circular sheet of polished silicon, a \emph{wafer}. The mach
 
 A sliver missing from one corner can make the whole rectangle unusable. Even before testing anything, the price of a wafer has to be shared over fewer devices. And the tiny chip in a phone may be sold in quantities that spread the cost of designing it very widely.
 
-\topic{How much damage can a single speck do?}
+\topic{how-much-damage-can-a-single-speck-do}{How much damage can a single speck do?}
 
 Pretend the orange marks in the next drawing are defects severe enough to ruin the die they touch. For the time being we will be equally unlucky on both pieces of silicon. They have the same area and the marks lie at the same positions.
 
@@ -20,19 +22,19 @@ Pretend the orange marks in the next drawing are defects severe enough to ruin t
 
 An actual bad pixel need not ruin a camera. We can often record its address and interpolate from neighbors. A damaged line that distributes a time reference to thousands of columns is another matter. The useful defect rate for a cost estimate depends on what the manufacturer can repair, conceal or accept.
 
-\topic{What if the camera has two layers?}
+\topic{what-if-the-camera-has-two-layers}{What if the camera has two layers?}
 
 Make a working image layer. It still needs a working logic layer underneath it and good connections between them. Pair the layers at random and every failure downstairs can waste a perfectly good imager upstairs.
 
 \sketch{yieldpath}{In a simplified batch, 80 percent of imagers work, 90 percent of their partners work and 95 percent of those bonds succeed. The final count is an expectation.}
 
-Testing and selecting pieces before bonding can help, at a cost. Another approach is to add fast circuitry only where it solves the most urgent readout problem. The term \emph{partially stacked} is a reason to look for a drawing of which regions received the extra circuitry. On the Nikon Z6III, Nikon describes high-speed circuits stacked along the upper and lower edges of the imaging region~\cite{z6}. We compared the effect on a moving subject in \revisit{11}{2}{Chapter 11}. That tells us where to look for extra parallel readout. We cannot infer what percentage of the cost of a fully stacked chip it represents.
+Testing and selecting pieces before bonding can help, at a cost. Another approach is to add fast circuitry only where it solves the most urgent readout problem. The term \emph{partially stacked} is a reason to look for a drawing of which regions received the extra circuitry. On the Nikon Z6III, Nikon describes high-speed circuits stacked along the upper and lower edges of the imaging region~\cite{z6}. We compared the effect on a moving subject in \revisit{11}{what-would-change-in-the-tennis-photograph}{Chapter 11}. That tells us where to look for extra parallel readout. We cannot infer what percentage of the cost of a fully stacked chip it represents.
 
-\topic{From wafer layout to camera price}
+\topic{from-wafer-layout-to-camera-price}{From wafer layout to camera price}
 
 Let's estimate how much extra expense a manufacturer might accept to make a large camera faster. We'll begin by counting dies, then include losses from defects and bonding. Only when we know what the improvement costs per good sensor can we return to the sales forecast and ask whether it pays for the design.
 
-\topic{Cutting rectangles from a circle}
+\topic{cutting-rectangles-from-a-circle}{Cutting rectangles from a circle}
 
 A silicon wafer is circular, but a camera sensor is usually rectangular. Start with a wafer 300 mm in diameter. Its area is about 70,686 square millimeters. A full-frame image area of 36 by 24 mm occupies 864 square millimeters. Dividing one area by the other suggests nearly 82 sensors. Try drawing those rectangles on a circle. Around the perimeter there are many places with room for most of a rectangle, yet no way to finish it.
 
@@ -44,7 +46,7 @@ This treats the die shape only approximately. A real layout includes rectangular
 
 For the full-frame example the second term costs about 23 of our nominal 82 sites. As a fraction of the ideal count this penalty grows with die size. It is one reason a small increase in both dimensions can have a surprisingly large effect on the number of finished sensors available from each wafer.
 
-\topic{Which of the rectangles pass?}
+\topic{which-of-the-rectangles-pass}{Which of the rectangles pass?}
 
 Suppose a particular kind of manufacturing defect makes the whole die unusable. Make the simplifying assumption that these defects occur independently at a uniform rate per unit area. We met exactly this probability model when we counted photons. There we wanted the probability of finding a given number in an interval of time. Here the interval is an area and the number we hope to find is zero.
 
@@ -58,13 +60,13 @@ This probability of meeting the specification is called yield. The important wor
 
 Some layouts include spare rows or columns. Defects can also cluster, leaving large parts of a wafer relatively clean. If the local defect rate varies with a gamma distribution, averaging the conditional zero-defect probability over that rate gives $(1+D_0A/\alpha)^{-\alpha}$, a negative-binomial yield model. The shape parameter $\alpha$ controls the variation. As it grows large we recover the uniform Poisson model. Without factory data neither model gives us an actual camera manufacturer's costs.
 
-\topic{Why a large die can require more than one exposure}
+\topic{why-a-large-die-can-require-more-than-one-exposure}{Why a large die can require more than one exposure}
 
 The exposures in the next step refer to making the sensor. During photolithography a pattern on a reticle is projected onto a light-sensitive coating on the wafer. The projection system covers a finite field with the required accuracy. We can have plenty of space on the wafer for a large rectangle and still be unable to draw the entire circuit in one field.
 
 One solution is stitching. Divide the pattern into a repeated central tile, side regions and corners. Project adjacent fields so the wiring and cell pattern continue across their boundaries. An error in placement might slightly change a pixel width along the join, or a conducting line might fail to meet its continuation. A very small systematic sensitivity change can show up along a straight seam in a uniform exposure. Whether this method is needed depends on the particular lithography tool, process and full die layout. The advertised active dimensions tell only part of that story.
 
-\topic{Paying for a second layer}
+\topic{paying-for-a-second-layer}{Paying for a second layer}
 
 If random wafer locations have imaging-tier yield 0.8, logic yield 0.9 and conditional bond yield 0.95, an unselected pair yields $0.8\cdot0.9\cdot0.95=0.684$ under independence. Both wafer costs have been spent. A die-to-wafer process can select tested components but pays for testing, handling, placement and alignment. A defective bond in a redundant digital link differs from one connecting the sole sense node of a pixel. Yield must be defined at a saleable specification.
 
@@ -72,7 +74,7 @@ It helps to do the arithmetic with one thousand potential pairs. On average abou
 
 The consequence of one bad connection also depends on where we cut the circuit in Chapter 11. A single failed route serving one pixel might be tolerable. A failed route shared by many columns might remove the entire die from the top grade. Increasing contact density can change failure severity as well as the probability of a fault.
 
-\topic{Does the camera need the expensive option?}
+\topic{does-the-camera-need-the-expensive-option}{Does the camera need the expensive option?}
 
 Consider a hypothetical high-resolution APS-C body. Before explaining why it lacks a particular feature, estimate what it must do in the mode that matters. If it already meets its full-resolution scan target with converters along the edge, a second tier may bring other advantages without being necessary for that target.
 
@@ -86,7 +88,7 @@ Imagine that the next thousand dollars in your camera budget can pay for a faste
 
 Now look at the pictures of the child swinging a straight bat outdoors. At 1/4000 the wood grain is crisp but the bat bends. This time a shorter scan has a specific value. The economics of the stack start with how often a customer would pay to rescue that second photograph. The next calculation is about how many such customers it takes to pay for its development.
 
-\topic{When a new sensor earns back its development cost}
+\topic{when-a-new-sensor-earns-back-its-development-cost}{When a new sensor earns back its development cost}
 
 Suppose a vendor offers a monolithic sensor for 80 monetary units and a faster stacked part for 145. The stacked option needs 15 more for memory and thermal management. The intended model has an expected additional contribution of 110 per camera before those changes. The available margin for all extra fixed engineering cost is then 30 per unit. At 100,000 units the engineering allowance is 3 million. If higher power also requires a different battery, the answer changes. The calculation needs the whole camera bill of materials.
 
@@ -100,6 +102,8 @@ So far our cost calculations assume the camera must deliver a number for every s
 
 \problem{A custom design costs an additional 12 million monetary units before production and saves 30 per camera. What shipment volume recovers that development cost?}{Ignoring financing and yield differences, $12{,}000{,}000/30=400{,}000$ units. A much larger market can justify a complex process even when its individual products are cheaper.}
 
-\topic{What the IQ4 and GFX dimensions tell us about cost}
+\topic{what-the-iq4-and-gfx-dimensions-tell-us-about-cost}{What the IQ4 and GFX dimensions tell us about cost}
 
 The IQ4 150MP active rectangle is roughly 53.4 by 40 mm~\cite{iq}. The GFX100S II's is 43.8 by 32.9 mm~\cite{gfx}. The first uses about 1.48 times the active area of the second. That ratio is a useful start for a wafer sketch. Add the surrounding circuitry, manufacturing margins and test requirements before estimating good dies. The published dimensions give us a way to ask about cost without pretending to know either manufacturer's yield, wafer contract or retail margin.
+
+We have spent money on silicon, memory and power to read the entire shopfront more frequently. Suppose the owner wants a record of the precise instant the door opens. The price tags stay perfectly still. How much of the picture should we pay to read a thousand times a second?

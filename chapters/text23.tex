@@ -2,11 +2,11 @@
 
 \names{Bayer and Quad Bayer, pixel binning, Night mode, HDR+, Super Res Zoom and local tone mapping}
 
-Take a picture of a shop window at night. On the phone screen you can see red lettering, a white price tag and the reflection of somebody walking past. Pick a single pixel on the red letter. The display needs three numbers to light it up. How many of those three did the camera actually measure there?
+At the shop, the red lettering on the glass crosses the white price tag and a reflection moves behind both. Even with a perfectly still camera, two neighboring pixels can see three different objects between them. In the rendered photograph you can ask for red, green and blue at any point. Let's see how much judgment went into the green value on the edge of the price tag.
 
-\topic{How do we borrow a color without borrowing the wrong object?}
+\topic{how-do-we-borrow-a-color-without-borrowing-the-wrong}{How do we borrow a color without borrowing the wrong object?}
 
-In the common Bayer arrangement a sensor site looks through one color filter. A site under a red filter makes one broad spectral measurement. The image processor must estimate what green and blue measurements at the same location would have been. That step is \emph{demosaicing}. You can see the problem by covering up all but the green neighbors of our red site.
+Cover the red and blue positions of \revisit{8}{which-color-does-the-number-825-describe}{our RAW tile}. The green we need lies in a hole. There are green samples immediately above, below and to either side. If one side of the hole is on the white tag and the other is on the black numeral, is the average of the two a good estimate?
 
 \sketch{demosaic}{Numbers are green readings. We want green at R. The blue sites give no direct green measurement in this simplified model.}
 
@@ -14,7 +14,7 @@ The pixel above gives 20 and the one below 21. To the left we find 20, but to th
 
 A \emph{Quad Bayer} array puts groups of like-colored filters together. Combining a group into one result, often called \emph{binning}, is useful in dim light. Keeping every site gives us more positions, though the missing colors still have to be estimated. And there is another way we might get the missing measurements.
 
-\topic{What if the camera moved half a pixel?}
+\topic{what-if-the-camera-moved-half-a-pixel}{What if the camera moved half a pixel?}
 
 Make a second photograph after a tiny movement of your hand. It looks like exactly the same shop. Line up the two views in coordinates attached to the glass and the sensor boundaries may now fall in different places.
 
@@ -22,7 +22,7 @@ Make a second photograph after a tiny movement of your hand. It looks like exact
 
 The site partly covered by the letter may have been mostly covered in the first frame and only slightly covered in the second. Together those proportions tell us something about where the edge lies inside a pixel. A color filter in the second exposure can also sample a place where a different filter sat in the first. Multi-frame super-resolution tries to use these extra measurements while accounting for the blur and for errors in the estimated movement.
 
-\topic{What happens to the person in the reflection?}
+\topic{what-happens-to-the-person-in-the-reflection}{What happens to the person in the reflection?}
 
 No single shift lines up both the glass and the walker. A practical burst algorithm can choose a reference picture and test which other measurements agree locally. A window frame may benefit from every exposure. A moving cheek may have to rely almost entirely on the reference.
 
@@ -30,11 +30,11 @@ No single shift lines up both the glass and the walker. A practical burst algori
 
 That is how a phone can produce a remarkably clean wall and a grainy face in the same patch of illumination. We'll build up the processing from the colors each filter measures and then ask how many independent observations of each part of the picture we really have.
 
-\topic{Reconstructing the shop window}
+\topic{reconstructing-the-shop-window}{Reconstructing the shop window}
 
 Our shop window raises a question that even perfect alignment cannot answer. What exactly did the filters measure before the processor put a red, green and blue value at every position? We need a model of that measurement before we can decide how to interpolate the missing readings or which parts of a burst should be combined.
 
-\topic{What does a red pixel measure?}
+\topic{what-does-a-red-pixel-measure}{What does a red pixel measure?}
 
 Picture a red-painted letter under daylight. At each wavelength some light reaches the paint, some fraction of that light is reflected toward us and some fraction of the arriving photons produces a signal in the camera. A red filter can admit a broad range of wavelengths. The electron count adds their contributions, losing the identities of the individual photons.
 
@@ -50,7 +50,7 @@ Suppose a neutral target yields 1,200 red, 2,000 green and 800 blue electrons. S
 
 Here $\Sigma$ is a table containing the variance of each channel on its diagonal and the covariances between pairs off the diagonal. If two output colors both use the same noisy blue reading, an error in that reading can move both of them. This is why estimating color noise after processing often requires more than a standard deviation for each channel.
 
-\topic{Filling in a missing green sample}
+\topic{filling-in-a-missing-green-sample}{Filling in a missing green sample}
 
 \plot{cfa}{Bayer and grouped mosaics. The third panel shows four shifted exposures sampling one scene point through different filter positions. Accurate registration is part of the measurement.}
 
@@ -62,7 +62,7 @@ A different approach uses the high-frequency structure in the measured red chann
 
 A grouped Quad Bayer or Tetracell-style layout repeats a color over a block of neighboring sites. In dim light the same-color group is easy to sum. At high resolution a remosaic algorithm estimates values on a more conventional mosaic or reconstructs RGB directly. Examine the spatial sampling of the actual filters before interpreting the mode's nominal pixel count.
 
-\topic{When to combine the photographs}
+\topic{when-to-combine-the-photographs}{When to combine the photographs}
 
 Suppose one frame gives a linear value of 100 and another 400 at the same location. Their mean is 250. If we first apply a square-root tone curve and then average, the result is 15. Inverting that curve gives 225. Both sequences use the same readings and the same two operations. Their disagreement illustrates why we usually prefer to perform a physical exposure calculation before a nonlinear rendering step.
 
@@ -70,9 +70,11 @@ A useful starting sequence is black and defect correction, linearization, lens s
 
 On a linear image, a fit can use the variance $K m+b$ of Chapter 9, where here $b$ denotes the variance at black in squared DN. Another approach transforms ideal Poisson counts $y$ to $2\sqrt{y+3/8}$. The derivative is roughly $1/\sqrt y$, so it compresses high values by approximately the factor by which their standard deviation grew. This makes variance more nearly uniform at moderate counts. Low counts require a careful inverse and read noise requires a modified model. A learned denoiser can instead receive a calibrated map of expected noise.
 
-\topic{Why take eight short exposures?}
+\topic{why-take-eight-short-exposures}{Why take eight short exposures?}
 
 The original HDR+ paper describes a burst of similarly exposed RAW frames, alignment and a robust frequency-domain merge~\cite{e4}. Underexposing each frame enough to protect bright regions preserves highlights. Combining many weak observations improves the precision of shadows. Later bracketing variants can add longer exposures where motion permits~\cite{br}. The name of an app setting alone does not identify the capture sequence.
+
+There is an important difference from \revisit{12}{combining-readings-in-a-photograph}{combining two gains}. If a particular shadow collected three electrons this time, both gain channels inherit that three. Another exposure of the shop can collect five. With a steady patch we can use that new draw to estimate the underlying brightness. With the moving reflection we first have to establish that it is the same patch.
 
 For $M$ equal short exposures each with mean $S$ and read variance $r^2$, a sum has SNR $MS/\sqrt{M(S+r^2)}$. One exposure $M$ times as long has SNR $MS/\sqrt{MS+r^2}$ if it remains linear. With eight frames of four electrons each and $r=2$, the burst yields 4.0 and the long frame 5.33. With strong motion or clipping the long frame may fail entirely. The burst trades extra reads for selectable evidence about time.
 
@@ -80,7 +82,7 @@ For $M$ equal short exposures each with mean $S$ and read variance $r^2$, a sum 
 
 The arithmetic becomes more intuitive if we count how many times we paid for readout. In either case we collected 32 electrons on average and incurred 32 units of shot variance. The eight reads added another 32 units of variance, while the single read added only four. If the lettering remains in range and the camera is perfectly still, the single exposure has a real advantage. Let the person move during that interval and we may prefer just one of the short observations of the face.
 
-\topic{How to line up the window}
+\topic{how-to-line-up-the-window}{How to line up the window}
 
 Pick a sharp frame to define the desired viewpoint and instant. Reduce the images in size and find a shift that approximately lines up the window frame. At a small scale even a large displacement occupies few pixels. Refine the estimate on progressively finer images and allow different small regions, or tiles, to move by different amounts. This sequence of scales is called an image pyramid.
 
@@ -92,7 +94,7 @@ For a candidate aligned sample, compare the difference against combined shot and
 
 For example, at a steep edge of 200 DN per pixel an alignment error of only 0.1 pixel can explain a discrepancy of 20 DN. On a flat surface the same geometric error barely matters. A rejection rule that allows three DN everywhere would reject many good edge samples, while one that allows twenty everywhere could let the moving face contaminate the window.
 
-\topic{Why a well-aligned average can look soft}
+\topic{why-a-well-aligned-average-can-look-soft}{Why a well-aligned average can look soft}
 
 Suppose the residual alignment error after correcting each frame is a Gaussian displacement with standard deviation $\sigma_d$ pixels along one axis. Averaging many registered frames is then equivalent in expectation to convolving with that distribution. At frequency $f$ cycles/pixel the attenuation is $\exp(-2\pi^2\sigma_d^2 f^2)$. With $\sigma_d=0.3$ and $f=0.45$ the factor is about 0.70. The low-frequency noise improvement can be excellent while fine weave loses almost a third of its contrast.
 
@@ -100,7 +102,7 @@ Use a frequency-selective merge to keep reference detail when the candidate fram
 
 To test it, photograph a static fine pattern beside a slowly moving fan. Compare a single short frame, an unweighted aligned average and the robust merge. Look at the blade boundary and the texture separately. If a sharper output has a second faint blade, the merge has preserved a high-frequency component at the wrong time. A static resolution chart alone would never catch it.
 
-\topic{Recovering samples from small movements}
+\topic{recovering-samples-from-small-movements}{Recovering samples from small movements}
 
 Imagine a monochrome one-dimensional sensor with one sample every four micrometers. A second picture taken from precisely the same place gives another measurement at those positions. Now move the projected image by exactly two micrometers. A stationary scene supplies measurements halfway between the original ones. If we know the shift, we have a grid with two-micrometer spacing but still the original four-micrometer pixel footprint. The optical and pixel averaging in Chapter 20 remain.
 
@@ -114,11 +116,11 @@ The penalty $R$ favors a class of images when evidence is weak. Google researche
 
 A generative model can choose a plausible completion among many solutions. For a documentary task test the forward projections against held-out RAW frames. If two textures both reproduce every observation within noise, the data cannot certify which one was present. A photograph of a sign is a good reminder that legibility and truth are different evaluation criteria.
 
-\topic{Why does my HDR photograph look overprocessed?}
+\topic{why-does-my-hdr-photograph-look-overprocessed}{Why does my HDR photograph look overprocessed?}
 
-Open a photograph of a bright shop window in an otherwise dark street. Give the whole picture enough exposure in the editor to read the lettering on a black bag. Now bring the whole picture down until you can read the price tags under the display lights. You have two perfectly reasonable edits of different parts of one photograph. How do you join them?
+Open the merged shop photograph and try the single curve we used for the hotel. This time keep the night street dark. Give the whole picture enough exposure in the editor to read the lettering on a black bag. Now bring the whole picture down until you can read the price tags under the display lights. You have two perfectly reasonable edits of different parts of one photograph. How do you join them?
 
-Think of using a soft brush to dodge the bag and burn in the window. In \revisit{14}{14}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
+Think of using a soft brush to dodge the bag and burn in the window. In \revisit{14}{tone-mapping-a-photograph-for-a-print}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
 
 Watch what happens if your brush spills across a dark window frame onto the wall. You see a pale border. An automatic method can create the same halo if its estimate of the surrounding light crosses a sharp edge. A photograph with dramatic halos is evidence about processing. It doesn't tell you whether the sensor took one exposure or five.
 
@@ -134,18 +136,18 @@ Near a hard edge, a simple blur mixes the bright and dark sides. On the dark sid
 
 \study{Three faults that call for different edits}{If you see two outlines of the person in the reflection, review alignment and deghosting. If you see one outline with a glow around it, reduce local contrast or refine the mask. If the outline is fine but the dark coat looks waxy, compare with less denoising. Raising the Shadows slider on the finished file won't recreate fabric texture already smoothed away.}
 
-\topic{What to compare on a phone}
+\topic{what-to-compare-on-a-phone}{What to compare on a phone}
 
 Try a shop window at night with your Pixel 9 Pro. Save a RAW and a processed photograph if the chosen mode allows it. Without changing the framing, make a bracket in an app that gives you control of the shutter time. Keep track of which physical lens is used. A change from a telephoto module to a crop from the main camera can change the noise and detail before the HDR processing even begins.
 
-First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{14}{15}{display rendering}. If the letters become a solid patch, check which step clipped them.
+First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{14}{what-changes-on-an-hdr-display}{display rendering}. If the letters become a solid patch, check which step clipped them.
 
 A phone's RAW file may already combine several exposures. Treat it as one output of the camera until the mode's documentation says what went into it. Google's published HDR+ examples show why longer frames can help stationary shadows while shorter ones handle motion~\cite{br}. They give us a useful hypothesis to test on the shopfront without assuming a particular sequence inside this phone.
 
-We have produced several plausible versions of the shopfront, some smoother and some sharper. Which one should we keep? Our answer will depend on whether the job is to make an attractive small print, recover the writing on a label or preserve a reliable record of the scene. In the next chapter we will design measurements that separate those objectives.
-
 \problem{Averaging eight aligned frames uses weights proportional to $(1,1,1,1,0,0,0,0)$. How many equally noisy observations contribute?}{For independent equal noise $M_{\rm eff}=(\sum w_i)^2/\sum w_i^2=4$. SNR doubles over one frame. Counting files would predict $\sqrt8$.}
 
-\topic{The moving sensor grid in Google's Pixel 3}
+\topic{the-moving-sensor-grid-in-google-s-pixel-3}{The moving sensor grid in Google's Pixel 3}
 
 Google's account of Super Res Zoom on the Pixel 3 explains how small hand movements supply different sampling positions~\cite{pixel,hm}. Try comparing a distant brick wall and leaves moving against it in the same enlarged photograph. The brick positions can be explained by a common camera motion within a small patch. Leaves crossing one another continually reveal and conceal parts of the background. A smaller improvement in the leaves can be a consequence of rejecting bad matches. The number of camera frames alone would give you no way to predict that difference.
+
+We have produced several plausible versions of the shopfront, some smoother and some sharper. Which one should we keep? Our answer will depend on whether the job is to make an attractive small print, recover the writing on a label or preserve a reliable record of the scene. In the next chapter we will design measurements that separate those objectives.

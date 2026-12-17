@@ -2,11 +2,11 @@
 
 \names{Event camera, event-based vision sensor, DVS and latency}
 
-A camera trained on a closed door could send you one photograph every millisecond. That sounds like a good way to catch the instant the door starts to open. It also means that after a quiet minute you have sixty thousand nearly identical pictures of a door. What would you ask the camera to send if you could write the instructions yourself?
+A camera trained on the closed shop door could send you one photograph every millisecond. That sounds like a good way to catch the instant the door starts to open. It also means that after a quiet minute you have sixty thousand nearly identical pictures of a door. What would you ask the camera to send if you could write the instructions yourself?
 
 Think of panning at 1/30 second to keep a cyclist sharp against streaks of streetlights. The ordinary file tells you where the light accumulated. You can see the streak, but from a uniform streak alone it can be hard to tell which end came first. Now imagine retaining a time for every sharp increase or decrease in brightness along the route. You could follow the leading edge of a headlight through the pan. Would you also be able to recover the color and brightness of a stationary wall?
 
-\topic{Let the pixel decide when to speak}
+\topic{let-the-pixel-decide-when-to-speak}{Let the pixel decide when to speak}
 
 Give each pixel a memory of how bright its little patch was the last time it reported. Now tell it to keep watching. If the patch becomes appreciably brighter, send its address, the time and a plus sign. If the patch becomes appreciably darker, send a minus sign instead. After a report, advance the reference for that pixel. This is the basic idea behind a \emph{dynamic vision sensor}, or DVS.
 
@@ -14,7 +14,7 @@ Give each pixel a memory of how bright its little patch was the last time it rep
 
 If you watched just one pixel near the leading edge, the plus sign might arrive long before another pixel across the corridor had anything to say. There is no need to wait until the camera has finished observing every other location. The reports are called \emph{events}. The plus or minus sign is the polarity.
 
-\topic{How much change deserves a report?}
+\topic{how-much-change-deserves-a-report}{How much change deserves a report?}
 
 Suppose we choose a rise by a factor of 1.25. A patch starting at 100 triggers at 125. If it continues to grow brighter, the next upward report belongs near 156.25. It takes a larger absolute increase the second time because we are comparing proportions.
 
@@ -28,11 +28,11 @@ Now suppose we switch on the receiver after the door has opened and nobody moves
 
 To see how a transistor can compare ratios, and why a very dim corridor can produce events of its own, we'll turn our instructions into a circuit.
 
-\topic{Making a pixel respond to change}
+\topic{making-a-pixel-respond-to-change}{Making a pixel respond to change}
 
 Return to the closed door. At sixty frames per second an ordinary camera produces 36,000 images during ten quiet minutes, even if a video compressor later discards most of the repetition. To decide whether an event pixel does better, we need to understand what it spends its time measuring while nothing appears to be happening.
 
-\topic{What an eye has to do with this idea}
+\topic{what-an-eye-has-to-do-with-this-idea}{What an eye has to do with this idea}
 
 The analogy with the retina is a useful starting point if we keep the different stages of vision separate. A rod in the eye can respond to a very small change in illumination. Its immediate output is a graded change in voltage. By the time information travels down the optic nerve, several layers of cells have had a chance to compare and combine these responses.
 
@@ -42,7 +42,7 @@ Cones provide several overlapping spectral sensitivities and operate over differ
 
 Consider the wall beside our door. A patch might receive twice as much light when the door opens, whether the corridor began very bright or very dim. We would like a detector that responds to that proportional change over a wide range of starting levels. A fixed threshold in electrons per second would make a doubling easy to detect at one end of the range and almost invisible at the other.
 
-\topic{Turning a ratio of light levels into a voltage step}
+\topic{turning-a-ratio-of-light-levels-into-a-voltage-step}{Turning a ratio of light levels into a voltage step}
 
 A logarithm has just the property we want. Subtract the logarithms of the new intensity and the old one and we obtain the logarithm of their ratio. The difference between 10 and 20 after taking logarithms is exactly the difference between 1,000 and 2,000. If we can produce a voltage proportional to the logarithm of photocurrent, a comparator with a fixed voltage threshold can respond to a relative change.
 
@@ -52,7 +52,7 @@ Consider a feedback transistor carrying photocurrent $I$. In weak inversion a us
 
 Solving for that voltage gives $V_{GS}=V_T+nU_T\ln(I/I_0)$. Here $n$ describes the slope of the particular device. In a feedback circuit the incoming photocurrent can set the current the transistor has to carry. A doubling then produces a voltage change of about $nU_T\ln 2$. The approximation breaks down when other leakage currents become comparable with the photocurrent or the transistor leaves this operating region.
 
-\topic{Following the first report from the door}
+\topic{following-the-first-report-from-the-door}{Following the first report from the door}
 
 \plot{eventc}{A simplified change detector. The level reference is local. Address arbitration and timestamps can be shared. A burst of requests can therefore delay delivery.}
 
@@ -60,7 +60,7 @@ Suppose our site is looking at the shadow along the doorframe. A capacitor remem
 
 Many pixels can make this request at once. A circuit called an arbiter decides which gets to use a shared output next. The sensor must also decide when to assign a time to the request and when to let the pixel update its local reference. During some part of this process the same site may be unable to report again. Designs differ in how they acknowledge a request, reset the detector and control that interval~\cite{ev,e8,evs}.
 
-\topic{Reading a list of positive and negative events}
+\topic{reading-a-list-of-positive-and-negative-events}{Reading a list of positive and negative events}
 
 Write $L(t)=\ln I(t)$ and $L_r$ for the last stored reference. Emit polarity $p=+1$ when $L-L_r\ge C_+$ and $p=-1$ when $L-L_r\le-C_-$. With equal thresholds $C$ and ideal incremental update $L_r\leftarrow L_r+pC$, an event stream gives the following staircase approximation.
 
@@ -72,7 +72,7 @@ The ideal residual is bounded by a threshold if the detector keeps up and starts
 
 For example, let a patch brighten from an arbitrary level of 100 to 200 and then stay there. In the ideal incremental model its first three positive events move the represented level from 100 to $100\exp(0.6)$, about 182. A little change remains unreported. If the patch then falls to 160, the log difference from 182 is only about minus 0.13, so a threshold of 0.2 produces no negative event yet. To predict the next report we need the stored reference, even if we happen to know the true peak was 200.
 
-\topic{Which motion does the camera see?}
+\topic{which-motion-does-the-camera-see}{Which motion does the camera see?}
 
 Imagine a long straight edge between a white door and a dark frame. Slide it parallel to itself. Except at its ends, a pixel sees the same brightness throughout. Move the edge across the corridor instead, and a line of sites changes in sequence. The camera reports that passage as a moving line of events. Once the door stops, even its sharp outline can disappear from the output.
 
@@ -82,7 +82,7 @@ A one-megapixel array with 2\% of sites active at 500 events/s emits ten million
 
 A useful stress test is to switch on all the corridor lights together. Even if the previous hour produced very little data, the new illumination can make nearly every site request service at once. A timestamp expressed in microseconds tells us how finely time is encoded. It says little by itself about how late the last of those requests might be delivered.
 
-\topic{Why the quiet corridor still produces events}
+\topic{why-the-quiet-corridor-still-produces-events}{Why the quiet corridor still produces events}
 
 At low illumination there may be so few photoelectrons in a short interval that normal fluctuations resemble the contrast we set out to detect. As a rough calculation, suppose we estimate intensity from $N$ expected arrivals during each of two independent short intervals. The fractional standard deviation of either estimate is about $1/\sqrt N$. For small fluctuations this is also approximately the uncertainty of the logarithm, so their log difference has standard deviation $\sqrt{2/N}$.
 
@@ -92,11 +92,13 @@ Device mismatch gives different thresholds per site. Dark currents, leakage, par
 
 Photographing the corridor suggests a trap. Opening the aperture by a stop doubles the light falling on the scene's image at the sensor. Even if nothing moves, the change itself can produce a burst of events across the frame. Once the aperture stops moving, the steady increase no longer produces new changes. A passing person still produces events. That's why a change in illumination, a focus pull or a pan can all complicate an attempt to infer subject motion from timestamps alone.
 
-\topic{Giving the event stream a brightness scale}
+\topic{giving-the-event-stream-a-brightness-scale}{Giving the event stream a brightness scale}
 
 Double every intensity in the corridor, including both the starting and ending values. All the ideal log differences remain exactly the same. If somebody handed us the list of events alone we could reconstruct the sequence of changes for each site, yet the starting brightness of each would remain unknown. It takes surprisingly little additional information to resolve that ambiguity.
 
 A hybrid sensor can obtain an intensity anchor periodically and report changes between anchors~\cite{e7,x}. Some systems share a detector, others interleave functions or synchronize separate cameras. A common detector improves correspondence but shares area and circuit constraints. Separate devices can have parallax, unequal spectral response and time offsets. An RGB frame supplies three color constraints over a finite integration. A monochrome event can be caused by many different spectral changes.
+
+Try reconstructing the shop from events alone. The edge of the door gives you a time and a direction. A patch of stationary wall could be pale gray or nearly black and send the same empty list in steady light. Add one conventional exposure to supply the missing initial levels and you can start integrating the signed changes. A missed event now gives the later reconstruction a persistent error until the next reliable intensity measurement.
 
 Suppose one pixel reports a single positive event halfway through an ordinary exposure. Take $C=\ln 2$ and approximate the intensity as constant on either side of the event. If the first half has intensity $I_0$, the second has intensity $2I_0$. The mean over the exposure is $1.5I_0$. An ordinary frame giving a mean of 90 therefore supplies the missing scale. We can assign 60 before the event and 120 after it.
 
@@ -112,6 +114,8 @@ It is easy to confuse the dots in an event-camera display with the arrivals of i
 
 \problem{A light increases fourfold with $C=0.2$ and no losses. Starting exactly at the reference, how many ON events occur?}{Six. The log change is 1.386 and the reference advances 1.2. A further log increment of about 0.014 is enough for the next event.}
 
-\topic{Reading an IMX636 data stream}
+\topic{reading-an-imx636-data-stream}{Reading an IMX636 data stream}
 
 Sony's IMX636 has a 1,280 by 720 array of event sites. Its documentation describes an asynchronous output containing position, time and polarity~\cite{evim}. Imagine decoding one address repeatedly. A string of positive events tells you the signal crossed several upward thresholds. To recover the final brightness you would still need a starting value, calibrated thresholds and confidence that the stream lost no reports. The array dimensions tell you where a report can originate. They do not specify a number of complete images per second.
+
+Stand by the closed door after dark. An event pixel watching a steady wall may remain silent while thousands of photons arrive. If instead we wanted to record the individual arrivals, how could a camera distinguish one electron from the uncertainty in its own reading?

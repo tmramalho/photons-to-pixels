@@ -10,7 +10,7 @@ Panasonic lists 640 and 4000 as the two base sensitivities of the Lumix S1H in V
 
 When people say \emph{shooting at two ISOs}, they could mean either switching bases between shots or retaining two readings in one shot. They might even mean taking a second photograph. To keep those possibilities straight, we'll count how many times a given pixel collects light and how many useful gain readings of that collection survive. A reset reference and a signal sample together count as one brightness reading here.
 
-\topic{One setting per shot. What does dual base ISO give you?}
+\topic{one-setting-per-shot-what-does-dual-base-iso-give}{One setting per shot. What does dual base ISO give you?}
 
 Put the S1H on a tripod, choose V-Log and set the light, aperture and shutter time manually. For the first take select the lower base and set ISO 640. For the second take select the higher base and set ISO 4000~\cite{panset}. You've made two clips because you pressed record twice. If you delete the first clip, the camera's dual-base specification gives you no reason to expect a hidden ISO 640 track inside the second.
 
@@ -22,11 +22,11 @@ There's an important catch in comparing the two clips. The ratio of 4000 to 640 
 
 For the rest of this section we're comparing separate photographs. The next numbers describe a teaching camera so we can see the size of the effect without assuming that we know the internal design of the S1H.
 
-Suppose a fold of the jacket supplies nine electrons on average. The light itself gives a typical fluctuation of three. A read circuit with four electrons of noise brings the total to five, using the rule for independent noise in Chapter 4. Change to a circuit with one electron of read noise and the total drops to about 3.2. You could see that improvement in a dim fold. In a bright patch with ten thousand electrons, the hundred electrons of shot noise would largely hide it.
+Remember the sudden drop in noise we looked for in \revisit{9}{testing-a-gain-transition-on-the-imx571}{the ASI2600 experiment}? If the light is fixed, the mean number of electrons in the jacket has hardly changed across the switch. The number of electrons represented by an error later in the circuit can change a great deal. With nine electrons in a fold and read noise falling from four to one, the \revisit{4}{a-noise-budget-for-a-photograph}{noise budget} gives a total spread falling from five electrons to about 3.2. In a bright patch with ten thousand electrons the same change would be hard to see. We could explain the entire improvement in the jacket with one measurement per take.
 
 A quieter setting can still run out of room sooner at the bright window. Could we use one setting for the jacket and the other for the window in the very same photograph?
 
-\topic{Two gain readings of one exposure}
+\topic{two-gain-readings-of-one-exposure}{Two gain readings of one exposure}
 
 Let's make that last question the new design requirement. We will collect light once at every pixel, keep a measurement on each of two scales and decide how to combine them after both have been made. Previously the photographer had to choose one base for the whole frame. Now the camera can wait until it has both readings before deciding what to keep.
 
@@ -40,67 +40,7 @@ The settings inside the circuit might be described by a ratio of gains or by the
 
 If you normally shoot RAW you might expect to see two files to merge. The camera may already have combined the two readings into one set of numbers. A smooth highlight roll-off in the preview could be the result of the tone curve alone. The stronger evidence for the hardware benefit would be a file that simultaneously preserves the weave in the cuff and a clean shadow under the lapel at the shutter speed needed to freeze the pianist's hand.
 
-\topic{How can a pixel be read twice?}
-
-There are two practical ways to get our pair of readings. We can observe one voltage with two amplifiers, or we can change the voltage produced by the stored charge and measure again. We'll start with the second because it poses the more puzzling question about where the electrons go.
-
-\sketch{gainroutes}{The top line recalls the selectable setting. The two lower lines are alternative ways of keeping both measurements. For now, follow the bottom line.}
-
-Suppose a pixel has collected 1,000 electrons. You want to take two readings of that pixel, one for the shadows and one for the highlights. Do you send 500 electrons to each circuit? And if you send all 1,000 to the first one, what's left for the second?
-
-Let's follow the electrons through the last design in the drawing. At the end of the exposure we move them from the photodiode to the tiny measuring point called the floating diffusion, or FD. The extra electrons lower its voltage. For the pixel we're going to build, the drop is about 160 millivolts.
-
-\sketch{gatefield}{The blue current comes from the power supply. The green dots represent the signal charge connected to the gate.}
-
-Look at the thin orange strip. It's an insulator. The electrons on FD can change the electric field on the other side of that strip, and the field changes how easily current flows through the transistor. The column circuit lets us infer the voltage at FD from the output of this source follower. We can write down the answer and measure it again. To a very good approximation all 1,000 signal electrons are still there.
-
-So why would a second reading give a different answer? It wouldn't, apart from noise and drift, unless we changed something in the circuit first.
-
-\topic{What happens if we give those electrons more room?}
-
-Imagine pouring a cup of water into a tall narrow container. Beside it sits an empty container fifteen times as wide, with the same depth into the page. Open a valve between their bases. Where will the water settle?
-
-It spreads across sixteen times the original area, so the water level falls to one sixteenth of its original height. You still have one cup of water.
-
-\sketch{share}{Green height represents the voltage drop from reset. The green area represents charge. Compare the total area in the two drawings.}
-
-In the pixel the valve is a transistor switch. Width stands for \emph{capacitance}, which tells us how much charge it takes to move the voltage by a given amount. We prepare both sides at the same voltage before the electrons arrive. When we close the switch, charge redistributes until the two sides reach the same voltage. The very same transistor now sees a drop of 10 millivolts.
-
-An interesting question is how many of our original electrons are still on the small side. In this ideal picture only about one sixteenth of the excess charge remains there. The number we inferred from the first reading has to be kept somewhere else before we close the switch. Opening it again will leave both containers with shallow water. It won't push the water back into the narrow one.
-
-\topic{Why keep the smaller reading?}
-
-Imagine photographing a musician in a black jacket beside a sunny window. Our meter can distinguish changes of about one millivolt and runs out of scale at 500 millivolts. A dark fold gives us just 20 electrons. On FD alone they produce a change of 3.2 millivolts, enough for us to notice. Connect the extra capacitor and we get only 0.2 millivolt. The same detail is now very difficult to measure.
-
-\sketch{darkcoat}{The useful reading depends on the part of the picture. Both readings of a particular site describe the same collection of light.}
-
-Now look through the window. A pixel with 4,000 electrons would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
-
-This works because we allowed FD to hold all 4,000 electrons even when the meter went off scale. If some of the electrons had already spilled down a drain, connecting the extra capacitor now would be too late. In Chapter 13 we'll give excess electrons somewhere to wait while the shutter is still open.
-
-\topic{When do the electrons leave?}
-
-Go back to our original 1,000 electrons. Here's a larger view of the two switches. Trace the conducting path from FD with your finger. You can get to the extra capacitor. You can't get to the supply.
-
-\sketch{joined}{In the second reading the two storage regions are joined and the reset switch still blocks the exit.}
-
-Now close the reset switch too. We have finally given the electrons a way out. Once the voltage settles, we can open the reset switch and measure our new starting voltage. There's no need to inject a carefully counted thousand positive charges.
-
-\sketch{drain}{The dashed arrow shows the direction in which the excess electrons leave. The insulated input of the source follower plays no part in this operation.}
-
-What if we reset between readings? The second reading would tell us how well we reset the pixel. To learn anything about the highlights we have to wait until we've saved both readings before resetting.
-
-\topic{Could we get two answers without moving the electrons at all?}
-
-Yes. Recall that the current driving the long wire comes from the supply. We can feed the resulting voltage to two amplifiers. Suppose one copies its input and the other multiplies the change by eight. The same 10 millivolt change at their inputs gives us two convenient output scales.
-
-\sketch{branch}{Both paths start downstream of the buffer. The arrows carry voltage information. Neither amplifier receives a share of the original electrons.}
-
-The larger output makes it easier to distinguish a weak signal from noise added later. If FD itself has already reached its limit, even the smaller amplifier is looking at a spoiled measurement. That's why the point at which we change gain matters so much.
-
-To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts. Before we try a much brighter window, let's rule out two other meanings of the phrase dual ISO.
-
-\topic{When two ISO settings refer to different observations}
+\topic{when-two-iso-settings-refer-to-different-observations}{When two ISO settings refer to different observations}
 
 Before we work through the circuits, try a different experiment. Take one photograph of the pianist at ISO 640. Lift your finger, change to ISO 4000 and take another. The first exposure is over, the charge has been cleared and the second photograph contains a new set of photon arrivals. The hand may even be over a different key. If software aligns those files and combines them, it has to decide what to do with the motion.
 
@@ -110,19 +50,23 @@ This is ISO bracketing by taking separate frames. At fixed shutter time and aper
 
 There is also a way to put two gains into one file while reading each site at only one gain. Assign the high gain to alternate rows and the low gain to the rows between them. To estimate what the other gain would have seen at a particular position we have to use neighboring data. A fine stripe on the jacket might fall on a high-gain row and miss the low-gain rows entirely. Magic Lantern's \emph{Dual ISO} implementation on the Canon EOS 5D Mark III is an example. It switches gain every two rows~\cite{mliso}.
 
-For the rest of this chapter we will work at a single physical site. We can set its scale once, read it on two scales, or extend the latter idea to three. The readout circuit decides which of those operations is possible.
+\topic{how-can-a-pixel-be-read-twice}{How can a pixel be read twice?}
 
-\topic{Three ways to build the gain control}
+Let's draw three cameras. In the first we choose a voltage scale before we transfer any charge. In the second we feed a voltage to two amplifiers. In the third we change the circuit under a packet we have already measured. For each drawing ask which signals would still exist immediately before we clear the pixel.
+
+\sketch{gainroutes}{The top line recalls the selectable setting. The two lower lines are alternative ways of keeping both measurements. Follow the point where each path splits.}
+
+In the middle drawing the split comes after the voltage has been established. In the bottom drawing it happens at the measuring node. That small change determines how early a second gain can help.
+
+\topic{three-ways-to-build-the-gain-control}{Three ways to build the gain control}
 
 \sketch{iso-keep}{Read down the last column before following the circuit diagrams. Design 1 delivers one calibrated brightness value. Designs 2 and 3 make two available for a possible merge.}
 
 The term \emph{dual conversion gain} (DCG) describes the two possible voltage changes per electron at the sense node. A designer can use that capability in Design 1 or in Design 3. A data sheet that says DCG alone leaves us with one question. Does the timing sequence actually save a signal at both settings during the same exposure?
 
-Keep the musician's jacket at 20 electrons. This time let the window contribute 30,000 instead of 4,000. For the jacket we want the largest possible voltage change per electron so that a small variation in the readout circuit will have little effect. At the window that same sensitivity may drive the measuring node past its useful voltage range before the entire packet has arrived.
+For a bench test of the three circuits, choose a 20-electron fold of the pianist's jacket and a 30,000-electron patch of window. We will change the node and meter between experiments. When we return to the lettering we'll use the exact two brightnesses from the beginning of Part III.
 
-In Chapter 6 we could choose a small or large floating diffusion when we designed the camera. It would be much more useful to have the advantages of both in the same photograph. We can now compare our three designs at the level of their voltage limits and timing. They differ in when the choice is made, what is being amplified and whether the camera ever sees both answers.
-
-\topic{Changing the voltage produced by an electron}
+\topic{changing-the-voltage-produced-by-an-electron}{Changing the voltage produced by an electron}
 
 Take our floating diffusion and draw a switch leading to an extra capacitor. One plate of that capacitor can be connected to FD by the switch. The other is held at a stable reference voltage. With the switch open, the packet sees the small capacitance $C_H$ of FD and the devices already attached to it. Close the switch and the same voltage change has to appear across both capacitors, so the required charge is the sum of what each would take separately. The effective capacitance becomes approximately $C_L=C_H+C_X$, where $C_X$ is the extra capacitance.
 
@@ -138,7 +82,7 @@ On the two-femtofarad setting, the jacket gives 1.60 millivolts. The 30,000 elec
 
 The final column is in rms electrons for a fixed node-referred voltage noise. All values are idealized. Each path by itself has a voltage span to noise ratio of 10,000. The 20 fF setting extends bright-end capacity and raises the floor by the same factor. Combining the best floor and largest ceiling would give 100,000, or 100 dB, if all the charge could be retained, both measurements were made, and the two branches met cleanly.
 
-\topic{Design 1. Choose one gain and keep one reading}
+\topic{design-1-choose-one-gain-and-keep-one-reading}{Design 1. Choose one gain and keep one reading}
 
 In the simplest implementation we decide which capacitance to use before transferring the packet. Set the switch, reset FD, sample the reference, open TX and sample the signal. Leave the switch alone throughout the measurement. Each pixel supplies one difference to the file. We have added an operating mode to the camera.
 
@@ -146,11 +90,17 @@ A photographer expecting only dim subjects might select the small capacitance. I
 
 A camera could instead implement two base settings with different amplification chains. Our switched capacitor is just one way to select a scale. At this point we have \emph{one} brightness estimate per pixel. For the next two designs we will require \emph{two} estimates of the same packet.
 
-\topic{Design 2. Keep two readings from two amplifiers}
+\topic{design-2-keep-two-readings-from-two-amplifiers}{Design 2. Keep two readings from two amplifiers}
 
-Leave the capacitance fixed and connect two measuring channels to the output of the source follower. One channel amplifies the voltage eight times more than the other. Each has a converter with the same range. Because the voltage is buffered, both channels can observe it without having to divide the original packet between them.
+Connect two measuring channels to the output of one source follower. Hold FD capacitance fixed. Let one amplifier copy its input and give the other a gain of eight. Each has a converter with the same range.
 
-Suppose FD remains at 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Fan out the follower output to two channels with effective gains one and eight into identical 0.8 V converters. The latter clips at about 2,496 electrons and finely resolves the shadows. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
+Trace the wire leaving the follower in the drawing. As in \revisit{6}{how-the-column-acquires-its-charge}{Chapter 6}, the supply provides the current. Suppose a change of 10 millivolts reaches the inputs.
+
+\sketch{branch}{Both paths start downstream of the buffer. The arrows carry voltage information. Neither amplifier receives a share of the original electrons.}
+
+The outputs differ by a factor of eight. What if the voltage has already stopped changing at the input?
+
+For this example give FD a capacitance of 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Fan out the follower output to two channels with effective gains one and eight into identical 0.8 V converters. The latter clips at about 2,496 electrons and finely resolves the shadows. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
 
 For the jacket, the two answers lie well inside the converter ranges. An error of one converter step in the amplified channel represents one eighth as many electrons. For a patch of curtain with 5,000 electrons, that channel has reached its largest code, but the unity channel still has a useful measurement. At the window the limiting element is now the shared floating diffusion. Increasing the range of either converter cannot reconstruct a voltage that the node was unable to produce.
 
@@ -158,11 +108,57 @@ For the jacket, the two answers lie well inside the converter ranges. An error o
 
 The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. Parallel capture saves time. Sequential digitization of stored levels saves converter area at the cost of settling and hold accuracy.
 
-\topic{Design 3. Keep readings before and after charge sharing}
+\topic{design-3-keep-readings-before-and-after-charge-sharing}{Design 3. Keep readings before and after charge sharing}
 
-The third circuit combines the extra capacitor in the first design with the idea of taking two readings in the second. The important word here is \emph{reading}. Observing the buffered voltage leaves the packet on FD. We can therefore change the capacitance underneath it after the first observation, provided we can account for the charge already on the extra capacitor.
+The third design uses the switch from the first. This time we operate it between measurements. The idea raises a reasonable objection.
 
-Now consider a deliberately idealized switched circuit. Prepare FD and an auxiliary capacitor together at a reset voltage $V_0$. Save a low-gain reset reference. Open the switch and save the high-gain reset reference after the edge. Transfer a small packet to FD. Read its high-gain voltage without resetting it. Reconnect the auxiliary capacitor, wait for equilibrium and read the combined voltage. In the absence of losses the charge that left the diode is still on the pair.
+Suppose a pixel has collected 1,000 electrons. You want to take two readings of that pixel, one for the shadows and one for the highlights. Do you send 500 electrons to each circuit? And if you send all 1,000 to the first one, what's left for the second?
+
+For the next two drawings choose a 1 fF node and a 15 fF addition, so the difference between the two readings will be easy to see. At the end of the exposure we transfer our thousand electrons from the diode to \revisit{6}{how-an-electron-becomes-a-voltage}{the floating diffusion}. The extra electrons lower its voltage. For the pixel we're going to build, the drop is about 160 millivolts.
+
+\sketch{gatefield}{The blue current comes from the power supply. The green dots represent the signal charge connected to the gate.}
+
+Look at the thin orange strip. It's an insulator. The electrons on FD can change the electric field on the other side of that strip, and the field changes how easily current flows through the transistor. The column circuit lets us infer the voltage at FD from the output of this source follower. We can write down the answer and measure it again. To a very good approximation all 1,000 signal electrons are still there.
+
+So why would a second reading give a different answer? It wouldn't, apart from noise and drift, unless we changed something in the circuit first.
+
+\topic{what-happens-if-we-give-those-electrons-more-room}{What happens if we give those electrons more room?}
+
+Imagine pouring a cup of water into a tall narrow container. Beside it sits an empty container fifteen times as wide, with the same depth into the page. Open a valve between their bases. Where will the water settle?
+
+It spreads across sixteen times the original area, so the water level falls to one sixteenth of its original height. You still have one cup of water.
+
+\sketch{share}{Green height represents the voltage drop from reset. The green area represents charge. Compare the total area in the two drawings.}
+
+In the pixel the valve is a transistor switch. Width stands for \emph{capacitance}, which tells us how much charge it takes to move the voltage by a given amount. We prepare both sides at the same voltage before the electrons arrive. When we close the switch, charge redistributes until the two sides reach the same voltage. The very same transistor now sees a drop of 10 millivolts.
+
+An interesting question is how many of our original electrons are still on the small side. In this ideal picture only about one sixteenth of the excess charge remains there. The number we inferred from the first reading has to be kept somewhere else before we close the switch. Opening it again will leave both containers with shallow water. It won't push the water back into the narrow one.
+
+\topic{why-keep-the-smaller-reading}{Why keep the smaller reading?}
+
+Try this 16-to-one switch on our jacket and window. Our meter can distinguish changes of about one millivolt and runs out of scale at 500 millivolts. A dark fold gives us just 20 electrons. On FD alone they produce a change of 3.2 millivolts, enough for us to notice. Connect the extra capacitor and we get only 0.2 millivolt. The same detail is now very difficult to measure.
+
+\sketch{darkcoat}{The useful reading depends on the part of the picture. Both readings of a particular site describe the same collection of light.}
+
+Now look through the window. A pixel with 4,000 electrons would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
+
+This works because we allowed FD to hold all 4,000 electrons even when the meter went off scale. If some of the electrons had already spilled down a drain, connecting the extra capacitor now would be too late. We'll test that assumption on the cafe sign before we leave this chapter.
+
+\topic{when-do-the-electrons-leave}{When do the electrons leave?}
+
+Go back to our original 1,000 electrons. Here's a larger view of the two switches. Trace the conducting path from FD with your finger. You can get to the extra capacitor. You can't get to the supply.
+
+\sketch{joined}{In the second reading the two storage regions are joined and the reset switch still blocks the exit.}
+
+Now close the reset switch too. We have finally given the electrons a way out. Once the voltage settles, we can open the reset switch and measure our new starting voltage. There's no need to inject a carefully counted thousand positive charges.
+
+\sketch{drain}{The dashed arrow shows the direction in which the excess electrons leave. The insulated input of the source follower plays no part in this operation.}
+
+What if we reset between readings? The second reading would tell us how well we reset the pixel. To learn anything about the highlights we have to wait until we've saved both readings before resetting.
+
+To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts.
+
+Let's put a second set of numbers on the circuit, this time with a 2 fF node and a 6 fF addition. To find out how accurately the two measurements agree, we have to keep track of the starting voltages as well. Prepare FD and an auxiliary capacitor together at a reset voltage $V_0$. Save a low-gain reset reference. Open the switch and save the high-gain reset reference after the edge. Transfer a small packet to FD. Read its high-gain voltage without resetting it. Reconnect the auxiliary capacitor, wait for equilibrium and read the combined voltage. In the absence of losses the charge that left the diode is still on the pair.
 
 \plot{dualread}{One illustrative charge-sharing sequence. Low and high references must match their own switch states. A saved reference is a voltage sample. The charge packet stays in the pixel until reset.}
 
@@ -172,9 +168,9 @@ Read the plot as a record of connections. At the moment the two nodes rejoin, th
 
 If $V_X=V_0$ and the switch adds no charge, substitute $V_H=V_0-Nq/C_H$. The common reset terms add to $(C_H+C_X)V_0$, leaving a signal drop of $Nq/(C_H+C_X)$. For a packet of 8,000 electrons on 2 fF the first drop is 641 millivolts. Reconnecting 6 fF reduces it to 160 millivolts. Multiplying each drop by the capacitance present at that moment gives the same signal charge to rounding.
 
-\topic{Where did the extra highlight range come from?}
+\topic{where-did-the-extra-highlight-range-come-from}{Where did the extra highlight range come from?}
 
-There is a serious objection to the sequence we just drew. The 8,000-electron example fits the small node. The window in our original photograph does not. If all 30,000 electrons have to visit the small node first, where do they wait while we make the first reading?
+There is a serious objection to the sequence we just drew. The 8,000-electron example fits the small node. The 30,000-electron patch in our bench test does not. If all 30,000 electrons have to visit the small node first, where do they wait while we make the first reading?
 
 \study{A hidden failure at large signal}{Suppose a 40,000-electron packet is forced onto a 2 fF node before the auxiliary is connected. It would require 3.2 V. If the receiving well can only swing 1 V, the premise of complete lossless transfer has failed. An amplifier clipping downstream can be harmless to the other path. Electrons lost to a drain cannot be recovered. Some designs retain residual charge in the PPD and pulse TX again after increasing capacitance. Others steer overflow to another reservoir during integration. Check the barrier diagram and clock order for each design.}
 
@@ -182,7 +178,7 @@ In a design that deliberately leaves the excess in the photodiode, the first tra
 
 This is a useful place to pause over a circuit diagram. Point to a physical region that holds the missing electrons during each interval of the clock plot. If no such region exists and the pixels are losing charge, the large theoretical range calculated by combining the first and last columns of a gain table will be unattainable.
 
-\topic{Which voltage should be subtracted?}
+\topic{which-voltage-should-be-subtracted}{Which voltage should be subtracted?}
 
 Suppose the auxiliary capacitor had been left one millivolt above its intended reference before we reconnected it. In the equation for $V_L$ its voltage carries weight $C_X/(C_H+C_X)$. With the two and six femtofarad pair, three quarters of the error reaches the combined node. That 0.75 millivolt on 8 fF looks like roughly 37 electrons, nearly twice the signal in the jacket.
 
@@ -190,7 +186,7 @@ Changing the switch state can introduce a new random charge term. A reset sample
 
 One way to keep track is to call the opening disturbance $u$ and write its contribution to each saved voltage beside that voltage. A contribution $+u$ on FD and $-u$ on an equal auxiliary capacitance disappears on joining. If the capacitances differ, the two shifts must cancel in \emph{charge}, so the condition is $C_Hu_H+C_Xu_X=0$. Equal voltage shifts of opposite sign are no longer sufficient. Chapter 7's same-reset test is now a test of a weighted sum.
 
-\topic{Why a third measurement can be useful}
+\topic{why-a-third-measurement-can-be-useful}{Why a third measurement can be useful}
 
 We are still measuring one exposure. This time we want to save three readings of it. A hypothetical triple-capacitance pixel could connect 4 fF and then a further 14 fF to the initial 2 fF node. The earlier table gives the resulting gains. One can instead combine two pixel settings and two amplifier ratios, keeping only three useful pairs. The latter approach is important in a published LOFIC readout~\cite{tc}.
 
@@ -200,7 +196,7 @@ Suppose the noisier branch has a 40-electron floor. At 9,500 electrons its total
 
 The quietest and loudest readings may be separated by too great a step for a clean transition. The middle measurement can cover that gap without having to accommodate the brightest part of the scene. The expense is an additional reference or signal sample, more conversion time, and another pair of scales that must agree.
 
-\topic{Calibrating the common part of the two scales}
+\topic{calibrating-the-common-part-of-the-two-scales}{Calibrating the common part of the two scales}
 
 Picture a gray ramp running across the image. The high-gain end of the instrument should give way to the low-gain end without a visible line in this ramp. Even a one percent mismatch can show where the transition occurs. A natural calibration is to plot paired readings against each other while both are in range. There is a statistical trap in this apparently straightforward procedure.
 
@@ -214,7 +210,7 @@ For a concrete example take $K_H=4$, $K_L=0.25$ DN/electron, $s_N=20$ electrons 
 
 After fitting, subtract the two calibrated estimates per exposure. Shared shot noise cancels in their difference, leaving read terms, mismatch and any charge lost between reads. Plot the difference against signal, position and temperature. A smooth tilt suggests a gain ratio error. A discontinuity near full well suggests nonlinearity or conditional transfer. A spatial tile pattern suggests shared readout or a calibration table boundary. We can test each explanation by changing the suspected condition while keeping the rest of the experiment fixed.
 
-\topic{Combining readings in a photograph}
+\topic{combining-readings-in-a-photograph}{Combining readings in a photograph}
 
 Subtract the appropriate black offset $b_i$ from each valid code $y_i$ and divide by its measured system gain $K_i$. We now have estimates $z_i=(y_i-b_i)/K_i$ in electrons. If two readings have independent read errors of two and six electrons rms, their read variances are four and 36. Giving them weights proportional to the reciprocals of those variances produces weights of 0.9 and 0.1. The weights sum to one so the answer remains on the same electron scale.
 
@@ -226,22 +222,34 @@ Here $\mathbf{1}$ is a column of ones, $z$ collects the estimates and the supers
 
 One way to judge the join as a photographer is to apply a steep contrast curve to a clear sky and slowly pan the camera down toward the horizon. A line that moves with a particular brightness deserves investigation. Try another ISO with the shutter and aperture locked. Also compare a linear rendering with the camera's JPEG. A local adjustment around the skyline can create a very similar border. If the line appears only after editing, start by disabling that adjustment.
 
-\topic{Leaving enough room for the handoff}
+\topic{leaving-enough-room-for-the-handoff}{Leaving enough room for the handoff}
 
 An incoming signal can be below the nominal clip point while some realizations saturate. With shot noise near 10,000 electrons, the expected fluctuation is about 100 electrons. A handoff three standard deviations below a hard 10,000-electron limit starts around 9,700. A gain error of two percent can consume another 200 electrons of headroom. Nonlinearity and temperature may demand more. Treating the final code as the handoff point makes a smooth exposure ramp particularly vulnerable to a visible band.
 
 An additional subtlety appears if we decide to keep the high-gain measurement only when that same noisy reading falls below a hard threshold. At a true signal right at the boundary, the low fluctuations tend to be kept while high ones are discarded. That selection pulls the average of the retained high-gain measurements down. Tapering the contribution across a well-characterized linear overlap and checking both mean and variance on a smooth ramp help reveal such biases.
 
-We can now give a conditional answer for the jacket and window. Two careful measurements can combine a quiet dark end with a large bright end if all the electrons survived integration and transfer. Suppose the photodiode itself fills before the shutter closes. The next chapter examines a circuit that sends the excess to a second store while the picture is still being exposed.
-
 \problem{Two estimates each have 5 electrons rms read noise, with correlation 0.8. What does their equal-weight mean achieve?}{The read variance is $25(1+0.8)/2=22.5$, or 4.74 electrons rms. Both estimates also contain exactly the same shot fluctuations. A second exposure would have different statistics and a different time budget.}
 
-\topic{Which operation does the camera actually offer?}
+\topic{which-operation-does-the-camera-actually-offer}{Which operation does the camera actually offer?}
 
 Back at the concert, try the S1H in V-Log at 640 and 4000 before the performance~\cite{pan}. Hold exposure fixed and inspect both the dark jacket and the first patch of clipped curtain. Which base would you choose for tonight's recording?
 
 If you're using a Canon EOS C70 in a DGO mode, the camera has access to a reading suited to low noise and another suited to the brighter parts of the image. They belong to the same exposure. You still choose how to expose the scene. The two measurements can protect you from running out of scale in one path, provided the original charge has survived~\cite{dgo}.
 
-On the ZWO ASI2600 Pro the published switch to high conversion gain at setting 100 is evidence of a change of scale~\cite{zpro}. The experiment in \revisit{9}{11}{Chapter 9} can reveal that change. It cannot establish that the exposure made at setting 100 also retained an independent low-gain answer.
+On the ZWO ASI2600 Pro the published switch to high conversion gain at setting 100 is evidence of a change of scale~\cite{zpro}. The experiment in \revisit{9}{testing-a-gain-transition-on-the-imx571}{Chapter 9} can reveal that change. It cannot establish that the exposure made at setting 100 also retained an independent low-gain answer.
 
 If a friend says the camera shoots at two ISOs, picture the one chord you want to keep. Must you choose a setting in advance? Will you have both readings afterward? Or would you have to ask the pianist to play it again?
+
+\topic{can-the-second-gain-save-the-cafe-sign}{Can the second gain save the cafe sign?}
+
+Keep the lens at 85 mm and f/2.8. Give the pianist her full six milliseconds again. The dark stripe now gets 16 electrons on average. Across the street the two sides of a letter would give us 24,000 and 32,000. We will use round numbers and ignore noise for a moment so we can see exactly where the edge goes.
+
+Build a camera that can store and transfer both bright packets intact. Its sensitive channel clips at the equivalent of 20,000 electrons and the other reaches 40,000. In the first channel the two sides of the edge are identical. In the second they are 8,000 electrons apart. If we save the second reading, we can bring back the edge in the RAW conversion without paying for it in the shadows.
+
+Now put the original 20,000-electron photodiode back. Keep every improvement in the amplifiers. The anti-blooming drain takes 4,000 electrons on one side and 12,000 on the other. On either scale the two pixels now agree.
+
+\sketch{letter-test}{Both cameras give a featureless sign on the sensitive channel. Read across to the wider scale. Only the camera that kept the whole packet can use the second reading to recover the edge.}
+
+You could spend all evening adjusting Highlights and Whites on the second file. Where the letter used to be, a patch of white will turn gray. When did the two sides of the letter last differ?
+
+If we could catch the charge just as it began to spill, we could keep the longer exposure for the jacket. That's the idea behind a \emph{lateral overflow integration capacitor}, usually shortened to LOFIC. To see when it has to start working, let's run those six milliseconds again.

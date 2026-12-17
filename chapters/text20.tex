@@ -2,9 +2,11 @@
 
 \names{Lens MTF charts, contrast, resolution and corner sharpness}
 
+Take the vest at 100 pairs per millimeter. Replace the abrupt edges of each thread by a smooth rise and fall in brightness. Let the peaks be 120 and the valleys 80 on a linear scale. Their average is 100. Would our camera report 120 and 80, 105 and 95, or something so close to 100 in both places that you would see a plain white vest?
+
 Open a lens maker's \emph{MTF chart} and you may see a set of lines running across a rectangle. Often the horizontal axis measures distance from the middle of the picture. The very similar graph in a lens test may have the fineness of the detail on that axis. Before asking which curve is higher, look at what the person drawing it changed.
 
-\topic{What is being transferred?}
+\topic{what-is-being-transferred}{What is being transferred?}
 
 Imagine printing three rectangles of stripes. The dark ink and the paper are the same in each. Only the spacing changes. Photograph the sheet slightly out of focus. The wide stripes are recognizable from across the room. The narrow ones nearly disappear. Where did the light from every bright stripe go?
 
@@ -14,7 +16,7 @@ Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 5
 
 We divide the excursion by the local mean because a lens can make a corner dim without making it soft. If both 80 and 20 are halved by shading, their relative contrast is unchanged. The corner can still look noisier because it received fewer photons.
 
-\topic{How can a stationary pixel blur the image?}
+\topic{how-can-a-stationary-pixel-blur-the-image}{How can a stationary pixel blur the image?}
 
 Suppose the lens has given us perfect stripes on the silicon. Each pixel has one output number for all the light that fell on its sensitive area. If bright and dark portions fall within that area they have already been added together by the time the charge reaches the measuring point.
 
@@ -26,13 +28,13 @@ Now imagine a small sideways movement of the camera during the exposure. That al
 
 A sharpening operation may raise the measured contrast again. But once every pixel has averaged a whole cycle, a featureless gray wall and our pattern give exactly the same measurements. To tell them apart we would need another observation or an assumption about the scene.
 
-\topic{Predicting contrast at a chosen spacing}
+\topic{predicting-contrast-at-a-chosen-spacing}{Predicting contrast at a chosen spacing}
 
 Imagine a fabric with a gradually changing weave. At one end the stripes are a millimeter apart on the sensor. At the other they are only a few micrometers apart. Look at the image as you move toward the fine end. The pale threads gradually get darker, the dark threads get lighter, and at some point it becomes difficult to tell whether the stripes are still there. The Airy diameter from Chapter 19 gives us a length to compare with the weave. We would like a prediction for each contrast along the way.
 
 We will first do this for stripes whose brightness varies smoothly like a sine wave. There is a good reason for choosing such an unusual piece of fabric. When we blur a sine wave in the same way everywhere, its spacing stays the same. Only its strength and position change. That makes it possible to follow one pattern through the lens, the pixel and the motion of the camera with a few multiplications.
 
-\topic{Measuring a change in contrast}
+\topic{measuring-a-change-in-contrast}{Measuring a change in contrast}
 
 Suppose an ideal pattern varies between 80 and 120 units of brightness. Its average is 100 and the peak departure from the average is 20. Its modulation is 0.20, or twenty percent. If the image varies from 90 to 110, the modulation has fallen to ten percent. The system has passed half of the original modulation at that stripe spacing.
 
@@ -40,7 +42,7 @@ For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(
 
 One cycle means a complete bright and dark repetition. A frequency of 100 cycles per millimeter, also called 100 line pairs per millimeter, corresponds to a period of ten micrometers. In the equations below $f$ usually denotes this spatial frequency. We will write $f_{\rm lens}$ for focal length when we need both in one expression.
 
-\topic{Why a blurred sine wave stays a sine wave}
+\topic{why-a-blurred-sine-wave-stays-a-sine-wave}{Why a blurred sine wave stays a sine wave}
 
 Consider a very simple blur. Let each point appear as two equal copies, one shifted a distance $d/2$ left and one shifted the same distance right. A broad stripe survives almost unchanged because the two copies largely agree. When the separation $d$ is half the stripe period, the peak of one copy lands on the trough of the other and the result is uniform gray.
 
@@ -50,7 +52,7 @@ A real blurred point is a continuous collection of displaced copies with differe
 
 Using complex arrows for the sine wave again, each shift contributes a phase factor. The weighted sum of these factors is the Fourier transform of $h$. We call it the optical transfer function, or OTF. Its magnitude is the modulation transfer function, MTF, and its angle gives the phase shift. We normalize $h$ to unit integral so that a uniform field, often called the zero-frequency or DC component, has transfer one. Overall light loss is accounted for separately in the exposure.
 
-\topic{Getting the diffraction curve from two circles}
+\topic{getting-the-diffraction-curve-from-two-circles}{Getting the diffraction curve from two circles}
 
 We could now take the point pattern calculated in Chapter 19 and transform it numerically. For a perfect round pupil there is a more revealing geometrical construction. The field at a point was a sum of waves from all parts of the pupil. Squaring its magnitude means multiplying that sum by its complex conjugate. Every pupil location is paired with every other one in this product.
 
@@ -66,7 +68,7 @@ The two circular segments are sectors less triangles. The shift in pupil coordin
 
 Thus $u=f_s/f_c=\lambda Nf_s$ in consistent units. At halfway to the cutoff, $u=0.5$, the optical modulation is already down to about 0.391. Quoting only the cutoff would tell us very little about the visibility of a weak texture there.
 
-\topic{What the pixel averages away}
+\topic{what-the-pixel-averages-away}{What the pixel averages away}
 
 Even before we ask how closely the pixel centers are spaced, the finite sensitive area has an effect. Center a pixel on a light stripe. If its edges extend well into the adjoining dark stripes, the reading will be less than the peak value. If it spans exactly one complete period, it gives the same mean wherever we put it.
 
@@ -74,11 +76,23 @@ Before sampling, a uniformly sensitive rectangular pixel averages intensity over
 
 \begin{equation}H_{\rm pix}=\sinc(a_x f_x)\sinc(a_y f_y).\end{equation}
 
-With full width $a_x=p$, at axial Nyquist $f_N=1/(2p)$ the response is $2/\pi=0.637$. The first zero is at $1/p$, twice Nyquist. The pixel itself is a weak antialiasing filter. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
+With full width $a_x=p$, at two pitches per repeat, $f=1/(2p)$, the response is $2/\pi=0.637$. The first zero is at $1/p$. The pixel itself is a weak antialiasing filter. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
 
-A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at Nyquist along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
+A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at two pitches per repeat along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
 
-\topic{Adding camera movement to the calculation}
+\topic{how-neighbors-reduce-the-contrast-of-a-stripe}{How neighbors reduce the contrast of a stripe}
+
+The \revisit{10}{how-much-of-the-shirt-pattern-survives}{striped shirt} gave readings of 84 and 16 in place of 100 and zero. That was one particular spacing. Use $f$ just in this calculation for cycles per pixel, so a frequency in cycles per millimeter must first be multiplied by the pitch in millimeters.
+
+To predict the result for wider stripes, write the ideal values as $x_i$ and the measured values as $y_i$. With leakage $a$ to either side, $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. For a cosine that completes $f$ cycles per pixel, the two neighbors are shifted by opposite phases $2\pi f$. Adding them cancels the sine terms and gives $2\cos(2\pi f)$ times the original cosine. The ratio of measured to original amplitude is therefore
+
+\begin{equation}H(f)=1-4a\sin^2(\pi f).\end{equation}
+
+At $f=0$ this gives one, as expected for the wall. At $f=1/2$, one bright and one dark sample per repeat, it gives $1-4a$. Our answer of 0.68 means a software correction would need to multiply that component by 1.47. It would also amplify any noise added to that component after mixing. Where adjacent sites have different filters, the calculation must couple colors as well as positions.
+
+We can now set the shirt aside and go back to the vest. In the next calculation $f$ again measures cycles per millimeter at the sensor.
+
+\topic{adding-camera-movement-to-the-calculation}{Adding camera movement to the calculation}
 
 A moving camera presents a succession of slightly displaced pictures to the pixel. If the projected image travels at constant speed during a rectangular exposure, all positions along the path receive equal weight. This is the same averaging calculation as a rectangular pixel, only now the width is the distance moved. A movement parallel to long, uniform stripes scarcely changes them. The same movement across the stripes can erase them.
 
@@ -88,13 +102,17 @@ A constant-speed translation by $b$ during a rectangular exposure convolves the 
 
 \study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Product about 0.368. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
 
+That numerical budget is our vest on a three-micrometer grid. Suppose we also have the eight percent mixing in each direction from the shirt. At $100\times0.003=0.30$ cycles per pixel the extra factor is $1-0.32\sin^2(0.30\pi)\simeq0.791$. Instead of 7.4 percent we have about 5.8 percent modulation. Where the ideal peaks and valleys were 120 and 80, the pattern presented to the sampler now runs from about 94.2 to 105.8. The mean stayed at 100 throughout.
+
+\sketch{vest-contrast}{One ten-micrometer repeat. Follow the peak toward the mean as each stage acts on it. The positions of the peaks stay fixed in this model.}
+
 Consider what the resulting 7.4 percent means in electrons. With a mean of 100 electrons the peaks depart from the mean by only 7.4, against a typical shot fluctuation of ten. With a mean of 10,000 the departure is 740 against a fluctuation of a hundred. The optical transfer is identical. The confidence with which we can measure the weave has changed dramatically, and combining evidence across repeated stripes can help further.
 
 Put a 200 mm lens on the camera and photograph a distant street sign. A tiny angular movement of 50 microradians during the exposure draws a ten-micrometer streak at the sensor. On four-micrometer pixels that's two and a half pixels. At 50 mm the same movement draws only 0.625 pixel. The difference is big enough to see in a 100 percent crop.
 
 If the camera moved horizontally, the vertical strokes of the letters lose contrast first. The horizontal strokes hold up better. Before you decide the lens is soft wide open, repeat the frame at a faster shutter speed and rotate the camera for a second series. Use a high-contrast stationary subject and compare several frames. A lens chart gives you one part of this contrast budget. Your hands supplied another.
 
-\topic{Why a real lens can improve when stopped down}
+\topic{why-a-real-lens-can-improve-when-stopped-down}{Why a real lens can improve when stopped down}
 
 Return to the overlap picture. If different parts of the pupil introduce different phase errors, equal separations no longer guarantee equal contributions. Some of our pairs partly cancel. A region near the rim may therefore make the transfer worse at a particular frequency even though it increases the geometrical area of overlap.
 
@@ -102,13 +120,13 @@ For aberrations use the pupil $P=A\exp(i2\pi W/\lambda)$ where $W$ is optical pa
 
 Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Deconvolution with $1/H$ becomes unstable as $H$ approaches zero. Regularization trades bias for noise and is necessarily scene dependent.
 
-\topic{Reading a manufacturer's chart}
+\topic{reading-a-manufacturer-s-chart}{Reading a manufacturer's chart}
 
 First determine the horizontal axis. A common chart shows distance from image center in millimeters with several fixed frequencies, often 10 and 30 line pairs/mm. Another plots frequency for a single field location. Check whether the curves are calculated or measured, at which aperture, at which focus, with which wavelengths and whether diffraction is included. Sagittal and tangential traces compare radial and circumferential structures under the stated convention. A separation signals orientation dependence. It cannot by itself diagnose one aberration.
 
-For a 3 micrometer grid Nyquist is about 167 cycles/mm. High contrast at 30 cycles/mm tells you something useful about broad texture, but is a poor constraint at 150. Comparing two format charts at the same cycles/mm can also mislead. Multiply by image height to compare cycles per picture height. Distortion correction and resampling then change the local scale again.
+For a 3 micrometer grid, two samples per repeat corresponds to about 167 cycles/mm. High contrast at 30 cycles/mm tells you something useful about broad texture, but is a poor constraint at 150. Comparing two format charts at the same cycles/mm can also mislead. Multiply by image height to compare cycles per picture height. Distortion correction and resampling then change the local scale again.
 
-\topic{Looking at the same projected pattern}
+\topic{looking-at-the-same-projected-pattern}{Looking at the same projected pattern}
 
 The narrow end of our imaginary fabric has one more surprise in store. If the pattern gets fine enough you may see broad new stripes emerge where the original weave should have been fading out. These come from the interaction between the periodic structure of the scene and the regular spacing of the measurement sites. The next chapter shows why an accurately calibrated grid can report an entirely different pattern with great confidence.
 
@@ -118,6 +136,8 @@ Follow the upper left pattern from its dark center toward the fine bands. The br
 
 \problem{Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
 
-\topic{Putting a Nikon chart beside a sensor specification}
+\topic{putting-a-nikon-chart-beside-a-sensor-specification}{Putting a Nikon chart beside a sensor specification}
 
-Nikon's explanation uses the AF-S DX NIKKOR 35 mm f/1.8G and distinguishes 10 and 30 line pairs per millimeter~\cite{nik}. At 30 pairs per millimeter a full cycle occupies about 33 micrometers. On a 3.76 micrometer grid such as the IMX571's~\cite{zpro}, that is nearly nine sample intervals. This comparison is about scale. Even a superb value on the finer of those two lens curves leaves much finer patterns untested. Check the chart's image height and orientation as well as its chosen frequencies before extrapolating to the corner of a particular camera.
+Nikon shows the AF-S DX NIKKOR 35 mm f/1.8G at 10 and 30 line pairs per millimeter~\cite{nik}. At 30, one cycle spans 33 micrometers, nearly nine pitches on the IMX571's 3.76 micrometer grid~\cite{zpro}. Even the finer curve leaves our 100-pair weave untested.
+
+Our calculation left 5.8 percent contrast at a spacing of ten micrometers. What if the camera shows crisp stripes fifteen micrometers apart? Could blur have moved them?
