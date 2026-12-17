@@ -14,7 +14,7 @@ In a piece of pure silicon at low temperature, most of the electrons we care abo
 
 \sketch{bands}{Read up the page for increasing energy. The shorter arrow stops in the blank interval. An electron cannot remain there in the ideal crystal.}
 
-Suppose the amount of energy in one photon would take an electron only halfway across the blank stretch. Could the electron wait halfway up for the next photon? That would require a state in which it could wait. For the ordinary one-photon process in clean silicon there is no such state. Increasing the intensity of a sufficiently long-wavelength lamp supplies many more unsuccessful attempts. This is quite different from making a very faint red lamp brighter.
+Suppose the amount of energy in one photon would take an electron only halfway across the blank stretch. Could the electron wait halfway up for the next photon? That would require a state in which it could wait. For the ordinary one-photon process in clean silicon there is no such state. Increasing the intensity of a sufficiently long-wavelength lamp supplies many more unsuccessful attempts. A visible red photon, on the other hand, already has enough energy to cross the gap. Turning up a dim red lamp gives us more photons that can succeed.
 
 \topic{what-did-the-electron-leave-behind}{What did the electron leave behind?}
 
@@ -32,9 +32,9 @@ The common near-infrared light of a remote can still supply enough energy to mak
 
 Removing the infrared filter can reveal some sensitivity the camera already had. It cannot move the fundamental absorption edge of silicon. To see how both limits arise, we need to understand where the blank interval came from and what determines the chance of crossing it.
 
-A black dye can absorb visible light and reflect near infrared. Under a lamp rich in infrared, a weak IR-cut filter can let that second signal reach a color channel. White balance applies one set of gains to the whole photograph. It can't subtract a different amount of infrared for every fabric. The remote is a quick way to look for a response. To investigate the jacket you'd photograph the fabrics under two illuminants, keep the RAW channels below clipping and compare the patches after neutralizing the same gray card. Different visible spectra can also cause a mismatch.
+A black dye can absorb visible light and reflect near infrared. Under a lamp rich in infrared, a weak IR-cut filter can let that second signal reach a color channel. White balance applies one set of gains to the whole photograph. It can't subtract a different amount of infrared for every fabric. The remote can tell you whether the camera responds to infrared. It can't tell you how much of the color difference in the photograph came from infrared.
 
-A practical check is to photograph a piece of the troublesome fabric beside your gray card, first in daylight and then under the suspect lamp. Match the card in the two files. Any remaining difference in the fabric tells you that one correction for the whole photograph has failed. Infrared leakage is one possible cause. A different balance of visible wavelengths can also separate dyes that matched in daylight. In \revisit{28}{can-we-use-the-journey-through-silicon-as-a-color}{Chapter 28} we'll ask what extra measurement could distinguish them.
+A practical check is to photograph a piece of the troublesome fabric beside your gray card, first in daylight and then under the suspect lamp. Keep all the RAW channels below clipping and adjust white balance until the card matches in both files. Any remaining difference in the fabric tells you that one correction for the whole photograph has failed. Infrared leakage is one possible cause. A different balance of visible wavelengths can also separate dyes that matched in daylight. In \revisit{28}{can-we-use-the-journey-through-silicon-as-a-color}{Chapter 28} we'll ask what extra measurement could distinguish them.
 
 \topic{from-individual-atoms-to-a-detector}{From individual atoms to a detector}
 
@@ -52,11 +52,11 @@ Now line up a very large number of atoms. There are many ways to distribute the 
 
 \topic{working-out-one-band}{Working out one band}
 
-A short model will explain the horizontal axis that appears in almost every drawing of this subject. Give each isolated orbital energy $E_0$, space the atoms by $a$, and let an electron couple to either neighboring atom with strength $J$. Write $\psi_j$ for the wave amplitude at site $j$. In this model the energy equation at that site is
+In a drawing of an energy band, height tells you the energy of an electron. What can change as you move across the drawing? To find out, we'll calculate the energies for a single row of atoms. Give each isolated orbital energy $E_0$, space the atoms by $a$, and let an electron couple to either neighboring atom with strength $J$. Write $\psi_j$ for the wave amplitude at site $j$. In this model the energy equation at that site is
 
 \begin{equation}E\psi_j=E_0\psi_j-J(\psi_{j-1}+\psi_{j+1}).\end{equation}
 
-Try a wave whose phase advances by the same amount $ka$ at every step. In complex notation $\psi_j=\exp(ikja)$, so the amplitudes on the two neighbors are the central amplitude multiplied by $\exp(-ika)$ and $\exp(ika)$. The sum of those two factors is $2\cos(ka)$. Dividing out the central amplitude gives
+Imagine taking a snapshot of a wave and marking where each atom falls along a cycle. The position within the cycle is the \emph{phase}, measured in radians. Let $k$ tell us how many radians the phase advances per unit distance. One step along the row then advances it by $ka$. In complex notation $\psi_j=\exp(ikja)$, so the amplitudes on the two neighbors are the central amplitude multiplied by $\exp(-ika)$ and $\exp(ika)$. The sum of those two factors is $2\cos(ka)$. Dividing out the central amplitude gives
 
 \begin{equation}E(k)=E_0-2J\cos(ka).\end{equation}
 
@@ -70,13 +70,13 @@ Above it is a set of states called the conduction band. An electron promoted the
 
 The departure of an electron from the valence band leaves a vacancy. As neighboring electrons move to fill it, the vacancy behaves like a mobile positive charge, a hole. An electric field drives the two carriers in opposite directions. Their conventional currents can add even though their velocities have opposite signs.
 
-To see why the vacancy behaves this way, imagine an electron moving right to fill an empty place. The empty place has moved left. Repeat the process and many electrons making small individual moves transport the vacancy a considerable distance. Relative to the filled band, the vacancy represents a missing negative charge. We call the mobile electron and the hole together an electron-hole pair. The crystal as a whole has gained no net electric charge.
+Think back to the row of occupied places. An electron moving right across a line carries negative charge to the right. Describing the same move as a hole carrying positive charge to the left gives exactly the same current. That's why, when a field pulls a newly created \emph{electron-hole pair} apart, both members contribute to the current even though the pair as a whole is neutral.
 
 \topic{why-exceeding-the-gap-may-still-give-weak-absorption}{Why exceeding the gap may still give weak absorption}
 
-\plot{bands}{Schematic energy against crystal wave vector. A visible photon supplies energy but little crystal momentum on this scale. The horizontal displacement requires lattice participation near the indirect edge.}
+\plot{bands}{Schematic energy against crystal wave vector. A visible photon supplies energy but little crystal momentum on this scale. To cross the smallest gap in silicon, an electron must also move sideways on this graph. A vibration of the crystal can supply that part of the change.}
 
-Look at the top of the lower band in the drawing and the bottom of the upper band. The vertical distance between their energies is the minimum price of promotion. There is also a horizontal separation. A wave in a periodic lattice has a quantity called crystal momentum, $\hbar k$, where $\hbar=h/(2\pi)$. A transition must account for the change in this quantity, with wave vectors that differ by a reciprocal lattice vector treated as equivalent because of the crystal's periodicity.
+Look at the top of the lower band in the drawing and the bottom of the upper band. The vertical distance between their energies is the minimum price of promotion. There is also a horizontal separation. A wave in a periodic lattice has a quantity called crystal momentum, $\hbar k$, where $\hbar=h/(2\pi)$. A transition must account for the change in this quantity, but there is a shortcut in a repeating crystal. In our row of atoms, adding $2\pi/a$ to $k$ adds exactly one full cycle between neighbors. Every atomic site sees the same pattern as before. Such shifts are called reciprocal lattice vectors.
 
 A photon brings some momentum with it. To see whether it is enough, compare the phases of a green light wave at two neighboring atoms. A spacing of half a nanometer is only about one thousandth of its vacuum wavelength. The optical field is almost the same at the two sites, whereas the electron waves at the two band extrema may have quite different phase advances.
 
@@ -90,7 +90,7 @@ The rough edge $\lambda_g=hc/E_g$ lies near $1.11\um$. Efficiency already falls 
 
 Imagine a stack of identical thin layers, each absorbing one tenth of the photons that enter it. Out of a thousand, the first layer absorbs a hundred. The next absorbs ninety of the nine hundred survivors. After ten layers about 349 are still traveling. Even though each layer has identical properties, more interactions occur near the entrance. This simple observation will matter when we discuss surface damage, color filters and the risk of a carrier straying into a neighboring pixel.
 
-Suppose a surviving photon has absorption probability $\alpha\dd z$ in the next thin slice. If slices are homogeneous, $\dd I=-\alpha I\dd z$. Ignoring reflection and interference, survival to depth $z$ is $\exp(-\alpha z)$. The probability density of first absorption is $\alpha\exp(-\alpha z)$, so $1/\alpha$ is the mean depth in an infinite medium.
+Let $I$ be the intensity still traveling through the material at depth $z$. The absorption coefficient $\alpha$ tells us how quickly that intensity falls with distance. A surviving photon has probability $\alpha\dd z$ of being absorbed in the next thin slice. If slices are homogeneous, $\dd I=-\alpha I\dd z$. Ignoring reflection and interference, survival to depth $z$ is $\exp(-\alpha z)$. The probability density of first absorption is $\alpha\exp(-\alpha z)$, so $1/\alpha$ is the mean depth in an infinite medium.
 
 A length $1/\alpha$ is often called an absorption length. About 37 percent of the original photons survive one such length and about 14 percent survive two. Wavelengths with different absorption lengths therefore sample different depths of the same piece of silicon. This gives engineers some information about color, even though the collected electrons themselves all carry the same charge.
 
@@ -110,7 +110,7 @@ If collection is perfect everywhere, the integral reduces to $1-\exp(-\alpha d)$
 
 We can now explain why ordinary color cameras place different filters in front of neighboring sites. After relaxation, one electron left by a red photon is much like one left by a blue photon. The filter changes the probability of a detection before that information is lost. Chapter 28 considers the alternative of collecting electrons at several depths. First we need to give the electrons a reason to go to a particular place. We can do that by introducing a carefully chosen impurity into the silicon.
 
-\problem{A layer absorbs 63.2\% on one pass. What fraction survives three identical layers without reflections?}{The optical depth of each layer is about one. The surviving fraction is $\exp(-3)=4.98\%$. Adding three separate 63.2\% probabilities would count some photons more than once.}
+\problem{A layer absorbs 63.2\% on one pass. What fraction survives three identical layers without reflections?}{Of every hundred photons that reach a layer, about 37 survive it. Multiply the surviving fractions, $0.368^3$. Equivalently, each layer is about one absorption length thick. The surviving fraction is $\exp(-3)=4.98\%$. Adding three separate 63.2\% probabilities would count some photons more than once.}
 
 \topic{where-a-different-absorber-earns-its-keep}{Where a different absorber earns its keep}
 

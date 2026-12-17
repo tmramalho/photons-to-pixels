@@ -43,13 +43,13 @@ jobs:
         with:
           name: advanced-hdr
           path: dist
-      - name: Verify checksums and publish v4.2.0
+      - name: Verify checksums and publish v4.2.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
           sha256sum --check SHA256SUMS
-          gh release create v4.2.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "From Photons to Pixels · Fourth edition (v4.2.0)" \
-            --notes "New Chapter 9A closes Part II with a fixed-exposure ISO experiment, analog and digital gain, ISO invariance and dual native ISO. Chapter 13 goes from brackets to interleaved rows and dual and triple readings of one exposure. Follow the disappearing letter into LOFIC in Chapter 14. Includes 16 new diagrams and a twelfth numerical lab." \
+          gh release create v4.2.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "From Photons to Pixels · Fourth edition (v4.2.1)" \
+            --notes "A readability edit across all 31 numbered chapters, the Part III introduction and eight appendices. The worked examples explain what changes between shots, what each measurement means and how to interpret the result in the photograph. Chapter numbers, section headings, illustrations and displayed equations are unchanged." \
             Shutter-Lab.html Advanced-HDR-Research.pdf From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS

@@ -2,7 +2,7 @@
 
 \names{Megapixels, pixel pitch, moiré and the optical low-pass filter}
 
-None of the blur operations we just applied can turn our pure ten-micrometer sinusoid into a fifteen-micrometer one. There is one step left. The camera knows the brightness only at the places where it took a sample. What if two different fabrics give identical readings at all those places?
+On the runner's vest, a thread and the gap beside it made a pattern that repeated every ten micrometers on the sensor. In Chapter 20 we gave that pattern a smooth rise and fall in brightness. Blurring it could soften the stripes, but it couldn't change their spacing to fifteen micrometers. There is one step left. The camera knows the brightness only at the places where it took a sample. What if two different fabrics give identical readings at all those places?
 
 Suppose a camera draws beautiful broad ripples across a fine shirt. You enlarge the picture and the ripples look impeccably sharp. Then you look at the shirt itself, and the only pattern on it is a perfectly regular weave. How can a camera invent a large pattern by having difficulty with a small one?
 
@@ -50,7 +50,7 @@ This ambiguity is called aliasing. It can produce the broad false bands known as
 
 \topic{why-half-the-sampling-rate-matters}{Why half the sampling rate matters}
 
-For pitch $p$ the row contains $1/p$ samples per unit length. Frequencies separated by $1/p$ add an extra whole turn at every sample and therefore give the same phases. In a Fourier description, sampling makes repeated copies of the image spectrum separated by $1/p$. If the original lies strictly between $-1/(2p)$ and $1/(2p)$, these copies stay separate. In the ideal band-limited, noiseless case we can recover the continuous image by taking the central copy and transforming back.
+For pitch $p$ the row contains $1/p$ samples per unit length. Frequencies separated by $1/p$ add an extra whole turn at every sample and therefore give the same phases. Imagine making a graph of how much of each stripe frequency the image contains. This is the image spectrum. Because adding $1/p$ cycles per unit length gives us the same samples, the spectrum of the sampled image repeats at intervals of $1/p$. Negative frequencies here correspond to the backward steps on our clock. If the original lies strictly between $-1/(2p)$ and $1/(2p)$, these copies stay separate. In the ideal band-limited, noiseless case we can recover the continuous image by taking the central copy and transforming back.
 
 The positive boundary $f_N=1/(2p)$ is the Nyquist frequency. It corresponds to exactly two samples per cycle. At that precise spacing the result depends on phase. Samples landing on the peaks and troughs alternate strongly. Shift the pattern by a quarter cycle so the samples all land on mean crossings and they report no contrast. That is why we will approach the boundary from below when comparing modulation.
 
@@ -64,7 +64,7 @@ In the ideal monochrome model with a clear circular lens, we have a sharp mathem
 
 For $p=3\um$ at 550 nm this means $f/10.91$ or slower. Contrast at the grid limit is then zero, but frequencies below the cutoff remain. Compare this with $f/4.47$ for an Airy diameter two pitches wide. The answers differ because the questions differ.
 
-At $f/8$ the optical cutoff is 227.3 cycles/mm. A 3 micrometer grid samples up to 166.7 cycles/mm. At that limit the ideal lens retains about 15.9\% modulation, and the ideal pixel box reduces it to about 10.1\%. At 80 cycles/mm the combined response is around one half. Many photographs have useful texture in this lower band. No cliff appears when the Airy disc crosses a chosen diameter.
+At $f/8$ the optical cutoff is 227.3 cycles/mm. The Nyquist frequency of a 3 micrometer grid is 166.7 cycles/mm. As we approach that limit from below, the ideal lens retains about 15.9\% modulation, and the ideal pixel box reduces it to about 10.1\%. At 80 cycles/mm the combined response is around one half. Many photographs have useful texture in this lower band. No cliff appears when the Airy disc crosses a chosen diameter.
 
 Consider the interval from $f/4.47$ to $f/10.91$. Throughout much of it the Airy disc spans more than two pitches and the lens still transmits frequencies that the grid cannot uniquely represent. These two statements can both be true because the diameter of a central peak and the highest frequency in an intensity image describe different properties of the blur.
 
@@ -74,7 +74,7 @@ Now lengthen the lens instead, keeping the camera position fixed. Twice the foca
 
 \topic{reading-a-table-of-sensor-pitches}{Reading a table of sensor pitches}
 
-The following calculation uses rounded representative pitches, 550 nm light, a perfect pupil, full-width square pixels and an axial sine wave approaching each grid's own Nyquist from below. Entries are percentage modulation remaining before sampling. The notebook recomputes the curves. The 41 and 180 MP examples are design scenarios. No undisclosed camera specification is needed.
+Look up the pixel pitch in the first table, then find the same row in the second. Each column there represents an aperture. The calculation uses rounded representative pitches, 550 nm light, a perfect pupil, full-width square pixels and an axial sine wave approaching each grid's own Nyquist from below. Entries are percentage modulation remaining before sampling. The notebook recomputes the curves. The 41 and 180 MP examples are design scenarios. No undisclosed camera specification is needed.
 
 \begin{center}\small\begin{tabular}{@{}lr@{}}\toprule Format and nominal count&Pitch in micrometers\\\midrule Full frame, 24 MP&6.00\\Full frame, 45 MP&4.40\\Full frame, 100 MP&2.94\\APS-C, 41 MP&3.00\\$43.8\times32.9$ mm, 102 MP&3.76\\$43.8\times32.9$ mm, 180 MP&2.83\\$53.4\times40$ mm, 151 MP&3.76\\\bottomrule\end{tabular}\end{center}
 
@@ -96,7 +96,7 @@ A $14{,}204\times10{,}652$ file contains about 151.3 million samples. Across 53.
 
 Now keep the smaller of those two formats and increase its count instead. This is a useful test of a hypothetical 180-megapixel design. We can make the comparison without knowing anything about the construction of a future camera.
 
-On the 180 MP grid, $p=\sqrt{43.8\cdot32.9/180000000}$ mm, about 2.83 micrometers. Its axial Nyquist is 177 cycles/mm. At $f/11$ in green, cutoff is 165.3 cycles/mm. It oversamples the ideal optical image in that direction. A 3.76 micrometer grid ends at 133 cycles/mm. The additional band is narrow and weak, yet better antialiasing and reduced box averaging below 133 can still matter.
+On the 180 MP grid, $p=\sqrt{43.8\cdot32.9/180000000}$ mm, about 2.83 micrometers. Along a row or a column its Nyquist frequency is 177 cycles/mm. At $f/11$ in green, cutoff is 165.3 cycles/mm. The grid therefore takes more samples than we need to describe even the finest detail the ideal lens transmits in that direction. A 3.76 micrometer grid ends at 133 cycles/mm. The additional band is narrow and weak, yet better antialiasing and reduced box averaging below 133 can still matter.
 
 To judge the size of the difference at a common frequency, try 100 cycles per millimeter. At $f/11$ the lens passes about 0.28 in green. The pixel factors for 3.76 and 2.83 micrometers are about 0.78 and 0.87. The products are roughly 0.22 and 0.24. For texture already visible on the coarser grid the change may be modest. In a repeating pattern that would otherwise alias, a small improvement in contrast can matter less than recording the right pattern.
 
@@ -108,15 +108,15 @@ The sampling frequency for red is about 166.7 samples/mm. Our 100 cycles/mm lies
 
 \sketch{vest-alias}{The original weave and a coarser impostor agree at every red site. Green measurements could help if the pattern also changed the green signal.}
 
-In a Bayer mosaic the red and blue sites repeat every two pitches in both axes. Each of those subgrids has half the full axial Nyquist. The two green phases form a staggered grid called a quincunx with a diamond-shaped region of uniquely sampled frequencies. A neutral pattern can use correlations across the channels. A saturated red textile may supply little evidence to the green samples. Demosaicing algorithms exploit assumptions about edge alignment and smooth color differences. The same chart can yield different results for luminance and color.
+In a Bayer mosaic the red and blue sites repeat every two pitches in both axes. Each of those subgrids has half the full axial Nyquist. The two sets of green sites together form a checkerboard, called a \emph{quincunx}. If we plot the frequencies that this arrangement can distinguish along the horizontal and vertical axes, the boundary is a diamond. That makes the direction of the stripes important. A neutral pattern can use correlations across the channels. A saturated red textile may supply little evidence to the green samples. Demosaicing algorithms exploit assumptions about edge alignment and smooth color differences. The same chart can yield different results for luminance and color.
 
-With four adjacent sites under the same filter, ask \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{the binning question} from the 24 versus 96 MP comparison. Where were the signals added? For color we have a second question. Which measurements could contradict a false red pattern? A remosaiced file with the full sample count cannot turn four same-color neighbors into four independent spectra.
+With four adjacent sites under the same filter, ask \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{the binning question} from the 24 versus 96 MP comparison. Where were the signals added? For color we have a second question. Which measurements could contradict a false red pattern? A phone can estimate the values that a conventional Bayer pattern would have recorded at the same positions. This is called \emph{remosaicing}. If all four sites had red filters, the new green and blue values still have to be inferred from other sites.
 
 Picture the two green sets as a checkerboard with a sample on every light square. Along each individual row there is a gap of two pitches. The next row fills the alternate positions. Combining those rows can recover horizontal variation well when the pattern changes slowly vertically. A diagonal pattern can challenge that assumption. The direction of the stripes on a resolution target is consequently part of the test specification.
 
 \topic{running-a-comparison-you-can-interpret}{Running a comparison you can interpret}
 
-Use a static, finely textured target and repeat focus several times. Preserve a raw mosaic and process through one documented pipeline. At each aperture inspect a fixed physical patch, then compare images at the same print size using an antialiased resampler. Record texture contrast, aliases and noise. A 100\% crop enlarges the higher-count file more, changing the question. A full-size comparison can favor high count for alias control even when per-site contrast looks weak. The check should include a moving subject if the slower frame or smaller exposure budget is relevant.
+Use a static, finely textured target and repeat focus several times. Save the original RAW files and use the same processing settings throughout. At each aperture inspect the same part of the fabric, then resize the photographs for equal prints. Use a resizing method that filters out details too fine for the output grid, or the resize itself can create moiré. Note the contrast of the threads, any false patterns and the noise. A 100\% crop enlarges the higher-count file more, changing the question. A full-size comparison can favor high count for alias control even when per-site contrast looks weak. The check should include a moving subject if the slower frame or smaller exposure budget is relevant.
 
 For a practical decision, mark two apertures in your own series. Find where the finest real texture becomes easiest to distinguish from false patterns. Then find which aperture gives adequate detail across the full depth of the subject. These can differ because the first test rewards high in-focus contrast and the second also rewards reduced defocus. Either can be a sensible reason to stop down past the aperture at which a single enlarged pixel first looks softer.
 

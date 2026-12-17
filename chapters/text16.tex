@@ -26,7 +26,7 @@ The overlap is harmless if the new exposure needs only the diode until the store
 
 \topic{could-we-just-send-everything-to-the-processor}{Could we just send everything to the processor?}
 
-Make the processor responsible for the final choice. Send it both halves, then send the overflow. For a 54 megapixel camera making 60 pictures a second, even one 14-bit result per site asks a great deal of the connection.
+We can't recover the two views after the overflow has mixed. Suppose we accept that loss for focus but leave the brightness calculation to the processor. Send it the reading from each half and the contents of the shared store. For a 54 megapixel camera making 60 pictures a second, even one 14-bit result per site asks a great deal of the connection.
 
 \sketch{traffic}{Each extra full-resolution stream adds another 45.36 billion bits per second before overhead. A burst memory can defer some of that traffic.}
 
@@ -42,7 +42,7 @@ A prefocused photograph of an athlete standing on a mark would make a much easie
 
 \topic{our-first-proposal}{Our first proposal}
 
-Take a hypothetical 36 by 24 mm array of $9000\times6000$ sites. Pitch is 4 micrometers. Require 60 global exposures/s, 100,000 electrons of bright capacity, 1.5 electrons of shadow noise and 14-bit output per branch. The desired engineering ratio is 96.5 dB. A single uniform 14-bit mapping across the entire 100,000-electron range has a 6.10-electron step. Its rms quantization contribution is 1.76 electrons. Even the specified output format needs reconsideration.
+Take a hypothetical 36 by 24 mm array of $9000\times6000$ sites. That gives us a pitch of 4 micrometers. We want 60 frames per second with a global shutter and a 14-bit reading from each signal path. To keep the vest and the face in the same shot, we'd like room for 100,000 electrons at the bright end and a read noise of 1.5 electrons rms in the shadows. Dividing one by the other gives an engineering dynamic range of 96.5 dB. A single uniform 14-bit mapping across the entire 100,000-electron range has a 6.10-electron step. Its rms quantization contribution is 1.76 electrons. Even the specified output format needs reconsideration.
 
 Here is how to reproduce that last check. The 14-bit converter has 16,384 intervals. Evenly dividing 100,000 electrons among them gives the 6.10-electron step. For errors spread uniformly over a step, dividing by $\sqrt{12}$ gives the 1.76-electron rms uncertainty. Before we have built a single transistor, rounding alone would exceed the shadow allowance. We can still use 14 bits on each of several scales if a shadow uses only a small part of the available charge range on its own scale.
 
@@ -54,9 +54,9 @@ The diagram shows a shared overflow destination. The two subdiodes can have sepa
 
 \topic{can-we-recover-focus-after-the-halves-spill}{Can we recover focus after the halves spill?}
 
-Suppose the left subdiode collects 18,000 and the right 9,000 electrons. If each retains only 4,000 and both spill into a common store, their retained difference is zero. The shared store holds 19,000. The total of 27,000 is recoverable. The original disparity information from that saturated site is not. Two separate overflow networks preserve more phase data but double some switches and routes. A practical compromise is to use unsaturated features for phase and let the bright composite preserve total intensity.
+Suppose the left subdiode collects 18,000 and the right 9,000 electrons. If each retains only 4,000 and both spill into a common store, their retained difference is zero. The shared store holds 19,000. The total of 27,000 is recoverable. But how much of that light came through each side of the lens? We've lost the two samples that would help us measure disparity across the vest. Two separate overflow networks preserve more phase data but double some switches and routes. A practical compromise is to use unsaturated features for phase and let the bright composite preserve total intensity.
 
-Try a second input. Let the left half collect 13,500 and the right half 13,500. Again both retain 4,000 and the shared store contains 19,000. Even a perfect meter would give us precisely the three readings we got before. Yet the first illumination had a left-minus-right difference of 9,000 and the second has none. We have shown by construction that these three numbers cannot identify the original pair. Greater converter precision would leave the ambiguity intact.
+Try the subtraction that worked in the shadows. The total is 27,000 and the left diode holds 4,000. Subtraction gives us 23,000 for the right, although only 9,000 arrived there. Why can't we correct that error using the 19,000 in the shared store? The evenly lit pair from the opening drawing, 13,500 on each half, gives exactly the same three readings. Yet the first illumination had a left-minus-right difference of 9,000 and the second has none. We have shown by construction that these three numbers cannot identify the original pair. Greater converter precision would leave the ambiguity intact.
 
 For the runner, there may be ample texture at the shaded seam of the vest or near the eye. We decide to flag sites that have spilled and omit them from the direct phase measurement. Neighboring unsaturated features can still guide the lens. If the application required angular information from a very bright point on an otherwise featureless background, the cost of two overflow paths might be justified.
 
@@ -66,7 +66,7 @@ At the end of integration we need a retained diode packet and preserved overflow
 
 Imagine the foot entering a bright patch just as the shutter closes. If the dark reading has stopped and the overflow path remains active, the latter can include a bright outline from an instant that never contributed to the first. No calibration using a motionless wall would reveal this error. One practical design review is to mark the last moment at which every storage region can accept a photogenerated electron.
 
-The sequence of small and combined readings takes finite time. If no isolation freezes illumination, a 5 microsecond extra collection window during a nominal 100 microsecond exposure changes a steady signal by 5\%. Under a strobe it can change it by much more. A global instruction to all rows does not solve a mismatch between gain paths. Draw the final time at which each reservoir can accept new photocharge.
+The sequence of small and combined readings takes finite time. If no isolation freezes illumination, a 5 microsecond extra collection window during a nominal 100 microsecond exposure changes a steady signal by 5\%. Under a strobe it can change it by much more. A global instruction to all rows does not solve a mismatch between gain paths. On the timing diagram, the two cutoff marks for a single pixel have to line up too.
 
 \topic{how-much-room-do-the-samples-take}{How much room do the samples take?}
 
@@ -80,7 +80,7 @@ That tempting result has two catches. Four of even these smaller capacitors occu
 
 \topic{would-digital-memory-fit-more-easily}{Would digital memory fit more easily?}
 
-Suppose each of 54 million pixels instead has a local digital latch for two 14-bit samples. That is 1.512 Gbit or 189 MB before error correction, routing and an output buffer. A shared ramp may convert the whole array with relatively few ramp cycles per frame. It still needs comparator offset management, distributed counter lines and memory ports. Sharing one converter among 16 sites cuts comparator count but requires frozen analog storage or staggered sampling.
+Suppose we convert the voltages to numbers straight away and give each of our 54 million pixels a small digital memory, or latch, for two 14-bit samples. That is 1.512 Gbit or 189 MB before error correction, routing and an output buffer. A shared ramp may convert the whole array with relatively few ramp cycles per frame. It still needs comparator offset management, distributed counter lines and memory ports. Sharing one converter among 16 sites cuts comparator count but requires frozen analog storage or staggered sampling.
 
 Two digital values also force a decision about which two values to retain. If we save just one reset and one signal we have no independent bright pair. We could compute the differences locally and save two calibrated results, but then we need arithmetic, temporary registers and an order of operations that keeps the analog inputs valid long enough. Storing results early often saves analog area by moving another operation into the pixel.
 
@@ -88,7 +88,7 @@ The exercise so far has used optimistic area estimates. The metal needed to carr
 
 \topic{what-should-the-camera-body-receive}{What should the camera body receive?}
 
-Three 14-bit planes at 54 MP and 60 fps require 136.08 Gbit/s before overhead. A fused 16-bit output requires 51.84 Gbit/s. Its uniform step of 1.53 electrons contributes 0.44 electron rms in the dithered regime. If the 1.5-electron requirement includes quantization, the analog chain now has an allowance of $\sqrt{1.5^2-0.44^2}=1.43$ electrons. A segmented code with finer shadow steps can spend bits more efficiently, provided the decoder has a calibrated inverse.
+Suppose we send the high, middle and low readings separately, each at 14 bits. At 54 MP and 60 fps the three images together require 136.08 Gbit/s before overhead. Combine them on the chip and send one 16-bit value per site and the rate drops to 51.84 Gbit/s. If fluctuations spread the readings fairly evenly across each 1.53-electron step, rounding contributes 0.44 electron rms. If the 1.5-electron requirement includes quantization, the analog chain now has an allowance of $\sqrt{1.5^2-0.44^2}=1.43$ electrons. A segmented code with finer shadow steps can spend bits more efficiently, provided the decoder has a calibrated inverse.
 
 We should combine this result with the capacitor calculation. If total uncertainty must stay below 1.5 electrons, and sampling and final rounding contribute approximately 1.02 and 0.44 electrons respectively, the rest of the electronics have $\sqrt{1.5^2-1.02^2-0.44^2}$, about one electron rms, left to spend. Assigning the full 1.5 to each stage separately would have made every block appear to pass.
 
@@ -104,7 +104,7 @@ For fast motion we transfer the ordinary packet into a shielded store at a commo
 
 \topic{testing-the-design-before-committing-to-an-array}{Testing the design before committing to an array}
 
-Start with one column driving a realistic dummy line and sweep a known injected charge. Measure settling after the maximum step. Next operate a block of columns with a uniform input so many comparators change together, then repeat with random signals. A difference suggests a shared reference or supply limitation. Illuminate only one subdiode and sweep through spill to test the phase boundary. Finally run the whole array at its rated cadence until temperature stabilizes.
+Start with one column connected to a test wire that has the same electrical load as a full column of pixels. Inject a series of known packets. After the largest possible change in signal, how long must we wait before the voltage is accurate enough to read? Next operate a block of columns with a uniform input so many comparators change together, then repeat with random signals. A difference suggests a shared reference or supply limitation. Illuminate only one subdiode and sweep through spill to test the phase boundary. Finally run the whole array at its rated cadence until temperature stabilizes.
 
 For each step preserve the intermediate observations. A composite output alone can suppress evidence of a discontinuous gain or a saturating memory. A prototype that exposes separate high, middle and total signals is valuable even when the production interface will transmit only the merged file.
 
@@ -118,7 +118,7 @@ Check the mode in which each result was measured. Does full well refer to a comb
 
 \topic{a-test-chip-that-lets-storage-do-two-jobs}{A test chip that lets storage do two jobs}
 
-Xhakoni's half-megapixel stacked sensor is a useful comparison~\cite{h113}. The paper describes voltage storage, a global shutter and operating modes that reuse available resources for other measurements. Look at the sampling times for the two levels in its wide-range operation. How much of the highlighted subject's history is common to the dark subject's history? Working that out from the timing diagram tells you more about a runner crossing a sunlit doorway than the headline 90 dB alone.
+Xhakoni's half-megapixel stacked sensor is a useful comparison~\cite{h113}. The paper describes voltage storage, a global shutter and operating modes that reuse available resources for other measurements. Look at the sampling times for the two levels in its wide-range operation. During which part of the stride were the camera's bright and dark measurements both collecting light? Working that out from the timing diagram tells you more about a runner crossing a sunlit doorway than the headline 90 dB alone.
 
 Keep the failed design. In \revisit{30}{where-can-the-electrons-wait}{Chapter 30} we'll put it beside a research pixel in which the overflow can survive the wait. There is another reason the stitching might disappear even if every electron reaches the right store. What if the bright thread and the dark gap beside it have already blended together by the time the light reaches the silicon?
 

@@ -1,6 +1,6 @@
 \chapter{Research guide and timeline}
 
-The bibliography is organized by research lineage followed by supporting sources. Click a title to open its DOI, publisher, standard or technical document. Bibliographic records use short author lists. The reading paths below identify the question each source is best suited to answer. An early demonstration need not be the first commercial deployment.
+The bibliography groups papers by the line of research they follow, with supporting sources at the end. Click a title to open its DOI, publisher, standard or technical document. Bibliographic records use short author lists. The reading paths below identify the question each source is best suited to answer. An early demonstration need not be the first commercial deployment.
 
 Read an HDR paper with one of your own difficult RAW files in mind. If the issue was shadow noise after lifting a face by three stops, look first for a measured noise floor and the gain mode that achieved it. If the issue was a clipped sky behind moving leaves, find the exposure timing and the output resolution used for the quoted range. A paper can answer the first question beautifully and leave the second open.
 
@@ -8,40 +8,40 @@ Read an HDR paper with one of your own difficult RAW files in mind. If the issue
 
 \study{1970 / Boyle and Smith~\cite{cc}}{Read the original charge-coupling argument alongside the gate sequence in Chapter 5. Identify which voltages create wells and which move the boundaries. Then read Fossum and Hondongwa~\cite{e2} for how the pinned photodiode entered CCD and CMOS systems. The history explains why the detector and the readout should be considered separately.}
 
-\study{1990s onward / Active arrays~\cite{h105,h7,e3}}{Start with the integration argument in the camera-on-chip paper. Compare the utility of addressing selected regions in a star tracker with the bandwidth problem in a modern full-frame body. The important change is where a packet first becomes a buffered measurement.}
+\study{1990s onward / Active arrays~\cite{h105,h7,e3}}{Start with the camera-on-chip paper. Which jobs can the camera now do on the sensor itself? A star tracker may need only a small patch around each star. Compare the time saved by reading just those patches with the cost of reading every pixel for a full-frame burst. In each design, find the point where a charge packet first becomes a voltage that can drive a signal line.}
 
 \study{2000s / Dynamic range~\cite{h8,h9,h10,h16}}{Draw every exposure on a common time axis. Mark the maximum signal at each physical node. Compare multi-exposure capture with conditional or adaptive integration and readout. A single number in dB rarely specifies the light history.}
 
 \topic{storage-conversion-and-stacking}{Storage, conversion and stacking}
 
-Read the diagrams for \revisit{13}{design-2-keep-two-readings-from-two-amplifiers}{two amplifiers}, \revisit{14}{following-a-five-transistor-pixel-through-one-exposure}{overflow} and \revisit{12}{storing-the-electrons}{shutter memory} side by side before opening the papers. Draw a vertical line at the intended end of exposure. Mark every region that can still receive charge from the scene. Then try the same test on \revisit{30}{where-can-the-electrons-wait}{the research pixel}.
+Read the diagrams for \revisit{13}{design-2-keep-two-readings-from-two-amplifiers}{two amplifiers}, \revisit{14}{following-a-five-transistor-pixel-through-one-exposure}{overflow} and \revisit{12}{storing-the-electrons}{shutter memory} side by side before opening the papers. Draw a vertical line at the intended end of exposure. Mark every region that can still receive charge from the scene. Then try the same test on \revisit{30}{where-can-the-electrons-wait}{Sakai's global shutter pixel in Chapter 30}.
 
 \study{2005 onward / Overflow~\cite{lo,h34,h37,h35,h45}}{Begin with the lateral overflow principle. Move to the full-well and conversion-gain optimization, then the BSI demonstration and two-stage storage. Make a table of capacitance, allowable swing, noise and pixel pitch. Distinguish electron capacity from the count at which a separate amplifier clips.}
 
 \study{Noise engineering~\cite{ph,h86,h92,h98}}{Compare techniques that raise the signal voltage with techniques that lower sampled noise. Track source follower area, sense capacitance and sample bandwidth. A lower rms value at a slower line rate may be the right choice for microscopy and the wrong one for sports.}
 
-\study{Vertical integration~\cite{oik,cx,h112}}{Separate wafer-level partitioning from moving transistors relative to the photodiode. Examine the cross-sections for the materials at each interface and the density of crossing signals. Compare the charge-storage~\cite{h108} and voltage-storage~\cite{h113} global shutter approaches.}
+\study{Vertical integration~\cite{oik,cx,h112}}{Use the cross-sections to answer two questions. Which readout circuits are on a separate chip? Have the pixel transistors themselves moved to a different layer from the photodiodes? Look for the materials that join each pair of layers and the spacing of the electrical connections. Compare the charge-storage~\cite{h108} and voltage-storage~\cite{h113} global shutter approaches.}
 
 \study{2025--26 / Three close readings~\cite{tc,px,mi,sim}}{Work through the triple-gain voltages before examining the reported SNR. Estimate the active bandwidth of the full-frame global shutter paper. Then use the two reviews to compare competing HDR approaches under common timing and flicker requirements. For commercial context compare the L910 announcement~\cite{ly} with the independent circuit papers. Its figures refer to a different device.}
 
 \topic{optical-and-computational-measurements}{Optical and computational measurements}
 
-\study{Silicon and Fourier optics~\cite{si,sz,go}}{Use wavelength-dependent optical constants for the absorption integral. The imaginary part of refractive index gives $\alpha=4\pi\kappa/\lambda$ for a plane wave with intensity decay. Read the pupil correlation derivation before interpreting diffraction-limited charts.}
+\study{Silicon and Fourier optics~\cite{si,sz,go}}{Use wavelength-dependent optical constants for the absorption integral. For each vacuum wavelength $\lambda$, look up the extinction coefficient $\kappa$, the magnitude of the imaginary part of the refractive index. The absorption coefficient $\alpha=4\pi\kappa/\lambda$ tells you how quickly the intensity falls as a plane wave travels through silicon. Read the pupil correlation derivation before interpreting diffraction-limited charts.}
 
-\study{Pixel size and image quality~\cite{op,m5,m23,m31}}{The pixel-size question is a system optimization. Repeat it with a fixed print size and a fixed incident photon budget. The edge-measurement papers provide tests for target quality, sampling and normalization. A standard protocol~\cite{em} is the starting point for comparable sensor measurements.}
+\study{Pixel size and image quality~\cite{op,m5,m23,m31}}{To compare two pixel sizes, hold the print size and the total number of incident photons fixed. How much of the detail the lens delivers survives in each print? The edge-measurement papers provide tests for target quality, sampling and normalization. A standard protocol~\cite{em} is the starting point for comparable sensor measurements.}
 
-\study{Computational photography~\cite{e4,br,hm}}{Read the original burst method, then the later bracketing account. Identify where motion estimates change which samples are used. In multi-frame reconstruction, write the operator that converts a proposed output back into each actual observation.}
+\study{Computational photography~\cite{e4,br,hm}}{Read the original burst method, then the later bracketing account. Identify where motion estimates change which samples are used. For a reconstruction made from several frames, start with the proposed high-resolution image. Apply the camera movement, blur and sampling for each exposure. How closely do the predicted frames match the originals?}
 
 \topic{alternative-measurements}{Alternative measurements}
 
-\study{Biology and events~\cite{ret,ev,e8,x}}{Compare a single rod response with a thresholded log-intensity event. The first records a transduction process under controlled conditions. The second reports a change relative to local state. The hybrid review surveys ways of restoring absolute brightness and color.}
+\study{Biology and events~\cite{ret,ev,e8,x}}{Compare the electrical response of a single rod in the retina with an event from a camera pixel. The first experiment measures how light changes the current in the cell. The camera reports when the change in log intensity since its last reference crosses a threshold. The hybrid review surveys ways of restoring absolute brightness and color.}
 
-\study{Photon counting~\cite{h102,qs,h101}}{Count the independent time bins and ask how many arrivals can share one output. Compare false positives of an amplitude threshold against avalanche dark events and dead time. A front end described as single photon sensitive still needs a complete statistical model.}
+\study{Photon counting~\cite{h102,qs,h101}}{How many arrivals can share a time bin? How often does noise alone cross the voltage threshold? For an avalanche diode check how often it fires in the dark and how long it takes to recover. All three affect the count.}
 
 \study{Calibration before comparison~\cite{pt,no,em}}{Start with the rawest accessible observations. Fit the predicted variance as a function of signal. Inspect residuals against time, row index and distance from clipping. If the noise model fails there, processing differences can dominate the comparison.}
 
-\study{New optical stacks~\cite{qd,ps,meta}}{For each prototype identify whether the innovation changes absorption, readout or propagation. Then ask how spectrum, field angle, device lifetime and calibration were tested. A compelling reconstructed image is a starting point for a measurement program.}
+\study{New optical stacks~\cite{qd,ps,meta}}{Does the prototype change how light travels, where it is absorbed or how the signal is read? Check whether the calibration holds across wavelengths, angles and the lifetime of the device.}
 
 \topic{following-a-new-result}{Following a new result}
 
-For a new paper first copy the pixel diagram and identify the light-sensitive node. Draw a separate arrow for charge and for voltage. Add the signal and reference samples in time order. Convert each gain to volts per electron at a stated boundary. Recompute the largest linear charge, input floor and transition SNR. Finally mark which values were measured optically, inferred from electrical tests, simulated or stated as design targets. That single exercise makes most new architecture papers comparable to the examples in this book.
+Redraw the pixel and mark where it collects light. Trace charge and voltage separately, then list the signal and reference samples in time order. Express each gain in volts per electron at a named node. Recalculate the largest linear signal, the noise floor and the SNR at each gain change. Label each result by its source, whether an optical measurement, a circuit test, a simulation or a design target.

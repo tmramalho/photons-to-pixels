@@ -8,7 +8,7 @@ I'd start with a bracket. Lock focus and leave the 85 mm lens at f/2.8. Make one
 
 \sketch{hdr42-bracket}{Two ways to bracket the same scene. In the upper pair the long frame collects twice the light of the short one. Below, only the gain changes between frames. The bars show when the camera collects light.}
 
-That's an \emph{exposure bracket}. The short picture protects the highlights by collecting less charge. The long one collects more charge from the jacket. In a static scene with a tripod this can be an excellent solution. \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 15} follows just such a pair through a real edit. We're going to use the empty bench to ask what we could keep if the shutter time were already fixed.
+That's an \emph{exposure bracket}. The short picture protects the highlights by collecting less charge. The long one collects more charge from the jacket. On a tripod with a stationary subject, combining those two files can give us an excellent high dynamic range (HDR) photograph. It preserves a wider range of scene brightnesses than either frame could record on its own. \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 15} follows just such a pair through a real edit. We're going to use the empty bench to ask what we could keep if the shutter time were already fixed.
 
 \topic{when-two-iso-settings-refer-to-different-observations}{What can I gain by bracketing ISO alone?}
 
@@ -24,11 +24,11 @@ For the moment give the photodiode and the measuring node enough room for 40,000
 
 In the dark stripe the unity reading averages only 1.6 steps above black before rounding. Eightfold gain brings that to 12.8. What makes the second file useful is the change in uncertainty once we put both on the same scale. For the 16-electron stripe we calculated a spread of nine electrons at unity and 4.24 at eightfold gain. The high setting has given us a better reading of the jacket without lengthening the exposure.
 
-To try the merge on one pixel, subtract each black reference first. A bright sample at 3,200 on the low path represents 32,000 electrons. A shadow sample at 13 on the high path represents about 16.25 electrons. Divide the high codes by eight if you're building the composite in low-gain units. Doing that to a clipped high code would report only 5,000 electrons for the sign. Check for clipping before you rescale.
+Now try combining the files. Pick one pixel on the sign and another on the jacket. Subtract the black level appropriate to each file. A bright sample at 3,200 on the low path represents 32,000 electrons. A shadow sample at 13 on the high path represents about 16.25 electrons. Divide the high codes by eight if you're building the composite in low-gain units. Doing that to a clipped high code would report only 5,000 electrons for the sign. Check for clipping before you rescale.
 
 \study{Check the meaning of ISO BKT}{The Fujifilm X-Pro2 manual describes one picture processed into two additional copies under ISO BKT~\cite{fuji42}. You can get three useful previews of a rendering choice from that operation. They cannot give the converter a second chance to measure a faint voltage. For this experiment we want two separate captures with a measured gain change.}
 
-How much does the second frame help if your camera is almost \revisit{9A}{iso-invariance-and-headroom}{ISO invariant} over the interval? Very little through the change of gain. Two independent pictures of the bench can still reduce noise by averaging. You could get that benefit by shooting twice at the lower setting. Always compare against that alternative before crediting the ISO bracket.
+How much does the second frame help if your camera is almost \revisit{9A}{iso-invariance-and-headroom}{ISO invariant} over the interval? If the two shadows already look alike at matched brightness, there's little to gain by choosing one ISO for the shadows and the other for the highlights. Two independent pictures of the bench can still reduce noise by averaging. You could get that benefit by shooting twice at the lower setting. Always compare against that alternative before crediting the ISO bracket.
 
 \topic{what-goes-wrong-when-the-pianist-returns}{What goes wrong when the pianist returns?}
 
@@ -50,7 +50,7 @@ On a smooth wall the neighbors are a useful guide. On a white pinstripe just two
 
 \topic{two-gain-readings-of-one-exposure}{Can every pixel give us both readings?}
 
-Take the position under the fingertip and make a more demanding specification. We want to know how much light arrived there during one particular six milliseconds. We want to measure that collection of electrons on both scales. No other row or performance of the chord will do.
+Take the position under the fingertip and make a more demanding specification. We want to know how much light arrived there during the six milliseconds when that finger struck the key. We want to measure that collection of electrons on both scales. No other row or performance of the chord will do.
 
 \sketch{iso-histories}{Read from the top down. A second frame changes the time, a different row changes the location, and two readings of one packet keep both fixed. Two bars on the last line represent two measurements of the same arrivals.}
 
@@ -82,13 +82,13 @@ Trace the wire leaving the follower in the drawing. As in \revisit{6}{how-the-co
 
 A signal of 10 millivolts at the two inputs gives 10 and 80 millivolts at the outputs. Both amplifiers sense the same voltage. We can choose the finer reading when it is valid. What if the voltage has already stopped changing at the input?
 
-For this example give FD a capacitance of 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Fan out the follower output to two channels with effective gains one and eight into identical 0.8 V converters. The latter clips at about 2,496 electrons and finely resolves the shadows. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
+For this example give FD a capacitance of 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Connect the follower to the two channels and give each a converter with the same 0.8 V range. The amplifier that multiplies by eight needs only 0.1 V at its input to fill that range. It resolves fine differences in the shadows but clips at about 2,496 electrons. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
 
 For the jacket, the two answers lie well inside the converter ranges. An error of one converter step in the amplified channel represents one eighth as many electrons. For a patch of curtain with 5,000 electrons, that channel has reached its largest code, but the unity channel still has a useful measurement. At the window the limiting element is now the shared floating diffusion. Increasing the range of either converter cannot reconstruct a voltage that the node was unable to produce.
 
 \sketch{clipping}{Read these as estimates in electrons. The curtain survives on the unity path. For the window the signal has already exceeded the common input range.}
 
-The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. Parallel capture saves time. Sequential digitization of stored levels saves converter area at the cost of settling and hold accuracy.
+The high-gain path helps when downstream noise or quantization would otherwise dominate. The source follower's noise is upstream of the split and appears in both channels. One cannot claim a factor $\sqrt2$ improvement for averaging two perfectly correlated copies. The two channels can have separate converters to save time, or take turns using one converter to save space. In the second case the voltage waiting its turn has to stay steady while the converter settles.
 
 \topic{design-3-keep-readings-before-and-after-charge-sharing}{Two conversion gains on one packet}
 
@@ -122,7 +122,7 @@ Try this 16-to-one switch on our jacket and window. Our meter can distinguish ch
 
 \sketch{darkcoat}{The useful reading depends on the part of the picture. Both readings of a particular site describe the same collection of light.}
 
-Now look through the window. A pixel with 4,000 electrons would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
+Now look through the window. This time choose a less brilliant patch that delivers 4,000 electrons. That packet would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
 
 This works because we allowed FD to hold all 4,000 electrons even when the meter went off scale. If some of the electrons had already spilled down a drain, connecting the extra capacitor now would be too late. We'll test that assumption on the cafe sign before we leave this chapter.
 
@@ -140,11 +140,11 @@ What if we reset between readings? The second reading would tell us how well we 
 
 To turn the water drawing into an equation, multiply its width, capacitance, by its height, the size of the voltage drop. The area is the magnitude of the charge. Our thousand electrons carry about 0.16 femtocoulomb. Divide by one femtofarad and we get 160 millivolts. Divide by sixteen femtofarads and we get 10 millivolts.
 
-Let's put a second set of numbers on the circuit, this time with a 2 fF node and a 6 fF addition. To find out how accurately the two measurements agree, we have to keep track of the starting voltages as well. Prepare FD and an auxiliary capacitor together at a reset voltage $V_0$. Save a low-gain reset reference. Open the switch and save the high-gain reset reference after the edge. Transfer a small packet to FD. Read its high-gain voltage without resetting it. Reconnect the auxiliary capacitor, wait for equilibrium and read the combined voltage. In the absence of losses the charge that left the diode is still on the pair.
+Let's put a second set of numbers on the circuit, this time with a 2 fF node and a 6 fF addition. To find out how accurately the two measurements agree, we have to keep track of the starting voltages as well. Prepare FD and an auxiliary capacitor together at a reset voltage $V_0$. Save a low-gain reset reference. Open the switch to disconnect the extra 6 fF. Wait for the brief voltage disturbance from the switch to die away, then save the high-gain reset reference. Transfer a small packet to FD. Read its high-gain voltage without resetting it. Reconnect the auxiliary capacitor, wait for equilibrium and read the combined voltage. In the absence of losses the charge that left the diode is still on the pair.
 
 \plot{dualread}{One illustrative charge-sharing sequence. Low and high references must match their own switch states. A saved reference is a voltage sample. The charge packet stays in the pixel until reset.}
 
-Read the plot as a record of connections. At the moment the two nodes rejoin, the potential difference between them drives charge through the switch. When the current settles, the two voltages must be the same. To calculate the common value, let all voltages be measured from a common fixed reference. The starting charges are $C_HV_H$ and $C_XV_X$. Allow the switch itself to add a signed amount $Q_{\rm inj}$. The final charge is $(C_H+C_X)V_L$. Equating the totals gives
+Read the plot as a record of connections. At the moment the two nodes rejoin, the potential difference between them drives charge through the switch. When the current settles, the two voltages must be the same. To calculate the common value, let all voltages be measured from a common fixed reference. Just before we reconnect the two sides, call the voltage on FD $V_H$ and the voltage on the extra capacitor $V_X$. Their charges are $C_HV_H$ and $C_XV_X$. Allow the switch itself to add a signed amount $Q_{\rm inj}$. The final charge is $(C_H+C_X)V_L$. Equating the totals gives
 
 \begin{equation}V_L=\frac{C_H V_H+C_X V_X+Q_{\rm inj}}{C_H+C_X}.\end{equation}
 
@@ -164,7 +164,7 @@ This is a useful place to pause over a circuit diagram. Point to a physical regi
 
 Suppose the auxiliary capacitor had been left one millivolt above its intended reference before we reconnected it. In the equation for $V_L$ its voltage carries weight $C_X/(C_H+C_X)$. With the two and six femtofarad pair, three quarters of the error reaches the combined node. That 0.75 millivolt on 8 fF looks like roughly 37 electrons, nearly twice the signal in the jacket.
 
-Changing the switch state can introduce a new random charge term. A reset sample taken while nodes are joined tracks the initial common state. It cannot predict a later independent disturbance unless the signal contains the same disturbance with the same coefficient. Write both observations as linear combinations of the primitive disturbances and subtract the coefficient vectors. A switch opening that merely redistributes equal and opposite charge between isolated nodes can cancel after recombination. Charge injected from the clock into the pair need not cancel.
+Recall the empty bowl in Chapter 7. If opening the switch changes the voltage after we've saved the reset sample, how much of that change will we mistake for light? Write down how much of each disturbance appears in the reference and how much appears in the signal. Subtract the first set of coefficients from the second. Only a disturbance that enters both readings with the same weight cancels in the difference. There is also a chance for cancellation when we join the capacitors again. Did the switch move charge from one side to the other, or did it inject extra charge into the pair?
 
 One way to keep track is to call the opening disturbance $u$ and write its contribution to each saved voltage beside that voltage. A contribution $+u$ on FD and $-u$ on an equal auxiliary capacitance disappears on joining. If the capacitances differ, the two shifts must cancel in \emph{charge}, so the condition is $C_Hu_H+C_Xu_X=0$. Equal voltage shifts of opposite sign are no longer sufficient. Chapter 7's same-reset test is now a test of a weighted sum.
 
@@ -176,7 +176,7 @@ Imagine two channels with very different strengths. The quiet one reads down to 
 
 \sketch{hdr42-seam}{The vertical markers show where the camera changes readings. Above, the sleeve gets abruptly noisier at the first change. Below, a middle gain covers the troublesome region. Both versions have the same darkest and brightest usable readings.}
 
-At a signal $N$ the signal-to-noise penalty relative to an ideal photon count is $10\log_{10}(1+r^2/N)$ dB for read noise $r$ alone. With $N=950$ and $r=40$ that penalty is 4.29 dB. With $N=9{,}500$ the same branch costs just 0.68 dB. Could we put off using it until then?
+To see how visible the change might be, compare the total variance $N+r^2$ with the variance $N$ we'd have from the light alone. Taking their ratio tells us how much the readout has increased the noise power. At a signal $N$ the signal-to-noise penalty relative to an ideal photon count is $10\log_{10}(1+r^2/N)$ dB for read noise $r$ alone. With $N=950$ and $r=40$ that penalty is 4.29 dB. With $N=9{,}500$ the same branch costs just 0.68 dB. Could we put off using it until then?
 
 Add an intermediate measurement with five electrons rms of read noise and a limit of 10,000. Around 950 electrons its penalty is only 0.11 dB. It can carry the image to 9,500, where the widest reading takes over. We have improved the texture in the middle of the print without adding a single stop to the endpoint ratio. If a test chart showed only the darkest and brightest patches, it would miss the reason we built this circuit.
 
@@ -204,13 +204,13 @@ Compare that wording with Sony's description of the LYTIA L910 in \emph{TCG-HDR}
 
 \sketch{iso-keep}{Count the signals available to make each output sample in the stated operation. Even if the camera writes one file in every case, the number of readings going into the image differs.}
 
-A fourth reading could be worthwhile if another interval still showed a visible jump. It would cost time to settle and digitize, room for the samples and another calibration. We have to make the readings agree before giving them a vote in the finished image.
+A fourth reading could be worthwhile if another interval still showed a visible jump. It would cost time to settle and digitize, room for the samples and another calibration. Before we can blend any of these readings, we have to check that they give the same brightness wherever their ranges overlap.
 
 \topic{calibrating-the-common-part-of-the-two-scales}{Calibrating the common part of the two scales}
 
 Picture a gray ramp running across the image. The high-gain end of the instrument should give way to the low-gain end without a visible line in this ramp. Even a one percent mismatch can show where the transition occurs. A natural calibration is to plot paired readings against each other while both are in range. There is a statistical trap in this apparently straightforward procedure.
 
-Suppose the same packet gives two codes $H=b_H+K_HN+n_H$ and $L=b_L+K_LN+n_L$. After offset correction, fitting $H$ against $L$ by ordinary least squares assumes a noiseless horizontal coordinate. Independent noise in $L$ inflates the denominator of the fitted slope. If the packet variation has variance $s_N^2$, the population slope in this simple model is
+Suppose the same packet gives two codes $H=b_H+K_HN+n_H$ and $L=b_L+K_LN+n_L$. Here $b$ is the black level, $K$ is the gain and $n$ is the read error in each channel. Put the low-gain reading on the horizontal axis. Noise in that reading spreads the points sideways, so the cloud of points looks flatter than the true line. After offset correction, fitting $H$ against $L$ by ordinary least squares assumes a noiseless horizontal coordinate. Independent noise in $L$ inflates the denominator of the fitted slope. If the packet variation has variance $s_N^2$, the population slope in this simple model is
 
 \begin{equation}\frac{K_H}{K_L}\frac{K_L^2s_N^2}{K_L^2s_N^2+\sigma_L^2}.\end{equation}
 
@@ -232,11 +232,11 @@ Here $\mathbf{1}$ is a column of ones, $z$ collects the estimates and the supers
 
 One way to judge the join as a photographer is to apply a steep contrast curve to a clear sky and slowly pan the camera down toward the horizon. A line that moves with a particular brightness deserves investigation. Try another ISO with the shutter and aperture locked. Also compare a linear rendering with the camera's JPEG. A local adjustment around the skyline can create a very similar border. If the line appears only after editing, start by disabling that adjustment.
 
-With three gains we can do this twice. At low light give most weight to the quiet reading. As it approaches its limit, let its weight fall to zero while the middle reading is still comfortably linear. Repeat the procedure between the middle and wide readings. At a signal of 4,000 electrons in our sleeve example the high branch is out. If the remaining read errors of five and 40 electrons are independent, the weights would be $64/65$ for the middle and $1/65$ for the wide branch. A saturated sample never participates just because it had an attractive noise specification in the dark.
+With three gains there are two places where the photograph has to pass smoothly from one scale to the next. At low light give most weight to the quiet reading. As it approaches its limit, let its weight fall to zero while the middle reading is still comfortably linear. Repeat the procedure between the middle and wide readings. At a signal of 4,000 electrons in our sleeve example the high branch is out. If the remaining read errors of five and 40 electrons are independent, the weights would be $64/65$ for the middle and $1/65$ for the wide branch. A saturated sample never participates just because it had an attractive noise specification in the dark.
 
 \topic{leaving-enough-room-for-the-handoff}{Leaving enough room for the handoff}
 
-An incoming signal can be below the nominal clip point while some realizations saturate. With shot noise near 10,000 electrons, the expected fluctuation is about 100 electrons. A handoff three standard deviations below a hard 10,000-electron limit starts around 9,700. A gain error of two percent can consume another 200 electrons of headroom. Nonlinearity and temperature may demand more. Treating the final code as the handoff point makes a smooth exposure ramp particularly vulnerable to a visible band.
+A patch that stays just below clipping on average may still clip in several frames of a burst. For a signal near 10,000 electrons, the expected fluctuation is about 100 electrons. A handoff three standard deviations below a hard 10,000-electron limit starts around 9,700. A gain error of two percent can consume another 200 electrons of headroom. Nonlinearity and temperature may demand more. Treating the final code as the handoff point makes a smooth exposure ramp particularly vulnerable to a visible band.
 
 An additional subtlety appears if we decide to keep the high-gain measurement only when that same noisy reading falls below a hard threshold. At a true signal right at the boundary, the low fluctuations tend to be kept while high ones are discarded. That selection pulls the average of the retained high-gain measurements down. Tapering the contribution across a well-characterized linear overlap and checking both mean and variance on a smooth ramp help reveal such biases.
 

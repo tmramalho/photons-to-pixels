@@ -10,7 +10,7 @@ You may already know which shot you'd deliver. I'd happily let a reflection on a
 
 \sketch{ex-controls}{Compare the second frame with the first. Each row changes one setting. The percentages describe the light collected from a stationary patch of the jacket.}
 
-Keep the name of the venue in the photograph. Use \revisit{9A}{choosing-an-iso-at-the-camera}{the test from the gym} to check whether a lower ISO at 1/160 will save it. Suppose this time the answer is no. Only the faster shutter brings it back. Somewhere in the camera the lettering disappears before the gain we can control. Let's find out where.
+Keep the name of the venue in the photograph. Use \revisit{9A}{choosing-an-iso-at-the-camera}{the test from the gym} to check whether a lower ISO at 1/160 will save it. Suppose this time the answer is no. With the lens still at f/2.8, shortening the exposure to 1/320 does bring it back. That gives us a clue. If the lettering has already disappeared by the time the signal reaches the gain control, turning down the gain will only darken the blank sign.
 
 Let's build a camera out of the pieces we already understand. Each photodiode collects electrons. At the end of its exposure it passes them to a small measuring node. A transistor lets us observe the voltage there. A circuit at the end of the column assigns a number to the voltage. We'll give every column its own circuit, work through the rows in order and use one gain for the whole picture.
 
@@ -34,7 +34,7 @@ Let's halve the exposure. At three milliseconds the two white regions supply 12,
 
 \topic{why-does-lifting-the-shadows-reveal-so-much-noise}{Why does lifting the shadows reveal so much noise?}
 
-Suppose the neighboring stripe reflects half as much light again. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
+Suppose the neighboring stripe reflects 50 percent more light. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
 
 The shorter exposure leaves the face a stop underexposed for our original rendering. Add that stop back in the RAW converter. The face recovers. Does the weave?
 
@@ -62,7 +62,7 @@ It is tempting to draw a bigger capacitor and declare the problem solved. There 
 
 A larger measuring node can't bring back electrons already sent to the drain. A deeper photodiode can keep them, but now we have to measure the whole packet. To see why that's a separate problem, give our meter one volt of usable swing. A node producing 50 microvolts per electron reaches that limit at 20,000 electrons. Halve the response to 25 microvolts per electron and the meter can cover 40,000.
 
-What price did we pay? Suppose the circuitry following that node contributes 150 microvolts rms in either case. On the first scale that's three electrons of uncertainty. On the second it's six. The second scale accommodates twice the charge, but its noise expressed in electrons has doubled as well. We shifted the range of the instrument. We haven't widened the ratio of its two endpoints.
+What price did we pay? Suppose the circuitry following that node contributes 150 microvolts rms in either case. On the first scale that's three electrons of uncertainty. On the second it's six. The second scale accommodates twice the charge, but its noise expressed in electrons has doubled as well. Divide 20,000 by three and 40,000 by six. Both scales span the same 12.7 stops. The second one reaches a stop farther into the highlights and gives up a stop in the shadows.
 
 \sketch{p3-meter}{The meter has the same one-volt span and the same voltage noise in both rows. The gentler slope gives the highlights more room. A small shadow signal now has less voltage with which to rise above the noise.}
 
@@ -70,7 +70,7 @@ Now we have a good reason to want two scales in one picture. We would like to re
 
 \topic{the-pianist-starts-playing-again}{The pianist starts playing again}
 
-Put the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{racket test} on the same clock as this exposure. We can change which key the pianist seems to be playing without changing the exposure time of a single row.
+Remember the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{racket test} from Chapter 5? This time watch the pianist's fingertip and the key directly beneath it. If the camera sees the two at different times, could it show the finger above the wrong key?
 
 Our camera has 6,000 columns and 4,000 rows. All 6,000 column circuits work together, taking four microseconds to finish a row and become available for the next one. By the time the last row begins its exposure, the first began almost 16 milliseconds ago. We arranged for each row to collect light for three milliseconds. Both statements can be true because the rows are exposing at overlapping times.
 
@@ -88,7 +88,7 @@ If you cropped the original 85 mm image to the same field of view and enlarged i
 
 \topic{can-we-solve-the-jacket-problem-with-more-pixels}{Can we solve the jacket problem with more pixels?}
 
-Perhaps the pinstripes were sharp and well exposed, but just too fine for a 24 MP sensor. That calls for a different test. Keep the lens, sensor dimensions, exposure and lighting fixed, and double both pixel dimensions of the file. At 96 MP four new pixels cover the patch of cloth that used to fall on one.
+Perhaps the pinstripes were sharp and well exposed, but just too fine for a 24 MP sensor. That calls for a different test. Keep the lens, sensor dimensions, exposure and lighting fixed, and replace the sensor with one that has twice as many rows and twice as many columns. At 96 MP four new pixels cover the patch of cloth that used to fall on one.
 
 \sketch{p3-quarter}{Compare the same patch of the jacket in the longer exposure. Light that used to reach one site now lands on four. In a uniform patch, equal efficiency gives the same total count on average.}
 
@@ -108,7 +108,7 @@ The difficulty is ensuring that capacity and noise scale that favorably. A trans
 
 \topic{how-much-faster-must-the-new-camera-work}{How much faster must the new camera work?}
 
-Suppose we double the number of column circuits to match our new 12,000 columns. At the old row time of four microseconds we still have to visit twice as many rows. Our scan now takes about 32 milliseconds. If the finger travels the same distance across the sensor per second as before, it also crosses twice as many of the new, smaller pixels each millisecond. Compare its displacement as a fraction of the picture width to avoid confusing a finer ruler with a longer delay.
+Suppose we double the number of column circuits to match our new 12,000 columns. At the old row time of four microseconds we still have to visit twice as many rows. Our scan now takes about 32 milliseconds. If the finger travels the same distance across the sensor per second as before, it also crosses twice as many of the new, smaller pixels each millisecond. The displacement during the scan grows from 16 pixels to 64. Does that mean four times as much skew in a print? Divide by the width of each picture. The displacement grows from 16 out of 6,000 to 64 out of 12,000, so the visible skew doubles at the same print size.
 
 \sketch{p3-queue}{Doubling both dimensions creates four times the work. Doubling the number of readers takes care of the extra columns. We still need to get through twice as many rows.}
 

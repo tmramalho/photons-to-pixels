@@ -4,7 +4,7 @@
 
 Compare the two folds of the vest with the runner standing still. Go from f/8 to f/16 and lengthen the exposure by two stops, keeping ISO fixed. Use a tripod. On the fold in exact focus, the centers of successive stitches are \revisit{17}{calculating-the-image-distance}{ten micrometers apart}. We are going to ask what a circular aperture does to the light between them. A row of books at an angle to the camera makes a convenient substitute for the two folds.
 
-If a review says your camera becomes \emph{diffraction limited} at f/8, is there some sense in which f/11 stops working? Try photographing a row of books at an angle. At f/11 more titles may be readable than at f/8, even though the very finest print on the book you focused on has softened a little. Both observations are quite reasonable.
+If a review says your camera becomes \emph{diffraction limited} at f/8, is there some sense in which f/11 stops working? Focus on a title halfway along the shelf and leave the focus ring alone. At f/11 more titles may be readable than at f/8, even though the very finest print on the book you focused on has softened a little. Both observations are quite reasonable.
 
 \topic{what-did-the-ray-drawing-leave-out}{What did the ray drawing leave out?}
 
@@ -18,7 +18,7 @@ Walk a little to the side on the sensor. The path from one edge of the opening h
 
 \topic{why-does-making-the-opening-smaller-widen-the-spot}{Why does making the opening smaller widen the spot?}
 
-Replace the circle by a slit for a moment. If we walk far enough sideways, the phase can turn through a whole cycle as we go from one side of the slit to the other. For every contribution from the first half we can now find one in the second half that is exactly half a cycle out of step.
+Replace the circle by a slit for a moment. Choose a spot just to the right of center on the sensor. Compare the waves arriving there from successive points across the slit. Now repeat the comparison a little farther to the right. The difference in timing grows. Eventually the waves from the two edges arrive a whole cycle apart. For every contribution from the first half we can now find one in the second half that is exactly half a cycle out of step.
 
 \sketch{turns}{Match 1 with 5, 2 with 6 and so on. Every matched pair points in opposite directions. The connecting lines mark pairs, not paths taken by light.}
 
@@ -70,7 +70,7 @@ This is the Fourier transform of the pupil with coordinates scaled by $\lambda f
 
 The slit could be divided into two identical halves by a simple translation. In a circle the lengths of the vertical strips vary, so the previous pairing no longer gives exact cancellation at $x=\lambda N$. A more convenient way to add contributions is to take thin concentric rings inside the pupil. Symmetry tells us the answer will depend only on the distance $r$ from the image center.
 
-For a ring of radius $\rho$, a point at angle $\phi$ has projected coordinate $\rho\cos\phi$ in the direction of the image point. Write $b=2\pi r/(\lambda f)$. Averaging the arrow $\exp(-ib\rho\cos\phi)$ around the ring gives a function called $J_0(b\rho)$, a Bessel function. We can take this angular average as its definition for this calculation. Multiply by the ring area $2\pi\rho\dd\rho$ and add all the rings out to the aperture radius $a=D/2$.
+Take one ring at a time. Points near its left and right edges contribute the largest delays in opposite directions. The top and bottom of the ring have no sideways displacement at all. For a ring of radius $\rho$, a point at angle $\phi$ has projected coordinate $\rho\cos\phi$ in the direction of the image point. Write $b=2\pi r/(\lambda f)$. Averaging the arrow $\exp(-ib\rho\cos\phi)$ around the ring gives a function called $J_0(b\rho)$, a Bessel function. We can take this angular average as its definition for this calculation. Multiply by the ring area $2\pi\rho\dd\rho$ and add all the rings out to the aperture radius $a=D/2$.
 
 \begin{equation}2\pi\int_0^a \rho J_0(b\rho)\dd\rho=\frac{2\pi aJ_1(ba)}b.\end{equation}
 
@@ -78,7 +78,7 @@ The last step uses the identity $\frac{\dd}{\dd t}[tJ_1(t)]=tJ_0(t)$ for the fir
 
 \begin{equation}\frac{I(r)}{I(0)}=\left[\frac{2J_1(x)}{x}\right]^2.\end{equation}
 
-The ratio tends to one at the origin. The first positive zero of $J_1$ is approximately 3.8317. Hence the radius is $1.22\lambda N$ and the first-dark-ring diameter is $2.44\lambda N$. A point has light beyond that ring. Encircled energy inside radius $r$ is $1-J_0(x)^2-J_1(x)^2$, about 83.8\% at the first zero.
+The ratio tends to one at the origin. The first positive zero of $J_1$ is approximately 3.8317. Set $\pi r/(\lambda N)=3.8317$ and divide by $\pi$. The radius of the first dark ring is $1.22\lambda N$ and the first-dark-ring diameter is $2.44\lambda N$. A point has light beyond that ring. Encircled energy inside radius $r$ is $1-J_0(x)^2-J_1(x)^2$, about 83.8\% at the first zero.
 
 \plot{airy}{The Airy pattern on a compressed intensity scale and a radial profile. The rings look prominent in the image because the display lifts faint values.}
 
@@ -102,7 +102,7 @@ A laboratory experiment using a laser and a chart requires one more precaution. 
 
 Detail near the focus distance can soften as you stop down while detail nearer the camera improves. Decide at the size you'll actually print. For a large print of a still scene you might prefer two focus distances at f/8 to one frame at f/16. If branches move between shots, the extra depth in one exposure can be worth the diffraction loss.
 
-Notice a confound in our test. The needles on a moving branch had eight times as long to blur at f/16. Check a stationary rock in the same plane. Alternatively lock the shutter and allow ISO to rise, knowing that now you're comparing the effects of shadow noise and the noise reduction that follows it too.
+Before blaming diffraction for soft pine needles, look at the shutter times. A moving branch had eight times as long to blur at f/16 as at f/5.6. Check a stationary rock in the same plane. Alternatively lock the shutter and allow ISO to rise, knowing that now you're comparing the effects of shadow noise and the noise reduction that follows it too.
 
 \topic{when-the-familiar-diameter-needs-modification}{When the familiar diameter needs modification}
 
@@ -110,11 +110,11 @@ Look through a mirror telephoto lens and you may see a second mirror obscuring t
 
 For a central obstruction of fractional radius $\epsilon$, subtract the inner pupil transform from the outer and renormalize. The relative amplitude becomes $2[J_1(x)-\epsilon J_1(\epsilon x)]/[x(1-\epsilon^2)]$. The central core can narrow while more energy moves to rings. A narrow central spot alone can therefore be a misleading measure of perceived contrast.
 
-For a thin symmetric lens at reproduction magnitude $m$, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
+Close focusing changes the calculation too. As we move a simple lens away from the sensor to focus on a nearby subject, light leaving the same opening has farther to travel. For a thin symmetric lens forming an image $m$ times the size of the subject, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
 
 \topic{what-daylight-does-to-the-rings}{What daylight does to the rings}
 
-Each wavelength has its own PSF, focal shift, filter transmission and detector efficiency. In incoherent light form a weighted sum of intensity PSFs for the spectrum of interest. Convert it to a transfer function after allowing for any centroid shifts. Averaging the diameters loses the structure of the rings. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
+Imagine photographing a star through a succession of narrow color filters. The rings grow as the wavelength increases, and the lens may focus the different colors at slightly different positions. To predict what the camera sees in ordinary white light, add these point images, keeping each one in its actual position. Weight each by the amount of that color reaching the detector and the detector's efficiency at that wavelength. Averaging just the diameters would lose the rings and the shifts between colors. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
 
 Even the phrase first dark ring becomes approximate in white light. The radius where the green pattern vanishes is generally bright in the red and blue patterns. That is another reason to use a measurement that can describe a gradual reduction in contrast across the entire image, even where no completely dark ring remains.
 

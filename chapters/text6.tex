@@ -14,7 +14,7 @@ Instead we let the small measuring point control a transistor called a \emph{sou
 
 \sketch{column}{Two buffers want to set the voltage of the same blue wire. The lower switch is conducting. The upper one isolates its buffer.}
 
-We've immediately run into a second problem. What if the top buffer wants the wire at one volt and the bottom one wants it at two? Connect both and the result depends on how hard each transistor drives the wire. We want a clean choice, so we put a switch after each buffer. All the switches across a row can share one instruction. This is the \emph{row select} transistor.
+We've immediately run into a second problem. What if the top buffer wants the wire at one volt and the bottom one wants it at two? Connect both and the result depends on how hard each transistor drives the wire. We want a clean choice, so we put a switch after each buffer. Each of these switches is a \emph{row select transistor}. One instruction turns on all the switches in a row.
 
 \topic{how-do-you-prepare-the-meter-while-the-photograph-is}{How do you prepare the meter while the photograph is still forming?}
 
@@ -48,7 +48,7 @@ For a sufficiently long channel with plenty of mobile charge, the approximate cu
 
 \begin{equation}I_D\simeq \tfrac12\mu_n C_{\rm ox}(W/L)(V_{GS}-V_T)^2.\end{equation}
 
-Here $C_{\rm ox}$ is oxide capacitance per area, $W/L$ the channel aspect ratio, $V_T$ threshold and $\mu_n$ mobility. The slope $g_m=\partial I_D/\partial V_{GS}$ is transconductance. Small changes in gate voltage can control a much larger amount of current over a readout interval. Modern short devices depart from the square law, and some pixels operate in weak inversion. We use the equation to reason about signs, gain and area.
+The width $W$ and length $L$ describe the channel. The gate insulator gives us a capacitance per unit area $C_{\rm ox}$, and the electron mobility $\mu_n$ tells us how readily the electrons move in an electric field. To read a photograph we care about the slope of this curve. How much does the current change for a small change in gate voltage? That slope, $g_m=\partial I_D/\partial V_{GS}$, is called the \emph{transconductance}. The square law is an approximation for a long channel above threshold. Very short transistors and devices operating below threshold, in weak inversion, follow different curves.
 
 For example, doubling the amount by which $V_{GS}$ exceeds threshold quadruples the predicted current. If we only change that excess by one percent, the current changes by about two percent. The small-change slope $g_m$ has units of amperes per volt. It will tell us how vigorously the buffer responds when a signal arrives.
 
@@ -76,13 +76,13 @@ Find the photodiode on the drawing and trace the route toward the right. Until y
 
 To clear out the previous picture, turn on RST and open the transfer gate TX together. The stored electrons now have a path away from the diode. Close the transfer path to begin integration. While the 900 electrons are collecting behind that barrier, we can do almost anything we like to FD within its operating limits. In particular we can wait until the last moment to reset it.
 
-Select the row, hold TX shut and turn RST on briefly. After RST opens, wait for the column to settle and record the reset reading. Next pulse TX. Provided the energy profile falls toward FD, the 900 electrons move across. Shut TX, allow the column to settle again and record the signal reading. We can now release the column for another row.
+Select the row, hold TX shut and turn RST on briefly. Turn RST off to disconnect the supply, then wait for the column to settle and record the reset reading. Now briefly raise the voltage on TX to lower the barrier. Provided the energy profile falls toward FD, the 900 electrons move across. Shut TX, allow the column to settle again and record the signal reading. We can now release the column for another row.
 
 Put the two operations on the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{shutter diagram}. For this rolling electronic exposure the left edge of the colored bar is the end of clearing the diode. The right edge is the transfer that takes the image charge out of it. Resetting FD just before that transfer leaves the picture intact because TX is shut. A mechanical curtain can end illumination earlier, leaving a packet waiting in the diode. That is why a timing diagram of the switches alone can be an incomplete account of a photograph.
 
 This time the two readings can be separated by microseconds even if the exposure took a full second. Both refer to the same initial condition on FD. That change of timing is as important for low noise as the freedom to choose the size of FD. It is the subject of the next chapter.
 
-The word \emph{floating} means that, while the switches are off, the node has no intended low-impedance connection to a supply. Its voltage is still affected by capacitance to every nearby conductor. Coupling to the transfer gate makes clock edges visible at the sense node. Gate overlap, junction depletion, interconnect, reset diffusion and amplifier input all consume part of a budget measured in femtofarads.
+Before we work out the voltage drop, look again at the word \emph{floating}. With the switches off, no supply holds FD at a fixed voltage. Nearby conductors can still influence it. For instance, the transfer gate and FD form a tiny capacitor, so a sudden change in the gate voltage can make FD's voltage jump. The junction itself, the wiring, the reset transistor and the follower gate all add capacitance. How small must the total be for one electron to make a measurable difference?
 
 \topic{how-an-electron-becomes-a-voltage}{How an electron becomes a voltage}
 
@@ -108,7 +108,7 @@ If only $V_{GS}$ mattered, the source would have to move exactly as far as the g
 
 \begin{equation}A_{\rm SF}\simeq\frac{g_m}{g_m+g_{mb}+g_{ds}+g_L}.\end{equation}
 
-Body effect contributes $g_{mb}$, the finite output resistance contributes $g_{ds}$ and the load has conductance $g_L$. The source follows only part of the gate swing. A fixed gate-to-source offset largely cancels in a difference. Pixel-to-pixel variation of the slope survives as gain variation.
+Read each term in the denominator as a way for a change in source voltage to change a current. The voltage relative to the silicon body affects how readily the channel conducts ($g_{mb}$). The voltage relative to the drain also matters ($g_{ds}$), and the column circuit draws a current that can vary with voltage ($g_L$). The source follows only part of the gate swing. A fixed gate-to-source offset largely cancels in a difference. Pixel-to-pixel variation of the slope survives as gain variation.
 
 There is also feedback through the gate-source capacitance. As the source follows the gate, the voltage across $C_{gs}$ changes by only $(1-A_{\rm SF})\Delta V_g$. Its effective contribution can be smaller than the bare capacitance. During settling the source may not yet follow, so the dynamic load can differ from the static one. These details matter when a designer tries to squeeze tens of microvolts more from a single electron~\cite{ph,h86}.
 
@@ -118,7 +118,7 @@ A useful distinction in a pixel schematic is between the conversion capacitance 
 
 Even a well-buffered voltage takes time to reach a long column. Moving 136 femtocoulombs with a net current of one microampere takes 136 nanoseconds. That is a charge budget at constant current. As the column approaches its final voltage the current imbalance shrinks, so reaching very high accuracy can take appreciably longer. A measurement taken too early retains a little of the preceding row.
 
-A large follower is attractive for noise and drive. To see why an optimum size can exist, let gate area be $A$, assume follower voltage noise proportional to $1/\sqrt A$, and write effective sense capacitance $C_0+cA$. The input-referred electron noise then scales as
+Why not use a larger follower if it can drive the column more easily and make less noise? Its gate adds capacitance to FD, so each signal electron produces a smaller voltage change. To see why an optimum size can exist, let gate area be $A$, assume follower voltage noise proportional to $1/\sqrt A$, and write effective sense capacitance $C_0+cA$. The input-referred electron noise then scales as
 
 \begin{equation}r(A)\propto C_0 A^{-1/2}+cA^{1/2}.\end{equation}
 
@@ -126,15 +126,15 @@ Differentiation puts the minimum at $A=C_0/c$. In this toy model the gate contri
 
 \topic{distinguishing-two-kinds-of-memory}{Distinguishing two kinds of memory}
 
-If the dark row following our 900-electron pixel looks too bright, slow column settling is one possible cause. Another is that some electrons never reached FD. These errors have different remedies. Waiting longer after closing TX can help a column reach its final level, but it gives a stranded electron no new path across the closed gate.
+Suppose we photograph the bright window and a faint copy of it appears where we expected darkness. Where is the copy? If it lies one row farther along in the same frame, the column may still be settling when we read the next row. If it appears at the window's original position in the next frame, some electrons may have stayed behind in the photodiode. Waiting longer after closing TX helps the column settle, but it gives a stranded electron no new path across the closed gate.
 
 As electrons enter FD its voltage falls. The receiving well becomes less attractive. If its final potential is too low relative to the empty diode and transfer channel, part of the packet can stay behind. Implant gradients can leave a local minimum even at small signals. Interface traps can capture electrons and release them after the TX pulse. These failure modes give lag with different dependence on exposure, temperature and transfer time.
 
-A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary TX width if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
+A practical test alternates a bright frame with several dark frames. Subtract the steady dark level and measure residual signal as a fraction of the bright exposure. Vary the duration of the transfer pulse if the platform permits it. A reproducible shortfall that improves with width suggests a transport or settling limitation. A long temperature-sensitive tail suggests traps. Neither signature uniquely identifies a buried geometry.
 
 \topic{when-four-detectors-share-a-reader}{When four detectors share a reader}
 
-Four PPDs can have four separate transfer gates feeding one FD, reset, follower and select. This is seven transistors for four detectors, or 1.75 per site in this simplified count. Reset and sample between transfers for full resolution. Transfer several packets before measuring for charge-domain binning. The latter saves reads if the node accepts the combined charge. Extra junctions and routes enlarge FD capacitance. Shared geometry can produce a repeating sensitivity map.
+Four pinned photodiodes can each have their own transfer gate yet share one floating diffusion, one reset transistor, one follower and one row selector. That's seven transistors for four sites, which explains how a specification can quote 1.75 transistors per pixel. For full resolution we transfer one packet at a time, measuring and resetting FD between packets. For \emph{charge-domain binning} we transfer several packets before taking a reading. This saves time if FD can hold their combined charge. The extra connections add capacitance, and small differences among the four paths can leave a sensitivity pattern that repeats across the picture.
 
 Imagine putting four shades of gray on those four sites. If we reset between transfers we can recover all four shades. If we open all four gates together we get a measurement of their sum, and no amount of precision in reading the combined node will tell us which shade went where. A choice of timing has changed the spatial information the sensor preserves.
 

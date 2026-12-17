@@ -32,7 +32,7 @@ If a longer lens at the same f-number had projected the bird across twice as man
 
 A well-used pocket zoom sits in a drawer. Its body is small, the lens disappears almost completely when you turn it off, and one control takes you smoothly from a group portrait to a distant detail. Now imagine replacing the sensor with one of the much larger chips discussed in Chapter 21. The chip itself looks flat enough to fit inside the case. What else would have to change?
 
-We will try to keep the field of view, the maximum aperture and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
+We will try to keep the field of view, the maximum aperture expressed as an f-number and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
 
 \topic{scaling-the-wide-end-of-a-zoom}{Scaling the wide end of a zoom}
 
@@ -50,7 +50,7 @@ Take a fivefold zoom. Our little lens now has a focal length of 24.1 mm and need
 
 If we let the APS-C lens narrow to $f/5.6$ at the long end, the pupil diameter requirement falls by half. At a fixed shutter speed the irradiance falls by a factor of four. A familiar change printed on the front of many compact zoom lenses now has a physical explanation. We have traded two stops of exposure at maximum zoom for a less demanding opening.
 
-A one-inch-type sensor does not have a 25.4 mm active diagonal. The naming convention descends from video tube sizes. A common active area is around 13.2 by 8.8 mm. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
+Before doing this calculation for a camera in a shop, check the units on the box. The label \emph{one-inch type} comes from the days of video tubes. A common sensor in that class measures 13.2 by 8.8 mm, giving an active diagonal of about 15.9 mm. Using 25.4 mm for the diagonal would make our estimate of the lens size far too large. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
 
 \plot{formats}{Representative active rectangles at common scale. The diagonal naming convention is deliberately omitted. Small variations in aspect ratio change equivalent focal lengths.}
 
@@ -64,7 +64,7 @@ A phone is generally expected to remain about the same thickness during use. A c
 
 Try holding up a finger in front of a distant window and looking with one eye at a time. The finger changes position relative to the window. To estimate the effect between phone modules, take a sideways separation $B$ and draw the two sight lines to a point at distance $Z$. The difference in small angles is approximately $B/Z$. Multiplying by focal length gives displacement on the image plane. Express focal length in units of pixel pitch to get displacement in pixels.
 
-When two cameras have different optical centers, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
+That apparent change of position is called \emph{parallax}. Once we match the image scales and align the viewing directions, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
 
 A third approach is to give up the optical zoom. A fixed-lens APS-C compact in the Ricoh GR class lets the optical designer optimize one field of view, one sensor stack and one image circle within the available space. A fixed prime on a compact full-frame body follows the same general reasoning. Which compromise works depends on whether the picture you want needs the reach of the old zoom, the light collection of a larger pupil or the convenience of always having the camera in your pocket.
 
@@ -76,17 +76,17 @@ For a studio comparison, the GFX100S II's stated active dimensions are 43.8 by 3
 
 \study{A scan-time penalty}{Assume both formats use the same pitch and the same line time. More rows take proportionally longer to scan even though horizontal conversion is parallel. If the output port is the constraint, total pixel count instead sets a lower bound on time. One nominal 151 MP, 16-bit payload occupies about 302 MB uncompressed. Ten exposures need about 3 GB before previews or metadata. That can make tethering and storage more visible than sensor readout in a studio.}
 
-The comparison becomes particularly interesting with studio lighting. If the larger camera must stop down to keep the whole object sharp, increasing flash energy can restore some of the advantage. If the lights are already at full power, we might instead have to lengthen the exposure, change the framing or combine different focus settings. The camera alone cannot determine the outcome.
+The comparison becomes particularly interesting with studio lighting. If the larger camera must stop down to keep the whole object sharp, increasing flash energy can restore some of the advantage. If the flash is already at full power and its pulse fits inside the exposure, a slower shutter will only add ambient light. For a stationary product we could move the lights closer, change the framing or use a wider aperture and combine several focus settings. The camera alone cannot determine the outcome.
 
 \topic{what-happens-when-your-hand-moves}{What happens when your hand moves?}
 
-A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Both need motion estimates, sufficient travel and control bandwidth. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
+A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Either system has to detect the movement, travel far enough to compensate and keep up when your hand changes direction. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
 
 Back at the shop, suppose stabilization lets us go from 1/250 to 1/30 second. That buys the sign about three stops if the lights are steady. The pedestrian's reflection travels roughly eight times as far while the shutter is open. Decide whether the reflection is part of the story before giving the smaller camera credit for those three stops.
 
 Take a pair of cameras whose focal lengths and sensor widths differ by a factor of two. The larger image moves twice as far in micrometers for the same rotation, but it also needs half as much enlargement to fill a print. Motion relative to the print is therefore much the same. If the large camera has many more pixels across the width, inspecting both at one display pixel per sensor pixel can give the opposite impression. It is revealing smaller angular errors.
 
-Consider a night scene with a stationary shopfront and a pedestrian. Assume stabilization allows eight times the exposure without spoiling the lettering. For the shopfront that is three stops of additional photons, a shot-limited SNR improvement of $\sqrt{8}$. The pedestrian travels eight times as far while the exposure is open. There may be no single shutter speed that makes full use of stabilization and preserves the expression on the face.
+We can now put a number on what stabilization bought us at the shop. With eight times as many photons from the price tag, the signal-to-noise ratio of the lettering can improve by $\sqrt{8}$ when shot noise dominates. Would the same calculation tell you how clearly you could see the pedestrian's expression? By the end of the exposure the light reaching a pixel that started on the eye may be coming from the cheek.
 
 A phone can tackle this last problem with a sequence of short pictures. It can combine many observations of the stationary lettering and fewer of the moving face. To see what that buys, we need to understand how a camera constructs even one full-color picture from its measured samples before we ask it to combine several.
 

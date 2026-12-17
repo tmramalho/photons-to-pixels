@@ -16,7 +16,7 @@ A \emph{quanta image sensor}, or QIS, can use tiny collecting sites often called
 
 \sketch{onebit}{The highlighted intervals contain two and three electrons. Each contributes just one occupied interval to the binary record.}
 
-In this sequence the bottom row adds up to eight and the middle row to five. Make the observation intervals shorter and simultaneous arrivals become less common. Now we have more empty intervals to read and more chances to mistake a noise fluctuation for an event. The design has to balance both costs.
+Count the dots in the top row. Eight electrons arrived, but they occupied only five of the eight intervals. The bottom row records all eight electrons. The middle row records just the five yeses. Make the observation intervals shorter and simultaneous arrivals become less common. Now we have more empty intervals to read and more chances to mistake a noise fluctuation for an event. The design has to balance both costs.
 
 \topic{what-if-the-first-electron-could-make-a-much-bigger}{What if the first electron could make a much bigger signal?}
 
@@ -52,7 +52,7 @@ How narrow is narrow enough? Suppose the measured error is Gaussian with standar
 
 \begin{equation}P_{\rm false}=\tfrac12\operatorname{erfc}\left(\frac{0.5}{\sqrt2\sigma}\right).\end{equation}
 
-At $\sigma=0.25$ this is about 2.28\%. At 0.1 it falls to $2.87\times10^{-7}$. A million empty sites would therefore give about 22,750 false positives per read in the first case and just 0.29 on average in the second. The tail of the pixel noise distribution matters as much as the median. At unequal priors an optimal classification threshold need not lie at the midpoint.
+At $\sigma=0.25$ this is about 2.28\%. At 0.1 it falls to $2.87\times10^{-7}$. A million empty sites would therefore give about 22,750 false positives per read in the first case and just 0.29 on average in the second. The tail of the pixel noise distribution matters as much as the median. If empty exposures are much more common than exposures with one electron, even a small chance of a false count can matter. We may want to set the threshold higher than halfway between the peaks.
 
 \topic{what-a-million-pixels-do-to-a-rare-error}{What a million pixels do to a rare error}
 
@@ -62,7 +62,7 @@ The converse mistake is to miss a real electron. With symmetric Gaussian errors 
 
 \topic{a-quanta-image-sensor}{A quanta image sensor}
 
-A quanta image sensor (QIS) can use very small charge-collecting sites called jots, very high conversion gain and rapid repeated sampling. With sufficiently quiet electronics it can resolve a few electrons without avalanche multiplication~\cite{h84,h102,qs}. A binary jot reports whether at least one was detected in a time bin. A multi-bit jot resolves a small range before saturation. Space-time aggregation can later trade temporal resolution for SNR.
+A quanta image sensor (QIS) can use very small charge-collecting sites called jots, very high conversion gain and rapid repeated sampling. With sufficiently quiet electronics it can resolve a few electrons without avalanche multiplication~\cite{h84,h102,qs}. A binary jot reports whether at least one was detected in a time bin. A multi-bit jot resolves a small range before saturation. When we make the photograph we can group neighboring jots or combine successive intervals. We get a more reliable brightness estimate at the cost of some spatial detail or a less precise record of when the light arrived.
 
 Consider recording a hundred short intervals at the same site. Our simplest circuit returns one bit each time. It can tell us that the threshold was crossed, but two electrons in one interval give the same bit as one. This is called coincidence loss. We can obtain a better estimate of the arrival rate by paying attention to the intervals when nothing happened.
 
@@ -82,17 +82,17 @@ We can quantify that sensitivity. The measured fraction $k/M$ has variance $p(1-
 
 An ideal counter that retained every arrival would give variance $\lambda/M$ for the estimated mean. At low occupancy the two are close because $\exp(\lambda)$ begins as $1+\lambda$. At higher occupancy the exponential penalty grows quickly. A multi-bit jot postpones that loss by distinguishing several small packet sizes.
 
-Calibration can mark those sites, apply individual likelihoods or combine their neighbors. A permanently masked site is a hole in a sampling lattice. In a repeating high-speed sequence one can estimate a dark-event probability per site and carry it into the binary likelihood. If a false event occurs independently with probability $d$, the probability of observing zero becomes $(1-d)\exp(-\lambda)$. Solving yields $\lambda=-\ln[(1-p)/(1-d)]$ for observed occupancy $p\ge d$. At lower observed occupancies a nonnegative rate estimate sits on the boundary.
+What should we do about the thousand unusually noisy sites we found earlier? We could mark them in a calibration file and interpolate from their neighbors. That leaves gaps in the grid of actual measurements. Another option is to give each site its own estimate of how often it reports light in darkness. If a false event occurs independently with probability $d$, the probability of observing zero becomes $(1-d)\exp(-\lambda)$. Solving yields $\lambda=-\ln[(1-p)/(1-d)]$ for observed occupancy $p\ge d$. If the measured fraction is lower than the dark probability, the best estimate under this model is zero. We can't have a negative arrival rate.
 
-So what does a photon counter buy the photographer? Suppose you can align sixteen short exposures on the stars. A total of 64 star electrons has shot noise of eight. Read noise of three electrons per exposure adds twelve electrons rms to the stack, giving about 14.4 combined before sky noise. A near-perfect counter could bring that back toward eight. That's a significant improvement over the noisy stack.
+So what does a photon counter buy the photographer? Suppose you can align sixteen short exposures on the stars. Keep the 64 electrons from the opening example, with their shot noise of eight. This time compare the counter with a slightly noisier camera. Read noise of three electrons per exposure adds twelve electrons rms to the stack, giving about 14.4 combined before sky noise. A near-perfect counter could bring that back toward eight. That's a significant improvement over the noisy stack.
 
-A tracking mount gives you another option. A single long exposure with the original camera would pay the three-electron read penalty just once, giving about 8.5 in total. The foreground moves relative to the tracked sky, of course. The value of a very quiet short exposure depends on how much motion you're trying to freeze or correct.
+A tracking mount gives you another option. A single long exposure with that same camera incurs the three electrons of read noise just once, giving about 8.5 electrons rms in total. The foreground moves relative to the tracked sky, of course. The value of a very quiet short exposure depends on how much motion you're trying to freeze or correct.
 
 \topic{making-one-carrier-produce-an-electrical-pulse}{Making one carrier produce an electrical pulse}
 
 We will now change detectors. Up to this point we have made the measurement quiet enough to see the ordinary voltage of one electron. In a single-photon avalanche diode, abbreviated SPAD, the electric field inside the device supplies energy that lets a single carrier initiate a large current. A useful comparison is the multiplication register at the end of the CCD in Chapter 5. There we adjusted the average amplification of a packet during a journey through many stages. Here the multiplication can sustain itself until the circuit intervenes.
 
-A single-photon avalanche diode is reverse biased above its breakdown voltage. A carrier generated in the active region can trigger impact ionization. New carriers gain energy and trigger more ionization, producing a macroscopic pulse. A quenching circuit drops the bias below breakdown to stop the avalanche and then rearms the detector. A passive resistor provides a simple recharge. Active circuitry can control pulse width, hold-off and reset more precisely~\cite{h101}.
+Raise the reverse voltage until the multiplication can sustain itself. This point is called \emph{breakdown}. Operating the diode just above it is called Geiger mode. A carrier accelerated by the field can now free another electron-hole pair in a collision, a process called \emph{impact ionization}. New carriers gain energy and trigger more ionization, producing a macroscopic pulse. A quenching circuit drops the bias below breakdown to stop the avalanche and then rearms the detector. A passive resistor provides a simple recharge. Active circuitry can control pulse width, hold-off and reset more precisely~\cite{h101}.
 
 The amplitude of a Geiger-mode pulse is a poor measure of how many photons arrived together. The photon detection probability includes absorption, collection and avalanche triggering. Array efficiency also depends on active fill, optical routing and time spent ready. Dark events are indistinguishable from true events by pulse amplitude. Trapped carriers can trigger afterpulses during recovery. Light emitted in an avalanche can trigger another site, creating spatial correlation.
 
@@ -106,11 +106,11 @@ Let the average rate of attempts that would trigger a ready detector be $r$. Aft
 
 \begin{equation}m=\frac{r}{1+r\tau},\qquad r=\frac m{1-m\tau}.\end{equation}
 
-At $\tau=20$ ns and an input of 25 million attempted events/s the observed rate is 16.7 million/s. As $m\tau$ approaches one, tiny calibration errors explode on inversion. A paralyzable detector whose dead time restarts after each attempted event instead has response $r\e^{-r\tau}$ under ideal assumptions. Specifying the recovery model is essential.
+At $\tau=20$ ns and an input of 25 million attempted events/s the observed rate is 16.7 million/s. As $m\tau$ approaches one, the denominator of the correction approaches zero. A tiny error in the recovery time can then give us a wildly inaccurate estimate of the incoming rate. A paralyzable detector whose dead time restarts after each attempted event instead has response $r\e^{-r\tau}$ under ideal assumptions. Specifying the recovery model is essential.
 
 Another difficulty is that an avalanche can leave charge trapped near the active region. A trapped carrier that is released when the field recovers may start a second pulse. Such an afterpulse is more likely following a detection, so the constant independent false-event probability used for binary jots no longer suffices.
 
-A simple diagnostic is to condition the waiting-time histogram on a previous event. A Poisson process with fixed nonparalyzable dead time gives an exponential tail after the exclusion interval. Excess detections just after recovery suggest a memory mechanism. Vary the hold-off time and temperature. A reduction in false events at longer hold-off is useful only if the accompanying loss of live time is included in the efficiency comparison.
+After each detection, start a clock and note how long you wait for the next one. Plot a histogram of those waiting times. A Poisson process with fixed nonparalyzable dead time gives an exponential tail after the exclusion interval. Excess detections just after recovery suggest a memory mechanism. Vary the hold-off time and temperature. A reduction in false events at longer hold-off is useful only if the accompanying loss of live time is included in the efficiency comparison.
 
 \topic{turning-a-timestamp-into-a-distance}{Turning a timestamp into a distance}
 
@@ -120,7 +120,7 @@ For a pulsed source and co-located receiver, a delay $\Delta t$ to a reflecting 
 
 Now suppose our timing electronics remember only the first detection after each emission. The earliest bins are eligible on every trial. Later bins are eligible only when every preceding bin was empty. With enough light this changes the shape of the return histogram, even if the wall stays perfectly still.
 
-A histogrammer retaining only the first arrival per pulse favors earlier bins. For bin means $\lambda_j$ the probability of a first event in bin $j$ is $\exp(-\sum_{i<j}\lambda_i)(1-\exp(-\lambda_j))$. This pileup can move the apparent peak toward the camera. A higher signal can then bias an estimator trained at low flux. Calibrate the return process and account for ambient detections before interpreting fine depth differences.
+The wall hasn't moved. Our recording rule has made earlier returns more likely to win. For independent Poisson counts with mean $\lambda_j$ in each time bin, the probability of a first event in bin $j$ is $\exp(-\sum_{i<j}\lambda_i)(1-\exp(-\lambda_j))$. This pileup can move the apparent peak toward the camera. A higher signal can then bias an estimator trained at low flux. Calibrate the return process and account for ambient detections before interpreting fine depth differences.
 
 For example, let two consecutive bins each receive one expected detection and let all earlier bins be empty. The first wins about 63 percent of trials. The second can win only on the roughly 37 percent with an empty first bin, giving it about 23 percent overall. Equal incident rates have produced quite unequal recorded frequencies.
 

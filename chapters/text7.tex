@@ -16,7 +16,7 @@ With the lens cap on, all we want is the same black level every time. A switch c
 
 At the scale of FD, the switch itself is full of mobile charge in thermal motion. Even after the average voltage has settled, the instantaneous voltage wanders a little. Disconnecting the switch preserves one particular value of that wandering voltage. The next time you do it you may catch a slightly different value. Giving the switch more time to settle cannot freeze thermal motion.
 
-\sketch{resetnoise}{Three imaginary trials in millivolts. Follow each arrow from the initial green reading to the blue reading after transfer. Every trial measures the same drop.}
+\sketch{resetnoise}{For easy arithmetic, give the camera a 5 mV signal and try three different starting voltages. Follow each arrow from the initial green reading to the blue reading after transfer. Every trial measures the same drop.}
 
 Cover up the green numbers and try working out the size of the signal from the blue ones. They differ by as much as three millivolts. Uncover the green numbers and the result becomes obvious. Whatever accident made the third starting voltage high also made the third finishing voltage high. That shared accident is what \emph{correlated} means here.
 
@@ -44,7 +44,7 @@ The difficulty with a pixel is that every reset supplies a slightly different em
 
 Now the distinction matters in the edit. A hot pixel that generates charge throughout those thirty seconds contributes to the signal sample along with the star. Subtracting the reset voltage leaves both in the picture. A separate dark frame at the same temperature and exposure time can estimate the repeating part of that unwanted signal.
 
-It also brings its own noise. If the light frame and dark frame each contain four electrons rms of independent read noise, subtraction leaves about 5.7 electrons rms of read noise. A master dark averaged from sixteen matching frames contributes only one electron to that calculation. Neither method can predict the shot noise in the particular star exposure you wanted to keep.
+It also brings its own noise. If the light frame and dark frame each contain four electrons rms of independent read noise, subtraction leaves about 5.7 electrons rms of read noise. Average sixteen matching dark frames into a single reference, called a \emph{master dark}, and its contribution falls to one electron rms. The light frame still contributes four, so the combined uncertainty is about $\sqrt{4^2+1^2}=4.1$ electrons rms. Neither method can predict the shot noise in the particular star exposure you wanted to keep.
 
 \sketch{ex-dark}{The top sequence is repeated at every readout. The lower one costs another full exposure. On a star trail the second shutter interval can show up as a gap.}
 
@@ -52,9 +52,9 @@ It also brings its own noise. If the light frame and dark frame each contain fou
 
 In a circuit diagram a closed switch is a solid connection. In silicon it is a channel containing carriers in thermal motion. Even when the average current through the switch has fallen to zero, the instantaneous current fluctuates. Those fluctuations move small amounts of charge onto and off the capacitance of the floating diffusion. When we open the switch, we trap whatever deviation happens to be present at that instant.
 
-A simple physical estimate comes from the energy associated with a voltage fluctuation $v$ on capacitance $C$. It is $Cv^2/2$. In the classical equilibrium model the average energy for this quadratic degree of freedom is $k_BT/2$. Equating the two averages gives $\mathbb E[v^2]=k_BT/C$. Engineers often refer to this as reset noise or $kTC$ noise, the latter name coming from the same calculation expressed in charge.
+A simple physical estimate comes from the energy associated with a voltage fluctuation $v$ on capacitance $C$. It is $Cv^2/2$. Thermal motion continually exchanges energy with the capacitor. A result from statistical mechanics called equipartition tells us that at equilibrium a term proportional to the square of a variable, like this one, stores an average energy of $k_BT/2$. Equating the two averages gives $\mathbb E[v^2]=k_BT/C$. Engineers often refer to this as reset noise or $kTC$ noise, the latter name coming from the same calculation expressed in charge.
 
-We can reach the result from the rate at which a circuit responds. Represent the conducting switch by resistance $R$. The quantity $4k_BTR$ gives its mean-square voltage noise per hertz in a one-sided frequency description. The capacitor follows slow changes and increasingly rejects fluctuations too fast for charge to move through $R$. Weighting each frequency by the squared response of this resistor-capacitor circuit and adding the contributions gives
+We can reach the result from the rate at which a circuit responds. Represent the conducting switch by resistance $R$. Imagine sorting the fluctuations by frequency into bands one hertz wide. Counting positive frequencies only, each band contributes a mean-square voltage of $4k_BTR$ before we connect the capacitor. The capacitor follows slow changes and increasingly rejects fluctuations too fast for charge to move through $R$. Weighting each frequency by the squared response of this resistor-capacitor circuit and adding the contributions gives
 
 \begin{equation}\sigma_V^2=\int_0^\infty\frac{4k_BTR}{1+(2\pi fRC)^2}\dd f=\frac{k_BT}{C}.\end{equation}
 
@@ -72,7 +72,7 @@ The four-transistor pixel lets us save 2.4012 while the packet is still in the p
 
 To read the timing drawing, start when the reset connection opens. Allow the follower and column to recover from that switching edge. Take the first reading before raising TX. After TX has risen and fallen, wait for the column again and take the second reading. Moving either sampling window onto a switching edge would include some voltage caused by the controls themselves.
 
-Write $R$ and $S$ for the reset and signal samples in the following equations, with $R$ now denoting a reading. Let $V_0$ be the intended reset voltage, $u$ its random deviation, $A$ the follower gain and $b$ a steady output offset. The two samples also acquire their own errors $n_R$ and $n_S$ as we measure them.
+Write $R$ and $S$ for the reset and signal samples in the following equations, with $R$ now denoting a reading. Let $V_0$ be the intended reset voltage, $u$ its random deviation, $A$ the follower gain and $b$ a steady output offset. A packet of $N$ electrons lowers FD's voltage by $G_{\rm FD}N$. The two samples also acquire their own errors $n_R$ and $n_S$ as we measure them.
 
 \begin{equation}R=A(V_0+u)+b+n_R,\end{equation}
 
@@ -96,7 +96,7 @@ The frequency response expresses all these cases in one line. A delay of $\Delta
 
 \begin{equation}|H(f)|^2=|1-\exp(-i2\pi f\Delta t)|^2=4\sin^2(\pi f\Delta t).\end{equation}
 
-Slow offset drift changes little between samples and is strongly rejected. Noise near $1/(2\Delta t)$ can double in amplitude. Two independent samples of equal variance produce twice the variance after subtraction. The actual noise integral includes the amplifier bandwidth and finite averaging windows. Integrating an unbounded white spectrum against the sine factor alone would diverge.
+Slow offset drift changes little between samples and is strongly rejected. Noise near $1/(2\Delta t)$ can double in amplitude. Two independent samples of equal variance produce twice the variance after subtraction. The actual noise integral includes the amplifier bandwidth and finite averaging windows. If we assumed equal noise power in every hertz all the way to infinite frequency, the sine factor alone would leave us adding up an infinite amount of noise.
 
 \plot{cds}{Normalized power weighting for a pair of instantaneous samples and for two rectangular averages of duration $0.4\Delta t$. The latter adds a squared sinc envelope.}
 
@@ -108,7 +108,7 @@ Average $M$ reset reads and $M$ signal reads. For independent equal-variance whi
 
 Consider what the four signal samples actually observe. If a hundred photons happened to produce 58 collected electrons this time, each sample sees the voltage due to those same 58 electrons. However accurately we determine that particular count, the photographic uncertainty about the light level persists. Taking four separate exposures would test the light four times, with a corresponding change in time or total illumination.
 
-Small MOS channels can contain a trap whose occupancy changes the current measurably. A time trace jumps between levels, the signature of random telegraph noise. A trap that stays fixed during both samples cancels approximately. One switching between them produces a large outlier. Many traps with different time constants can produce an approximate $1/f$ spectrum. Reporting only the median rms read noise conceals a long tail of visibly unstable sites.
+A defect in a small transistor channel can catch a single electron and release it a short time later. While the electron sits in the trap, it can change the current enough to make the pixel visibly brighter or darker. A time trace jumps between levels, the signature of random telegraph noise. A trap that stays fixed during both samples cancels approximately. One switching between them produces a large outlier. Many traps with different time constants can produce an approximate $1/f$ spectrum. Reporting only the median rms read noise conceals a long tail of visibly unstable sites.
 
 \study{A detector test that separates mechanisms}{Collect 200 dark frames at a fixed gain. Subtract each pixel's temporal mean before estimating its temporal standard deviation. Plot the median and 99.9th percentile. Then average across columns for each row and frame. Independent noise falls in the row mean. A shared row disturbance remains. Inspect traces of the worst pixels for switching levels, slow drift and isolated transients. A single spatial standard deviation cannot make these distinctions.}
 
@@ -122,11 +122,11 @@ Run a dark clock experiment in a simulation. Begin with a dark pixel, include th
 
 \topic{can-we-read-the-same-pixel-again}{Can we read the same pixel again?}
 
-Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. One can also fan a buffered voltage out to two amplifiers. A later connection to another capacitor redistributes charge. Reset drains it. These operations differ physically even when all are called a read. Chapters 13 and 14 keep a separate ledger for each.
+Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. We can even connect two amplifiers to the buffer output while those electrons stay on FD. Connect a second capacitor directly to FD, though, and the charge redistributes between them. Turn on reset and we drain the charge away. These operations differ physically even when all are called a read. Chapters 13 and 14 keep a separate ledger for each.
 
 Take the example of two reset pulses, one before the exposure and another just before the first sample. Suppose the first clears the photodiode completely and the second establishes a new FD voltage. Only the second FD fluctuation is present in our saved pair. If a separate storage capacitor had saved a copy of the first voltage, however, the old error could still enter the result through that copy.
 
-A common oversimplification is to add every reset pulse in a timing diagram as an independent $k_BT/C$ term. For a capacitor repeatedly reconnected to the same source and allowed to equilibrate, each new equilibration replaces the previous voltage state. The measured result depends on which realizations appear in the saved samples. Sampling onto another capacitor may preserve an old realization even after FD loses it. Appendix D gives a matrix method for keeping these states straight.
+A common oversimplification is to add every reset pulse in a timing diagram as an independent $k_BT/C$ term. For a capacitor repeatedly reconnected to the same source and allowed to equilibrate, each new equilibration replaces the previous voltage state. The measured result depends on which actual reset voltages we saved. A sample on another capacitor can still contain the old voltage after FD has been reset. Appendix D gives a matrix method for keeping these states straight.
 
 \problem{A bias drifts at 2 mV/ms. The sample spacing is 5 microseconds. What survives subtraction at 50 microvolts per electron?}{The residual is 10 microvolts or 0.2 electron in the corresponding voltage domain. Longer spacing may improve settling while increasing this residual.}
 

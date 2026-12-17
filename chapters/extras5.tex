@@ -1,6 +1,6 @@
 \chapter{Units and conversion tables}
 
-Use the following as dimensional checks. A site count is dimensionless, a rate has inverse time, and a spatial density includes an area denominator. The symbol for the elementary charge denotes a positive magnitude.
+Use the units to check what you've calculated. A count of sites has no units, a count rate tells you how many events occur per second, and an areal density tells you how many sites fit in a given area. We use $q$ for the magnitude of the electron charge, so the charge on one electron is $-q$.
 
 \begin{center}\small\begin{tabular}{@{}ll@{}}\toprule Constant&Value\\\midrule $q$&$1.602176634\times10^{-19}$ C\\$h$&$6.62607015\times10^{-34}$ J s\\$c$&$299{,}792{,}458$ m/s\\$k_B$&$1.380649\times10^{-23}$ J/K\\$hc$&$1239.84$ eV nm\\$k_BT/q$ at 300 K&25.85 mV\\$\epsilon_{\rm Si}$ near ambient&approximately $11.7\epsilon_0$\\\bottomrule\end{tabular}\end{center}
 
@@ -10,9 +10,9 @@ In a photograph made at 100 mm, f/4 and 1/500 second, the entrance pupil is 25 m
 
 \topic{quick-calculations}{Quick calculations}
 
-With $C$ in fF, $G$ in microvolts per electron is $160.218/C$. A one-volt excursion accommodates approximately $6241.5C$ electrons. A femtoampere sustained for one millisecond moves about 6.24 electrons. A femtojoule at wavelength $\lambda$ in nanometers contains $5.034\lambda$ photons. One square micrometer is $10^{-12}\unit{m^2}$ or $10^{-8}\unit{cm^2}$.
+For a sense node of capacitance $C$ in femtofarads, the conversion gain $G$ in microvolts per electron is $160.218/C$. A one-volt excursion accommodates approximately $6241.5C$ electrons. A femtoampere sustained for one millisecond moves about 6.24 electrons. A femtojoule at wavelength $\lambda$ in nanometers contains $5.034\lambda$ photons. One square micrometer is $10^{-12}\unit{m^2}$ or $10^{-8}\unit{cm^2}$.
 
-With pitch $p$ in micrometers, axial Nyquist is $500/p$ cycles/mm. With wavelength in micrometers the incoherent cutoff is $1000/(\lambda N)$ cycles/mm. Multiply a frequency in cycles/mm by active image height in mm for cycles per picture height. Two line widths form one line pair. A sensor $w$ mm wide with $M$ columns has pitch approximately $1000w/M$ micrometers if the quoted width refers to the same active grid.
+For a pixel pitch $p$ in micrometers, the Nyquist frequency along a row or column is $500/p$ cycles/mm. For incoherent light of wavelength $\lambda$ in micrometers and a lens at f-number $N$, the diffraction cutoff is $1000/(\lambda N)$ cycles/mm. Multiply a frequency in cycles/mm by active image height in mm for cycles per picture height. Two line widths form one line pair. A sensor $w$ mm wide with $M$ columns has pitch approximately $1000w/M$ micrometers if the quoted width refers to the same active grid.
 
 \begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Ratio&Stops&Amplitude dB\\\midrule 2&1&6.02\\4&2&12.04\\10&3.32&20.00\\100&6.64&40.00\\1,000&9.97&60.00\\10,000&13.29&80.00\\100,000&16.61&100.00\\\bottomrule\end{tabular}\end{center}
 
@@ -20,11 +20,11 @@ A stop of exposure doubles the expected count. In the shot-limited regime the SN
 
 \topic{raw-throughput}{RAW throughput}
 
-For $M$ megapixels, $b$ bits per sample, $k$ planes and $f$ frames/s, the active decimal GB/s is $Mb k f/8000$. One 100 MP, 14-bit packed frame is 175 MB, about 167 MiB. A 16-bit uncompressed container would require 200 MB. A mosaic RAW usually has one value per site. Three full RGB planes at the same word width triple the storage. Allow for header data, alignment, blanking and link coding when sizing an interface.
+For $M$ megapixels, $b$ bits per sample, $k$ planes and $f$ frames/s, allow $Mb k f/8000$ GB/s for the image data. Divide by 8 for bytes and 1,000 for decimal gigabytes. A 100 MP mosaic RAW at 14 bits takes 175 MB (167 MiB) packed or 200 MB in 16-bit words. Three full RGB planes triple the storage. Allow extra bandwidth for headers, alignment, blanking and link coding.
 
 \topic{how-to-keep-a-radiometric-calculation-honest}{How to keep a radiometric calculation honest}
 
-For one measurement, annotate each optical surface at which you know the power. A source may be specified in watts per steradian, a scene patch in watts per square meter per steradian, and the detector in watts per square meter. A pupil area divided by a squared distance supplies a small solid angle only when the geometry permits that approximation. A distant uniform extended surface keeps its radiance along rays in lossless air. Inverse-square loss for an isolated point and near-constant image irradiance for an extended surface can both hold because a fixed pixel sees a larger physical patch as distance increases.
+Mark where each quantity applies. A lamp may be rated in watts per steradian, a wall in watts per square meter per steradian and the light at the sensor in watts per square meter. A small pupil seen face-on subtends roughly its area divided by distance squared. Double the distance and a point source sends a quarter as much light through it. A pixel looking at a uniform wall now sees four times the area, so its signal can stay almost constant.
 
 \topic{typical-notation-conflicts}{Typical notation conflicts}
 

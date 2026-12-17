@@ -22,7 +22,7 @@ Let's test the same idea on a much smaller well. We'll use this second example f
 
 \sketch{spillclock}{The orange interval begins when the well fills. A change of gain made in the gray interval can only act on charge that survived the exposure.}
 
-We could shorten the exposure for everyone. That would preserve the view through the window at the expense of the jacket. We could also build an enormous measuring node. The voltage change from a dark fold would become difficult to measure. Can we arrange for the extra container to help only a pixel that needs it, without putting a little computer in every pixel to make that decision?
+We could shorten the exposure for everyone. That would preserve the view through the window at the expense of the jacket. What if we enlarged the measuring node and let it accept overflow throughout the exposure? We'd have room for the window, but a dark fold would produce only a tiny change in voltage on that large capacitance. Can we arrange for the extra container to help only a pixel that needs it, without putting a little computer in every pixel to make that decision?
 
 \topic{how-can-charge-cross-a-barrier-that-is-still-in}{How can charge cross a barrier that is still in place?}
 
@@ -42,13 +42,13 @@ This is where the water drawing needs a correction. We have drawn two cleanly se
 
 Suppose that at the instant the light stops, 1,000 of the 35,000 overflow electrons happen to be on FD and the rest have reached the auxiliary capacitor. Leave the transfer barrier up, join FD to the auxiliary store and reset them together. What would we get back?
 
-\sketch{lostreset}{The reset clears FD and the extra store. Only the diode is protected. Later we will read these same three inventories in an order that preserves the total.}
+\sketch{lostreset}{The reset clears FD and the extra store. Only the 7,000 electrons in the diode survive. We just lost the other 35,000. Later we will read these same three inventories in an order that preserves the total.}
 
 We have to know which switches conduct when we observe a voltage. Suppose a designer tells you the small side contains 7,000 and gives you a second number. Is it safe to add the two?
 
 \sketch{countonce}{The first calculation assumes an independent measurement of the excess. The second deliberately makes a mistake with a combined reading.}
 
-When the second voltage comes from joining the storage regions and completing transfer, it already represents the total. The earlier reading remains useful because a change of just a few electrons is easier to see on the small node. We can choose between two estimates or blend them where both work. We have no license to count a group of electrons twice.
+When the second voltage comes from joining the storage regions and completing transfer, it already represents the total. The earlier reading remains useful because a change of just a few electrons is easier to see on the small node. We can choose between two estimates or blend them where both work. Adding the two would count the 7,000 electrons in the diode twice.
 
 \topic{where-would-a-third-gain-fit}{Where would a third gain fit?}
 
@@ -70,7 +70,7 @@ The extra capacitor consists of conductors separated by an insulator, or dielect
 
 \topic{accounting-for-the-window-and-the-jacket}{Accounting for the window and the jacket}
 
-Let $N$ be the number of collected electrons, $P$ the effective spill threshold and $O$ the usable auxiliary capacity, all in electrons. A deliberately sharp model is
+Let $N$ be the number of collected electrons, $P$ the effective spill threshold and $O$ the usable auxiliary capacity, all in electrons. Call the amount left in the diode $N_P$ and the amount saved outside it $N_X$. For a first calculation assume that every electron stays in the diode until it fills, then every new arrival goes to the extra store until that too is full. We can write this as
 
 \begin{equation}N_P=\min(N,P),\quad N_X=\min((N-P)_+,O),\end{equation}
 
@@ -82,7 +82,7 @@ For our window, imagine the arrival rate is steady. After one sixth of the expos
 
 For $P=7{,}000$ and $O=123{,}000$, a dim 300-electron site has $(N_P,N_X)=(300,0)$. A bright 42,000-electron site has $(7{,}000,35{,}000)$. An intense 160,000-electron site loses 30,000. If the combined low-gain observation already measures 42,000, adding the 7,000 high-gain value would return 49,000, violating conservation. A circuit that senses \emph{only} excess requires a different estimator.
 
-What would that give you in Lightroom? Imagine two neighboring folds in a white curtain delivering 28,000 and 42,000 electrons. The ordinary 7,000-electron diode would render both as featureless white. To get the brighter fold inside its range by shutter speed alone, you'd need six times less exposure. Starting at 1/125 second, 1/800 would just do it. Your 300-electron shadow would now get only about 47.
+What would that give you in Lightroom? Imagine two neighboring folds in a white curtain delivering 28,000 and 42,000 electrons. The ordinary 7,000-electron diode would render both as featureless white. To get the brighter fold inside its range by shutter speed alone, you'd need one sixth as much exposure. Starting at 1/125 second, 1/800 would just do it. Your 300-electron shadow would now get only about 47.
 
 With the overflow path the two readings can still differ by a factor of 1.5 at 1/125 second. That's a little over half a stop of real texture for the Highlights control to work with. The shadows still have all 300 electrons. Whether the difference survives into your file depends on how the camera combines, encodes and renders the readings. We'll try exactly this edit on a window in \revisit{15}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 15}.
 
@@ -90,7 +90,7 @@ This last distinction is easy to miss when a paper labels two outputs high gain 
 
 \topic{following-a-five-transistor-pixel-through-one-exposure}{Following a five-transistor pixel through one exposure}
 
-Look again at the \revisit{10}{a-back-illuminated-pixel-with-two-separate-design-problems}{back-illuminated pixel}. The optical cross section tells us how the light gets to the diode even with wiring and storage nearby. Turn the page mentally through ninety degrees. We now want the electrical route, from the collecting region under the light to the reset contact. There is an important complication. In the following circuit the overflow passes through the very node we have been resetting just before every transfer.
+Look again at the \revisit{10}{a-back-illuminated-pixel-with-two-separate-design-problems}{back-illuminated pixel}. The optical cross section tells us how the light gets to the diode even with wiring and storage nearby. Now set the cross section beside the circuit diagram. Start at the diode in each drawing and trace the path an electron could take to the reset contact. There is an important complication. In the following circuit the overflow passes through the very node we have been resetting just before every transfer.
 
 Takayanagi and colleagues~\cite{h35} describe a useful concrete sequence for a 2.8 micrometer backside-illuminated pixel. Starting with the usual four functions, insert a storage gate SG between FD and a storage node with an extra capacitor $C_S$. Put reset beyond that storage node. During integration the designed barriers provide a route from PPD through TX to FD, and onward across SG to the additional store. This cascade matters. In bright light FD itself may already contain part of the signal before the first scheduled transfer.
 
@@ -98,7 +98,7 @@ Takayanagi and colleagues~\cite{h35} describe a useful concrete sequence for a 2
 
 Read the drawing from the photodiode toward reset. TX controls the passage out of the diode. The follower sees the voltage at FD. The additional gate SG stands between FD and the large capacitor. Beyond the capacitor is the reset path. The row selector lets us observe the follower on the column. These are the familiar four transistor functions plus one new control over storage.
 
-It helps to mark the connections that would destroy a signal. Opening TX while the reset path is blocked can move charge into FD. Opening SG can add the auxiliary capacitance. Opening both of these while the reset path is conducting can empty the entire pixel. We therefore need to know what the other gates are doing before we can say whether any individual pulse will preserve the picture.
+It helps to mark the connections that would destroy a signal. Lower the barrier under TX while reset is off and electrons can move into FD. Lower the barrier under SG and the extra capacitor joins FD. If we lower both barriers while reset is on, electrons can travel all the way out of the pixel. We therefore need to know what the other gates are doing before we can say whether any individual pulse will preserve the picture.
 
 Before the exposure we want all three storage regions empty of signal. With the reset path available, the appropriate TX and SG pulses clear them. During integration we remove the direct path to reset. We also set the barriers under TX and SG so that they hold back the desired packet yet permit overflow at the chosen levels. A cartoon of a switch that either conducts perfectly or blocks all motion cannot describe this intermediate function of a gate.
 
@@ -124,7 +124,7 @@ Notice the order at the right of the drawing. We take the combined signal first 
 
 The new reset brings its own thermal uncertainty. Even if the new reference has the right mean, we have no guarantee it has the same fluctuation as the reset that began the exposure. This is the second bowl in the weighing experiment of Chapter 7. We can calibrate away a stable difference between the two bowls, but an independent random difference survives.
 
-If the combined capacitance is 16 fF, one equilibrium reset contributes about 51 electrons rms at 300 K. Two independent equal reset samples would differ by about 72 electrons rms. Actual residuals depend on the circuit's effective capacitances, correlations and filtering. This simple estimate explains why the low-gain floor can be orders of magnitude larger than the CDS floor. High capacity alone does not ensure smooth shadow-to-highlight rendering.
+Use the charge uncertainty $\sqrt{k_BTC}$ from Chapter 7 and divide it by the charge of one electron. For a combined capacitance of 16 fF, one reset contributes about 51 electrons rms at 300 K. Two independent equal reset samples would differ by about 72 electrons rms. Actual residuals depend on the circuit's effective capacitances, correlations and filtering. This simple estimate explains why the low-gain floor can be orders of magnitude larger than the CDS floor. High capacity alone does not ensure smooth shadow-to-highlight rendering.
 
 The reader might reasonably wonder why adding so much uncertainty is acceptable. At 100,000 electrons the light already contributes a standard deviation of about 316 electrons. Another 50 electrons of independent read uncertainty raises the total to about 320. At 700 electrons the light contributes only about 26.5 and the same extra 50 raises it to about 56.6. Where the camera switches between its readings is crucial.
 
@@ -142,7 +142,7 @@ Pause before comparing the numbers. We gave our teaching model 7,000 electrons o
 
 Takayanagi and colleagues report linear full wells of approximately 7,000 and 120,000 electrons for the two paths~\cite{h35}. Interpreting the reported high conversion gain of 160 microvolts per electron as a node gain gives about one femtofarad. A packet of 7,000 would then give a nominal 1.12 volt change. Applying that same gain to 120,000 electrons would require a 19.2 volt swing. The large full well belongs to the joined system with its very different capacitance.
 
-Returning to the 2.8 micrometer pixel, Takayanagi and colleagues~\cite{h35} describe a deep n region extending below the capacitor footprint and graded doping to support collection. With backside entry the optical collection area can extend beneath structures that would obstruct illumination from the interconnect side. They report a peak efficiency of about 70\% through a cover transmitting about 93\%. Dividing gives a first-order estimate of 75.3\% without that cover, assuming other optical effects stay fixed. The second figure comes from moving the reference surface in our calculation.
+How does light reach this much silicon when the capacitor occupies so much room? In their 2.8 micrometer pixel, Takayanagi and colleagues~\cite{h35} describe a deep n region extending below the capacitor footprint and graded doping to support collection. With backside entry the optical collection area can extend beneath structures that would obstruct illumination from the interconnect side. They report a peak efficiency of about 70\% through a cover transmitting about 93\%. Dividing gives a first-order estimate of 75.3\% without that cover, assuming other optical effects stay fixed. The second figure comes from moving the reference surface in our calculation.
 
 A spill path into a neighbor would contaminate the neighboring color. Comparing normalized spectral curves before and after the spill threshold can therefore be more informative than measuring total signal from a broad monochrome field. Check horizontal and vertical angle sweeps too. A spatially uniform scene can hide symmetric leakage, while asymmetry between the two green phases can reveal it.
 
@@ -154,7 +154,7 @@ Otani and colleagues~\cite{tc} examined this problem using an existing two-state
 
 \begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Path&Pixel $\mu$V/e&Chain factor&Usable electrons\\\midrule High&160&6.80&735\\Middle&160&0.71&7,000\\Low&10&0.61&about 130,000\\\bottomrule\end{tabular}\end{center}
 
-Multiply $160\uv$ by 6.8 and divide 0.80 V by the result. The high branch clips at about 735 electrons even though the assumed diode holds 7,000. Its limit is the scaled output. At gain 0.71 the same diode step fills the converter just around 7,000 electrons. The authors also considered the alternative of amplifying the low pixel gain by a larger factor. Its noisier input at the first handoff made the high-pixel-gain alternative attractive.
+Multiply $160\uv$ by 6.8 and divide 0.80 V by the result. The high branch clips at about 735 electrons even though the assumed diode holds 7,000. Its limit is the scaled output. At gain 0.71 the same diode step fills the converter just around 7,000 electrons. Could we make the middle reading by amplifying the 10-microvolt signal instead? The authors considered that option. It would amplify the noise already present on that path as well. At 735 electrons the quieter starting point is the 160-microvolt signal.
 
 Look especially at the repeated 160 in the table. There are three output paths and just two entries for the physical conversion gain. A straightforward way to obtain both of the first two readings would be to give each its own amplifier. The circuit studied in this paper instead shares much of the hardware. The next calculation explains how a change of capacitor ratio can accomplish that.
 
@@ -168,7 +168,7 @@ Sharing has a subtle cost. A voltage disturbance stored while one ratio was sele
 
 In the initial comparison the estimated input floors are 0.96, 2.85 and 53.3 electrons rms. At the first switch the low branch has a signal-to-read-floor ratio of $735/53.3$, about 22.8 dB. Include shot noise and it becomes $20\log_{10}(735/\sqrt{735+53.3^2})=21.8$ dB. The middle path gives about 28.6 dB including shot noise. Even an ideal readout at 735 electrons tops out at 28.7 dB under Poisson illumination. When reading a paper, check whether a quoted transition number includes the photons' own variance.
 
-At the later 7,000-electron handoff, total SNR on the low path is about 37.0 dB. Its endpoint ratio, $20\log_{10}(130000/0.96)$, is about 102.6 dB. The important improvement is in the middle of that span. The paper reports an 8.05 dB improvement in its SNR-drop comparison and 7.6\% area overhead for the readout comparison. Those results concern a fabricated circuit and the paper's evaluation procedure. The simplified total-noise curve here is a separate calculation. The reported conversion period increases from 32 to 40 microseconds~\cite{tc}.
+At the later 7,000-electron handoff, total SNR on the low path is about 37.0 dB. Across all three readings, the ratio of the brightest usable signal to the lowest read noise, $20\log_{10}(130000/0.96)$, is about 102.6 dB. The important improvement is in the middle of that span. The paper reports an 8.05 dB improvement in its SNR-drop comparison and 7.6\% area overhead for the readout comparison. Those results concern a fabricated circuit and the paper's evaluation procedure. The simplified total-noise curve here is a separate calculation. The reported conversion period increases from 32 to 40 microseconds~\cite{tc}.
 
 It is worth reconciling the different improvements one could calculate here. The difference between 28.6 and 21.8 is 6.8 dB for our particular total-noise calculation at 735 electrons. The reported 8.05 dB comes from the paper's own readout comparison. To reproduce a result we need the same definition of noise, operating point and hardware parameters. A familiar unit on the vertical axis cannot guarantee any of these.
 
@@ -176,7 +176,7 @@ The conversion time has consequences for a camera. With a fixed number of conver
 
 \topic{fitting-the-additional-store-into-a-small-pixel}{Fitting the additional store into a small pixel}
 
-For 120,000 electrons of additional capacity in a 1.2 V swing, the ideal capacitance is $120000q/1.2=16.0$ fF. With areal density 5 fF per square micrometer this takes $3.2\um^2$, before contacts and spacing. That is larger than a square $1.4\um$ pixel. A folded dielectric or trench exploits vertical surface. Increasing dielectric constant and reducing thickness improve density but complicate leakage, voltage dependence and process reliability.
+For 120,000 electrons of additional capacity in a 1.2 V swing, the ideal capacitance is $120000q/1.2=16.0$ fF. With areal density 5 fF per square micrometer this takes $3.2\um^2$, before contacts and spacing. That is larger than a square $1.4\um$ pixel. One option is to fold the insulating layer down the wall of a trench. Another is to make the insulator thinner or choose a material with a higher dielectric constant. Both material changes let us store more charge per unit area, but we must check how much charge leaks away, how the capacitance changes with voltage and how reliably the layer can be manufactured.
 
 A leakage current of only 1 fA over 10 ms corresponds to 62.4 electrons. If stable and predictable its mean can be corrected. A stochastic leakage current still contributes noise. Dielectric relaxation can release part of a bright exposure into the next dark one. Measure a dark sequence after saturation, sweep hold time and temperature, and compare the low branch against the high branch.
 
@@ -226,7 +226,7 @@ This is a comparison of geometric footprints. Color filters, the point at which 
 
 The 901 offers dual conversion gain HDR, or DCG-HDR. The sensor can combine readings on two scales from a single frame. In \revisit{13}{two-gain-readings-of-one-exposure}{Chapter 13} we followed the way this can rescue highlights that a sensitive measurement would clip, provided the original signal has survived. Sony lists DCG-HDR for the 901 and TCG with LOFIC for the L910 in the single-frame column of its catalogue~\cite{lylist}.
 
-To get the 901's headline figure of \emph{over 100 dB}, Sony describes Hybrid Frame HDR, or HF-HDR. A processor combines the dual-gain data with additional short-exposure data. The footnote specifies a mode that adds sixteen pixels. This is quite a different experiment from reading all 200 million sites separately, or asking what one continuous exposure at one site can preserve.
+To get the 901's headline figure of \emph{over 100 dB}, Sony describes Hybrid Frame HDR, or HF-HDR. A processor combines the dual-gain data with additional short-exposure data. The footnote specifies a mode that groups sixteen sites into one output sample, the four-by-four group we just drew. This is quite a different experiment from reading all 200 million sites separately, or asking what one continuous exposure at one site can preserve.
 
 \sketch{ly-clock}{Each green stripe is a period of light collection at a site. Gain readings derived from the same period are grouped together. The location and duration of the extra short interval are illustrative. The 901's hybrid result uses additional light from another interval.}
 
@@ -254,6 +254,6 @@ We might instead try to save a voltage there, as in \revisit{12}{storing-the-vol
 
 For the distant stationary menu, I would start with the 901's dense grid and inspect the letters at the crop I actually need. Its full RAW mode is listed at 200 MP and 10 frames per second. A separate two-by-two mode delivers 50 MP at 30 frames per second. The 12.5 MP modes offer other combinations of speed and HDR~\cite{ly901}. A phone maker decides which of these choices its camera app exposes.
 
-For the cyclist and the bright sign, I would first try the L910's 12.5 MP, 60 fps TCG-HDR mode with LOFIC~\cite{ly}. The attraction is that the three readings at a site share a history. Motion during that history can still blur the edge. Different rows may still start at different times. What we have avoided is the need to reconcile the sleeve with an extra short observation of the sign at that same pixel.
+For the cyclist and the bright sign, I would first try the L910's 12.5 MP, 60 fps TCG-HDR mode with LOFIC~\cite{ly}. At each site all three readings describe the same interval of light. Motion during that interval can still blur the edge. Different rows may still start at different times. What we have avoided is the need to reconcile the sleeve with an extra short observation of the sign at that same pixel.
 
 A cyclist is a demanding subject on which to begin an HDR comparison. Let's give the second observation every possible advantage. Put the camera on a tripod in a quiet hotel room. Through the window we can see daylight. Inside, the folds of the curtain fall into shadow. Could two ordinary exposures give us as much freedom in the edit as a single exposure with overflow storage?

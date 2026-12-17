@@ -14,7 +14,7 @@ We have six places to collect light, in two rows of three. The bottom middle squ
 
 \sketch{ccdshift}{Follow the orange square. The extra row at the bottom is a temporary store, called the serial register. Each number stands for a group of electrons.}
 
-The extra row buys us some space. First we move the bottom three groups down into it. The three groups above can follow into the vacated places. In the drawing the 60 now sits in the very location where the 900 used to be. If we stopped here and looked only at that location we would have the wrong answer about the window.
+The extra row buys us some space. First we move the bottom three groups down into it. The three groups above can follow into the vacated places. In the drawing the 60 electrons from the wall above the window now occupy the site where the 900 used to be. If we stopped here and looked only at that location we would have the wrong answer about the window.
 
 For the next operation we leave the main image alone. Move everything in the extra row one place to the left. The 12 arrive at the meter and the window's 900 take their place in the queue. The meter turns the 12 electrons into a voltage change and the electronics record a number. Now comes an important little housekeeping operation. We have to empty the meter.
 
@@ -24,7 +24,7 @@ If we forgot to empty it, the next answer would correspond to 912. With an empty
 
 \topic{how-does-cmos-read-the-picture-in-place}{How does CMOS read the picture in place?}
 
-Put the six original counts back. This time give each square a little electrical circuit, and run a wire down each column. At first leave every circuit disconnected from its wire. Choose the bottom row and let those three circuits tell us their voltages. Three meters along the bottom edge can now look at the wall, the window and the third square at the same time.
+Now replace the CCD with a CMOS sensor and give each pixel the same number of electrons it had before the first shift. This time give each square a little electrical circuit, and run a wire down each column. At first leave every circuit disconnected from its wire. Choose the bottom row and let those three circuits tell us their voltages. Three meters along the bottom edge can now look at the wall, the window and the third square at the same time.
 
 \sketch{active}{The bottom strip now shows readings in equivalent electrons. The six numbers above identify the original picture. The blue arrows carry information down the wires.}
 
@@ -50,7 +50,7 @@ You may remember the relation $Q=CV$ for a capacitor. In this application $C$, t
 
 Suppose our node gives a drop of 50 microvolts per electron. A microvolt is a millionth of a volt. The 900 electrons cause a drop of 45 millivolts, while the 12 cause just 0.60 millivolt. A nearby amplifier lets us observe the voltage without having to empty the node into a long wire. Eventually an analog-to-digital converter will assign a number to the reading. For now we will assume that it does so perfectly and that we have calibrated the result in electrons.
 
-How could the same node measure both deliveries? After measuring the first, we briefly connect the node to a supply to bring it back to a known neighborhood of voltage. We then disconnect it, measure its actual starting voltage and deliver the second packet. This operation of preparing the node again is called \emph{reset}. We will see in Chapter 7 why we bother to measure the starting voltage every time.
+How could the same node measure both deliveries? After measuring the first, we briefly connect the node to a supply to bring its voltage close to the starting value. We then disconnect it, measure its actual starting voltage and deliver the second packet. This operation of preparing the node again is called \emph{reset}. We will see in Chapter 7 why we bother to measure the starting voltage every time.
 
 \topic{ccd-readout-through-a-shared-measuring-circuit}{CCD readout through a shared measuring circuit}
 
@@ -90,7 +90,7 @@ A frame-transfer CCD provides a second, shielded area large enough to hold a pic
 
 We will now put the CCD aside and build a different sensor for exactly the same picture. Remove the register at the bottom and the machinery for shifting the image down. Leave the six photodiodes where they are, and put a small measuring circuit beside each one. Give each column a vertical wire leading to its own reading circuit at the bottom. The immediate puzzle is how to let two pixels share a wire without their readings interfering.
 
-CMOS stands for complementary metal-oxide-semiconductor. The name comes from a way of making circuits with two complementary kinds of transistor. A transistor can act as an electrically controlled switch or it can control a current in response to a small change in voltage. The name CMOS tells us how a wide range of such circuits can be made together. The particular arrangement we are going to study is called a CMOS \emph{active pixel sensor}~\cite{h105,h106,e3}.
+To see how the pixels take turns on that wire, we'll need two properties of the transistors we can build into a CMOS sensor. A transistor can act as an electrically controlled switch or it can control a current in response to a small change in voltage. The name CMOS tells us how a wide range of such circuits can be made together. The particular arrangement we are going to study is called a CMOS \emph{active pixel sensor}~\cite{h105,h106,e3}.
 
 To appreciate the word active, first try a simpler, passive arrangement. Use a switch to connect the small detector directly to the column wire. In a simple charge-sharing readout, the same charge that made a useful voltage change on a tiny node now has to change the voltage on the capacitance of an entire wire as well. If that wire adds 99 times the original capacitance, our 45 millivolts becomes just 0.45 millivolt. A column amplifier can improve on this arrangement, but there is a good reason to put a transistor right at the detector.
 
@@ -128,7 +128,7 @@ Let's give each curtain four milliseconds to cross the frame. For the moment let
 
 At 1/125 second we want eight milliseconds of light. The marked row opens at 2 ms. Where should the rear curtain be at 8 ms? Just setting off from the top. It will reach our mark at 10 ms, giving the row exactly the eight milliseconds we asked for. Between 4 and 8 ms we could have seen the entire sensor.
 
-Now set 1/4000 second. The front curtain reaches the mark at 2 ms as before. We want the rear curtain there at 2.25 ms. It must already be on its way while the front curtain still covers almost the entire sensor. At 2 ms only the strip from 43.75 to 50 percent of the way down is open. The photograph is made through that moving slit.
+Now set 1/4000 second. The front curtain reaches the mark at 2 ms as before. We want the rear curtain there at 2.25 ms. Work back two milliseconds from that crossing. The rear curtain must set off at 0.25 ms, when the front curtain has uncovered just one sixteenth of the frame. At 2 ms only the strip from 43.75 to 50 percent of the way down is open. The photograph is made through that moving slit.
 
 \topic{why-a-slit-can-widen}{Why might the slit get wider as it travels?}
 
@@ -140,9 +140,9 @@ During that quarter millisecond a slowly moving edge might cover one millimeter.
 
 \topic{why-start-the-last-row-late}{Why start the last row late?}
 
-Switch to the silent electronic shutter. The sensor can see the scene continuously while you compose. How can we give a row just a quarter millisecond of that light? We can throw away the charge accumulated so far, release the row from reset, then transfer what it collects to its measuring nodes. Light arriving after that transfer belongs to a later measurement. We'll see the switches in \revisit{6}{the-sequence-for-a-single-exposure}{a single pixel}.
+Switch to the silent electronic shutter. The sensor can see the scene continuously while you compose. How can we give a row just a quarter millisecond of that light? We can throw away the charge accumulated so far, release the row from reset, then transfer what it collects to its measuring nodes. Light arriving after that transfer belongs to a later measurement. Chapter 6 shows how these switches work in \revisit{6}{the-sequence-for-a-single-exposure}{a single pixel}.
 
-The tempting thing is to start the whole sensor together. Let's do it and photograph a uniformly lit gray wall. Our simple camera has one set of column circuits serving many rows. Once we transfer a row we have to get its signal safely sampled before another row can use the same resources. Suppose the first row can finish at 0.25 ms, the middle row at 2.25 ms and the last at 4.25 ms. We have deliberately chosen the same travel time as the curtains.
+The tempting thing is to start the whole sensor together. Let's do it and photograph a uniformly lit gray wall. Our simple camera has one set of column circuits serving many rows. For now, give each pixel only one measuring node and have the column circuits record its voltage just before and just after transfer. Until those two readings are safe, the next row must keep collecting light. Suppose the first row can finish at 0.25 ms, the middle row at 2.25 ms and the last at 4.25 ms. We have deliberately chosen the same travel time as the curtains.
 
 Before looking at the drawing, predict the bottom of the photograph. If the top of the wall contributes 100 electrons per pixel on average, how many will the bottom contribute?
 
@@ -160,7 +160,7 @@ Stand a white stripe upright on a sliding panel and move it to the right at a st
 
 \sketch{strips41}{Read down the left side. Each complete view shows the position of the moving stripe at the middle of one row exposure. Keep only the highlighted slice at each height. At right the five slices fall on a sloping line. The horizontal motion is enlarged.}
 
-Cover the drawing on the right. In the first view, copy the top slice of the stripe onto a blank page. By the time you copy the middle slice you have to move your pencil to the right. Every piece came from a perfectly upright stripe. Assemble many thin slices and the result is a continuous slant. Reverse the pan and the slant reverses. We have drawn the scan going down the finished photograph. Cameras can scan in different directions, and the lens turns the scene upside down on the sensor.
+Cover the drawing on the right. In the first view, copy the top slice of the stripe onto a blank page. By the time you copy the middle slice you have to move your pencil to the right. Every piece came from a perfectly upright stripe. Assemble many thin slices and the result is a continuous slant. Slide the panel to the left and the slant reverses. You can get the same effect by panning the camera past a stationary stripe. We have drawn the scan going down the finished photograph. Cameras can scan in different directions, and the lens turns the scene upside down on the sensor.
 
 \sketch{time-map}{Follow a row across the page to see when it receives light. A slit and a pair of electronic operations can give identical exposure intervals. In the bottom drawing we have arranged for all three rows to see the same quarter millisecond.}
 
@@ -172,7 +172,7 @@ At 1/8000 the blur falls to an eighth of a pixel, while the lean stays at four p
 
 What happens under the \revisit{1}{a-source-that-looks-steady}{flickering lamp}? The wall can have bands again, even though we fixed the exposure times. Each row integrates the same length of time, but the lamp itself brightens and dims during the scan. A dark band that moves from one frame to the next is a useful clue. A faulty column would leave a line in the same place.
 
-There is a useful experiment between the mechanical and silent settings. Choose \emph{electronic first-curtain shutter} (EFCS). The physical rear curtain still ends the exposure~\cite{efcs41}. It supplies the finish times in our wall experiment. Work backward from the instant it will reach each row to find when the camera must release that row from reset. Even on a sensor with slow readout, that electronic start can follow the much faster mechanical curtain. The camera can read the rows afterward.
+There is a useful experiment between the mechanical and silent settings. Choose \emph{electronic first-curtain shutter} (EFCS). The physical rear curtain still ends the exposure~\cite{efcs41}. It supplies the finish times in our wall experiment. Work backward from the instant it will reach each row to find when the camera must release that row from reset. Even on a sensor with slow readout, the camera can start each row electronically just ahead of the much faster mechanical curtain. The camera can read the rows afterward.
 
 \study{Try the scan yourself}{In the interactive companion to Lab 05~\cite{lab41}, pause the moving stripe halfway down the frame. Switch from 1/4000 to 1/8000 and compare the lean. Now leave the shutter speed alone and change the scan time. For the wall experiment, compare a common reset with a rolling start.}
 
@@ -184,11 +184,11 @@ A CMOS designer can also put a protected store next to every collecting site. Cl
 
 \sketch{wait-map}{The window finishes at the same instant in both rows. The lower row reaches the meter later. In daylight the signal must be protected throughout the blue interval.}
 
-If your camera has an electronic shutter, try panning past a door frame in daylight. Keep the shutter speed fixed, use the same focal length and pan in the same direction with each available shutter mode. Compare the width of the blurred edge with the offset between its top and bottom. A straight door in one slow pan tells us very little. A slant that reverses when we reverse the pan is much better evidence of a scan. We will use measured scan times in \revisit{11}{what-would-change-in-the-tennis-photograph}{the Nikon comparison}. The harder question for a global shutter is what to keep in the blue interval. We will need to understand the measuring circuit before we can answer it.
+If your camera has an electronic shutter, try panning past a door frame in daylight. Keep the shutter speed fixed, use the same focal length and pan in the same direction with each available shutter mode. Compare the width of the blurred edge with the offset between its top and bottom. A straight door in one slow pan tells us very little. A slant that reverses when we reverse the pan is much better evidence of a scan. In Chapter 11 we'll try the same pan with \revisit{11}{what-would-change-in-the-tennis-photograph}{three Nikon cameras} and see how much their scan times matter. The harder question for a global shutter is what to keep in the blue interval. We will need to understand the measuring circuit before we can answer it.
 
 \topic{what-changes-when-the-array-grows}{What changes when the array grows?}
 
-The comparison below uses the common four-transistor (4T) CMOS pixel. An output tap is a separate measuring circuit serving part of a CCD.
+In our six-pixel camera we could afford to wait for one meter to do all the work. In a camera with millions of pixels, how many meters would we need? The comparison below uses the common four-transistor (4T) CMOS pixel. An output tap is a separate measuring circuit serving part of a CCD.
 
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Function&Typical CCD&4T CMOS\\\midrule Long transport&Charge shifts&Buffered voltage\\Conversion&Output tap&Local sense node\\Access&Clock sequence&Addressed row\\Typical mismatch&Tap gain&Pixel and column\\Parallelism&Multiple taps&Many columns\\\bottomrule\end{tabular}\end{center}
 

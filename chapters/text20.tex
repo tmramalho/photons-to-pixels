@@ -12,7 +12,7 @@ Imagine printing three rectangles of stripes. The dark ink and the paper are the
 
 \sketch{patterns}{Compare each top rectangle with the one below it. Blurring fills in the dark stripes with light from their neighbors. Mean brightness stays nearly constant.}
 
-Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 50 and the excursion on either side is 30. Suppose the image now swings between 65 and 35. The excursion is down to 15 about the same mean. The camera has preserved half the modulation. Repeat with more tightly spaced stripes and you have begun to measure the \emph{modulation transfer function}.
+Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 50 and the excursion on either side is 30. Suppose the image now swings between 65 and 35. The mean is still 50, but the brightness now rises and falls by only 15 on either side of it. The camera has preserved half the modulation. Repeat with more tightly spaced stripes and you have begun to measure the \emph{modulation transfer function}.
 
 We divide the excursion by the local mean because a lens can make a corner dim without making it soft. If both 80 and 20 are halved by shading, their relative contrast is unchanged. The corner can still look noisier because it received fewer photons.
 
@@ -38,7 +38,7 @@ We will first do this for stripes whose brightness varies smoothly like a sine w
 
 Suppose an ideal pattern varies between 80 and 120 units of brightness. Its average is 100 and the peak departure from the average is 20. Its modulation is 0.20, or twenty percent. If the image varies from 90 to 110, the modulation has fallen to ten percent. The system has passed half of the original modulation at that stripe spacing.
 
-For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=m$. After imaging it becomes $m|H(f)|$ and the wave shifts in phase. A target of sharp-edged bars also contains sinusoidal components at odd multiples of its basic frequency, called odd harmonics. Its measured contrast is a combination of several transfers~\cite{m4,m5}.
+For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=m$. Call the fraction of contrast that survives at frequency $f$ the magnitude $|H(f)|$. The image then has modulation $m|H(f)|$. The peaks may also move sideways, which we describe as a change in phase. A target of sharp-edged bars also contains sinusoidal components at odd multiples of its basic frequency, called odd harmonics. Its measured contrast is a combination of several transfers~\cite{m4,m5}.
 
 One cycle means a complete bright and dark repetition. A frequency of 100 cycles per millimeter, also called 100 line pairs per millimeter, corresponds to a period of ten micrometers. In the equations below $f$ usually denotes this spatial frequency. We will write $f_{\rm lens}$ for focal length when we need both in one expression.
 
@@ -64,7 +64,7 @@ At zero displacement the whole area overlaps. One pupil diameter away, the overl
 
 \begin{equation}M_{\rm opt}(u)=\frac2\pi\left[\arccos u-u\sqrt{1-u^2}\right],\quad 0\le u\le1.\end{equation}
 
-The two circular segments are sectors less triangles. The shift in pupil coordinates is $\lambda f_{\rm lens}f_s$ for image spatial frequency $f_s$. It equals the diameter at $f_c=1/(\lambda N)$. Above $f_c$ the incoherent optical transfer is zero. The coherent amplitude passband for on-axis plane-wave illumination has half that radius and obeys a different imaging law~\cite{go}.
+How far should we slide the two circles for the runner's stitches? In Chapter 19 two points on the pupil separated by a distance $d$ accumulated one full cycle of relative phase over an image distance $\lambda f_{\rm lens}/d$. Take the reciprocal to get the number of cycles per unit distance. The shift in pupil coordinates is $\lambda f_{\rm lens}f_s$ for image spatial frequency $f_s$. It equals the diameter at $f_c=1/(\lambda N)$. Above $f_c$ the incoherent optical transfer is zero. The coherent amplitude passband for on-axis plane-wave illumination has half that radius and obeys a different imaging law~\cite{go}.
 
 Thus $u=f_s/f_c=\lambda Nf_s$ in consistent units. At halfway to the cutoff, $u=0.5$, the optical modulation is already down to about 0.391. Quoting only the cutoff would tell us very little about the visibility of a weak texture there.
 
@@ -76,7 +76,7 @@ Before sampling, a uniformly sensitive rectangular pixel averages intensity over
 
 \begin{equation}H_{\rm pix}=\sinc(a_x f_x)\sinc(a_y f_y).\end{equation}
 
-With full width $a_x=p$, at two pitches per repeat, $f=1/(2p)$, the response is $2/\pi=0.637$. The first zero is at $1/p$. The pixel itself is a weak antialiasing filter. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
+With full width $a_x=p$, at two pitches per repeat, $f=1/(2p)$, the response is $2/\pi=0.637$. The first zero is at $1/p$. Averaging across the pixel partly suppresses the very fine patterns that can fool a sampling grid. This makes the pixel a weak \emph{antialiasing filter}, an effect we'll see in Chapter 21. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
 
 A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at two pitches per repeat along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
 
@@ -96,17 +96,17 @@ We can now set the shirt aside and go back to the vest. In the next calculation 
 
 A moving camera presents a succession of slightly displaced pictures to the pixel. If the projected image travels at constant speed during a rectangular exposure, all positions along the path receive equal weight. This is the same averaging calculation as a rectangular pixel, only now the width is the distance moved. A movement parallel to long, uniform stripes scarcely changes them. The same movement across the stripes can erase them.
 
-A constant-speed translation by $b$ during a rectangular exposure convolves the image along the travel direction with a box of width $b$. Its centered response is $\sinc(bf)$ for frequencies parallel to travel. Gaussian position jitter with standard deviation $\sigma$ gives $\exp(-2\pi^2\sigma^2 f^2)$. Multiply OTFs for successive independent linear shift-invariant blurs. Take their magnitude for total modulation. Do not convolve an already diffraction-inclusive measured lens PSF with a second diffraction PSF.
+A constant-speed translation by $b$ during a rectangular exposure convolves the image along the travel direction with a box of width $b$. Its centered response is $\sinc(bf)$ for frequencies parallel to travel. Gaussian position jitter with standard deviation $\sigma$ gives $\exp(-2\pi^2\sigma^2 f^2)$. If each stage blurs a small patch in the same way throughout that patch and the responses are linear, we can multiply the transfer functions at each frequency. The magnitude of the product tells us how much modulation survives. Check what's already in each measurement. A measured image of a point made with a real lens already includes diffraction, so applying the Airy pattern again would count it twice.
 
 \plot{combined}{At $f/8$, 550 nm and 3 micrometer sites, diffraction and pixel integration multiply. A two-micrometer uniform smear adds another sinc. The vertical line marks the limit of unique axial sampling.}
 
-\study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Product about 0.368. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
+\study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Multiply the three fractions and about 0.368 of the initial modulation survives. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
 
 That numerical budget is our vest on a three-micrometer grid. Suppose we also have the eight percent mixing in each direction from the shirt. At $100\times0.003=0.30$ cycles per pixel the extra factor is $1-0.32\sin^2(0.30\pi)\simeq0.791$. Instead of 7.4 percent we have about 5.8 percent modulation. Where the ideal peaks and valleys were 120 and 80, the pattern presented to the sampler now runs from about 94.2 to 105.8. The mean stayed at 100 throughout.
 
 \sketch{vest-contrast}{One ten-micrometer repeat. Follow the peak toward the mean as each stage acts on it. The positions of the peaks stay fixed in this model.}
 
-Consider what the resulting 7.4 percent means in electrons. With a mean of 100 electrons the peaks depart from the mean by only 7.4, against a typical shot fluctuation of ten. With a mean of 10,000 the departure is 740 against a fluctuation of a hundred. The optical transfer is identical. The confidence with which we can measure the weave has changed dramatically, and combining evidence across repeated stripes can help further.
+To isolate the effect of light level, go back one step to the 7.4 percent we had before adding the leakage between pixels. With a mean of 100 electrons the peaks depart from the mean by only 7.4, against a typical shot fluctuation of ten. With a mean of 10,000 the departure is 740 against a fluctuation of a hundred. The optical transfer is identical. The confidence with which we can measure the weave has changed dramatically, and combining evidence across repeated stripes can help further.
 
 Put a 200 mm lens on the camera and photograph a distant street sign. A tiny angular movement of 50 microradians during the exposure draws a ten-micrometer streak at the sensor. On four-micrometer pixels that's two and a half pixels. At 50 mm the same movement draws only 0.625 pixel. The difference is big enough to see in a 100 percent crop.
 
@@ -116,9 +116,9 @@ If the camera moved horizontally, the vertical strokes of the letters lose contr
 
 Return to the overlap picture. If different parts of the pupil introduce different phase errors, equal separations no longer guarantee equal contributions. Some of our pairs partly cancel. A region near the rim may therefore make the transfer worse at a particular frequency even though it increases the geometrical area of overlap.
 
-For aberrations use the pupil $P=A\exp(i2\pi W/\lambda)$ where $W$ is optical path error. Defocus is predominantly quadratic in pupil radius. Spherical aberration introduces higher radial powers. Coma produces an asymmetric point off axis. Astigmatism separates best focus by orientation. Field curvature changes best focus across the image. Lateral chromatic aberration changes magnification by wavelength. Longitudinal color changes best focus with wavelength.
+We can describe a lens error, or \emph{aberration}, by how far each ray's optical path departs from the one that would bring the waves into step. Call that error $W$ and the transmitted amplitude $A$. The pupil becomes $P=A\exp(i2\pi W/\lambda)$. With simple defocus, $W$ grows roughly as the square of the distance from the pupil center. Spherical aberration adds higher powers of that distance, so light from the rim and the center can favor different focus settings. Try photographing a field of stars. Coma gives an off-center star a tail. With astigmatism a short streak can turn through a right angle as you move through focus. If the corners sharpen together at a different setting from the center, suspect field curvature. Color offers another clue. Lateral chromatic aberration changes the image scale with wavelength, while longitudinal chromatic aberration shifts the best focus for each color.
 
-Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Deconvolution with $1/H$ becomes unstable as $H$ approaches zero. Regularization trades bias for noise and is necessarily scene dependent.
+Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Could we restore the contrast in software? Dividing by $H$ would also multiply noise tenfold wherever the transfer was only 0.1. Close to zero that correction becomes unusable. Limiting the correction, a form of \emph{regularization}, leaves some blur in exchange for less visible noise.
 
 \topic{reading-a-manufacturer-s-chart}{Reading a manufacturer's chart}
 
@@ -134,7 +134,7 @@ The narrow end of our imaginary fabric has one more surprise in store. If the pa
 
 Follow the upper left pattern from its dark center toward the fine bands. The broad ripples in the tightly spaced region are easier to see than the individual bars that caused them. Compare the lower left, where the finer grid receives the same optical projection. Now compare across each row. Reducing the aperture has suppressed the fine variation reaching the grid itself. You can distinguish these two effects by asking whether the spacing of the visible pattern changes or just its contrast.
 
-\problem{Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
+\problem{MTF50 is the frequency at which half the original modulation survives. Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
 
 \topic{putting-a-nikon-chart-beside-a-sensor-specification}{Putting a Nikon chart beside a sensor specification}
 

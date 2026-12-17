@@ -10,7 +10,7 @@ Let's keep just one patch of dark paint on the shelf and let our imaginary camer
 
 \sketch{scatter}{Read each little column as an exposure of the same patch. The eight readings add up to 24 electrons.}
 
-If we had stopped after the first picture, we'd have guessed four electrons per exposure. The second suggests two. With all eight we get an average of three. Nothing about an exact count of four tells us how many opportunities for a detection there will be in the next exposure. This variation goes by the name \emph{shot noise}.
+If we had stopped after the first picture, we'd have guessed four electrons per exposure. The second suggests two. With all eight we get an average of three. The camera can be exactly right about those first four electrons and still leave us quite uncertain about the brightness of the paint. This variation goes by the name \emph{shot noise}.
 
 You can see why it becomes so troublesome in a shadow. One additional electron takes a count of two up by half. One additional electron in a count of ten thousand barely registers. There is a wrinkle here, because the brighter patch also has more opportunities for the count to fluctuate.
 
@@ -40,13 +40,13 @@ A useful way to test our intuition is to assume the patches actually have equal 
 
 Repeat the experiment in brighter light and suppose we see 400 and 200. Again the ratio is two to one. In six hundred tosses, though, an imbalance of two hundred is extraordinarily unlikely. What we want from our noise model is a way to express this difference in confidence without having to simulate every photograph.
 
-Let $\mu$ denote the average count we would get from many equal exposures of one patch, and $K$ the result in one exposure. We can imagine dividing the exposure into so many short intervals that a second event in any one interval becomes negligible. If the $M$ intervals are independent and each has probability $\mu/M$ of one event, the count has a binomial distribution. Taking the limit of very many intervals gives the \emph{Poisson distribution}.
+Let $\mu$ denote the average count we would get from many equal exposures of one patch, and $K$ the result in one exposure. We can imagine dividing the exposure into so many short intervals that a second event in any one interval becomes negligible. If the $M$ intervals are independent and each has probability $\mu/M$ of one event, we have $M$ independent yes-or-no trials. The distribution of the number of yeses is called the \emph{binomial distribution}. Taking the limit of very many intervals gives the \emph{Poisson distribution}.
 
 \begin{equation}P(K=k\mid\mu)=\e^{-\mu}\frac{\mu^k}{k!},\qquad \mathbb E K=\operatorname{var}K=\mu .\end{equation}
 
 On the left, $P(K=k\mid\mu)$ means the chance of observing exactly $k$ events if the mean is $\mu$. The factorial $k!$ is the product of the integers from one through $k$, with $0!=1$. At the right are the two most useful properties. The average count is $\mu$ and the variance is also $\mu$. Variance is the average of the squared deviations from the mean. Taking its square root gives the standard deviation in the same units as our original measurement.
 
-We can see why taking the square root works by going back to those short intervals. Each short interval contributes variance $(\mu/M)(1-\mu/M)$. Adding $M$ such contributions gives $\mu(1-\mu/M)$, which tends to $\mu$. So the standard deviation tends to $\sqrt{\mu}$ and the fraction of the signal it represents is $1/\sqrt{\mu}$. Appendix B considers light whose arrivals have an extra tendency to cluster.
+We can see why taking the square root works by going back to those short intervals. An interval scores either one or zero. Squaring either number leaves it unchanged, so the mean square is the probability of scoring one. Subtract the square of the mean to get the variance $(\mu/M)(1-\mu/M)$. Adding $M$ such contributions gives $\mu(1-\mu/M)$, which tends to $\mu$. So the standard deviation tends to $\sqrt{\mu}$ and the fraction of the signal it represents is $1/\sqrt{\mu}$. Appendix B considers light whose arrivals have an extra tendency to cluster.
 
 Apply this to \revisit{1}{from-one-color-to-a-spectrum}{the green light from Chapter 1}. For the illuminated patch, $\sqrt{16{,}620}$ is about 129 electrons. That sounds large until we compare it with the signal. It amounts to less than one percent. In a shadow receiving one hundredth as much light the fluctuation is only about 13 electrons, but it is now nearly eight percent of the signal. When we lighten the shadow to make it visible, we enlarge those variations along with it.
 
@@ -54,7 +54,7 @@ For two independent counts the variances add even when we subtract the counts. E
 
 \topic{what-if-the-detector-misses-half-the-photons}{What if the detector misses half the photons?}
 
-Suppose exactly one hundred photons arrive and each independently has a one-half chance of producing a collected electron. We expect fifty electrons with a variance of 25, the same experiment as counting heads on a hundred coins. Now suppose the source sends a Poisson number of photons with a mean of one hundred. On a trial with 110 arrivals the conditional mean is 55, while on a trial with 90 it is 45. The moving mean contributes another variance of 25. Altogether the electron count has mean 50 and variance 50.
+Suppose exactly one hundred photons arrive and each independently has a one-half chance of producing a collected electron. We expect fifty electrons with a variance of 25, the same experiment as counting heads on a hundred coins. Now suppose the source sends a Poisson number of photons with a mean of one hundred. On a trial with 110 arrivals the conditional mean is 55, while on a trial with 90 it is 45. The number arriving has variance 100. Halving that number to get the expected electron count divides its variance by four, so the changing expectation contributes another 25. Altogether the electron count has mean 50 and variance 50.
 
 A photon produces a collected carrier with probability $\eta$. Conditional on $K$ photons, the electron count is binomial. Averaging over a Poisson photon source gives a Poisson count of mean $\eta\mu$. Multiplying every realized photon count by $\eta$ would instead give variance $\eta^2\mu$ and incorrectly remove the randomness of detection. Appendix B works the conditional variance out explicitly.
 
@@ -92,7 +92,7 @@ One stop is a factor of two in exposure. If a camera can handle a thousand times
 
 Let $F$ be the largest usable linear signal before clipping. When the camera clips, larger inputs all give the same limiting reading. A common engineering ratio is $F/r$. In stops it is $\log_2(F/r)$, in decibels $20\log_{10}(F/r)$. For $F=40{,}000$ and $r=2$, that is 14.29 stops or 86.0 dB. These are amplitude ratios. Do not use $10\log_{10}$ on the same amplitude ratio.
 
-The lower end of that definition is the size of the read uncertainty. We may want much better precision in a real shadow. Suppose we require a signal at least ten times its standard deviation. To find the corresponding signal, set the ratio above equal to a target $s$. Collect the terms independent of the useful signal into $V=B+D+r^2$. Squaring gives $S^2=s^2(S+V)$. Only the positive root can describe a useful exposure, so
+The lower end of that definition is the size of the read uncertainty. We may want much better precision in a real shadow. Suppose we require a signal at least ten times its standard deviation. To find the corresponding signal, go back to the signal-to-noise ratio $S/\sqrt{S+B+D+r^2}$ and set it equal to our target $s$. Collect the terms independent of the useful signal into $V=B+D+r^2$. Squaring gives $S^2=s^2(S+V)$. Only the positive root can describe a useful exposure, so
 
 \begin{equation}S_{\min}=\frac{s^2+\sqrt{s^4+4s^2 V}}{2}.\end{equation}
 
@@ -100,7 +100,7 @@ With $s=10$, no dark or background and $r=2$, the minimum is 103.85 electrons. O
 
 To interpret those figures, picture a gray staircase descending from the brightest unclipped step. The engineering figure tells us how far down we get before the signal is comparable to the read uncertainty. The stricter figure tells us how many steps retain ten-to-one precision. The final figure describes the smoothness of the brightest step itself. A large increase in storage capacity can extend the staircase while doing very little for the precision of a particular dark step at the same exposure.
 
-That distinction is also the idea behind \emph{exposing to the right}, or ETTR. If the subject is still and there's room for a longer exposure, giving the shadows another stop of light improves their shot-noise-limited signal-to-noise ratio by about 1.41. Doubling ISO can also move a histogram to the right while leaving that ratio unchanged. In a real landscape watch the brightest color channel in the clouds. I'd leave room for a changing patch of sunlight before spending the last third of a stop on shadow quality.
+That distinction is also the idea behind \emph{exposing to the right}, or ETTR. If the subject is still and there's room for a longer exposure, giving the shadows another stop of light multiplies their signal-to-noise ratio by about 1.41 when shot noise dominates. Doubling ISO can also move a histogram to the right while leaving that ratio unchanged. In a real landscape watch the brightest color channel in the clouds. I'd leave room for a changing patch of sunlight before spending the last third of a stop on shadow quality.
 
 \topic{does-a-larger-pixel-always-give-a-cleaner-print}{Does a larger pixel always give a cleaner print?}
 
@@ -108,7 +108,7 @@ Keep the print size fixed. If four small sites cover the same patch as one large
 
 The electronics can change the comparison. If the small sites each have independent read uncertainty $r_s$, their sum has read variance $4r_s^2$. To match a single large site with read uncertainty $r_L$, we need $r_s=r_L/2$. A smaller measuring node can sometimes achieve this. Alternatively a sensor might combine the charges physically before a single read. The two approaches can produce the same number of output pixels and different shadow quality.
 
-Correlation changes the sum. A shared row offset of rms $b$ contributes $16b^2$ when all four samples have the same offset. Flat-field errors can instead scale with signal. A one percent uncorrected pixel response variation produces a spatial standard deviation of 100 at a mean of 10,000, equal to shot noise there. Repeating a static exposure averages temporal noise but leaves that fixed map.
+What if all four readings come from the same row and its electronics add the same error to each one? The sum contains four copies of the error. An offset of $b$ rms in one reading becomes $4b$ rms in the sum, contributing $16b^2$ to its variance. Another kind of pattern shows up when we photograph an evenly lit surface, called a \emph{flat field}. Some pixels consistently respond more strongly to light than their neighbors. A one percent uncorrected pixel response variation produces a spatial standard deviation of 100 at a mean of 10,000, equal to shot noise there. Repeating a static exposure averages temporal noise but leaves that fixed map.
 
 You can often see the distinction by comparing a single exposure with an average of several. If the grain retreats and a regular stripe emerges, the average has made a persistent difference between rows or columns easier to see. Chapter 9 will turn that observation into a measurement. To understand where a row or column could have acquired its own error, we first need to follow the electrical route from each pixel to the processor.
 
@@ -118,6 +118,6 @@ You can often see the distinction by comparing a single exposure with an average
 
 \topic{looking-for-a-change-in-the-noise-floor}{Looking for a change in the noise floor}
 
-The ASI2600 Pro's gain control is particularly instructive. ZWO describes a change to high conversion gain at a setting of 100~\cite{zpro}. Compare points just below and above that setting on the read-noise curve, then look at the capacity and dynamic-range curves. A quieter reading in units of electrons can make a faint object easier to distinguish even though the number of photons from the object has stayed the same. The control value 100 belongs to this camera's gain scale. It has no general equivalence to ISO 100.
+The ASI2600 Pro's gain control is particularly instructive. ZWO describes a change to high conversion gain at a setting of 100~\cite{zpro}. In this mode each electron produces a larger voltage change at the point where the camera measures the charge. Compare points just below and above that setting on the read-noise curve, then look at the capacity and dynamic-range curves. A quieter reading in units of electrons can make a faint object easier to distinguish even though the number of photons from the object has stayed the same. The control value 100 belongs to this camera's gain scale. It has no general equivalence to ISO 100.
 
 Two clues in our dark room still need explaining. The first is that change in noise at a particular dial setting. We'll measure it for ourselves in \revisit{9}{testing-a-gain-transition-on-the-imx571}{Chapter 9} and look for a switch that could cause it in \revisit{9A}{design-1-choose-one-gain-and-keep-one-reading}{Chapter 9A}. The second is the pale stripe on the wall. Take another photograph. The grain has moved, but the stripe runs down exactly the same column. What part of the camera could every pixel in that column have in common?

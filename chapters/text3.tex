@@ -4,7 +4,7 @@
 
 Zoom in on a sunlit wedding dress. As you open the aperture in third stops, the lace gets easier to see in the shaded folds. Then, quite suddenly, two raised threads on the shoulder merge into a single patch of white. In the next exposure that patch grows. If you want another stop of headroom at the bright end, what exactly would you have to make bigger inside the camera?
 
-A specification such as 3.76 micrometers tells you how far it is from one pixel center to the next. A detector data sheet may also give the \emph{full well capacity} in electrons. What is the well, and how can a flat piece of silicon have a depth that we measure in electrons?
+A \emph{pixel pitch} of 3.76 micrometers tells you how far it is from one pixel center to the next. A detector data sheet may also give the \emph{full well capacity} in electrons. What is the well, and how can a flat piece of silicon have a depth that we measure in electrons?
 
 \topic{who-owns-an-electron-born-between-two-pixels}{Who owns an electron born between two pixels?}
 
@@ -32,9 +32,9 @@ Every electron we add repels the next one a little. Eventually it becomes easy f
 
 \topic{how-the-field-forms-and-the-well-empties}{How the field forms and the well empties}
 
-Suppose the sensor absorbs a green photon exactly where we hoped. An electron is now free to move through the crystal, leaving a hole behind. In a uniform piece of silicon, nothing tells that electron which part of the camera it belongs to. It can wander, meet a hole and disappear from our count. Even if it survives, several neighboring pixels might have an equal claim on it.
+So far we've drawn the field and the well as if we were free to choose their shapes. How do we actually build them? A useful starting point is the boundary between the two kinds of silicon. It has an electric field even before we connect a battery.
 
-We would like to arrange a force that sends electrons one way and holes the other, then provide a place where the electrons can wait until the shutter closes. The first part can be accomplished with a junction between two kinds of silicon. The second will require us to modify that junction so that we can fill and empty it repeatedly.
+To see where the field comes from, keep track of two things as we bring the regions together. Which charges can move across the boundary, and which ones have to stay where they are?
 
 \topic{adding-carriers-without-charging-the-whole-chip}{Adding carriers without charging the whole chip}
 
@@ -50,7 +50,7 @@ Near the boundary on the left we have uncovered some of those positive donor ion
 
 As more carriers diffuse across, the field strengthens until motion driven by the field, called \emph{drift}, balances diffusion. Particles still move constantly in both directions. At thermal equilibrium the net current of each kind vanishes. The narrow zone from which most mobile carriers have departed is called the depletion region. It is depleted of mobile charges and still contains the very fixed charges responsible for the field.
 
-\plot{junction}{An abrupt junction in the depletion approximation. The area of each fixed-charge lobe has equal magnitude. The field is the spatial integral of charge density divided by permittivity.}
+\plot{junction}{Start at the far left and add up the fixed charge as you move across the junction. The field builds up on the positive side and falls back to zero on the negative side. The two shaded areas are equal in size because the charges balance.}
 
 Now let our photon be absorbed inside that region. The new electron and hole are an extra pair, above the equilibrium population. The existing field drives them apart. If we connect the sides through an external measuring circuit we can observe a photocurrent. If we isolate a suitable collecting region, we can let the electron change the charge stored there. This second arrangement is particularly useful in a camera because it adds up arrivals over the exposure.
 
@@ -64,7 +64,7 @@ Here $k_B$ is Boltzmann's constant and $E_F$ is the Fermi level, the energy at w
 
 For ordinary moderate doping the electron density is approximately $n=N_C\exp[-(E_C-E_F)/(k_BT)]$, where $N_C$ accounts for the available conduction states. At equilibrium $E_F$ is common to the connected material. To have many conduction electrons on the n side and few on the p side, $E_C$ must therefore lie lower on the n side. The change in band height across the junction represents the same electrical barrier we just deduced from diffusion.
 
-\study{Which direction is downhill?}{Electrostatic potential is $\phi$. An electron's potential energy is $-q\phi$. Higher electrostatic potential means lower electron energy. Device papers sometimes plot one and sometimes the other, occasionally with the vertical axis reversed. Before interpreting any transfer diagram, mark the direction an electron would move. All energy sketches here place lower electron energy lower on the page.}
+\study{Which direction is downhill?}{Call the voltage at a point $\phi$ and the magnitude of the electron's charge $q$. Since the electron's charge is negative, its potential energy is $-q\phi$. Higher electrostatic potential means lower electron energy. Device papers sometimes plot one and sometimes the other, occasionally with the vertical axis reversed. Before interpreting any transfer diagram, mark the direction an electron would move. All energy sketches here place lower electron energy lower on the page.}
 
 \topic{how-much-silicon-helps-collect-the-light}{How much silicon helps collect the light?}
 
@@ -80,7 +80,7 @@ If the depletion region extends by $x_p$ and $x_n$ on its two sides, charge neut
 
 There is no sharp optical boundary at the end of this width. A photon absorbed just beyond it can still help. Consider an electron generated on the p side, where it is a member of the relatively scarce population called minority carriers. If its random walk brings it to the field before it recombines, it can be swept across. The price of waiting for a random walk is that the electron can also wander sideways.
 
-In one dimension the root-mean-square displacement after time $t$ is $\sqrt{2Dt}$, where $D$ measures how rapidly the population spreads. When generation is continuous and the mean lifetime is $\tau$, the steady excess population away from a localized source falls on a length scale $L=\sqrt{D\tau}$. These expressions answer different questions about the same motion. A long lifetime can improve the response to red photons absorbed deep in the wafer while making the boundaries between neighboring pixels less distinct.
+How far might it get before we lose it? If we average the displacements, steps to the left cancel steps to the right. Square the distances first, average them and take the square root. In one dimension this \emph{root-mean-square displacement} after time $t$ is $\sqrt{2Dt}$, where $D$ measures how rapidly the population spreads. When generation is continuous and the mean lifetime is $\tau$, the steady excess population away from a localized source falls on a length scale $L=\sqrt{D\tau}$. The first distance describes a group released together and observed after a fixed time. The second describes the cloud around a spot that we keep illuminating. A long lifetime can improve the response to red photons absorbed deep in the wafer while making the boundaries between neighboring pixels less distinct.
 
 \topic{the-pinned-photodiode-in-a-camera}{The pinned photodiode in a camera}
 
@@ -88,7 +88,7 @@ A simple way to use a junction as an integrator is to charge it to a reverse vol
 
 A widely used solution changes the vertical doping profile. Start with a p-type body, make a buried n-type region for the signal, and add a very shallow, heavily doped p-type layer at the surface. This last layer keeps the surface supplied with holes and holds its potential close to a defined value. The signal electrons collect below it, away from many of the troublesome interface states. This structure is the pinned photodiode, often abbreviated PPD~\cite{e2}.
 
-\plot{ppd}{Section through a simplified pinned photodiode. The transfer gate controls a lateral channel toward a separate floating diffusion. Real implants have graded three-dimensional profiles.}
+\plot{ppd}{Section through a simplified pinned photodiode. The transfer gate controls a lateral channel toward a separate measuring region called the floating diffusion. In a real pixel the doping changes gradually with depth as well as across the drawing.}
 
 Trace one exposure across the drawing. First a receiving region beside the diode is prepared to accept electrons. An electrode called the transfer gate lowers a barrier long enough to empty the buried well. With suitable implants and voltages, the buried n region can be depleted of mobile signal electrons. The empty diode then returns to a reproducible potential set largely by its construction. This limiting potential and the fixed surface condition explain the word \emph{pinned}. The amount of signal stored during exposure is free to change.
 
@@ -106,7 +106,7 @@ We could measure a long series of dark pictures and subtract the mean for each l
 
 \problem{What changes if you double reverse bias on a junction with a 0.7 V built-in potential, from 1 to 2 V?}{Width scales by $\sqrt{2.7/1.7}=1.26$. The built-in potential matters. The approximate junction capacitance falls to 79\% of its original value.}
 
-At f/5.6 two threads on the shoulder give us 12,000 and 15,000 electrons. Open to f/4. Both sites now hit their 20,000-electron limit. Lowering ISO might darken the JPEG. What happened to the difference between the threads?
+At f/5.6 two threads on the shoulder give us 12,000 and 15,000 electrons. Open to f/4. Both sites now hit their 20,000-electron limit. Lowering ISO might darken the JPEG. At f/4 the threads would have given us about 24,000 and 30,000 electrons if the wells had been deep enough. Once both have delivered 20,000, what difference is left for the camera to show?
 
 If the white patch grows into adjacent dark stitches, excess charge may be spilling into neighboring sites. This is \emph{blooming}. A drain protects the neighbors. In \revisit{14}{accounting-for-the-window-and-the-jacket}{Chapter 14} we'll put the discarded charge to work.
 

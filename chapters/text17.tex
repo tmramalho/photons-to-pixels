@@ -30,7 +30,7 @@ Now put the red light so far away that the rays coming from it are practically p
 
 \sketch{coverage}{The outer circle marks a usable region of the projected image. The larger sensor asks the same lens for light outside that region.}
 
-The diameter of the usable image matters independently of where the rays come together. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
+Now look at the whole sheet of paper. The lens illuminates a roughly circular patch. Photographers call the usable part of that projection the \emph{image circle}. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
 
 \topic{tracing-an-image-from-a-point-on-the-subject}{Tracing an image from a point on the subject}
 
@@ -42,7 +42,7 @@ In Chapter 1 we described light by an oscillation that repeats after a wavelengt
 
 Let a tilted wavefront enter a piece of glass from air. The part reaching the glass first begins to travel more slowly while another part is still traveling at the old speed. The wavefront turns. The frequency has to match at the boundary, so the wavelength in a material of refractive index $n$ is the vacuum wavelength $\lambda_0$ divided by $n$. The spacing of peaks measured \emph{along} the boundary also has to agree on both sides. Otherwise the fields would disagree at some point on the surface.
 
-The component of the wave vector along the surface is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
+To put a number on that spacing, imagine walking along the glass and counting wave crests. The rate at which the phase changes along your walk, in radians per meter, is the component of the wave vector parallel to the surface. It is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
 
 \topic{two-rules-for-tracing-rays}{Two rules for tracing rays}
 
@@ -54,7 +54,7 @@ The rest of the calculation uses only those two rules. If we write the height an
 
 \begin{equation}P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.\end{equation}
 
-Readers unfamiliar with matrices can follow the next calculation by tracking one height and one slope. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
+Try the first matrix on a ray that starts at height $y$ with slope $\theta$. Multiply the entries in its top row by $y$ and $\theta$ respectively and add. You get $y+d\theta$. The bottom row gives $0y+1\theta$, so the slope stays the same. You can also follow the next calculation by tracking the height and slope directly. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
 
 \topic{calculating-the-image-distance}{Calculating the image distance}
 
@@ -68,7 +68,7 @@ Divide $u+v-uv/f=0$ by $uv$ and simplify the coefficient of $y_0$. We have obtai
 
 \begin{equation}\frac1u+\frac1v=\frac1f,\qquad m=-\frac vu.\end{equation}
 
-The minus sign identifies inversion. At infinity $v=f$. At $u=2f$ the image is life size. A 50 mm thin lens focused at 1 m places the image at 52.63 mm, giving magnification magnitude 0.0526. The distance moved from infinity is only 2.63 mm. Real internal-focus designs move groups and may change effective focal length at close range.
+The minus sign tells us that a stitch above the axis lands below it, just as the red lamp did in the pinhole box. A very distant subject gives $v=f$. Bring the subject to $u=2f$ and its image on the sensor is life size. A 50 mm thin lens focused at 1 m places the image at 52.63 mm, giving magnification magnitude 0.0526. The distance moved from infinity is only 2.63 mm. Real internal-focus designs move groups and may change effective focal length at close range.
 
 \plot{rays}{Two object points, each contributing a bundle. At the correct image plane all rays from one point meet at one height in the paraxial model. The dashed line samples defocus.}
 
@@ -90,7 +90,7 @@ Here is a way to see the consequence with just two thin lenses. Send in a parall
 
 \begin{equation}\frac1{f_{\rm eff}}=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\end{equation}
 
-For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm. The parallel beam has shrunk to one quarter of its initial height before the second element. Its final slope is $-y_0/400$, so it focuses 100 mm behind that element. The front-to-focus length totals 250 mm. This ideal telephoto arrangement saves length. It does not shrink the entrance pupil required at a given f-number.
+Try a converging front element and a diverging rear element. We give the second a negative focal length because it bends a horizontal ray away from the axis. For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm. The parallel beam has shrunk to one quarter of its initial height before the second element. Its final slope is $-y_0/400$, so it focuses 100 mm behind that element. The front-to-focus length totals 250 mm. This ideal telephoto arrangement saves length. It does not shrink the entrance pupil required at a given f-number.
 
 A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
 
@@ -98,7 +98,7 @@ A retrofocus design uses a negative front group to provide a back focal distance
 
 Look through the front of a camera lens while changing the aperture. The opening you see may look larger than the physical hole between the diaphragm blades because you are looking at it through glass. The apparent size and position of that opening determine which rays from the subject can enter. Looking back through the rear elements generally gives a different view.
 
-The aperture stop limits the cone from an axial object. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
+The opening that limits the cone of rays from a point on the optical axis is called the aperture stop. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
 
 A mirror telephoto folds a long path into a short tube. The secondary mirror blocks the center of the pupil. An out-of-focus point then projects a ring. Even at best focus the central obstruction redistributes light into diffraction rings and changes intermediate-frequency contrast. The physical aperture is often fixed. A light 500 mm $f/8$ on a smaller body can give a narrow field without delivering the autofocus flexibility or throughput of a larger refractive prime.
 
@@ -106,7 +106,7 @@ You can see the entrance pupil by looking into the front of a zoom stopped to a 
 
 \topic{will-the-lens-cover-the-corners}{Will the lens cover the corners?}
 
-A rectilinear lens maps a field angle $\theta$ approximately to $y=f\tan\theta$. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
+A \emph{rectilinear} lens keeps straight lines in the scene straight in the photograph. For a distant subject in a direction $\theta$ from the optical axis, the image lands a distance $y\simeq f\tan\theta$ from the center. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
 
 There are two ways a corner can cause trouble. Parts of the barrel can cut off the bundle, making the corner darker. Or the bundle may reach the chip intact but at angles that the pixel stack accepts poorly. In Chapter 10 we saw that a sideways walk of less than a micrometer can matter. The position from which the opening appears to illuminate the image is therefore of practical interest.
 

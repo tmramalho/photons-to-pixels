@@ -168,7 +168,7 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.0/"+base+".pdf"
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/"+base+".pdf"
     for ch,sec in sorted(set(backrefs),key=str):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
@@ -181,7 +181,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.2.0.\par}\medskip}
+A global shutter ends the exposure for every row at once. If the charge from a highlight has already spilled into a second store, how do we stop that part of the exposure too? Teal links open the full book. The raised numbers give the printed pages in v4.2.1.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}

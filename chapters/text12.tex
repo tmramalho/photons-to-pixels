@@ -2,7 +2,7 @@
 
 \names{Sony Alpha 9 III, global shutter, flash sync, high-speed sync, leaf shutter and phase-detection AF}
 
-We could leave the shadow until last. If we save its measurement at the same instant as the ball's, we can take another ten milliseconds to get around to reading it. The shadow would still appear directly under the ball in \revisit{11}{can-a-shadow-get-ahead-of-the-ball}{our tennis photograph}.
+In the last photograph of Chapter 11 the tennis ball's shadow seemed to race ahead of the ball. How late could we read the shadow and still place it correctly? We could leave it until last. If we save its measurement at the same instant as the ball's, we can take another ten milliseconds to get around to reading it. The shadow would still appear directly under the ball in \revisit{11}{can-a-shadow-get-ahead-of-the-ball}{our tennis photograph}.
 
 Let's change cameras without moving from our seat. Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor and a \emph{global shutter}~\cite{a9model}. The Nikon Z8 and the Sony both use stacked silicon. Set both to 1/4000 second, use the same focal length and compare the pictures at the same size. What happens to the white stripe we used in place of the racket?
 
@@ -16,7 +16,7 @@ Pause the clock just as all three rows on the Sony finish collecting light. How 
 
 \topic{what-has-to-wait-in-the-last-row}{What has to wait in the last row?}
 
-Return to \revisit{5}{can-every-row-finish-before-we-read-the-first-one}{the two rows waiting for one meter}. Even when all the light collection ends together, the column wire can still carry only one pixel voltage at a time. We could give the lower row a second reader, as in \revisit{11}{what-is-partial-about-a-partial-stack}{a parallel readout}. Extend that argument to thousands of rows and you see the attraction of giving each site a little memory instead.
+Return to \revisit{5}{can-every-row-finish-before-we-read-the-first-one}{the two rows waiting for one meter}. Even when all the light collection ends together, the column wire can still carry only one pixel voltage at a time. We could give the lower row a second wire and reader, as in \revisit{11}{what-is-partial-about-a-partial-stack}{a parallel readout}. Extend that argument to thousands of rows and you see the attraction of giving each site a little memory instead.
 
 \sketch{stack-freeze41}{Two ways to spend the extra circuit area in a stack. On the left the picture is still changing in the lower rows. On the right all four results are safe before the reader visits the first one. These are possible designs, independent of the wiring in either camera.}
 
@@ -80,7 +80,7 @@ The two planes also explain a peculiarity of \revisit{5}{assembling-a-leaning-ed
 
 \topic{a-flash-on-the-alpha-9-iii}{A flash on the Alpha 9 III}
 
-Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. What motion could possibly have bent a band of light across a stationary person?
+Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. Why would the flash brighten the winner's face but leave the trophy in shadow, even if the flash lit both equally?
 
 Look at the timing drawing again. Draw a vertical line through the moment the flash fires. If it crosses only the middle row's green interval, only the middle of the photograph receives the extra light. In a large sensor many neighboring rows will overlap the pulse, so the result is a band. With a common exposure interval the pulse either overlaps that interval for the entire array or misses it. Sony's engineers discuss this very problem in the context of press conferences~\cite{a9story}.
 
@@ -110,7 +110,7 @@ If every site is to stop collecting at the same instant, we need somewhere to ke
 
 \topic{storing-the-electrons}{Storing the electrons}
 
-Add a shielded memory node between PPD and FD. During exposure, keep the memory empty or complete the previous readout. At a common end time transfer every PPD into its local store through a first gate. Row by row reset FD, sample it, transfer from memory through a second gate and sample the signal. The stored packet carries the exposure time with it. The FD reads can remain sequential and still support CDS~\cite{h108}.
+Place a shielded memory between the pinned photodiode and the floating diffusion. While the diode collects light, finish reading any previous picture out of that memory. At the end of the exposure, open the first gate in every pixel together. Each packet moves into its own protected store. We can now take the rows in turn. Reset FD, sample its voltage, open a second gate to move the waiting packet onto FD and sample again. Both samples belong to the same reset, so we can still use correlated double sampling~\cite{h108}.
 
 \plot{global}{Two ways to freeze time. A charge memory delays conversion. Two voltage memories retain the levels needed for subtraction. Dotted boundaries indicate row-wise operations after the common sampling event.}
 
@@ -126,13 +126,13 @@ Besides shielding, we need a second high-quality transfer. If each transfer deli
 
 Move the transfer to FD forward in time so that every pixel performs it together. We would like to keep the noise advantage of correlated sampling, so we have to preserve the starting voltage as well as the level after transfer. Connect each level in turn to a local capacitor through a switch and disconnect it after the capacitor has charged. Such a circuit is called a sample and hold. A lower silicon tier can supply room for the two memories~\cite{h113}.
 
-For a 100 fF hold capacitor at 300 K the equilibrium rms is about 204 microvolts. If two independent samples each see that contribution, differencing gives 288 microvolts. A gain of 150 microvolts per electron at the storage plane makes this about 1.92 electrons. Amplifying before storage can help, subject to bright-end swing. A leakage current $I$ changes the held voltage by $I\Delta t/C$. Matched droop in both samples may cancel, but different initial voltages can make leakage unequal.
+For a 100 fF hold capacitor at 300 K the reset-noise calculation from Chapter 7 gives an rms voltage uncertainty of about 204 microvolts. If two independent samples each see that contribution, differencing gives 288 microvolts. A gain of 150 microvolts per electron at the storage plane makes this about 1.92 electrons. Amplifying before storage can help, subject to bright-end swing. A leakage current $I$ changes the held voltage by $I\Delta t/C$. If both stored voltages fall by the same amount, subtraction cancels the error. They start at different voltages, though, and that can change how quickly each capacitor leaks.
 
 For example, ten femtoamperes for ten milliseconds on 100 fF changes the voltage by one millivolt. The same leakage in both stored levels might disappear in the subtraction. If one drifts faster than the other by only a tenth of that amount, the residual is about two thirds of an electron at the stated gain. Compare early and late rows in a dark exposure and the dependence on waiting time can become visible.
 
 \topic{storing-digital-numbers}{Storing digital numbers}
 
-Put a comparator and memory under a pixel or a small tile. A voltage can be compared against a shared ramp. Each pixel latches a digital count at crossing. The array may then be scanned without analog hold droop on the stored words. All pixels must observe the intended time interval. A converter operating on a still-changing photodiode would encode different effective times. Pixel-parallel conversion and global exposure describe separate properties.
+We could also give each pixel, or each small group of pixels, a comparator and a digital memory. Recall the rising reference voltage in Chapter 8. When the ramp crosses the pixel voltage, the memory saves the counter value. Once the number is safe, a slow loss of charge from an analog capacitor can no longer change it. But what was the comparator watching during the sweep? If the photodiode was still collecting light, a pixel that crossed the ramp late saw a different interval from one that crossed early. Even with a converter at every pixel we still need a common end to the exposure.
 
 Sakakibara and colleagues report a full-frame 25.2 MP, 120 fps design with 5.94 micrometer pitch and pixel-parallel 14-bit ADCs~\cite{px}. Its nominal active payload is about 42.3 Gbit/s at those figures. The silicon must supply uniform references to many comparators and handle simultaneous switching without banding. Counter coding that changes a single bit per increment can reduce ambiguity around a transition. Global timing distribution and local mismatch remain engineering challenges.
 
@@ -158,13 +158,13 @@ Across many pixels we can form two faint views of the same edge. The direction i
 
 A camera relying on contrast alone often has to try moving the lens to see whether sharpness improves. A calibrated displacement can tell the motor both the direction and the approximate size of its first move.
 
-If the centroids of the two ray sets have slopes $u_L$ and $u_R$, a small axial error $\Delta z$ produces a disparity $\Delta x\simeq(u_R-u_L)\Delta z$. At a slope separation 0.12, 20 micrometers of defocus gives 2.4 micrometers of disparity, 0.6 pixel on a 4 micrometer grid. Correlating many samples permits fractional-pixel estimates. Lens pupil position, vignetting, microlens geometry and aberrations change the calibration.
+Follow the center of each bundle of rays. For every millimeter we move along the lens axis, the two centers move sideways by $u_L$ and $u_R$ millimeters. At the plane of sharp focus they coincide. Move a small distance $\Delta z$ along the axis and the horizontal separation, called the \emph{disparity}, is $\Delta x\simeq(u_R-u_L)\Delta z$. At a slope separation 0.12, 20 micrometers of defocus gives 2.4 micrometers of disparity, 0.6 pixel on a 4 micrometer grid. Correlating many samples permits fractional-pixel estimates. Lens pupil position, vignetting, microlens geometry and aberrations change the calibration.
 
 Why use a patch of pixels when each site already gives us two numbers? A disagreement at one site could mean that the two readings sampled different sides of a dark stripe. We need the shape of that stripe across its neighborhood to measure a displacement. One way is to slide the two sets of samples past one another in software, calculating the agreement at each trial shift and interpolating near the best match.
 
 Suppose we save just the sum of the two halves. A pair of readings of 80 and 20 electrons would look exactly like a pair of 20 and 80. Both give a perfectly good 100-electron image sample. The two small images we wanted to slide past each other have disappeared. Once again we have to decide what to preserve before we use the shared reader.
 
-Horizontal disparity requires local variation along the horizontal axis. A uniformly lit wall or purely horizontal stripes give weak information. Orthogonal subdivisions and more elaborate photodiode geometries address directionality~\cite{af}. Masked phase sites sacrifice some light and may need interpolation. A dual-pixel design can add the halves for imaging, with noise depending on whether addition occurs before or after independent reads.
+Horizontal disparity requires local variation along the horizontal axis. A uniformly lit wall or purely horizontal stripes give weak information. That's why the split running the other way in Chapter 10 was worth building. It lets the camera compare the heights of those same stripes~\cite{af}. Masked phase sites sacrifice some light and may need interpolation. A dual-pixel design can add the halves for imaging, with noise depending on whether addition occurs before or after independent reads.
 
 \topic{why-low-light-autofocus-hunts}{Why low-light autofocus hunts}
 
@@ -196,6 +196,6 @@ Now pick the best frame and zoom in on the player's hand. What would you change 
 
 The player is wearing a white shirt in full sun. Her hand is wrapped around a black grip. Give the shadows another stop and you lose the folds of the shirt. Expose for the shirt and you can barely tell the fingers from the grip. It's the same conflict we had at the piano.
 
-In \revisit{9A}{one-setting-per-shot-what-does-dual-base-iso-give}{the rehearsal} we could choose a different base for the evening take. Out here the white shirt and the shaded hand need different treatment in one photograph. Our shutter memory already holds two voltages, but subtracting the reset from the signal gives only one brightness estimate. How would you get two scales for that estimate?
+In \revisit{9A}{one-setting-per-shot-what-does-dual-base-iso-give}{the rehearsal} we could choose a different base for the evening take. Out here the white shirt and the shaded hand need different treatment in one photograph. Even in the version of our global shutter that saved two voltages, one was the reset level. Taking their difference gives us just one brightness estimate. How would you get two scales for that estimate?
 
 Before adding another transistor, try the simplest experiment. At the concert we have a tripod, an empty bench and a few quiet minutes before the pianist returns. Let's make a bracket.

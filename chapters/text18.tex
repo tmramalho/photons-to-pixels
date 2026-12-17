@@ -2,7 +2,7 @@
 
 \names{Aperture, equivalent focal length, bokeh and depth of field}
 
-Focus on the front of the vest. The rays from a second fold meet a little farther behind the sensor. Stop down and the second bundle is narrower where it hits the silicon. The stitch centers are still ten micrometers apart on the first fold. What matters now is how wide a patch of light each stitch can occupy before we lose the gap. You already make that judgment when photographing a face.
+Focus on the front of the vest. A second fold stands slightly closer to the camera. Its rays are still converging when they reach the sensor and would meet a little way behind it. Stop down and the second bundle is narrower where it hits the silicon. The stitch centers are still ten micrometers apart on the first fold. What matters now is how wide a patch of light each stitch can occupy before we lose the gap. You already make that judgment when photographing a face.
 
 A camera can recognize an eye and draw a neat green square around it. Zoom in afterward and the eyelashes nearest you look sharp while the other eye is a little soft. Was the autofocus wrong? To answer that you have to decide how large a blur spot you are prepared to accept, and where you intend to look at it.
 
@@ -34,7 +34,7 @@ At the longer focal length the same f-number can also give us a much larger open
 
 Take a portrait with an 85 mm lens at $f/1.8$. Change to a 135 mm lens at the same f-number and step back until the face has its original size in the frame. A friend predicts that the longer lens will make it much harder to keep both eyes sharp. Another says that at the same framing the two pictures should have almost identical depth of field. Looking at the photographs, you find that the distant lights look much larger with the longer lens. Which observation settles the question about the eyes?
 
-A background light hundreds of meters away and an eye a centimeter behind the focus plane test different parts of the same geometry. We will calculate the diameter of the defocused image at both distances. First we need to separate three things we changed in making the pictures, the viewpoint, the size of the entrance pupil and the magnification of the scene on the sensor.
+A background light hundreds of meters away and an eye a centimeter behind the focus plane test different parts of the same geometry. We will calculate the diameter of the defocused image at both distances. To do that, keep track of what we held fixed. We matched the size of the face on the sensor, but we changed both the viewpoint and the diameter of the entrance pupil.
 
 \topic{what-changed-when-we-stepped-back}{What changed when we stepped back?}
 
@@ -50,15 +50,15 @@ The 85 mm lens at $f/1.8$ has an entrance pupil about 47 mm across. The 135 has 
 
 Consider first the same distant detail viewed from a fixed position. The larger pupil collects more light from that detail, but the longer focal length also spreads its image over a larger area. The area factors cancel. A more general way to see the cancellation is to look back from the sensor and ask how large a cone of light reaches a point of the image.
 
-This answers \revisit{1}{from-clicks-to-a-prediction}{the 50 mm versus 85 mm question}. At f/4 the pupil grows from 12.5 to 21.25 mm. From one position the longer lens gathers about $1.7^2=2.89$ times as much light from a small distant patch of cheek and spreads it over about 2.89 times the area. Each pixel in a smooth part gets nearly the same signal. The image of the cheek as a whole contains more pixels. Cropping the 50 mm picture to match the framing throws those extra opportunities away. This comparison assumes similar transmission and ignores falloff.
+This answers \revisit{1}{from-clicks-to-a-prediction}{the 50 mm versus 85 mm question}. At f/4 the pupil grows from 12.5 to 21.25 mm. From one position the longer lens gathers about $1.7^2=2.89$ times as much light from a small distant patch of cheek and spreads it over about 2.89 times the area. Each pixel in a smooth part gets nearly the same signal. The image of the cheek as a whole contains more pixels. Crop the 50 mm picture to match the framing and you have fewer pixels describing the same cheek. Enlarging the crop can't add the light the 85 mm lens gathered from it. This comparison assumes similar transmission and ignores falloff.
 
-The quantity we need is radiance $L$. It describes power per unit projected emitting area per unit solid angle in a particular direction. Solid angle measures how much of the sphere of directions a bundle occupies. In an ideal lossless optical system with air on both sides, radiance is conserved along a ray. Allow a transmission fraction $\tau$ for losses. A small range of directions contributes in proportion to $L\tau$ and to the projected collecting area, which supplies a factor $\cos\theta$ for rays tilted by $\theta$.
+To calculate the light in that cone, imagine looking at one small piece of the wall through a narrow tube. Widening the tube would admit light from more directions. To describe the wall itself, we want a quantity that takes account of both the area we see and the range of directions we accept. That quantity is radiance $L$. It describes power per unit projected emitting area per unit solid angle in a particular direction. Solid angle measures how much of the sphere of directions a bundle occupies. In an ideal lossless optical system with air on both sides, radiance is conserved along a ray. Allow a transmission fraction $\tau$ for losses. A small range of directions contributes in proportion to $L\tau$ and to the projected collecting area, which supplies a factor $\cos\theta$ for rays tilted by $\theta$.
 
 To include all directions up to the cone half-angle $\alpha$, imagine thin rings on a unit sphere centered at the sensor point. A ring at angle $\theta$ has circumference $2\pi\sin\theta$ and width $\dd\theta$. The irradiance is therefore
 
 \begin{equation}E=2\pi L\tau\int_0^\alpha\cos\theta\sin\theta\dd\theta=\pi L\tau\sin^2\alpha.\end{equation}
 
-For a modest aperture at infinity $\sin\alpha\simeq1/(2N)$. Thus $E\simeq\pi L\tau/(4N^2)$. The same geometry applies to luminance and illuminance if the transmission is spectrally weighted appropriately. Doubling focal length at constant f-number doubles the pupil diameter. The same scene detail occupies four times the image area and the pupil collects four times the power, leaving irradiance about unchanged.
+For a thin lens focused at infinity, draw a triangle from the image point to the rim of the pupil. The opposite side is half the pupil diameter, $D/2$, and the adjacent side is $f$. At modest apertures the angle is small, so $\sin\alpha\simeq\tan\alpha=D/(2f)=1/(2N)$. Thus $E\simeq\pi L\tau/(4N^2)$. The same geometry applies to luminance and illuminance if the transmission is spectrally weighted appropriately. Doubling focal length at constant f-number doubles the pupil diameter. The same scene detail occupies four times the image area and the pupil collects four times the power, leaving irradiance about unchanged.
 
 An effective transmission stop is $T=N/\sqrt{\tau}$. At $N=2$ and $\tau=0.8$ this is $T=2.24$. A calibrated T-stop helps match exposures, while the physical f-number remains relevant to the geometry and diffraction. Off axis, projected area, distance and angular factors can give an approximate $\cos^4\theta$ falloff in a simple lens. Pupil aberrations, clipping and pixel acceptance modify it.
 
@@ -88,7 +88,7 @@ For the second eye put $z=s+\Delta$ with $|\Delta|$ small compared with $s$. Rep
 
 Read across the 85 and 135 mm rows at $f/1.8$. If the second eye is 15 mm farther away than the first, the near-focus estimate gives a blur of about 0.020 mm with either lens. A point two meters behind the subject already shows the difference between 1.25 and 1.55 mm in the table. A still more distant point approaches 2.36 and 3.75 mm respectively. We can now understand why the background photographs look so different without using them to judge the nearer eye.
 
-For the 135 mm $f/1.8$ Plena geometry the infinite-background limit is 3.75 mm. The 85 mm $f/1.2$ approaches 3.54 mm but blurs the two-meter background more. Their order can reverse as the background recedes. A real comparison also depends on internal focusing, pupil magnification and off-axis clipping. The diameter alone says little about bright rims, onion rings, longitudinal color or the shapes of highlights near the corners.
+Now compare the 135 mm $f/1.8$ row with the last row. For a lens with the focal length and aperture of Nikon's 135 mm $f/1.8$ Plena, our thin-lens model gives a blur diameter of 3.75 mm for a distant light. The 85 mm $f/1.2$ approaches 3.54 mm but blurs the two-meter background more. Their order can reverse as the background recedes. A real comparison also depends on internal focusing, pupil magnification and off-axis clipping. The diameter alone says little about bright rims, onion rings, longitudinal color or the shapes of highlights near the corners.
 
 \topic{how-much-blur-will-be-visible-in-a-print}{How much blur will be visible in a print?}
 
@@ -98,7 +98,7 @@ This is one reason depth-of-field scales engraved for a historical print convent
 
 The largest blur we are prepared to accept on the sensor is traditionally called the circle of confusion, with diameter $c$. It supplies a criterion for declaring an object acceptably sharp even when the sensor is slightly displaced from its exact image plane. The points on either side of focus for which $b=c$ mark the boundaries of the depth of field for that criterion.
 
-Put $H=f^2/(Nc)+f$, the hyperfocal distance in this thin-lens model. Solving the absolute-value equation once for an object in front of the focus distance and once for an object behind it gives the near and far limits
+Imagine focusing on a fence and gradually moving focus farther away until a distant mountain just looks acceptably sharp. The closest focus setting that lets us do this is the \emph{hyperfocal distance}. Setting the blur of a point at infinity equal to $c$ gives $H=f^2/(Nc)+f$ in this thin-lens model. Solving the absolute-value equation once for an object in front of the focus distance and once for an object behind it gives the near and far limits
 
 \begin{equation}s_n=\frac{s(H-f)}{H+s-2f},\qquad s_f=\frac{s(H-f)}{H-s}.\end{equation}
 

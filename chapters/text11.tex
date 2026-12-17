@@ -10,7 +10,7 @@ Look down \revisit{6}{how-the-column-acquires-its-charge}{one column wire}. The 
 
 \sketch{bus-split}{One column, four sites. The two halves on the right have independent wires. Select one site in each half and both voltages can settle together. This is an illustrative layout.}
 
-That is the first scale on which to read the word \emph{stacked}. At the scale of a single pixel there is a different question. How much silicon does the amplifier have to share with the photodiode? We'll try the three cameras on the same moving subject before looking inside the phone.
+Finding room for those extra readers is one reason to put a second chip behind the sensor. That's the first use we'll explore for the word \emph{stacked}. At the scale of a single pixel there is a different question. How much silicon does the amplifier have to share with the photodiode? We'll try the three cameras on the same moving subject before looking inside the phone.
 
 \topic{what-is-partial-about-a-partial-stack}{What is partial about a partial stack?}
 
@@ -22,7 +22,7 @@ Imagine holding the sensor with its long sides horizontal and looking at it from
 
 Remember \revisit{10}{can-light-get-through-the-wiring}{how backside illumination works}. Turning the light-sensitive silicon over gives photons a clearer route to the diode. We can make that change while leaving the diodes, pixel transistors and peripheral circuitry on a single die. A die is one chip cut from the processed wafer. Lens elements, filters and the many layers of metal wiring in the chip don't make this a stacked sensor in the sense used here.
 
-\study{The Nikon Z6III}{Nikon describes additional high-speed processing circuitry stacked along the top and bottom of the imaging region~\cite{nikpartial,z6}. Think of giving the column wires much more capable destinations at the two long edges. Signals from the middle of the picture can travel to those destinations too. The middle of the photograph has exactly as much reason to benefit as the top and bottom.}
+\study{The Nikon Z6III}{Nikon describes additional high-speed processing circuitry stacked along the top and bottom of the imaging region~\cite{nikpartial,z6}. Pick a pixel in the middle of the photograph and follow its column wire to one of those edges. The new circuits can read that pixel too. Only the edges need the extra silicon for the whole picture to benefit.}
 
 For instance, a designer could take two groups of rows, provide independent routes to the two edges and service both groups at once. This would relieve some of the pressure on a single row of readers. It is an example of what space at two edges can buy. The manufacturer's description doesn't tell us the precise route of each column on the Z6III, or even the dimensions of the silicon pieces after bonding. The word \emph{partial} describes where the extra circuits are deployed. Every part of the picture is recorded.
 
@@ -38,7 +38,7 @@ We can check the prediction without opening the cameras. Thom Hogan reports the 
 
 The original Z6 takes about 50.8 milliseconds and the Z6III takes 14.4. The Z8 gets through its larger array in about 3.7. These are comparisons between complete cameras, with different converters, wiring and operating modes. They tell us how long the scan took. We cannot use the ratios as a measurement of the effect of bonding alone. Nikon's own often-quoted factor of 3.5 uses the intermediate Z6II as its reference~\cite{nikratio}.
 
-To see what those numbers mean, imagine a vertical white stripe that fills the height of the frame and moves horizontally by one frame width each second. We could use a painted line on a sliding panel in place of the racket to make the test repeatable. At 1/4000 second, the stripe moves only one fortieth of one percent of the frame width during any one row's exposure. Where is it when the last row gets its turn?
+To see what those numbers mean, imagine a vertical white stripe that fills the height of the frame and moves horizontally by one frame width each second. We could use a painted line on a sliding panel in place of the racket to make the test repeatable. At 1/4000 second, the stripe moves only 0.025 percent of the frame width during any one row's exposure. Where is it when the last row gets its turn?
 
 \sketch{stack-lean}{The displacement is shown at a common output width of 1,000 pixels. The stripe starts at the same horizontal position in each panel. Each panel shows a crop near that position, so the small lean of the Z8 is still visible.}
 
@@ -62,7 +62,7 @@ The word \emph{two} here counts layers involved in making the pixel. There may a
 
 \topic{what-a-buffer-can-do-for-the-next-shot}{What a buffer can do for the next shot}
 
-Let's give a camera a memory that can accept ten complete pictures a second. The rest of the camera can only carry away six. Start with sixteen free places and hold the shutter button down.
+A sports photographer might ask a second question about speed. How many frames can I take before the camera slows down? Here the word \emph{buffer} means temporary memory for pictures. Give our camera a buffer that can accept ten complete pictures a second. The rest of the camera can only carry away six. Start with sixteen free places and hold the shutter button down.
 
 \sketch{queue}{Four unprocessed frames accumulate each second. The first four seconds can look wonderfully fast to the photographer.}
 
@@ -90,13 +90,13 @@ Imagine the detector die and the circuit die as two sheets of graph paper. The b
 
 Suppose the extra die has room for a million measuring circuits, but the connection between dies consists of only a thousand analog wires. Without additional local storage or routing, we cannot present a million independent voltages to those circuits simultaneously. The spacing of the connections may matter as much as the area of the new die.
 
-A through-silicon via (TSV) is a lined, conductive passage through silicon. It needs room for etching, insulation, fill and a surrounding area that tolerates stress. Relatively sparse links naturally support buses and peripheral interconnects. Fine-pitch hybrid bonding joins prepared dielectric surfaces and aligned metal contacts, often copper, across a bond plane. It enables a denser distribution of signals into the array. Real assemblies can use both.
+A through-silicon via (TSV) is a lined, conductive passage through silicon. Picture making a hole, insulating its walls and filling it with metal. We need room for the hole and a margin around it where mechanical stress could affect nearby devices. A few such connections at the edge can carry signals shared by many circuits. To put connections much closer together, designers can use \emph{hybrid bonding}. Bring two carefully prepared insulating surfaces together so that tiny metal contacts, often copper, line up and join as the surfaces bond. A sensor can use both techniques.
 
 \plot{bonds}{One crossing per column, one per block and one per site require very different connection densities. The dots indicate logical crossings, excluding power, references and return paths.}
 
 Read the drawing from the least dense scheme to the most dense. In the first case a whole column takes turns on the same route, just as in Chapter 5. In the middle case each small rectangular block can work independently of the other blocks. At the right, a signal from each pixel can in principle reach a circuit directly beneath it. Even there we still have to provide timing, references and power to make use of the available connections.
 
-A square array of pitch $p$ with one connection per $k\times k$ tile gives the optimistic contact density $1/(kp)^2$. At $p=1\um$, one per site needs a million contacts per square millimeter. One per $4\times4$ tile needs 62,500. The tiled choice frees interconnect area but needs local multiplexing. If all 16 sites share one analog output, the lower circuit must settle 16 times or store signals internally.
+A square array of pitch $p$ with one connection per $k\times k$ tile gives the optimistic contact density $1/(kp)^2$. At $p=1\um$, one per site needs a million contacts per square millimeter. One per $4\times4$ tile needs 62,500. Sharing one connection saves space, but a circuit in the tile must select which signal to send next. This is called multiplexing. If all 16 sites share one analog output, the lower circuit must settle 16 times or store signals internally.
 
 \topic{choosing-which-part-of-the-circuit-crosses-the-bond}{Choosing which part of the circuit crosses the bond}
 
@@ -112,15 +112,15 @@ Imagine that moving the follower to its own layer lets us double its gate area. 
 
 To see the benefit in the final photograph we must refer the voltage noise back to electrons. The conversion is $\sigma_V C_{\rm FD}/q$. If all the voltage noise together falls by 20 percent but the larger gate and its connections increase the effective capacitance by 30 percent, the product becomes $0.8\times1.3=1.04$ times the original. A quieter transistor has given us slightly worse electron noise. Recovering more area for the buried photodiode can still improve the maximum storable packet, a distinct benefit that should be measured separately.
 
-Sequential processing has a thermal budget. An anneal appropriate for a new layer might diffuse an implant, change a contact or degrade a previously formed interface. Wafer flatness, alignment, mechanical stress and contamination all matter. A device that works on a tiny test tile may still suffer poor array yield or spatial nonuniformity at full scale.
+How do you build the upper layer without damaging what you've already made underneath? A heating step that helps the new layer can cause dopants in the first layer to spread, change a contact or damage a boundary between materials. The temperatures the earlier layers can withstand, and for how long, set the \emph{thermal budget}. Wafer flatness, alignment, mechanical stress and contamination all matter. A device that works on a tiny test tile may still suffer poor array yield or spatial nonuniformity at full scale.
 
 \topic{how-a-stack-can-shorten-the-scan}{How a stack can shorten the scan}
 
 Suppose we distribute converters underneath the image so that several regions can be read concurrently. To decide how much faster the camera can run, we need to know whether each measurement must finish its entire journey before the next can start. A pipeline lets a new input occupy the first stage while the previous one is still in a later stage. That requires somewhere to hold intermediate results.
 
-Consider an array divided into tiles that each feed a local converter. Transfer consumes 0.5 microsecond per selection, conversion 2 microseconds, and serialization 1.2 microseconds. If one storage element serves all three operations, 16 selections take $16(0.5+2+1.2)=59.2$ microseconds. With independent buffers the first answer still takes 3.7 microseconds, but a new one can emerge every 2 microseconds once the pipeline fills. Sixteen then take $3.7+15(2)=33.7$ microseconds.
+Consider an array divided into tiles that each feed a local converter. Moving the selected signal into the converter takes 0.5 microsecond. The converter needs another 2 microseconds to assign a number. Sending that number out one bit at a time, called \emph{serialization}, takes 1.2 microseconds. If one storage element serves all three operations, 16 selections take $16(0.5+2+1.2)=59.2$ microseconds. With independent buffers the first answer still takes 3.7 microseconds, but a new one can emerge every 2 microseconds once the pipeline fills. Sixteen then take $3.7+15(2)=33.7$ microseconds.
 
-Now double the link speed. The serial design saves 9.6 microseconds, whereas the pipelined design saves only 0.6 because conversion still sets its steady cadence. Changing vertical connection density could have the same disappointing effect if the destination circuit cannot use the extra parallel signals. Throughput analysis should therefore list the service time and storage requirements at each stage, including whether the old result can leave while the next one is acquired.
+Now double the link speed. With no overlap we save 0.6 microsecond on every reading, or 9.6 microseconds in all. With the pipeline we save only 0.6 microsecond on the first result. After that we are still waiting two microseconds for each new conversion. Changing vertical connection density could have the same disappointing effect if the destination circuit cannot use the extra parallel signals. Throughput analysis should therefore list the service time and storage requirements at each stage, including whether the old result can leave while the next one is acquired.
 
 This difference between the time to get one result and the interval between successive results explains why adding memory deep inside a processing chain can help even if it holds only a few rows. It also explains why measuring the scan of a moving target can tell us something that timing a burst cannot. A shorter delay between the first and last rows reduces distortion within a frame. A large memory after the last stage can improve burst duration without changing that delay at all.
 
@@ -132,7 +132,7 @@ Consider a 50 MP sensor producing 14-bit results at 120 fps. Ignoring overhead, 
 
 \begin{equation}t_{\rm burst}=\frac{M}{R_{\rm in}-R_{\rm out}}=\frac{1}{10.5-4}=0.154\unit{s}.\end{equation}
 
-This is about 18 whole frames of continuous operation. If three gain planes are transferred separately into the buffer, the incoming stream triples. Combining them before memory reduces traffic but commits to a particular correction and fusion method. Firmware may expose only the composite.
+This is about 18 whole frames of continuous operation. In Chapter 13 we'll meet sensors that can measure the same photograph at three gains. If we save a full image at each gain, the buffer receives three times as much data per second. Combining the three readings before storage saves space, but the photographer may then have access only to the camera's blend.
 
 \plot{buffer}{A 1 GB buffer receiving 10.5 GB/s. The first intersection with capacity ends a continuous burst. Actual cameras reserve space and may reduce frame rate before overflow.}
 
@@ -144,7 +144,7 @@ Before a match I'd try two bursts with the card, RAW format and autofocus settin
 
 Every time a digital line changes voltage, a circuit has to move charge onto or off its capacitance. At a given voltage, doubling the number of transitions per second roughly doubles the energy spent per second. That gives us a first estimate of an important cost of parallel operation.
 
-Dynamic switching power scales approximately as $\alpha C_LV^2f$, where $\alpha$ is activity, $C_L$ switched load and $f$ clock frequency. Short interconnects save energy. Replicating ADCs increases the number of active circuits. Analog bias and leakage remain even where a pure switching model predicts little consumption. At 6 billion conversions/s, a hypothetical 100 pJ per conversion alone costs 0.6 W. A rise in die temperature increases dark signal during long exposures. Digital edges can couple into the analog reference and appear as patterned noise synchronized to readout.
+Dynamic switching power scales approximately as $\alpha C_LV^2f$, where $C_L$ is the capacitance we charge, $V$ is the voltage swing and $f$ is the clock frequency. The activity factor $\alpha$ accounts for how often the circuit actually charges that capacitance in a clock cycle. Short interconnects save energy. Replicating ADCs increases the number of active circuits. Analog bias and leakage remain even where a pure switching model predicts little consumption. At 6 billion conversions/s, a hypothetical 100 pJ per conversion alone costs 0.6 W. A rise in die temperature increases dark signal during long exposures. Digital edges can couple into the analog reference and appear as patterned noise synchronized to readout.
 
 Assume a logic die consumes 1 W underneath an active area of 50 square millimeters. The average flux is 20 mW per square millimeter. Concentrating half that power in one tenth of the area raises local density to 100 mW per square millimeter. A single die temperature reading can miss a local hot stripe. An offset correction collected at idle may not describe the array during rapid bursts.
 
