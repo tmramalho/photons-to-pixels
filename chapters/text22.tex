@@ -1,143 +1,127 @@
-\chapter{Where contrast disappears}
+\chapter{Diffraction from first principles}
 
-\names{Lens MTF charts, contrast, resolution and corner sharpness}
+\names{Diffraction, diffraction limit and the sharpest aperture}
 
-Take the vest at 100 pairs per millimeter. Replace the abrupt edges of each thread by a smooth rise and fall in brightness. Let the peaks be 120 and the valleys 80 on a linear scale. Their average is 100. Would our camera report 120 and 80, 105 and 95, or something so close to 100 in both places that you would see a plain white vest?
+Compare the two folds of the vest with the runner standing still. Go from f/8 to f/16 and lengthen the exposure by two stops, keeping ISO fixed. Use a tripod. On the fold in exact focus, the centers of successive stitches are \revisit{20}{calculating-the-image-distance}{ten micrometers apart}. We are going to ask what a circular aperture does to the light between them. A row of books at an angle to the camera makes a convenient substitute for the two folds.
 
-Open a lens maker's \emph{MTF chart} and you may see a set of lines running across a rectangle. Often the horizontal axis measures distance from the middle of the picture. The very similar graph in a lens test may have the fineness of the detail on that axis. Before asking which curve is higher, look at what the person drawing it changed.
+If a review says your camera becomes \emph{diffraction limited} at f/8, is there some sense in which f/11 stops working? Focus on a title halfway along the shelf and leave the focus ring alone. At f/11 more titles may be readable than at f/8, even though the very finest print on the book you focused on has softened a little. Both observations are quite reasonable.
 
-\topic{what-is-being-transferred}{What is being transferred?}
+\topic{what-did-the-ray-drawing-leave-out}{What did the ray drawing leave out?}
 
-Imagine printing three rectangles of stripes. The dark ink and the paper are the same in each. Only the spacing changes. Photograph the sheet slightly out of focus. The wide stripes are recognizable from across the room. The narrow ones nearly disappear. Where did the light from every bright stripe go?
+In the last chapter we kept the middle of a cone of light and threw away its outside rays. The geometry gave us a smaller blur for a misplaced focus. If that were the whole story, an extremely small hole would give us an extraordinarily detailed image of almost everything. Anyone who has made a pinhole camera knows that the last part of that prediction fails.
 
-\sketch{patterns}{Compare each top rectangle with the one below it. Blurring fills in the dark stripes with light from their neighbors. Mean brightness stays nearly constant.}
+Think of the light reaching one point on the sensor as a collection of small oscillations arriving by different routes through the opening. For a single distant point and a single color, a well-focused lens has been shaped so these contributions arrive in step at the center of the image. When one is pushing the electric field upward, so are the others.
 
-Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 50 and the excursion on either side is 30. Suppose the image now swings between 65 and 35. The mean is still 50, but the brightness now rises and falls by only 15 on either side of it. The camera has preserved half the modulation. Repeat with more tightly spaced stripes and you have begun to measure the \emph{modulation transfer function}.
+\sketch{phasors}{An arrow is a compact way to record the size and timing of an oscillation. Two equal contributions can reinforce each other or cancel.}
 
-We divide the excursion by the local mean because a lens can make a corner dim without making it soft. If both 80 and 20 are halved by shading, their relative contrast is unchanged. The corner can still look noisier because it received fewer photons.
+Walk a little to the side on the sensor. The path from one edge of the opening has become longer relative to the path from the opposite edge. Some contributions are now a little late. The farther you walk, the more they disagree. A dark region can appear even though light from every part of the opening reaches it.
 
-\topic{how-can-a-stationary-pixel-blur-the-image}{How can a stationary pixel blur the image?}
+\topic{why-does-making-the-opening-smaller-widen-the-spot}{Why does making the opening smaller widen the spot?}
 
-Suppose the lens has given us perfect stripes on the silicon. Each pixel has one output number for all the light that fell on its sensitive area. If bright and dark portions fall within that area they have already been added together by the time the charge reaches the measuring point.
+Replace the circle by a slit for a moment. Choose a spot just to the right of center on the sensor. Compare the waves arriving there from successive points across the slit. Now repeat the comparison a little farther to the right. The difference in timing grows. Eventually the waves from the two edges arrive a whole cycle apart. For every contribution from the first half we can now find one in the second half that is exactly half a cycle out of step.
 
-\sketch{average}{Orange dividers bound the pixel areas. The narrow strip beneath each row shows the average within each area. A whole period in every pixel gives the same gray everywhere.}
+\sketch{turns}{Match 1 with 5, 2 with 6 and so on. Every matched pair points in opposite directions. The connecting lines mark pairs, not paths taken by light.}
 
-Now imagine a small sideways movement of the camera during the exposure. That also makes a pixel collect a mixture of nearby positions. For a pattern that varies smoothly like a sine wave, each of these operations can reduce its excursion without changing the period. This is why an engineer might choose a sine wave even if the real subject is a striped shirt.
+Now cover half the slit while you stay at that same place on the sensor. You've removed the entire second set of partners. The point that used to be dark gets brighter, even though you blocked some light. You have to walk farther from the center to find complete cancellation again. That is the part of diffraction I find easiest to remember.
 
-\sketch{contrastloss}{Start with the contrast delivered by the preceding stage. The three factors apply at one chosen spacing and direction in a linear model.}
+\sketch{airyrings}{A circular opening produces rings. These calculated patterns share a spatial scale. Each peak is normalized separately and the faint rings are brightened for visibility.}
 
-A sharpening operation may raise the measured contrast again. But once every pixel has averaged a whole cycle, a featureless gray wall and our pattern give exactly the same measurements. To tell them apart we would need another observation or an assumption about the scene.
+A round opening changes the arithmetic of the cancellation because there is more area available near the middle than at the edges. It gives us the \emph{Airy disc}, the central patch out to the first dark ring. The image of each point is spread over a neighborhood. Whether that prevents us distinguishing two threads depends on how much darker the space between them remains.
 
-\topic{predicting-contrast-at-a-chosen-spacing}{Predicting contrast at a chosen spacing}
+\sketch{spots}{Two illustrative intensity profiles add to give the orange curve. As the centers come closer, the dip between them becomes difficult to see. These smooth profiles illustrate overlap rather than the exact ring pattern.}
 
-Imagine a fabric with a gradually changing weave. At one end the stripes are a millimeter apart on the sensor. At the other they are only a few micrometers apart. Look at the image as you move toward the fine end. The pale threads gradually get darker, the dark threads get lighter, and at some point it becomes difficult to tell whether the stripes are still there. The Airy diameter from Chapter 21 gives us a length to compare with the weave. We would like a prediction for each contrast along the way.
+\topic{calculating-the-width-of-the-central-patch}{Calculating the width of the central patch}
 
-We will first do this for stripes whose brightness varies smoothly like a sine wave. There is a good reason for choosing such an unusual piece of fabric. When we blur a sine wave in the same way everywhere, its spacing stays the same. Only its strength and position change. That makes it possible to follow one pattern through the lens, the pixel and the motion of the camera with a few multiplications.
+To put distances on the ring drawing, focus on a star so far away that its wavefront is practically flat when it reaches the lens. We'll start by adding contributions from two small openings, then fill in a slit and finally restore the circular pupil. Pay particular attention to the first position at which the contributions cancel. Its distance from the center is the radius we will compare with the pixels.
 
-\topic{measuring-a-change-in-contrast}{Measuring a change in contrast}
+\topic{adding-the-waves-from-two-parts-of-the-opening}{Adding the waves from two parts of the opening}
 
-Suppose an ideal pattern varies between 80 and 120 units of brightness. Its average is 100 and the peak departure from the average is 20. Its modulation is 0.20, or twenty percent. If the image varies from 90 to 110, the modulation has fallen to ten percent. The system has passed half of the original modulation at that stripe spacing.
+Return to the electric field in Chapter 1. Two waves of the same frequency can reinforce or cancel each other depending on their phase, the position each has reached in its cycle. A difference of one wavelength in the distance traveled puts the waves back in step. Half a wavelength puts a peak on top of a trough. The amount of energy recorded where they overlap depends on the square of their combined field.
 
-For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=m$. Call the fraction of contrast that survives at frequency $f$ the magnitude $|H(f)|$. The image then has modulation $m|H(f)|$. The peaks may also move sideways, which we describe as a change in phase. A target of sharp-edged bars also contains sinusoidal components at odd multiples of its basic frequency, called odd harmonics. Its measured contrast is a combination of several transfers~\cite{m4,m5}.
+We can keep track of this with arrows. Assign each wave an arrow whose length represents field amplitude and whose direction represents phase. For a path one quarter wavelength longer, turn the arrow through a quarter turn. Add the arrows tip to tail and measure the length of the result. Two equal arrows pointing the same way give twice the amplitude. Pointing in opposite directions they give zero.
 
-One cycle means a complete bright and dark repetition. A frequency of 100 cycles per millimeter, also called 100 line pairs per millimeter, corresponds to a period of ten micrometers. In the equations below $f$ usually denotes this spatial frequency. We will write $f_{\rm lens}$ for focal length when we need both in one expression.
+At the central image point an ideal lens has compensated for the differences in optical path from all parts of its opening. The arrows agree there. Move a little to the right on the sensor. A contribution from the right edge of the opening now has a small path advantage over one from the left. For two parts separated by $u$ the path difference in the far-field construction is $u\sin\theta$, where $\theta$ is the viewing angle from the axis. At a focal-plane distance $x$ from the center, $\sin\theta\simeq x/f$ in our small-angle model.
 
-\topic{why-a-blurred-sine-wave-stays-a-sine-wave}{Why a blurred sine wave stays a sine wave}
+\topic{finding-darkness-with-pairs-of-points}{Finding darkness with pairs of points}
 
-Consider a very simple blur. Let each point appear as two equal copies, one shifted a distance $d/2$ left and one shifted the same distance right. A broad stripe survives almost unchanged because the two copies largely agree. When the separation $d$ is half the stripe period, the peak of one copy lands on the trough of the other and the result is uniform gray.
+Let the slit have width $D$ and uniform illumination. Move away from the center until the total path difference from one edge to the other is one wavelength. The arrows at the two edges now point the same way. It is tempting to predict a bright spot. But we have left out everything between the edges.
 
-We can calculate every intermediate case. Average the two cosines with arguments $2\pi f(x-d/2)$ and $2\pi f(x+d/2)$. Their sine terms cancel and the average becomes $\cos(2\pi fx)\cos(\pi fd)$. The original wave remains, multiplied by a factor that depends on frequency. A negative factor means the light and dark portions have exchanged places. An asymmetric pair could also shift the pattern by part of a cycle.
+Divide the slit in half. Pair each point in the left half with the corresponding point half a slit width to its right. The separation of every pair is $D/2$. Since the whole slit spans one wavelength of path difference, the two members of every pair differ by exactly half a wavelength. Their amplitudes cancel. Every point has a partner and the total is zero.
 
-A real blurred point is a continuous collection of displaced copies with different weights. If an object point at coordinate $s$ contributes intensity $o(s)$ and the shape of its image is $h(x-s)$, the image intensity is the sum $\int o(s)h(x-s)\dd s$. This operation is called convolution. It assumes that contributions add linearly and that moving the point moves the same shape with it. The second assumption is called shift invariance. It is often a good approximation on a small patch even if the corners of the photograph differ strongly from its center.
+\plot{slitpair}{Five sample pairs across a uniformly illuminated slit. At the first dark position the phase turns through a full cycle across the opening. Members of a pair are half a turn apart. At the center all contributions would point the same way.}
 
-Using complex arrows for the sine wave again, each shift contributes a phase factor. The weighted sum of these factors is the Fourier transform of $h$. We call it the optical transfer function, or OTF. Its magnitude is the modulation transfer function, MTF, and its angle gives the phase shift. We normalize $h$ to unit integral so that a uniform field, often called the zero-frequency or DC component, has transfer one. Overall light loss is accounted for separately in the exposure.
+Set $Dx/f=\lambda$ and we get $x=\lambda f/D=\lambda N$ for the first zero. A wider slit achieves a whole wavelength of edge-to-edge path difference at a smaller displacement on the sensor. This is the physical reason a wide opening produces a narrow central peak. Conversely, stopping down removes the widely separated parts of the wave that would have canceled one another very close to the center.
 
-\topic{getting-the-diffraction-curve-from-two-circles}{Getting the diffraction curve from two circles}
+\topic{writing-the-same-addition-as-an-integral}{Writing the same addition as an integral}
 
-We could now take the point pattern calculated in Chapter 21 and transform it numerically. For a perfect round pupil there is a more revealing geometrical construction. The field at a point was a sum of waves from all parts of the pupil. Squaring its magnitude means multiplying that sum by its complex conjugate. Every pupil location is paired with every other one in this product.
+For a point at coordinate $u$ in the slit, the phase relative to the center changes by $2\pi ux/(\lambda f)$, up to a sign convention. A convenient way to write a unit arrow at angle $\phi$ is $\exp(i\phi)=\cos\phi+i\sin\phi$. Its real and imaginary parts are the horizontal and vertical components. Adding the contributions from all positions in a uniformly illuminated slit amounts to integrating these arrows and dividing by the width to normalize the central value.
 
-Pairs with a small separation produce slowly varying interference terms as we move across the image. Widely separated pairs produce finer oscillations. For any particular frequency we need to know how many pairs have the corresponding separation and direction. Slide a copy of the pupil sideways by that separation. Every point in the overlap identifies a pair that exists within the original opening. This is why the Fourier transform of the intensity pattern amounts to correlating the pupil with a displaced copy.
+\begin{equation}\frac{1}{D}\int_{-D/2}^{D/2}\e^{-i2\pi ux/(\lambda f)}\dd u=\sinc\!\left(\frac{Dx}{\lambda f}\right).\end{equation}
 
-\plot{overlap}{Pupil overlap at three normalized spatial frequencies. For a clear aberration-free pupil the shared area divided by one disc's area is the incoherent MTF.}
+Here $\sinc t=\sin(\pi t)/(\pi t)$ with the limiting value one at zero. Its first zero occurs when the argument reaches one, precisely our pairing result. Squaring gives the intensity profile. Beyond the first zero the amplitudes cease to cancel exactly and a fainter band appears.
 
-At zero displacement the whole area overlaps. One pupil diameter away, the overlap vanishes. For intermediate displacements let $u$ be the separation divided by the diameter. The overlap consists of two identical circular segments. Each is a sector of half-angle $\arccos u$ less the triangle joining its endpoints to the center. Dividing their combined area by the area of the pupil gives
+A camera lens has an opening in two dimensions. Give each place $(u,v)$ in the opening a complex weight $P(u,v)$ to describe how much amplitude passes and whether the lens adds a local phase shift. Outside the opening this pupil function is zero. A point $(x,y)$ on the detector now receives the sum
 
-\begin{equation}M_{\rm opt}(u)=\frac2\pi\left[\arccos u-u\sqrt{1-u^2}\right],\quad 0\le u\le1.\end{equation}
+\begin{equation}U(x,y)\propto\iint P(u,v)\exp\!\left[-i2\pi\frac{ux+vy}{\lambda f}\right]\dd u\dd v .\end{equation}
 
-How far should we slide the two circles for the runner's stitches? In Chapter 21 two points on the pupil separated by a distance $d$ accumulated one full cycle of relative phase over an image distance $\lambda f_{\rm lens}/d$. Take the reciprocal to get the number of cycles per unit distance. The shift in pupil coordinates is $\lambda f_{\rm lens}f_s$ for image spatial frequency $f_s$. It equals the diameter at $f_c=1/(\lambda N)$. Above $f_c$ the incoherent optical transfer is zero. The coherent amplitude passband for on-axis plane-wave illumination has half that radius and obeys a different imaging law~\cite{go}.
+This is the Fourier transform of the pupil with coordinates scaled by $\lambda f$. In this setting a Fourier transform has a very concrete meaning. At each point in the image we add the same set of contributions with a different rate of phase change across the pupil. A defect in the lens changes some of the starting angles of our arrows. Even at the center they may then fail to agree. This scalar, paraxial calculation is the focal-plane form of Fraunhofer diffraction~\cite{go}.
 
-Thus $u=f_s/f_c=\lambda Nf_s$ in consistent units. At halfway to the cutoff, $u=0.5$, the optical modulation is already down to about 0.391. Quoting only the cutoff would tell us very little about the visibility of a weak texture there.
+\topic{what-changes-for-a-circular-opening}{What changes for a circular opening?}
 
-\topic{what-the-pixel-averages-away}{What the pixel averages away}
+The slit could be divided into two identical halves by a simple translation. In a circle the lengths of the vertical strips vary, so the previous pairing no longer gives exact cancellation at $x=\lambda N$. A more convenient way to add contributions is to take thin concentric rings inside the pupil. Symmetry tells us the answer will depend only on the distance $r$ from the image center.
 
-Even before we ask how closely the pixel centers are spaced, the finite sensitive area has an effect. Center a pixel on a light stripe. If its edges extend well into the adjoining dark stripes, the reading will be less than the peak value. If it spans exactly one complete period, it gives the same mean wherever we put it.
+Take one ring at a time. Points near its left and right edges contribute the largest delays in opposite directions. The top and bottom of the ring have no sideways displacement at all. For a ring of radius $\rho$, a point at angle $\phi$ has projected coordinate $\rho\cos\phi$ in the direction of the image point. Write $b=2\pi r/(\lambda f)$. Averaging the arrow $\exp(-ib\rho\cos\phi)$ around the ring gives a function called $J_0(b\rho)$, a Bessel function. We can take this angular average as its definition for this calculation. Multiply by the ring area $2\pi\rho\dd\rho$ and add all the rings out to the aperture radius $a=D/2$.
 
-Before sampling, a uniformly sensitive rectangular pixel averages intensity over its active width $a_x$ and height $a_y$. Its frequency response is
+\begin{equation}2\pi\int_0^a \rho J_0(b\rho)\dd\rho=\frac{2\pi aJ_1(ba)}b.\end{equation}
 
-\begin{equation}H_{\rm pix}=\sinc(a_x f_x)\sinc(a_y f_y).\end{equation}
+The last step uses the identity $\frac{\dd}{\dd t}[tJ_1(t)]=tJ_0(t)$ for the first-order Bessel function $J_1$. At the center all the arrows agree, so the total amplitude there is proportional to the area $\pi a^2$. Divide by that area and square the magnitude. With $x$ now denoting the dimensionless radius $\pi r/(\lambda N)$, the intensity pattern of a point, called the point spread function or PSF, is
 
-With full width $a_x=p$, at two pitches per repeat, $f=1/(2p)$, the response is $2/\pi=0.637$. The first zero is at $1/p$. Averaging across the pixel partly suppresses the very fine patterns that can fool a sampling grid. This makes the pixel a weak \emph{antialiasing filter}, an effect we'll see in Chapter 23. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
+\begin{equation}\frac{I(r)}{I(0)}=\left[\frac{2J_1(x)}{x}\right]^2.\end{equation}
 
-A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at two pitches per repeat along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
+The ratio tends to one at the origin. The first positive zero of $J_1$ is approximately 3.8317. Set $\pi r/(\lambda N)=3.8317$ and divide by $\pi$. The radius of the first dark ring is $1.22\lambda N$ and the first-dark-ring diameter is $2.44\lambda N$. A point has light beyond that ring. Encircled energy inside radius $r$ is $1-J_0(x)^2-J_1(x)^2$, about 83.8\% at the first zero.
 
-\topic{how-neighbors-reduce-the-contrast-of-a-stripe}{How neighbors reduce the contrast of a stripe}
+\plot{airy}{The Airy pattern on a compressed intensity scale and a radial profile. The rings look prominent in the image because the display lifts faint values.}
 
-The \revisit{12}{how-much-of-the-shirt-pattern-survives}{striped shirt} gave readings of 84 and 16 in place of 100 and zero. That was one particular spacing. Use $f$ just in this calculation for cycles per pixel, so a frequency in cycles per millimeter must first be multiplied by the pitch in millimeters.
+The central region out to the first dark ring is often called the Airy disc. For convenience the table gives its \emph{diameter} in micrometers for several wavelengths. You can reproduce any entry by multiplying the wavelength in micrometers by 2.44 and the f-number.
 
-To predict the result for wider stripes, write the ideal values as $x_i$ and the measured values as $y_i$. With leakage $a$ to either side, $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. For a cosine that completes $f$ cycles per pixel, the two neighbors are shifted by opposite phases $2\pi f$. Adding them cancels the sine terms and gives $2\cos(2\pi f)$ times the original cosine. The ratio of measured to original amplitude is therefore
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Aperture&450 nm&550 nm&650 nm\\\midrule $f/2.8$&3.07&3.76&4.44\\$f/4$&4.39&5.37&6.34\\$f/5.6$&6.15&7.52&8.88\\$f/8$&8.78&10.74&12.69\\$f/11$&12.08&14.76&17.45\\$f/16$&17.57&21.47&25.38\\\bottomrule\end{tabular}\end{center}
 
-\begin{equation}H(f)=1-4a\sin^2(\pi f).\end{equation}
+\topic{can-a-disc-wider-than-a-pixel-still-convey-detail}{Can a disc wider than a pixel still convey detail?}
 
-At $f=0$ this gives one, as expected for the wall. At $f=1/2$, one bright and one dark sample per repeat, it gives $1-4a$. Our answer of 0.68 means a software correction would need to multiply that component by 1.47. It would also amplify any noise added to that component after mixing. Where adjacent sites have different filters, the calculation must couple colors as well as positions.
+At $f/8$ in green light the diameter is 10.74 micrometers. On a three-micrometer grid it spans about 3.6 pixel pitches. Suppose we translate the star by half a pixel. The central disc still has exactly that diameter, but some sites now receive more of its light and others less. With enough photons those changes let us measure the displacement. Treating every pixel inside the disc as a redundant copy would discard real information.
 
-We can now set the shirt aside and go back to the vest. In the next calculation $f$ again measures cycles per millimeter at the sensor.
+For our vest the first dark ring at f/8 lies about 5.4 micrometers from the center of a point image. The halfway mark to the next stitch is five micrometers away. At f/16 the ring moves out to about 10.7 micrometers. More light from each point now reaches well into the neighboring gap. The dark ring is useful for picturing the scale, but a row of illuminated threads is a whole pattern of overlapping images. We need the brightness of its peaks and troughs.
 
-\topic{adding-camera-movement-to-the-calculation}{Adding camera movement to the calculation}
+Now add a second equally bright star. If the two sources are independent, their relative phase fluctuates and the detector adds their time-averaged intensities. At small separations the two patterns form a single broad hill. As we increase the spacing, a valley emerges. Rayleigh's conventional criterion puts the center of one pattern at the first zero of the other. The separation for that criterion is the \emph{radius}, $1.22\lambda N$, about 5.37 micrometers in our green example.
 
-A moving camera presents a succession of slightly displaced pictures to the pixel. If the projected image travels at constant speed during a rectangular exposure, all positions along the path receive equal weight. This is the same averaging calculation as a rectangular pixel, only now the width is the distance moved. A movement parallel to long, uniform stripes scarcely changes them. The same movement across the stripes can erase them.
+Determining the center of one known shape, distinguishing two point sources and recording the stripes on a shirt are three different measurements. Only the second motivated the Rayleigh comparison. For stripes we would like to know how much of their contrast survives the overlap of many point images. That will be the central calculation of Chapter 23.
 
-A constant-speed translation by $b$ during a rectangular exposure convolves the image along the travel direction with a box of width $b$. Its centered response is $\sinc(bf)$ for frequencies parallel to travel. Gaussian position jitter with standard deviation $\sigma$ gives $\exp(-2\pi^2\sigma^2 f^2)$. If each stage blurs a small patch in the same way throughout that patch and the responses are linear, we can multiply the transfer functions at each frequency. The magnitude of the product tells us how much modulation survives. Check what's already in each measurement. A measured image of a point made with a real lens already includes diffraction, so applying the Airy pattern again would count it twice.
+A laboratory experiment using a laser and a chart requires one more precaution. The light from neighboring openings can have a stable phase relationship. We then have to add their fields before squaring, just as we did for the two halves of the slit. The resulting valley between two peaks can depend strongly on their phase. Diffusely lit scenes are often well described by adding intensities instead.
 
-\plot{combined}{At $f/8$, 550 nm and 3 micrometer sites, diffraction and pixel integration multiply. A two-micrometer uniform smear adds another sinc. The vertical line marks the limit of unique axial sampling.}
+\study{Which aperture would I actually use for a landscape?}{With a tripod and still air, shoot a near rock and a distant ridge at f/5.6, f/8, f/11 and f/16. Start at 1/125 and let the shutter lengthen to roughly 1/60, 1/30 and 1/15 at constant ISO. Lock focus. Now compare the individual pine trees on the ridge and the lettering on a trail marker close to you.}
 
-\study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Multiply the three fractions and about 0.368 of the initial modulation survives. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
+Detail near the focus distance can soften as you stop down while detail nearer the camera improves. Decide at the size you'll actually print. For a large print of a still scene you might prefer two focus distances at f/8 to one frame at f/16. If branches move between shots, the extra depth in one exposure can be worth the diffraction loss.
 
-That numerical budget is our vest on a three-micrometer grid. Suppose we also have the eight percent mixing in each direction from the shirt. At $100\times0.003=0.30$ cycles per pixel the extra factor is $1-0.32\sin^2(0.30\pi)\simeq0.791$. Instead of 7.4 percent we have about 5.8 percent modulation. Where the ideal peaks and valleys were 120 and 80, the pattern presented to the sampler now runs from about 94.2 to 105.8. The mean stayed at 100 throughout.
+Before blaming diffraction for soft pine needles, look at the shutter times. A moving branch had eight times as long to blur at f/16 as at f/5.6. Check a stationary rock in the same plane. Alternatively lock the shutter and allow ISO to rise, then apply the \revisit{10}{which-exposure-did-we-change}{matched brightness test}. In the darker file, noise reduction can smooth away needles that the lens resolved.
 
-\sketch{vest-contrast}{One ten-micrometer repeat. Follow the peak toward the mean as each stage acts on it. The positions of the peaks stay fixed in this model.}
+\topic{when-the-familiar-diameter-needs-modification}{When the familiar diameter needs modification}
 
-To isolate the effect of light level, go back one step to the 7.4 percent we had before adding the leakage between pixels. With a mean of 100 electrons the peaks depart from the mean by only 7.4, against a typical shot fluctuation of ten. With a mean of 10,000 the departure is 740 against a fluctuation of a hundred. The optical transfer is identical. The confidence with which we can measure the weave has changed dramatically, and combining evidence across repeated stripes can help further.
+Look through a mirror telephoto lens and you may see a second mirror obscuring the center of the circular pupil. In the arrow calculation we can first add the whole circle and then remove the contributions from the central disc before squaring.
 
-Put a 200 mm lens on the camera and photograph a distant street sign. A tiny angular movement of 50 microradians during the exposure draws a ten-micrometer streak at the sensor. On four-micrometer pixels that's two and a half pixels. At 50 mm the same movement draws only 0.625 pixel. The difference is big enough to see in a 100 percent crop.
+For a central obstruction of fractional radius $\epsilon$, subtract the inner pupil transform from the outer and renormalize. The relative amplitude becomes $2[J_1(x)-\epsilon J_1(\epsilon x)]/[x(1-\epsilon^2)]$. The central core can narrow while more energy moves to rings. A narrow central spot alone can therefore be a misleading measure of perceived contrast.
 
-For the \revisit{6}{from-scan-to-motion}{horizontal motion} we measured in pixels per second, the vertical strokes of the letters lose contrast first. The horizontal strokes hold up better. Before you decide the lens is soft wide open, repeat the frame at a faster shutter speed and rotate the camera for a second series. Use a high-contrast stationary subject and compare several frames. A lens chart gives you one part of this contrast budget. Your hands supplied another.
+Close focusing changes the calculation too. As we move a simple lens away from the sensor to focus on a nearby subject, light leaving the same opening has farther to travel. For a thin symmetric lens forming an image $m$ times the size of the subject, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
 
-\topic{why-a-real-lens-can-improve-when-stopped-down}{Why a real lens can improve when stopped down}
+\topic{what-daylight-does-to-the-rings}{What daylight does to the rings}
 
-Return to the overlap picture. If different parts of the pupil introduce different phase errors, equal separations no longer guarantee equal contributions. Some of our pairs partly cancel. A region near the rim may therefore make the transfer worse at a particular frequency even though it increases the geometrical area of overlap.
+Imagine photographing a star through a succession of narrow color filters. The rings grow as the wavelength increases, and the lens may focus the different colors at slightly different positions. To predict what the camera sees in ordinary white light, add these point images, keeping each one in its actual position. Weight each by the amount of that color reaching the detector and the detector's efficiency at that wavelength. Averaging just the diameters would lose the rings and the shifts between colors. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
 
-We can describe a lens error, or \emph{aberration}, by how far each ray's optical path departs from the one that would bring the waves into step. Call that error $W$ and the transmitted amplitude $A$. The pupil becomes $P=A\exp(i2\pi W/\lambda)$. With simple defocus, $W$ grows roughly as the square of the distance from the pupil center. Spherical aberration adds higher powers of that distance, so light from the rim and the center can favor different focus settings. Try photographing a field of stars. Coma gives an off-center star a tail. With astigmatism a short streak can turn through a right angle as you move through focus. If the corners sharpen together at a different setting from the center, suspect field curvature. Color offers another clue. Lateral chromatic aberration changes the image scale with wavelength, while longitudinal chromatic aberration shifts the best focus for each color.
+Even the phrase first dark ring becomes approximate in white light. The radius where the green pattern vanishes is generally bright in the red and blue patterns. That is another reason to use a measurement that can describe a gradual reduction in contrast across the entire image, even where no completely dark ring remains.
 
-Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Could we restore the contrast in software? Dividing by $H$ would also multiply noise tenfold wherever the transfer was only 0.1. Close to zero that correction becomes unusable. Limiting the correction, a form of \emph{regularization}, leaves some blur in exchange for less visible noise.
+\problem{At 550 nm what f-number makes the first-dark-ring diameter equal to two 3 micrometer pitches?}{$N=6/(2.44\cdot0.55)=4.47$. This is a geometric coincidence between two chosen scales. No discontinuous loss takes place at that aperture.}
 
-\topic{reading-a-manufacturer-s-chart}{Reading a manufacturer's chart}
+\topic{at-f-8-on-a-102-megapixel-camera}{At f/8 on a 102 megapixel camera}
 
-First determine the horizontal axis. A common chart shows distance from image center in millimeters with several fixed frequencies, often 10 and 30 line pairs/mm. Another plots frequency for a single field location. Check whether the curves are calculated or measured, at which aperture, at which focus, with which wavelengths and whether diffraction is included. Sagittal and tangential traces compare radial and circumferential structures under the stated convention. A separation signals orientation dependence. It cannot by itself diagnose one aberration.
+Divide the GFX100S II's 43.8 mm width by its 11,648 output columns~\cite{gfx}. You get about 3.76 micrometers per sample. At f/8 in 550 nm light, the ideal Airy diameter is about 10.7 micrometers, or 2.85 sample spacings. Put a point halfway between two columns and move it a little to the right. Several readings change together and their balance changes. A spot spanning nearly three sites still carries position information. The next question is how much contrast survives at the spacing of the titles you want to read.
 
-For a 3 micrometer grid, two samples per repeat corresponds to about 167 cycles/mm. High contrast at 30 cycles/mm tells you something useful about broad texture, but is a poor constraint at 150. Comparing two format charts at the same cycles/mm can also mislead. Multiply by image height to compare cycles per picture height. Distortion correction and resampling then change the local scale again.
-
-\topic{looking-at-the-same-projected-pattern}{Looking at the same projected pattern}
-
-The narrow end of our imaginary fabric has one more surprise in store. If the pattern gets fine enough you may see broad new stripes emerge where the original weave should have been fading out. These come from the interaction between the periodic structure of the scene and the regular spacing of the measurement sites. The next chapter shows why an accurately calibrated grid can report an entirely different pattern with great confidence.
-
-\plot{tiles}{Lab 06 projects the same field in green light on both grids. Where the bars narrow, false broad bands appear on the coarser grid. Stopping down suppresses both aliases and real detail.}
-
-Follow the upper left pattern from its dark center toward the fine bands. The broad ripples in the tightly spaced region are easier to see than the individual bars that caused them. Compare the lower left, where the finer grid receives the same optical projection. Now compare across each row. Reducing the aperture has suppressed the fine variation reaching the grid itself. You can distinguish these two effects by asking whether the spacing of the visible pattern changes or just its contrast.
-
-\problem{MTF50 is the frequency at which half the original modulation survives. Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
-
-\topic{putting-a-nikon-chart-beside-a-sensor-specification}{Putting a Nikon chart beside a sensor specification}
-
-Nikon shows the AF-S DX NIKKOR 35 mm f/1.8G at 10 and 30 line pairs per millimeter~\cite{nik}. At 30, one cycle spans 33 micrometers, nearly nine pitches on the IMX571's 3.76 micrometer grid~\cite{zpro}. Even the finer curve leaves our 100-pair weave untested.
-
-Our calculation left 5.8 percent contrast at a spacing of ten micrometers. What if the camera shows crisp stripes fifteen micrometers apart? Could blur have moved them?
+Use the ten-micrometer repeat on the vest as our test pattern. If one bright thread and the gap beside it occupy a hundredth of a millimeter, a millimeter contains a hundred such pairs. How much of the original difference in brightness survives at that spacing?

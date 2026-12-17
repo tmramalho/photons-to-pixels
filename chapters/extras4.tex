@@ -30,11 +30,11 @@ On the high-gain path the circuit saves a reference called the autozero sample. 
 
 \plot{paper}{Two stages of the readout comparison. Circles use the initial design estimates. Squares use circuit voltage measurements divided by assumed pixel conversion gains. Neither series alone includes the entire noise model.}
 
-The final model adds calculated shot and reset noise to the measurements. With two paths the signal-to-noise ratio falls by 12.07 dB at the gain change. With three paths it falls by 0.40 and 4.02 dB at successive transitions. The worst drop improves by $12.07-4.02=8.05$ dB. Chapter 16 uses the earlier estimates, so its answer differs. An optical test of the complete sensor would still be needed.
+The final model adds calculated shot and reset noise to the measurements. With two paths the signal-to-noise ratio falls by 12.07 dB at the gain change. With three paths it falls by 0.40 and 4.02 dB at successive transitions. The worst drop improves by $12.07-4.02=8.05$ dB. Chapter 17 uses the earlier estimates, so its answer differs. An optical test of the complete sensor would still be needed.
 
 \topic{where-references-go-wrong}{Where references go wrong}
 
-Give each saved voltage a row in a matrix $A$ and each noise source a column. Enter the factor by which each disturbance appears in each sample, or zero if absent. With covariance matrix $K$ for the disturbances and sample weights $w$, the remaining noise variance is $w^TAKA^Tw$. A disturbance cancels if its coefficient in $w^TA$ is zero. Applying this rule to the four voltage memories of Chapter 18 can reveal a missing reset sample before drawing a single transistor.
+Give each saved voltage a row in a matrix $A$ and each noise source a column. Enter the factor by which each disturbance appears in each sample, or zero if absent. With covariance matrix $K$ for the disturbances and sample weights $w$, the remaining noise variance is $w^TAKA^Tw$. A disturbance cancels if its coefficient in $w^TA$ is zero. Applying this rule to the four voltage memories of Chapter 19 can reveal a missing reset sample before drawing a single transistor.
 
 For example, take a reset reading $R=u+b+n_R$ and a signal reading $S=u+gN+b+n_S$. Both contain a reset fluctuation $u$ and an offset $b$. Only the second contains the signal from $N$ electrons measured at gain $g$. The remaining errors are $n_R$ and $n_S$. With $w=(-1,1)$, $u$ and $b$ cancel. Now let the signal path have a fractional gain change $\delta$ affecting its baseline too. The difference acquires $\delta(u+b)$. A one-percent error acting on a 100 mV offset leaves 1 mV. Referred through $100\uv$ per electron this is ten electrons of offset. Stable terms can be calibrated, while a random component remains.
 

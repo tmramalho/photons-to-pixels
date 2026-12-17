@@ -168,10 +168,18 @@ def chain(n,rows):
   if 0<split<len(txts):line([split*w-.19]*2,[y,y+1.12],R,1,ls=':')
  save(n)
 chain('global',[('Charge memory',['PPD','Shielded well','FD + CDS','ADC'],2),('Voltage memory',['PPD','FD + SF','Hold R, S','ADC'],3)])
-frame(4.2);line([1,1],[.3,3.95],D,3)
-for y,c in [(.56,T),(3.64,R)]:line([1,9.5],[y,2.1+(2.1-y)*2.5/6],c)
-for x,s in [(4.6,'near'),(7,'focus'),(9.1,'far')]:line([x,x],[.5,3.6],B,1,ls='--');lab(x,3.88,s)
-lab(1.2,.1,'pupil');save('focus')
+axes('Sensor position relative to crossing (µm)','R minus L (pixels)',2.7)
+z=np.linspace(-55,55,111)
+for slope,tone in [(.12,T),(.06,B)]:
+ a.plot(z,-z*slope/4,color=tone,label=f'Slope separation {slope:.2f}')
+ x=-.6*4/slope
+ a.plot([x,x],[-1.7,.6],ls=':',color=tone,lw=1.1)
+ a.scatter([x],[.6],color=tone,zorder=5)
+a.axhline(.6,color=R,lw=1,ls='--')
+a.set(xlim=(-55,55),ylim=(-1.7,1.7),xticks=np.arange(-50,51,10),yticks=np.arange(-1.5,1.6,.3))
+a.legend(loc='lower left',fontsize=8,frameon=True)
+save('focus')
+
 chain('design',[('Below spill  /  paired phase measurements',['Left + right','Sequential TX','Small FD','Two values'],2),('Above spill  /  intensity only',['Both halves','Shared store','Combined FD','One estimate'],2),('Readout  /  local storage precedes row scan',['Buffer','Hold levels','Tile ADC','Calibrate'],2)])
 frame(5.4)
 line([.2,9.7],[2.53,2.53],B,.9,ls=':');line([4,4],[.35,4.8],D,4);line([9.4,9.4],[.15,4.75]);line([8,8],[.3,4.78],B,1,ls='--')
@@ -268,7 +276,7 @@ for x,y,txt in [(7.98,1.91,'Save FD level'),(8.2,1.22,'Transfer PPD and save'),(
  line([x-2,x],[y,y],R,1)
  lab(x-4.25,y,txt,size=8.3)
 save('twohold')
-# A matched patch, for Chapter 22
+# A matched patch, for Chapter 23
 from scipy.ndimage import map_coordinates
 S=768
 d=.4

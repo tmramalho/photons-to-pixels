@@ -418,6 +418,9 @@ end()
 tracks('hold','Global end, sequential readout',[('Expose all',[(0,2,T)]),('Hold row 1',[(2,2.5,B)]),('Hold row 2',[(2,4,B)]),('Hold row 3',[(2,5.5,B)]),('Read rows',[(i,i+.85,R) for i in [2.5,4,5.5]])],6.5)
 steps('storetypes',('Charge storage','Diode','Shielded well','FD later'),('Voltage storage','FD now','Save two levels','Subtract later'),('Digital storage','Measure now','Save code','Transmit later'))
 start('pupil',151);head(16,'Where do the two halves of the pupil agree?')
+txt(22,39,'R',R,11,weight=1)
+txt(22,120,'L',T,11,weight=1)
+txt(71,65,'Pupil',G,10,weight=1)
 line(39,39,39,122,G,3)
 for x,l in [(169,'In front'),(247,'At focus'),(325,'Behind')]:
     line(x,34,x,126,G,1,True);txt(x,136,l)
@@ -705,7 +708,7 @@ for j in range(2):
     txt(x+91,162,['Last reset only','All three preserved'][j],T,10.5)
 end()
 
-# Chapter 32. The sample counts, time windows and workloads are teaching
+# Chapter 33. The sample counts, time windows and workloads are teaching
 # examples. Reported numbers are identified separately in the captions.
 start('hdr30-finish',149)
 for j,title in enumerate(('Rows finish in turn','All rows finish together')):
@@ -1352,7 +1355,7 @@ txt(140,120,'Contact in the gap',R,11,weight=1)
 arr(307,40,374,61,B,1.3);txt(300,39,'0.25 ms',B,11,'right',1)
 end()
 
-# Photographic measurements in Chapter 17. Draw all comparisons at equal scale.
+# Photographic measurements in Chapter 18. Draw all comparisons at equal scale.
 from labs.hdr_room import scene, simulate, display, tone
 from reportlab.lib.utils import ImageReader
 from PIL import Image

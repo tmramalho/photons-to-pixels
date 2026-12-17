@@ -1,131 +1,261 @@
-\chapter{The optical stack above a pixel}
+\chapter{How autofocus works}
 
-\names{Vignetting, lens profiles, BSI, microlenses and optical crosstalk}
+\names{AF-S and AF-C, One-Shot and Servo AF, contrast AF, phase detection, Dual Pixel CMOS AF, cross-type points, Eye AF, subject recognition and tracking}
 
-At the \revisit{10}{concert-exposure}{concert} we saved the sign at 1/320 second and the dark stripe on the pianist's jacket gave us eight electrons. Now recompose with the pianist near the edge of the frame. The corner is a stop darker. You switch on the lens profile, the jacket brightens again, and suddenly there's more shadow noise on that side of the photograph. Where did we lose the light?
+An athlete has agreed to run toward you a few times before the race. You put an 85 mm lens on the camera, open it to f/2.8 and set 1/2000 second. In the viewfinder a little rectangle follows her nearer eye all the way down the track. You open the files at full size. In the first few you can count her eyelashes. In the next three it's the hair just above her ear that you can count.
 
-Keep the three electrons of read noise we assumed for the pianist's photograph. A patch that gave eight electrons now gives four. Multiply by two in the editor and the patch has the right average again, but the three-electron read error now looks like six on the original scale. Including photon noise, the spread is $2\sqrt{4+9}\simeq7.2$ instead of 4.1. We have a practical reason to follow the light through the last few micrometers of the camera.
+It would be useful to know whether the camera lost track of her. If it did, you might change the area in which you let it look for a face. But suppose it knew exactly where the eye was in every frame. Could you still have made those three photographs?
 
-When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
+\sketch{af-portrait}{Look down on the runner from above. The camera is to the left. In each case the photographer put the focus point on the same eye. The colored line marks the distance at which detail came out sharpest.}
 
-\topic{can-light-get-through-the-wiring}{Can light get through the wiring?}
+Ask her to stand still for a moment. Switch to manual focus, magnify the eye and slowly turn the ring through the position where the eyelashes look sharpest. On one side you begin to see the texture of the skin on the bridge of the nose. On the other, the hair above the ear. If I show you only a small crop of the soft eyelashes, could you tell me which way to turn the ring?
 
-The column wire we drew in Chapter 8 has to be made of something. So do the lines that operate the transfer gates, carry power and choose a row. Look straight down on this little neighborhood and you will find gaps through which light can reach the diode. Look from one side and the gaps in the different floors of wiring may no longer line up.
+We'll give the camera that problem first. Then we'll follow the light into the two halves of a pixel, see how a row of such pixels can tell the lens which way to move, and let the runner start again. By the end we'll be able to put a number on how far she travels while the camera makes up its mind.
 
-\sketch{backlight}{Follow the orange ray. Turning the silicon over allows the light to reach the sensitive material before encountering the metal. The colored strip is a filter.}
+\topic{which-way-did-we-miss}{What can a soft photograph tell us?}
 
-You could put a tiny lens over each opening to gather the incoming bundle and steer it between the wires. This \emph{microlens} still earns its place when you turn the silicon over and remove the wires from the path. You want the light concentrated where the correct diode has a good chance of collecting it.
+Think of the tiny reflection of the sky in the runner's eye. Take just one bright point on its rim. Some of the light from that point enters near the left edge of the lens opening, some near the center and some near the right edge. Ideally the lens brings all those paths back together at one point on the sensor. Every neighboring point on the eyelash sends its own bundle of rays to a slightly different destination. That's how we see the fine gaps between the lashes.
 
-Why can't we simply shine light into the back of an ordinary thick wafer? Think of the blue photon from Chapter 2. It may be absorbed almost as soon as it enters, leaving an electron a very long way from the intended collector. A back-illuminated device needs careful thinning and surface treatment. Success depends as much on where the electron goes after absorption as on getting the light through.
+In a real lens, turning the focus ring often moves a group of elements inside the barrel. For the moment imagine we can leave the glass alone and slide a sheet of tracing paper back and forth where the sensor would go. Catch the bundle a little early and the light still covers a patch of paper. Catch it too late and the light has crossed and spread out again.
 
-\topic{why-shift-a-perfectly-centered-lens}{Why shift a perfectly centered lens?}
+\sketch{af-cone}{Three possible positions of the paper in the same beam. Look at the footprints on the right. With a symmetrical cone, stopping equally far on either side of the crossing gives the same diameter.}
 
-Imagine standing in the center of the sensor and looking back through the main lens. The bright opening will usually be centered over you. Walk toward a corner and look again. In many lens designs the opening is now off to one side. A bundle aimed straight down through the middle of a microlens is a poor model for what arrives here.
+When the footprints of neighboring lashes spread into the gaps, dark pixels become lighter and light pixels become darker. We lose contrast. In this simple model we can arrange to lose exactly the same contrast on either side of focus. A lens with aberrations may leave other clues in the blur. We'll first see how a camera can focus even when the two soft images are identical.
 
-\sketch{chief}{The dashed boundaries mark the intended landing area. Moving the microlens toward the incoming bundle can bring the landing point back over the diode.}
+\topic{contrast-and-direction}{Why contrast autofocus sometimes goes past the subject}
 
-A ray can reach the neighboring pixel before it is absorbed. Alternatively, the ray can be absorbed in the right pixel and the electron can wander into the neighboring one. Both are called \emph{crosstalk}. You can learn something about their photographic effect without knowing which route the signal took.
+Imagine turning the ring one small step. If the spaces between lashes get brighter and the lashes themselves darker, keep turning. When the contrast starts to fall again you know you've gone past a good position. Come back, take smaller steps and try to find the peak. This is a simple form of \emph{contrast-detection autofocus}, often shortened to contrast AF or CDAF~\cite{canonAF,nikonAF}.
 
-\sketch{mixing}{Send ten of a bright stripe's hundred electrons to a dark neighbor. The total still agrees with the original exposure.}
+Try giving the camera a numerical rule. Keep the exposure fixed and take a line of six readings across the edge of a dark printed number on a white vest. Read from the dark side to the light. We'll use linear values above black and ignore noise for the first try.
 
-A camera measuring the whole pair would call this a success. Someone trying to distinguish the stripes would disagree. This explains why we shall need a test with a pattern as well as a test with uniform light.
+\sketch{af-contrast}{Read each row as a crop of the same edge. The total change from black cloth to white cloth is 80 units in both. In the sharper picture more of that change occurs between just two samples.}
 
-\topic{following-light-through-the-stack}{Following light through the stack}
+The numbers below the strips are pixel positions. In the upper strip the five changes between neighbors are 0, 20, 40, 20 and 0. Add them and you get 80. In the lower strip the changes are 0, 0, 80, 0 and 0. You still get 80. A useful trick is to square each change before adding. Concentrating the change into one jump now scores $80^2=6{,}400$, whereas the spread-out edge scores $20^2+40^2+20^2=2{,}400$.
 
-Suppose two sensors give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
+Call the lens position $m$ and the reading at site $i$ at that position $I_i(m)$. Our sharpness score is
 
-There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
+\begin{equation}C(m)=\sum_i [I_{i+1}(m)-I_i(m)]^2.\end{equation}
 
-\topic{which-photons-enter-the-count}{Which photons enter the count?}
+\sketch{af-peak}{Imagine starting at either of the two marked positions. The score alone is the same. One trial step to the right improves the picture in one case and makes it worse in the other. The positions are illustrative motor settings.}
 
-Consider 100 photons incident over the footprint of one red-filtered site. Suppose 70 pass the filter and coatings, 60 enter active silicon under that site, 50 are absorbed there and 46 carriers reach the intended diode. The external efficiency for this site and wavelength is 46\%. The collection efficiency of the absorbed population in that volume is 92\%. Suppose six more photons pass the red filter but produce electrons in the next pixel, under a green filter. Counting all 52 electrons together hides two mistakes. Six of them have been assigned to the wrong place and to the wrong color.
+The first move costs us time. The lens must move and settle enough for us to judge a new image. If the runner is approaching, the maximum may have moved between trials. In video you can sometimes see the small changes in focus as the camera checks which way to go.
 
-Imagine drawing a square around our pixel on a plan of the array. Its width is the pixel pitch, the distance from one site center to the next. Inside the square, the photodiode has to leave space for other structures. If the sensitive region covers only half the square, would that limit our efficiency to fifty percent? It would for straight, normally incident rays that simply stop when they encounter anything outside that region. A transparent curved surface above the square can change the answer.
+There's a second problem with our rule. Raise the ISO or give the camera a darker target and noisy differences between adjacent pixels can earn a high score. If two independent readings have noise variance $\sigma^2$ each, even a featureless patch contributes $2\sigma^2$ on average to each squared difference. A practical method can restrict the range of detail it measures, estimate the noise contribution and compare images at a common brightness. For a stationary, well-lit target we can take the time to judge sharpness at the very surface that will record the image.
 
-Geometric fill factor is the projected fraction of a cell occupied by its photosensitive region. Effective optical collection can exceed that fraction because a microlens redirects light. It can also fall below it for oblique incidence. In a camera, measure the response as a function of angle, wavelength, aperture and field position~\cite{h1,a15}.
+\topic{how-the-sensor-can-tell-which-way-to-focus}{How the sensor can tell which way to focus}
 
-\topic{the-route-through-a-front-illuminated-pixel}{The route through a front-illuminated pixel}
+Put the camera on a tripod facing the vertical edge of a door. Set the lens well out of focus. Hold a card in front of the lens so it covers the right half of the opening. Now cover the left half instead. Keep the card near the lens and leave the focus ring alone.
 
-The side of the wafer on which transistors and their connections are made is called the front. In a front-side illuminated sensor, or FSI sensor, light approaches from that side. Looking down from the camera lens, we may first encounter a tiny lens covering the site, then a color filter, then a stack of insulating material with several levels of metal lines embedded in it. Only after threading a way between those lines does light reach the silicon.
+Both photographs show the door. Each point on the door was sending light through both halves of the opening. We've taken away some of the light from every point. If you alternate the two photographs, the edge can also seem to jump sideways. Turn the ring slowly through focus and try again. The jump reverses.
 
-The microlens bends the incoming bundle toward an opening in the wiring. A transparent channel with a higher refractive index than its surroundings can help guide light down through the insulator. The difficulty is much like looking through a deep window recess from an angle. Even if the window looks wide open from straight ahead, one wall of the recess can hide much of it from the side. Adding another metal layer for electrical routing can make that problem worse.
+\sketch{pupil}{A view from above, with light traveling from left to right. The two lines follow the centers of bundles from opposite sides of the opening. The upper side of this drawing corresponds to the right side of the image. R starts above L and finishes below it.}
 
-\topic{what-changes-when-we-illuminate-the-back}{What changes when we illuminate the back}
+From the sensor, the opening we can see through the rear of the lens is called the \emph{exit pupil}. The glass between us and the aperture blades affects its apparent size and position. For now imagine looking through a round window. Call the picture made through its left half $L$ and the other one $R$. We'll keep those names even when a tiny lens over a pixel makes the left-hand light land on the right-hand detector.
 
-In backside illumination, abbreviated BSI, the wiring can stay where fabrication put it. The manufacturer supports the finished structures, thins the silicon from the opposite side and prepares that newly exposed surface to receive light. The color filters and microlenses now face a route into the silicon that avoids the front wiring. Looking from the camera lens, you encounter the absorbing material before the metal.
+\sketch{af-halves}{Imagine a dark door on the left and a bright wall on the right. The dashed line is a fixed mark on the sensor. In the first pair the edge in R lies to the right of the edge in L. In the last pair it lies to the left.}
 
-Why go to the trouble of thinning? Chapter 2 gave us two reasons. An electron generated far from the collecting field can recombine or diffuse sideways. Many blue photons are absorbed very near the new surface, making its electrical quality particularly important. Treating the surface to reduce active defects is called passivation. The designer must also leave enough absorbing thickness for red and near-infrared photons, some of which would traverse a very thin film. Backside illumination specifies a direction of entry. A separate choice, discussed in Chapter 13, is whether to bond an additional wafer of electronics underneath~\cite{h112}.
+We have recovered the information we lost when we let both bundles paint the same blur disc. At the crossing the two edges coincide. Before the crossing their order tells us the rays are still converging. Beyond it we see the opposite order. A camera that measures this relative displacement can usually decide which way to drive the lens from one pair of views. This is the principle of \emph{phase-detection autofocus}, or PDAF~\cite{canonAF}. The phase here describes the relative position of image features. Even though light is a wave, the camera can do this comparison with ordinary brightness readings. It never has to follow the oscillations of the light itself.
 
-\plot{stack}{Sections from the incident-light side downward. In the two-layer pixel example, active pixel devices have moved to a dedicated plane. The photodiode plane can retain transfer structures.}
+With the lens set on the runner's ear, her nearer eye is closer to the camera than the distance we've set. Its rays would come together a little behind the sensor. We catch them before they cross, as in the first pair. We should bring the focus distance closer. We'll derive why a nearer object forms its image farther back in \revisit{20}{calculating-the-image-distance}{the lens chapter}.
 
-\topic{why-the-corners-of-the-sensor-are-different}{Why the corners of the sensor are different}
+\topic{where-the-dslr-measures}{Where did a DSLR put the two pictures?}
 
-A lens whose opening is large in relation to its focal length is often called a fast lens because it admits enough light to allow a shorter exposure. The f-number expresses the focal length divided by the apparent diameter of that opening. Chapter 19 develops this geometry. For now consider one point near the corner of the scene. Rays from it can enter through different parts of the lens opening and converge on the same point of the image. A convenient representative is the chief ray, which passes through the center of the aperture stop, the opening limiting the bundle. At the sensor it can be appreciably tilted relative to the surface normal, the line perpendicular to the chip.
+The card experiment took two shots. If the runner moved sideways between them, how could we tell which part of the jump was due to focus? It would be much better to obtain both pictures at once. Long before it was practical to do this inside an imaging pixel, camera designers could give the task to a second sensor.
 
-If you look into the lens from the sensor side, the image of the limiting opening is called the \emph{exit pupil}. A corner pixel sees it off to one side. Draw a line back toward its center and you have the image-side chief ray. Draw lines toward its rim to get the spread of directions a microlens must accept.
+Think back to \revisit{6}{two-curtains}{the mirror lifting in a DSLR}. While you compose through the optical viewfinder, the main mirror sends light upward toward the focusing screen. A partly transmitting area also lets some light pass through to a smaller mirror behind it. That mirror folds the path down to a dedicated autofocus module in the floor of the camera~\cite{slrAF}.
 
-\sketch{pupil-corner}{Looking back toward the lens. The same exit pupil sends a centered bundle to the middle and an inclined bundle to the corner. A split detector can also keep track of which side the rays came from.}
+\sketch{af-reflex}{Follow the light while the mirror is down. The optical viewfinder and the focus module both receive light. When the mirrors lift, light can reach the main sensor through the open shutter.}
 
-Measure the angle of the ray from the perpendicular, first in air and then in the layer it enters. Inside a transparent layer of refractive index $n$, Snell's law gives $\sin\theta_{\rm layer}=\sin\theta_{\rm air}/n$ for a flat boundary from air. Picture a right triangle with vertical side equal to the layer thickness $h$. Its horizontal side is the distance the ray travels sideways while crossing the layer. Thus
+Inside the module, small openings select rays from different parts of the pupil. A pair of little lenses, called separator lenses, form two images of a narrow strip of the subject on light-sensitive lines. There might be just enough of the strip to see a dark eyelash, a bright gap and the next lash. That's plenty if we can recognize the same pattern on the other line.
 
-\begin{equation}\Delta x=h\tan\!\left[\arcsin(\sin\theta_{\rm air}/n)\right].\end{equation}
+\sketch{af-lines}{The detector lines in a separate module can be physically far apart. Use the marks as the calibrated positions of one feature at good focus. The change in separation gives the focus error.}
 
-For $h=2\um$, $n=1.5$ and $\theta_{\rm air}=30^\circ$, the walk is $0.707\um$, almost an entire small pixel. Offsetting the microlens toward the incoming chief ray can help. The real stack has curved interfaces, wavelength-dependent indices and a cone of rays. A fast lens supplies a wider cone than a slow lens with the same chief ray. A fixed offset cannot optimize every lens an interchangeable body might accept.
+Our paper experiment had zero separation at focus. Here the two copies have been deliberately placed some distance apart. The factory can put a sharp target at a known distance, focus carefully on the main image plane and record the line separation that goes with that setting. The module has to measure the difference from that reference.
 
-A lens is \emph{telecentric on the image side} if the chief rays arrive perpendicular to the sensor even in the corners. That makes the microlenses' job easier. The rays coming through the rim of the pupil still arrive at an angle, though, and the glass in front of the sensor changes where those rays come to focus. Replacing a camera's cover glass can therefore affect corner sharpness with certain lenses even after ordinary refocusing.
+Suppose the optical path down to the module is slightly out of adjustment. The camera may return confidently to the same lens position every time, with the eyelashes soft and the ear beautifully sharp. This repeatable error is one reason some DSLRs offer \emph{AF fine-tune} or \emph{AF microadjustment}. Random scatter from shot to shot calls for a different investigation. A fixed correction would simply move the center of that scatter.
 
-Even a well-designed offset corrects only the intended bundle of incoming directions. Stopping the lens down cuts away some of the more oblique rays. If a corner color cast changes with aperture, angle-dependent transmission through the stack is worth investigating alongside the lens itself.
+\study{Two systems in the same camera}{On the Nikon D780 the optical viewfinder uses a dedicated 51-point module, including 15 cross-type sensors. Raise the mirror for live view and the imaging sensor performs hybrid phase and contrast detection~\cite{d780AF}. Try the same lens on the same stationary target in both modes, starting each run once from near focus and once from infinity. The change of light path gives you a way to investigate a consistent difference.}
 
-Take the one-stop corner falloff literally. Eight expected electrons have become four. Applying a lens profile multiplies the corner signal by two, bringing its average back to eight. The photon noise becomes twice the square root of four, or four electrons on the corrected scale. The center had only 2.8. Three electrons of read noise at the edge have become six. A smooth blue sky may show this as grain that increases towards the corners.
+\topic{measuring-focus-from-a-pair-of-views}{Measuring focus from a pair of views}
 
-\sketch{ex-corner}{A profile makes the mean tones match. The whiskers include shot noise and three electrons of read noise. The noisier corner can remain visible after correction.}
+The mirror has to get out of the way for an exposure. While it's up, the separate module loses its view. A mirrorless camera has no such light path to begin with. How could we extract the two pictures from the silicon that has to record the photograph?
 
-To investigate, try the same focal length wide open and two stops down. Lengthen the shutter time by a factor of four to match the center. Compare the uncorrected corner-to-center ratios in each color channel. Lens vignetting often eases when stopped down. A persistent color cast suggests checking the angle of the light at the sensor as well. Two lenses of the same focal length can have different exit pupils, so their rays needn't meet the corner microlenses at the same angles.
+Imagine a very small lens over a pixel. This \emph{microlens} brings rays arriving from different directions to different positions underneath it. Put a shield over part of the collecting area and the pixel becomes more sensitive to one side of the pupil. Give another site the complementary shield. Repeat the pattern across the array and we have samples of two images~\cite{jangAF}.
 
-\topic{two-ways-to-give-an-electron-the-wrong-address}{Two ways to give an electron the wrong address}
+\sketch{af-sites}{Follow each color from the same side of the camera lens in all three drawings. The two masked sites specialize in opposite directions. A split pixel keeps both measurements under one microlens.}
 
-Suppose a photon passes the red filter and then crosses the boundary into the silicon under a green-filtered neighbor. If that neighbor collects the electron, it reports a red photon as part of its green response. This is optical crosstalk. Alternatively, the photon might be absorbed squarely under red and the electron might diffuse across the boundary before collection. That is electrical crosstalk. Both processes can produce exactly the same wrong number in the file.
+There is a price for the mask. Fewer photons contribute to that reading, and one masked site tells us little about the opposite half of the pupil. Its partner also occupies a different position in the picture. If we accidentally treated the two positions as identical, a sharp edge could appear displaced even at perfect focus. The camera has to account for the sampling pattern and may use neighboring image samples to repair the affected sites.
 
-A focused spot scanned across a cell measures their combined effect. Varying the wavelength changes the depth of generation, while changing the electrical bias can alter the subsequent drift. Together these measurements can help constrain a model of how much mixing happens at each stage. One intervention can influence both stages.
+Canon's \emph{Dual Pixel CMOS AF} gives each imaging pixel two photodiodes under the same microlens~\cite{canonAF,canonPixel}. Each collects light preferentially from one side of the pupil. Seen across a row, one set of halves gives us a strip from $L$, the other a strip from $R$. We can also combine the light for the photograph. This is why a camera can have millions of split pixels and a much smaller number of selectable AF positions. A single pair of readings does very little by itself. The camera needs enough of a neighborhood to recognize a pattern.
 
-One way to keep both the light and the electrons on the right side of the boundary is to etch a narrow trench between pixels. This is \emph{deep trench isolation}. The change in refractive index can turn light back into the pixel, and the trench obstructs electrons diffusing sideways. The choice of filling determines how much light the wall reflects or absorbs. Etching also exposes new surfaces. Unless those walls are treated, defects can release electrons in darkness. Some trenches stop short of the front circuitry. Extending them all the way through can force changes to the wiring and the electric field~\cite{dt}. At a fixed trench width $w$, the rough available area fraction $(1-w/p)^2$ falls rapidly with pitch $p$. At $w=0.10\um$ that estimate falls from 90.3\% at $2\um$ to 76.6\% at $0.8\um$.
+What does \emph{hybrid AF} on the D780 specification mean? Both phase and contrast measurements are available. For example, a camera can use the displacement to get close quickly and then check the actual image contrast near that setting. In good light the phase measurement alone may be accurate enough. The label leaves the choice of when to combine them to the designer.
 
-\plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. The total signal stays fixed while the contrast of fine patterns falls.}
+\topic{keeping-the-halves}{What would the pixel have to read?}
 
-\topic{how-much-of-the-shirt-pattern-survives}{How much of the shirt pattern survives?}
+Use the \revisit{8}{the-sequence-for-a-single-exposure}{four-transistor pixel} as a starting point. Give it two photodiodes, each with its own transfer gate, and let them share a floating diffusion, FD. Here is one possible circuit. The exact gate sequence depends on the sensor.
 
-Let the true signal alternate between 100 and zero along a row, one bright stripe and one dark stripe for every two pixels. Let each site give eight percent of its signal to the neighbor on each side and keep 84 percent. A bright site now records 84. A dark site receives eight from the left and eight from the right, giving 16. The mean remains 50, but the difference has fallen from 100 to 68. On the wall, where every site had the same neighbors as itself, there would have been no change at all.
+\sketch{af-circuit}{Only the charge paths and the follower input are shown. TX A and TX B can admit the two packets separately. RST connects the measuring node to the reset supply. The follower senses the voltage on FD.}
 
-If we know that eight percent leaks each way, restoring a difference of 68 to 100 seems easy. But that correction also magnifies any noise added later. Would we have to apply the same correction to a much broader stripe? Save the numbers 84 and 16 for \revisit{22}{how-neighbors-reduce-the-contrast-of-a-stripe}{the contrast calculation}.
+Suppose A holds 80 electrons and B holds 20. Reset FD, release reset and record its reference voltage. Pulse TX A and measure the voltage drop. Leave those electrons on FD. Pulse TX B and measure the larger drop from the original reference. In the units we learned to recover from a voltage in \revisit{11}{reconstructing-the-scale-of-a-raw-file}{Chapter 11}, we now have 80 and 100.
 
-\topic{when-a-ray-drawing-is-insufficient}{When a ray drawing is insufficient}
+\sketch{af-reads}{Three samples from one ideal linear node. The first drop gives A. The drop from the reference to the last reading gives the image. The smaller step between the last two readings gives B.}
 
-A pitch of $0.8\um$ is only about one and a half green wavelengths in air. At that scale the wave from Chapter 1 can spread at an opening and interfere with reflections from nearby structures. A practical calculation needs to determine where the electromagnetic field deposits energy and, separately, where the carriers generated at each location end up.
+To recover B, subtract 80 from 100. If we had opened both gates together and saved only the total, we could never have distinguished this pixel from one with 20 in A and 80 in B. Both would give a perfectly good image value of 100. We would have lost the very information that says which way to focus.
 
-Start with the color pattern that repeats across the array, such as the four sites in a Bayer square. Solving Maxwell's equations for the light in this structure gives us an electric field at each point. To find out where the light actually gives up energy, we also need a property of the material. In a passive nonmagnetic material represented by a complex relative permittivity $\epsilon_r$, the imaginary part describes absorption for the $\exp(-i\omega t)$ convention. With peak field amplitude $E$ and vacuum permittivity $\epsilon_0$, the local time-averaged absorbed power per volume is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$. Dividing by photon energy gives an absorption rate per volume. Weight it by the chance of reaching each diode, or use it as a source in a device calculation of drift and diffusion. High intensity in an electrically inaccessible region contributes little to a photograph.
+There are two practical catches. The node must have enough room for the sum. And a read error in the middle sample enters our estimate of A and our estimate of B with opposite signs. If that sample makes A look two electrons too large while the last sample is correct, B comes out two electrons too small. Keep that dependence in mind when we estimate focus precision. This teaching circuit illustrates one way to read a split pixel. A camera can also read the halves independently.
 
-\topic{how-a-curved-collection-path-helps-autofocus}{How a curved collection path helps autofocus}
+\topic{sliding-two-views}{How can we measure six tenths of a pixel?}
 
-A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 14 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
+Take our six readings across the printed number again. This time save both views. Suppose the transition from black to white begins slightly later in $R$. It's easy to see the offset in a drawing. Look at the rows of numbers first and try to decide whether it's a full pixel.
 
-Try comparing two views of a perfectly horizontal shelf. Sliding one view sideways hardly changes the edge. Sliding it vertically makes the mismatch obvious. A camera that can compare views in both directions has a better chance of finding detail it can use for focus. Rotating the entire pixel layout by 90 degrees sounds simple. It can change metal lengths, the neighborhood of a source follower and the coupling between TX and FD. A small periodic mismatch can then appear as a repeating texture in otherwise uniform RAW images.
+\sketch{af-shift}{The samples come from the same six positions. The third reading in R, 18, falls between the second and third readings in L. The fourth, 46, lies between 30 and 70. Can one shift explain both?}
 
-Shirahige and colleagues~\cite{af} study a twisted photodiode structure that changes the relationship between the backside collection regions and the front-side storage arrangement. Remember the two green positions in each Bayer square. In this design the pixels that measure vertical displacement occupy one of those positions. The transistors and isolation structures on the front can keep the same pattern at both. A p-type separating region and a controlled opening guide carriers between the two sides. The design problem becomes three-dimensional. Light entering at one lateral position has to reach its designated front-side store along a path that may bend.
+To test a shift of one pixel to the right, predict each $R$ reading from the $L$ reading one place to its left. For the fourth reading that predicts 30. A shift of zero predicts 70. The actual value, 46, suggests that we need to move part of the way. Start at 70 and travel toward 30. We've gone down by 24 out of a possible 40, or six tenths of a pixel.
 
-The authors use an optical simulation to determine where light deposits energy and device simulations to investigate whether carriers from those locations actually reach the intended storage node. This division of labor matters. A high simulated optical intensity in one half of a pixel establishes where pairs are generated. It says nothing by itself about whether an electron can pass the opening or becomes trapped near a potential saddle.
+Check the third position. Start at 30 and move six tenths of the way toward 10. We get 18. At the fifth position, going from 90 toward 70 gives 78. We've used the whole shape of the edge to locate a detail between pixel centers. No detector had to move sideways.
 
-Imagine illuminating this pixel from a sequence of directions $\theta$, recording the left and right signals $L$ and $R$. We would like to describe how strongly the pixel distinguishes directions even if the total intensity changes. Dividing the difference by the sum gives
+Call the shift $d$, in pixels, positive when a feature appears farther right in $R$. Our rule for a trial shift $s$ between zero and one is linear interpolation. We predict each sample, subtract the observed value and square the error before adding across the strip.
 
-\begin{equation}D(\theta)=\frac{L(\theta)-R(\theta)}{L(\theta)+R(\theta)}.\end{equation}
+\begin{equation}\widehat R_i(s)=(1-s)L_i+sL_{i-1},\qquad E(s)=\sum_{i=2}^{6}[R_i-\widehat R_i(s)]^2.\end{equation}
 
-For matched halves illuminated by a symmetric cone we expect a zero near the intended chief-ray angle. A steeper local slope gives a larger change for a small angular perturbation. Suppose each half initially has 1,000 electrons. The difference has shot standard deviation $\sqrt{2000}$ and the normalized difference near balance has standard deviation about 0.0224. With a slope of 0.04 per degree, one pair would give about 0.56 degree uncertainty in this simplified angle experiment. In a camera we compare many samples to measure the displacement between two views of the scene. We still need the lens geometry to turn that displacement into a focus adjustment.
+\sketch{af-fit}{The lower the score, the better the match. Even if the camera tried only whole pixels it would prefer one to zero. The intermediate trials show why a correction for one whole pixel would overshoot.}
 
-If ten percent of each half leaks symmetrically into the other, the sum stays fixed while the difference shrinks by a factor 0.8. The angular slope falls by the same factor. A conventional flat-field efficiency test could miss nearly the entire failure. An angle sweep on both sides of the array, repeated at several wavelengths, is a better diagnostic.
+At zero shift our three errors have magnitudes 12, 24 and 12, so the cost is 864. At a shift of half a pixel the errors are 2, 4 and 2, giving 24. At 0.6 they all vanish. We chose the data to make the arithmetic exact. Two real pupil views have noise, and the blur on one side can have a different shape from the blur on the other~\cite{punnAF}.
 
-\problem{Suppose a site keeps half its signal and gives a quarter to each neighbor. What happens to alternating sites of 100 and zero?}{The bright sites retain 50. The dark ones receive 25 from each side. Every site reads 50. Knowing the mixing fractions cannot distinguish this fabric from a gray wall.}
+You may have heard this operation described as \emph{correlation}. Imagine sliding one picture past the other and adding the products of corresponding samples at each position. A dark line lined up with a dark line, and a bright gap with a bright gap, should give a better match than a dark line on a bright gap. Subtract the mean of each strip first and both correctly aligned pairs contribute a positive product.
 
-\topic{a-back-illuminated-pixel-with-two-separate-design-problems}{A back-illuminated pixel with two separate design problems}
+For two strips $a_i$ and $b_i$ with their means removed, divide each strip by its length in the sense of the square root of the sum of its squares. The sum of the products is now the normalized correlation
 
-Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 16 we will follow the same device through a bright exposure.
+\begin{equation}\rho=\frac{\sum_i a_i b_i}{\sqrt{\sum_i a_i^2}\sqrt{\sum_i b_i^2}}.\end{equation}
 
-We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
+If one view is simply twice as bright as the other, the two factors of two, one above the line and one below, cancel. For strips scaled to unit length, the squared mismatch is $1+1-2\rho$. Maximizing correlation then gives exactly the same answer as minimizing that mismatch. Use the same comparison window for each trial. If one strip is constant the denominator vanishes. The camera should have very little confidence in that measurement.
+
+\topic{from-disparity-to-motor}{From an offset to a turn of the focus ring}
+
+We know how far apart the two images are. A lens motor has no setting for six tenths of a pixel. What do we ask it to do?
+
+Go back to the two rays crossing. Let $z$ increase from the lens toward the sensor. Call the distance of the sensor from the crossing $\Delta z$, negative if we intercepted the rays early. A ray's slope tells us how many micrometers it moves sideways per micrometer it moves along the axis. Call the average slopes from the two halves $u_L$ and $u_R$. At the crossing they have the same horizontal position. Travel by $\Delta z$ and the two centers acquire different horizontal displacements.
+
+\begin{equation}x_R-x_L\simeq(u_R-u_L)\Delta z,\qquad d=\frac{x_R-x_L}{p}.\end{equation}
+
+Here $p$ is the pixel pitch. Take $p=4\um$, $u_L=+0.06$ and $u_R=-0.06$. Our shift of $+0.6$ pixel puts the two centers $2.4\um$ apart. Dividing by $-0.12$ gives $\Delta z=-20\um$. The light from the eye would meet 20 micrometers behind the sensor. The sign agrees with our conclusion about the ear.
+
+\plot{focus}{For the same sensor position error, a wider separation of ray directions gives a larger measurable displacement. Follow the positive 0.6 pixel reading across to each line. The curves are local calibration examples.}
+
+That 20 micrometers is a distance in the picture forming inside the camera. It tells us neither the distance from eye to ear nor the required travel of a focusing group. For the next step imagine watching a technician calibrate this lens. Near our working distance, moving the motor ten counts toward closer focus reduces the measured shift by 0.20 pixel. A correction of about 30 counts should remove 0.60 pixel. Move, measure again and use the residual to refine the estimate.
+
+Small offsets matter here. If the calibrated reading at perfect focus were $+0.10$ pixel in this corner of the image, we would want to remove only $0.50$ pixel. Sending 30 counts instead of 25 would create a consistent error. Choi and colleagues measured how disparity varies with position in the frame even for patches with the same best focus~\cite{choiAF}. Their Figure 1 is a useful reminder of what goes into a calibration.
+
+\topic{orientation-and-cross-type}{Why the camera likes one edge of a door}
+
+Put a single AF point halfway up a plain door jamb. Aim it well away from the handle. The edge runs vertically, so a horizontal line of samples crosses from the dark jamb to the bright room. Our left and right views have plenty to compare. Now move the point to the horizontal lintel. Slide a horizontal edge sideways and the picture stays much the same.
+
+\sketch{af-edges}{Each dashed frame encloses the same small search area. Moving the edge sideways gives a strong change on the left. In the middle we need an up-and-down comparison. On the right, several shifts can match.}
+
+A \emph{cross-type AF point} gives us sensitivity in two perpendicular directions. In a dedicated module we can provide a second pair of lines. On an image sensor we could put some pairs of diodes side by side and others one above the other. That sounds like a small change until we try to route the wires under them. We'll examine one solution in \revisit{13}{how-a-curved-collection-path-helps-autofocus}{the optical stack}.
+
+An alternative is to share one microlens across four collecting regions in a square. Add the two readings in each column to get left and right views, or add each row to get upper and lower views. The same four measurements can supply both comparisons. This is one way to build what camera makers call multidirectional autofocus.
+
+\sketch{af-quad}{In the example, adding in columns gives 40 and 80. Adding in rows gives 50 and 70. Either route gives 120 for the full group. To measure focus we still have to compare these sums across neighboring groups.}
+
+Sony's mobile sensor documentation gives an example called \emph{RB $2\times2$ OCL}. OCL means on-chip lens. Green pixels have individual lenses, while groups of four red or four blue pixels share a lens~\cite{sonyOCL}. It's worth asking which colors actually supply a measurement when a specification promises wide autofocus coverage.
+
+Now try the railings beside the track. Every vertical bar makes an excellent edge. If they repeat every eight pixels, a shift of $0.6$ pixel and one of $8.6$ pixels can both look convincing. A larger patch that includes the end of a railing, or the previous focus distance of the runner, may settle the matter. Strong contrast and a unique match are separate properties.
+
+\topic{aperture-during-focus}{Which aperture did the camera use to focus?}
+
+Fit an f/2.8 lens, select f/8 and look at the front of the lens while somebody else half-presses the shutter. Repeat in live view or while recording video. Depending on the camera, lens and mode, the blades may be at a different position for focusing than for exposure. The aperture in the file describes the photograph. To reason about the AF measurement we need the opening at the time it was made.
+
+\sketch{af-iris}{The marks represent the average directions accepted by the two detectors. Stopping down can draw the averages closer together. A separate AF module with two small fixed openings can run out of light at one of them instead.}
+
+Suppose we stop down from f/2.8 to f/5.6 during the measurement, with the same time available for collecting light. Ideally we now have a quarter as many photons. Our two bundles can also be closer in direction. If their slope difference falls from 0.12 to 0.06, the same 20 micrometers of defocus produces a shift of only 0.3 pixel. Trace those two cases on the graph. An uncertainty of 0.1 pixel now corresponds to about 6.7 micrometers along the axis, up from 3.3.
+
+Opening the lens further helps only while the detector can use the extra rays. Imagine a dedicated module with two small windows at fixed positions in the pupil. Once both windows are fully illuminated, making the pupil wider needn't move those windows farther apart. Conversely a slow lens or a teleconverter can cut off the outer rays that a particular pair of detectors needs. On the D780, for instance, Nikon specifies that eleven of the viewfinder points support f/8~\cite{d780AF}.
+
+Stopping down for the photograph can still save a slightly misplaced eye because it narrows the blur left by a given focus error. We'll calculate the size of that forgiveness in \revisit{21}{how-a-point-becomes-a-blur-circle}{the depth of field chapter}.
+
+\topic{why-low-light-autofocus-hunts}{Why low-light autofocus hunts}
+
+Back at the track the sun has gone down. You can still see the runner clearly in the viewfinder. The camera takes the lens through focus, pauses, then comes back. Why should judging the edge have become so difficult when you can still see it?
+
+Suppose the edge rises by 20 electrons in one pixel in each pupil view. A small displacement of a tenth of a pixel changes the expected reading by about two electrons. If the uncertainty in comparing the two readings is ten electrons rms, that's a hard change to see. But the same displacement makes consistent changes at many positions along the edge. We can combine the evidence.
+
+\sketch{af-slope}{Measure how much the signal changes for the same tiny sideways shift. A dark patch can work well if it contains a steep edge. An evenly lit wall can be bright enough to saturate and still give us no position.}
+
+Call the slope of the local image $g_i$ in electrons per pixel. For a small remaining shift $d$, the difference $L_i-R_i$ is approximately $g_i d$. If we knew the slope exactly, one noisy pair would give us an estimate $(L_i-R_i)/g_i$. When $g_i$ is small, dividing by it magnifies the error. A useful way to combine several pairs is to give the more precise estimates more weight.
+
+Write $v_i$ for the variance of the difference, in squared electrons. The variance of the individual shift estimate is $v_i/g_i^2$. For independent pairs, weighting each estimate by the reciprocal of that variance gives
+
+\begin{equation}\widehat d=\frac{\sum_i g_i(L_i-R_i)/v_i}{\sum_i g_i^2/v_i},\qquad \sigma_d\simeq\frac{1}{\sqrt{\sum_i g_i^2/v_i}}.\end{equation}
+
+This is a local estimate. It assumes that we've already found the right edge, that the two views have been matched in brightness and that the slopes are known well enough. A camera measuring the slopes from the same noisy data can do worse. Correlation between samples also reduces the usefulness of counting pixels as if each supplied independent evidence.
+
+Let's use the \revisit{4}{a-noise-budget-for-a-photograph}{noise budget} for two independently read halves. Give each half 48 electrons on average near the edge and two electrons rms of read noise. Each variance is $48+2^2=52$. Subtract the two readings and the variance of the difference is $104$. Sixteen independent pairs with slope 20 give $\sigma_d=\sqrt{104}/(20\sqrt{16})=0.127$ pixel.
+
+\sketch{af-dim}{Give the camera a quarter as much light without changing the aperture. Each slope falls to a quarter. The noise shrinks as well, but the shift estimate becomes less precise. Numbers are for independent reads.}
+
+Under two stops less illumination the mean falls to 12 and the slope to five. The variance of the difference falls to $2(12+4)=32$. The uncertainty rises to $\sqrt{32}/(5\sqrt{16})=0.283$ pixel. A correction of 0.3 pixel that looked worthwhile a moment ago is now about as large as its own uncertainty.
+
+For the shared node we drew earlier we would have to change $v_i$. In general it is the sum of the two variances minus twice their covariance. Our middle read pushed the two estimates in opposite directions, which makes the variance of the difference larger. That is a real cost of the otherwise convenient subtraction.
+
+Could we raise ISO instead? Hold the light level and observation time fixed. An amplifier downstream of the two detectors multiplies the edge slope and the noise already present by the same factor. The ratio in our shift estimate stays the same. As in \revisit{10}{what-can-early-gain-buy}{the jersey test}, early amplification can help with noise added later. The camera may also use different settings for live autofocus and the photograph. A bright finder alone tells us very little about how many photons went into the measurement.
+
+The camera can collect for longer, look across a larger area, check another orientation or try a new lens setting. The runner moves during a longer observation. A larger area might include a bright fence three meters behind her. In the viewfinder you may see a sequence of tentative moves, or a very decisive move to the fence. Those experiences call for different tests.
+
+\topic{predicting-the-next-position}{When does a correct answer become too old?}
+
+Let the runner start again. With \emph{single autofocus}, commonly AF-S or One-Shot AF, the camera acquires focus and ordinarily holds it while you keep the button down. That gives you time to recompose a stationary portrait, with the usual caution that swinging the camera can change where the plane of focus cuts the face. For an approaching athlete try \emph{continuous autofocus}, AF-C or Servo AF. The camera keeps making measurements and can revise the lens position as the distance changes~\cite{canonServo,z8AF}.
+
+Suppose the eye is 10 meters away at the middle of the AF observation. It takes another 10 milliseconds to get that measurement out and decide what to do with it. Allow 15 more for the lens to move and settle and five until the middle of the exposure. These are illustrative delays. A real camera can overlap some of the work.
+
+\sketch{af-time}{With our timing the information is already 30 ms old at the photograph. A runner approaching at six meters per second covers six millimeters every millisecond. Read the distances below the same time marks.}
+
+Set the lens perfectly for 10 meters and by the middle of the exposure you'll be focused 18 centimeters behind the eye. At 1/2000 second the runner advances only three millimeters during the exposure itself. A shorter shutter time could help with motion blur and leave most of the 18 centimeters untouched.
+
+Would the error show up? For a simple 85 mm lens set near 10 meters, changing the subject distance from 10 to 9.82 meters moves the ideal image plane by about 13.5 micrometers. To check the result later, substitute the two distances in \revisit{20}{calculating-the-image-distance}{the thin-lens equation}. With the slopes and pitch of our earlier example the residual shift would be about $0.12\times13.5/4=0.405$ pixel. A fairly small shift inside the camera can correspond to a very conspicuous distance out on the track.
+
+\topic{using-the-previous-measurement}{Using the previous measurement}
+
+If the eye was at 10.12 meters twenty milliseconds before we measured 10.00, we have a way to anticipate the next position. The distance changed by $-0.12$ meter in $0.020$ second. That gives us a velocity of $-6$ meters per second. Continue at the same speed for another $0.030$ second and the target distance is $10-6\times0.030=9.82$ meters. This is a first example of \emph{predictive autofocus}.
+
+\sketch{af-lead}{The two filled dots are measurements. The line beyond the second dot is a prediction. The open circle marks where the lens would be set if we simply held the last reading.}
+
+There's a cost to extrapolation. Write the earlier distance as $s_1$ and the latest as $s_2$. For our timing, the amount we project forward is one and a half times the change we just saw. Our estimate for the next photograph becomes
+
+\begin{equation}\widehat s=s_2+1.5(s_2-s_1)=2.5s_2-1.5s_1.\end{equation}
+
+If each measurement has an independent uncertainty of two centimeters rms, the prediction has an uncertainty of $2\sqrt{2.5^2+1.5^2}=5.83$ centimeters, even if the runner keeps a perfectly steady pace. For an approaching sprinter that might be a good trade for avoiding an 18 centimeter lag. Point the camera at a stationary portrait and you'd pay for a prediction you never needed.
+
+Longer histories can smooth out measurement noise. A runner slowing abruptly or a bird turning toward you can make that history misleading. A camera can also work in lens coordinates once it has a calibration, and it has to allow for the speed at which the lens can actually respond. The calculation here lets us explore the choice a designer faces without assuming we know a manufacturer's tracking algorithm.
+
+Nikon describes 120 autofocus calculation cycles per second in the Z9, together with subject detection and communication between body and lens~\cite{nikonAF}. That's an interval of about 8.3 milliseconds between calculations. Can we replace our 30 milliseconds by 8.3? We'd need to know how old the observations were, when the command reached the lens and how long the lens took to get there. Several commands could be in progress at once.
+
+\topic{eye-af-and-distance}{How did the camera find the eye?}
+
+Imagine two runners crossing. Both faces contain eyes, both have contrast and the phase measurements for each can be impeccable. The camera still has to decide whose distance should drive the lens.
+
+Take the four choices you often see together on a camera screen. A single point or a wide area tells the camera where it may look. A subject setting such as People or Birds tells it what to look for. Tracking tries to keep the same subject selected as it moves. AF-S or AF-C affects what the camera does with subsequent focus measurements. Depending on the camera, some combinations are available only in particular modes.
+
+\sketch{af-track}{The runner with the dark vest passes behind a second runner. The distance to the nearer face is a valid measurement. The photographer would prefer the camera to ignore it.}
+
+On the Nikon Z8 you can choose a subject type and use 3D-tracking in continuous AF for stills. Start the point over your runner and see where it goes when she crosses another athlete~\cite{z8AF}. If it follows the wrong person, a smaller initial search area or a different starting point can help. The camera may have focused very accurately on its new subject.
+
+Sony illustrates a related problem in its description of Real-time Recognition AF on the Alpha 7R V. The examples show how an estimate of body pose can help keep track of a person who turns away or whose face is briefly hidden~\cite{sonyPose}. An outline of the head can remain a useful guide to where the eye will reappear. While the eye is hidden, no phase detector can see the eyelashes through the back of the head.
+
+There is also a different use for machine learning inside the focus measurement itself. Give a model a small patch of dual-pixel data, ask which of several lens positions would give the sharpest picture, then compare its prediction with a series of images taken through focus. The target in this experiment is a lens setting. Nobody needs to label an eye.
+
+In one such test Herrmann and colleagues used 49 possible focus indices. For the single-frame task they report a mean absolute error of 3.1 index steps for their model and 11.3 for the best baseline in that comparison~\cite{learnAF}. An error of three positions on their lens cannot tell us how many eyelashes will be sharp on ours. We'd need to know the spacing of those settings, our working distance, the aperture and the size of the final picture.
+
+\problem{A runner approaches at six meters per second. Measurements arrive every 10 ms, each with a delay of 25 ms from the time it sampled the eye. The lens takes another 15 ms to respond. How far behind is a controller that aims for the most recent measured position as soon as it arrives?}{At the instant that command takes effect, its observation is 40 ms old. The runner has covered 24 cm. A new observation every 10 ms is helpful for estimating speed. The controller still needs to predict ahead by the age of the measurement when the lens reaches its destination.}
+
+\topic{a-test-for-the-next-shoot}{What would you change for the next run?}
+
+Start with the runner standing on a mark. Put a strip of textured cloth at the distance of the eye and a sloping ruler beside it. Focus on the cloth, keeping the ruler outside the focus area, and use the ruler only to see where the sharpest detail landed. Make several exposures, deliberately starting the lens on alternate sides of focus. Try a magnified manual focus exposure as a reference.
+
+If the results scatter in weak light, keep the distance fixed and illuminate the target. Then rotate a target with a single strong edge through a right angle. An improvement with light suggests we were struggling to measure the shift. A strong dependence on orientation suggests the edge was poorly placed for the available detectors. A consistent offset in good light, especially in just one of the two D780 modes, is a reason to check calibration.
+
+For the moving test give the runner the same route in both directions. Look for the sharpest plane in the burst. If it consistently falls behind an approaching subject and in front of a receding one, the sign reversal makes delay a good suspect. If a second person gets the sharp eyelashes, look at the selection and tracking settings. If every bright edge across the frame trails off in the same direction, check for camera movement before changing the focus system.
+
+\study{Try the calculation}{In Lab 13 you can slide the two views of the printed number past one another, dim the light and make the runner change speed. Compare a wrong estimate of the distance with an accurate estimate that arrived late. Both can leave the ear sharp.}
+
+Finally, repeat the stationary test with the eye near a corner of the frame. We assumed that light from one half of the lens reliably found its way to the intended half of a pixel. Toward the corner the whole bundle can arrive at a slant. What would happen if some of the electrons intended for one half ended up in the other? To find out we'll follow the light through the few micrometers above a photodiode.

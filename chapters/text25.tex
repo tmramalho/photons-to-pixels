@@ -1,153 +1,103 @@
-\chapter{Computational photography}
+\chapter{Why cameras differ in size}
 
-\names{Bayer and Quad Bayer, pixel binning, Night mode, HDR+, Super Res Zoom and local tone mapping}
+\names{Sensor format, crop factor, optical zoom and stabilization}
 
-At the shop, the red lettering on the glass crosses the white price tag and a reflection moves behind both. One pixel might receive light from both the paint and the reflected face. Its neighbor might see mostly white paper. In the rendered photograph you can ask for red, green and blue at any point. Let's see how much judgment went into the green value on the edge of the price tag.
+You're across the street from a secondhand camera shop. The window, a white price tag and a pedestrian's reflection fit the composition. Keep the viewpoint and the size of the print fixed. You need 1/250 second to hold the reflection still. If you replace the camera with a pocket zoom, which other settings should you copy?
 
-\topic{how-do-we-borrow-a-color-without-borrowing-the-wrong}{How do we borrow a color without borrowing the wrong object?}
+Use \revisit{21}{what-if-the-camera-body-changes-too}{the matched-view experiment}. Suppose the second sensor is half as wide and has the same shape. A 25 mm lens gives roughly the field of the first camera's 50 mm. At f/4 both put about the same light per unit area on axis. Now the smaller camera gets a quarter as much light over the whole picture. Open the 25 mm to f/2 and both entrance pupils are 12.5 mm across. The extra two stops buy back that light if the smaller zoom can open that far. Adjust the ISO for matching brightness. We have already placed a fairly demanding condition on a pocket lens.
 
-Cover the red and blue positions of \revisit{11}{which-color-does-the-number-825-describe}{our RAW tile}. The green we need lies in a hole. There are green samples immediately above, below and to either side. If one side of the hole is on the white tag and the other is on the black numeral, is the average of the two a good estimate?
+Pick up a compact camera with a long zoom and look at the front of the lens. Now find a lens with the same advertised reach for a full-frame body. How can a piece of glass you could cover with a thumb do a job that seems to require a much larger lens on the other camera?
 
-\sketch{demosaic}{Numbers are green readings. We want green at R. The blue sites give no direct green measurement in this simplified model.}
+\topic{which-dimension-did-we-agree-to-keep}{Which dimension did we agree to keep?}
 
-The pixel above gives 20 and the one below 21. To the left we find 20, but to the right we get 82. The average of all four is nearly 36. If the price tag begins just to the right, that answer would put part of the white tag inside the red letter. The pair along the edge suggests a value near 20.5. A real demosaicer can compare several directions and ask whether the other color channels support that interpretation.
+Imagine projecting a slide onto a small card and then onto a larger one. If the image just fills each card, the same tree appears on both, branches and all. But you need a physically wider image of the tree for the larger card. For a camera in a fixed position we make the projected tree wider by increasing the focal length.
 
-A \emph{Quad Bayer} array puts groups of like-colored filters together. Combining a group into one result, often called \emph{binning}, is useful in dim light. Keeping every site gives us more positions, though the missing colors still have to be estimated. And there is another way we might get the missing measurements.
+\sketch{formats}{A 1.0-type designation is a historical format label. Use the active dimensions in millimeters when drawing the actual rectangles.}
 
-\topic{what-if-the-camera-moved-half-a-pixel}{What if the camera moved half a pixel?}
+Say the small sensor is half as wide and half as tall. You can photograph the same tree with half the focal length. Keep the f-number and you can halve the diameter of the entrance pupil too. This second reduction is where the pocket camera gets much of its advantage. The large camera needs a greater diameter and space to redirect the bundle across a larger image.
 
-Make a second photograph after a tiny movement of your hand. It looks like exactly the same shop. Line up the lettering on the glass in both pictures. The letters now coincide, but the edges of the pixels that recorded them may fall in slightly different places.
+What does the smaller camera pay in return? A given square millimeter of sensor receives roughly the same light at the same f-number and shutter time, allowing for transmission and shading. There are only a quarter as many square millimeters. If we compare the same portion of the tree in equal-sized prints, it was made with roughly a quarter of the photons.
 
-\sketch{subpixel}{The orange line stays attached to the glass. Compare the gray values of the sites that straddle it in the two exposures.}
+\sketch{tele}{At the long end of a zoom a modest f-number can still require a large opening. These are entrance pupils, so a ruler across the front element need not give these exact values.}
 
-The site partly covered by the letter may have been mostly covered in the first frame and only slightly covered in the second. Together those proportions tell us something about where the edge lies inside a pixel. A color filter in the second exposure can also sample a place where a different filter sat in the first. Multi-frame super-resolution tries to use these extra measurements while accounting for the blur and for errors in the estimated movement.
+\topic{would-cropping-a-wider-photograph-work-just-as-well}{Would cropping a wider photograph work just as well?}
 
-\topic{what-happens-to-the-person-in-the-reflection}{What happens to the person in the reflection?}
+Suppose you're standing at the edge of a field and the camera has run out of optical zoom. A bird occupies half the width and half the height you wanted. You can enlarge the central rectangle to put the bird in the right place in the final composition.
 
-No single shift lines up both the glass and the walker. A practical burst algorithm can choose a reference picture and test which other measurements agree locally. A window frame may benefit from every exposure. A moving cheek may have to rely almost entirely on the reference.
+\sketch{cropbox}{Only the dark rectangle contributes to the enlarged image. Resizing the file can increase the output dimensions but leaves the number of original measurements unchanged.}
 
-\sketch{align}{Equal weights and equal noise give a square-root improvement in signal-to-noise ratio. The number of usable frames varies across the photograph.}
+If a longer lens at the same f-number had projected the bird across twice as many rows and columns, we'd have four times the area collecting light from it. We'd also be more sensitive to small changes in the direction the camera points. A lens or sensor that moves to compensate can help with your hands. It cannot hold a bird's wing in place during an exposure. This is why an impressive stabilization figure and a noisy photograph of a moving animal can coexist.
 
-That is how a phone can produce a remarkably clean wall and a grainy face in the same patch of illumination. We'll build up the processing from the colors each filter measures and then ask how many independent observations of each part of the picture we really have.
+\topic{sizing-a-portable-camera}{Sizing a portable camera}
 
-\topic{reconstructing-the-shop-window}{Reconstructing the shop window}
+A well-used pocket zoom sits in a drawer. Its body is small, the lens disappears almost completely when you turn it off, and one control takes you smoothly from a group portrait to a distant detail. Now imagine replacing the sensor with one of the much larger chips discussed in Chapter 24. The chip itself looks flat enough to fit inside the case. What else would have to change?
 
-Our shop window raises a question that even perfect alignment cannot answer. What exactly did the filters measure before the processor put a red, green and blue value at every position? We need a model of that measurement before we can decide how to interpolate the missing readings or which parts of a burst should be combined.
+We will try to keep the field of view, the maximum aperture expressed as an f-number and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
 
-\topic{what-does-a-red-pixel-measure}{What does a red pixel measure?}
+\topic{scaling-the-wide-end-of-a-zoom}{Scaling the wide end of a zoom}
 
-Picture a red-painted letter under daylight. At each wavelength some light reaches the paint, some fraction of that light is reflected toward us and some fraction of the arriving photons produces a signal in the camera. A red filter can admit a broad range of wavelengths. The electron count adds their contributions, losing the identities of the individual photons.
+For a subject far away, the horizontal field is set by the ratio of image width to focal length. A 28 mm lens on a 36 mm wide sensor gives a ratio of $36/28$. Keeping this ratio on a sensor 6.2 mm wide calls for an actual focal length of $28(6.2/36)=4.82$ mm. The number 28 might still appear in an advertisement as an equivalent focal length, but the physical pupil at $f/2.8$ is calculated from 4.82.
 
-Call the incoming spectral photon exposure $E(\lambda)$, the reflectance $R(\lambda)$ and the channel sensitivity $s_c(\lambda)$, including the optical and detector factors for this fixed geometry. For channel $c$ the expected count is
+Here are five versions of that lens. We match horizontal view and keep $f/2.8$ throughout. The calculation sets aside distortion and changes in focus distance. The different image heights mean the vertical views may differ slightly.
 
-\begin{equation}y_c=\int E(\lambda)R(\lambda)s_c(\lambda)\dd\lambda .\end{equation}
+\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Image width (mm)&Focal length (mm)&Pupil (mm)\\\midrule 6.2&4.82&1.72\\13.2&10.27&3.67\\23.5&18.28&6.53\\36.0&28.00&10.00\\43.8&34.07&12.17\\\bottomrule\end{tabular}\end{center}
 
-Imagine dividing the visible range into thirty narrow bands. We have thirty unknown reflected intensities and even an ideal color triplet supplies only three weighted sums of them. Many different spectra can satisfy the same three equations. Such matches for a given observer or instrument are called metamers. Change the light source or the sensitivities of the observer and a match can disappear.
+Read down the last column. By the time we reach an APS-C width of 23.5 mm we need a pupil nearly four times as wide as the one in our little camera. That may still sound manageable. The harder test is to zoom in without making the lens darker.
 
-A camera first needs a reference for neutral colors. White balance multiplies the channels by different factors to make a chosen neutral surface come out neutral. A color matrix then mixes these scaled readings to approximate a standard set of color coordinates. Imagine doing the color conversion one wavelength at a time. For each output channel, the weight we want to give each wavelength traces out a curve called a \emph{color matching function}. To get every spectrum right, we would have to reproduce each of those curves by multiplying the camera's three sensitivity curves by fixed numbers and adding them. Otherwise calibration under one light and set of surfaces leaves room for errors under another.
+\topic{what-happens-at-the-long-end}{What happens at the long end?}
 
-Suppose a neutral target yields 1,200 red, 2,000 green and 800 blue electrons. Scaling red by 1.67 and blue by 2.5 equalizes means. Blue shot noise becomes roughly $2.5\sqrt{800}=70.7$ in the scaled units while green is 44.7. This does not imply more blue photons. A subsequent color matrix $M$ transforms a covariance $\Sigma$ to $M\Sigma M^T$, generally producing correlated color noise.
+Take a fivefold zoom. Our little lens now has a focal length of 24.1 mm and needs an entrance pupil of 8.6 mm at $f/2.8$. The APS-C version needs about 91.4 mm of focal length and a 32.6 mm pupil. The full-frame version needs a 50 mm pupil. These numbers are the apparent diameters seen through the front optics. Mounts, focusing mechanisms and enough glass to admit the edge bundles still have to fit around the optical design.
 
-Here $\Sigma$ is a table containing the variance of each channel on its diagonal and the covariances between pairs off the diagonal. If two output colors both use the same noisy blue reading, an error in that reading can move both of them. This is why estimating color noise after processing often requires more than a standard deviation for each channel.
+If we let the APS-C lens narrow to $f/5.6$ at the long end, the pupil diameter requirement falls by half. At a fixed shutter speed the irradiance falls by a factor of four. A familiar change printed on the front of many compact zoom lenses now has a physical explanation. We have traded two stops of exposure at maximum zoom for a less demanding opening.
 
-\topic{filling-in-a-missing-green-sample}{Filling in a missing green sample}
+Before doing this calculation for a camera in a shop, check the units on the box. The label \emph{one-inch type} comes from the days of video tubes. A common sensor in that class measures 13.2 by 8.8 mm, giving an active diagonal of about 15.9 mm. Using 25.4 mm for the diagonal would make our estimate of the lens size far too large. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
 
-\plot{cfa}{Bayer and grouped mosaics. The third panel shows four shifted exposures sampling one scene point through different filter positions. Accurate registration is part of the measurement.}
+\plot{formats}{Representative active rectangles at common scale. The diagonal naming convention is deliberately omitted. Small variations in aspect ratio change equivalent focal lengths.}
 
-At a red site in the Bayer tile, we have a green sample immediately above, below, left and right~\cite{bf}. Estimating what green would have measured at the red location is part of demosaicing. On a smooth wall it makes sense to average those four neighbors. What happens if the red location is just inside the bright side of a vertical window frame?
+The outer rectangle matters beyond the lens. A shutter has to cover it and a stabilization mechanism may need to move it within a larger illuminated circle. A larger format also leaves less room for those mechanisms in a case of fixed width. Chapter 20's telephoto arrangement can reduce the distance to the focus. Folding a path around a prism can change which dimension of the body carries that distance. Either design must still pass the beam.
 
-Suppose the upper, lower and right neighbors are near 200 and the left neighbor is near 40. The average is 160, even though the vertical neighbors agree that the edge runs straight past us. An edge-aware method compares the variation in different directions and may use the two vertical samples, giving about 200. We have introduced a useful assumption about continuity along the frame. A tiny green dot at the missing location would challenge it.
+\topic{three-ways-to-fit-a-camera-in-a-pocket}{Three ways to fit a camera in a pocket}
 
-A different approach uses the high-frequency structure in the measured red channel to correct an interpolated green estimate~\cite{dm}. This works well when a change in illumination or texture affects the channels together. On a fabric woven from saturated threads the colors can change independently, and the assumption can produce false color.
+A compact in the style of a Lumix FS10 has a little freedom when it is turned on. Its lens barrel can extend into the air in front of the camera. During use the groups have more room to separate than you might guess from the thickness of the closed case. Moving those groups together can change focal length while maintaining focus on one sensor.
 
-A grouped Quad Bayer or Tetracell-style layout repeats a color over a block of neighboring sites. In dim light the same-color group is easy to sum. At high resolution a remosaic algorithm estimates values on a more conventional mosaic or reconstructs RGB directly. Examine the spatial sampling of the actual filters before interpreting the mode's nominal pixel count.
+A phone is generally expected to remain about the same thickness during use. A common alternative is to install several camera modules, each with a fixed focal length. Software chooses a module or combines information from several to make intermediate pictures. One module may send its light along the body through a folded path. The apparent convenience comes with a new optical problem. Each lens sees the scene from a different place.
 
-\topic{when-to-combine-the-photographs}{When to combine the photographs}
+Try holding up a finger in front of a distant window and looking with one eye at a time. The finger changes position relative to the window. To estimate the effect between phone modules, take a sideways separation $B$ and draw the two sight lines to a point at distance $Z$. The difference in small angles is approximately $B/Z$. Multiplying by focal length gives displacement on the image plane. Express focal length in units of pixel pitch to get displacement in pixels.
 
-Suppose one frame gives a linear value of 100 and another 400 at the same location. Their mean is 250. If we first apply a square-root tone curve and then average, the result is 15. Inverting that curve gives 225. Both sequences use the same readings and the same two operations. Their disagreement illustrates why we usually prefer to perform a physical exposure calculation before a nonlinear rendering step.
+That apparent change of position is called \emph{parallax}. Once we match the image scales and align the viewing directions, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
 
-Imagine processing a burst yourself. First subtract the black level, correct defective sites, put the readings on a linear scale and compensate for lens shading. Now align the frames and combine the measurements that agree. Once you have one mosaic, you can fill in the missing colors, convert to the desired color space and reduce noise. Finally choose a tone curve, sharpen and encode the result. A camera may combine several of these steps. Why care about the order? Shading correction multiplies noise toward the corners. Interpolation correlates noise and can create false colors. Tone curves destroy proportionality to photons. Consequently an estimator derived for independent linear Poisson counts cannot be applied unchanged after arbitrary rendering.
+A third approach is to give up the optical zoom. A fixed-lens APS-C compact in the Ricoh GR class lets the optical designer optimize one field of view, one sensor stack and one image circle within the available space. A fixed prime on a compact full-frame body follows the same general reasoning. Which compromise works depends on whether the picture you want needs the reach of the old zoom, the light collection of a larger pupil or the convenience of always having the camera in your pocket.
 
-Use the \revisit{11}{why-a-slope-reveals-the-gain}{photon transfer fit} to give a denoiser a map of the expected variance at each brightness. It works on the linear readings we measured. After a tone curve, equal changes in the input no longer have equal effects everywhere. One deliberate use of this is the transformation $2\sqrt{y+3/8}$ for Poisson counts $y$. Its slope is roughly $1/\sqrt y$, so it makes the noise more nearly uniform at moderate counts. Low counts need a careful inverse and read noise calls for a modified model.
+\topic{how-much-advantage-does-the-extra-area-buy}{How much advantage does the extra area buy?}
 
-\topic{why-take-eight-short-exposures}{Why take eight short exposures?}
+Suppose two formats have the same aspect ratio and one is twice as wide. Match the view and f-number, as in the \revisit{21}{what-if-the-camera-body-changes-too}{portrait comparison}. We now use twice the focal length and twice the pupil diameter. We can explain the gain in two equivalent ways. The wider pupil collects four times as much light from the chosen scene. Or the same irradiance falls on four times the image area. Multiplying these two factors together would count the same photons twice.
 
-The original HDR+ paper describes a burst of similarly exposed RAW frames, alignment and a robust frequency-domain merge~\cite{e4}. Underexposing each frame enough to protect bright regions preserves highlights. Combining many weak observations improves the precision of shadows. Later bracketing variants can add longer exposures where motion permits~\cite{br}. The name of an app setting alone does not identify the capture sequence.
+For a studio comparison, the GFX100S II's stated active dimensions are 43.8 by 32.9 mm and the IQ4 150 specification gives 53.4 by 40 mm~\cite{gfx,iq}. Their areas are about 1,441 and 2,136 square millimeters. The ratio is 1.48, or 0.57 stop of total incident photons at equal irradiance. The corresponding shot-limited SNR factor is $\sqrt{1.48}=1.22$. Matching depth of field by adjusting aperture changes the result. Changing studio flash energy changes it again.
 
-There is an important difference from \revisit{15}{combining-readings-in-a-photograph}{combining two gains}. If a particular shadow collected three electrons this time, both gain channels inherit that three. Another exposure of the shop can collect five. With a steady patch we can use that new draw to estimate the underlying brightness. With the moving reflection we first have to establish that it is the same patch.
+\study{A scan-time penalty}{Assume both formats use the same pitch and the same line time. More rows take proportionally longer to scan even though horizontal conversion is parallel. If the output port is the constraint, total pixel count instead sets a lower bound on time. One nominal 151 MP, 16-bit payload occupies about 302 MB uncompressed. Ten exposures need about 3 GB before previews or metadata. That can make tethering and storage more visible than sensor readout in a studio.}
 
-The \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{cost of reading separately} applies in time too. For $M$ frames of $S$ electrons each the sum has variance $MS+Mr^2$. One long exposure has variance $MS+r^2$ if it stays linear. Eight frames of four electrons each with $r=2$ give an SNR of 4.0 against 5.33 for the long exposure. We pay for seven extra reads to keep a choice of instants for the moving face.
+The comparison becomes particularly interesting with studio lighting. If the larger camera must stop down to keep the whole object sharp, increasing flash energy can restore some of the advantage. If the flash is already at full power and its pulse fits inside the exposure, a slower shutter will only add ambient light. For a stationary product we could move the lights closer, change the framing or use a wider aperture and combine several focus settings. The camera alone cannot determine the outcome.
 
-\plot{burst}{Eight short observations compared with a single exposure of equal total duration. The deficit is largest in the read-limited regime. The long-frame curve assumes no clipping or motion.}
+\topic{what-happens-when-your-hand-moves}{What happens when your hand moves?}
 
-The arithmetic becomes more intuitive if we count how many times we paid for readout. In either case we collected 32 electrons on average and incurred 32 units of shot variance. The eight reads added another 32 units of variance, while the single read added only four. If the lettering remains in range and the camera is perfectly still, the single exposure has a real advantage. Let the person move during that interval and we may prefer just one of the short observations of the face.
+A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Either system has to detect the movement, travel far enough to compensate and keep up when your hand changes direction. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
 
-\topic{how-to-line-up-the-window}{How to line up the window}
+Back at the shop, suppose stabilization lets us go from 1/250 to 1/30 second. That buys the sign about three stops if the lights are steady. The pedestrian's reflection travels roughly eight times as far while the shutter is open. Decide whether the reflection is part of the story before giving the smaller camera credit for those three stops.
 
-Pick a sharp frame to define the desired viewpoint and instant. Reduce the images in size and find a shift that approximately lines up the window frame. At a small scale even a large displacement occupies few pixels. Refine the estimate on progressively finer images and allow different small regions, or tiles, to move by different amounts. This sequence of scales is called an image pyramid.
+Take a pair of cameras whose focal lengths and sensor widths differ by a factor of two. The larger image moves twice as far in micrometers for the same rotation, but it also needs half as much enlargement to fill a print. Motion relative to the print is therefore much the same. If the large camera has many more pixels across the width, inspecting both at one display pixel per sensor pixel can give the opposite impression. It is revealing smaller angular errors.
 
-To see how we could measure a local translation $d$, try a candidate displacement and compare each sample of $I_1(x)$ with $I_2(x+d)$. Square the differences so positive and negative errors cannot cancel, give reliable sites greater weights $w_x$ and add. We choose the shift that minimizes $\sum_x w_x[I_1(x)-I_2(x+d)]^2$. This is a form of image registration.
+We can now put a number on what stabilization bought us at the shop. With eight times as many photons from the price tag, the signal-to-noise ratio of the lettering can improve by $\sqrt{8}$ when shot noise dominates. Would the same calculation tell you how clearly you could see the pedestrian's expression? By the end of the exposure the light reaching a pixel that started on the eye may be coming from the cheek.
 
-Try it on a featureless pane. Many shifts fit equally well. A vertical window edge helps us estimate horizontal motion but leaves motion along the edge nearly undetermined. A corner supplies both directions. Mathematically, the first-order calculation uses the matrix $\sum_x w_x\nabla I\,\nabla I^T$, where the gradient $\nabla I$ contains horizontal and vertical slopes. Imagine nudging one image first along the edge and then across it. How quickly does the disagreement grow in each case? The matrix picks out the directions of greatest and least change. Its two \emph{eigenvalues} measure how strongly a displacement in each of those directions affects the match. A very small eigenvalue identifies a direction in which the observations give little guidance. This ambiguity along an edge is known as the aperture problem.
+A phone can tackle this last problem with a sequence of short pictures. It can combine many observations of the stationary lettering and fewer of the moving face. To see what that buys, we need to understand how a camera constructs even one full-color picture from its measured samples before we ask it to combine several.
 
-Once the images line up as well as we can manage, how large a difference should we tolerate before rejecting a sample? Start with the shot and read variances of the two measurements, then allow for uncertainty in the alignment. If registration uncertainty has covariance $\Sigma_d$, first-order residual variance includes $\nabla I^T\Sigma_d\nabla I$. Even a tenth of a pixel matters on a steep edge. Reject or downweight inconsistent observations. Robust rejection tends to leave moving areas noisier because their effective frame count is smaller.
+\problem{A phone crops the middle half of the image width and height for a digital zoom. What is the photon cost for the retained image?}{One quarter of the original area remains. Under uniform illumination the retained signal is down two stops in total, and shot-limited SNR after matching output size halves. Interpolation cannot replace the discarded photons.}
 
-For example, at a steep edge of 200 DN per pixel an alignment error of only 0.1 pixel can explain a discrepancy of 20 DN. On a flat surface the same geometric error barely matters. A rejection rule that allows three DN everywhere would reject many good edge samples, while one that allows twenty everywhere could let the moving face contaminate the window.
+On a city walk I might trust a stabilized camera at 1/15 second with a moderate wide angle. Shop signs and the stonework come out sharp. Someone walking through the frame leaves a streak. To get a sharp face I may need 1/240 instead. At the same aperture that costs four stops of exposure. If ISO 200 gave me the brightness I wanted, Auto ISO might now ask for 3200.
 
-\topic{why-a-well-aligned-average-can-look-soft}{Why a well-aligned average can look soft}
+For the empty street I'd choose the stabilization. For the person I'd rather have a lens that opens from f/4 to f/2, saving two of those stops if the depth of field is acceptable. This is a useful way to read a spec sheet when you're deciding how much camera to carry. Ask what usually moves in the photographs you miss.
 
-Suppose the residual alignment error after correcting each frame is a Gaussian displacement with standard deviation $\sigma_d$ pixels along one axis. Averaging many registered frames is then equivalent in expectation to convolving with that distribution. At frequency $f$ cycles/pixel the attenuation is $\exp(-2\pi^2\sigma_d^2 f^2)$. With $\sigma_d=0.3$ and $f=0.45$ the factor is about 0.70. The low-frequency noise improvement can be excellent while fine weave loses almost a third of its contrast.
+\topic{the-long-end-of-the-rx100-vii}{The long end of the RX100 VII}
 
-Two frames might agree about the shape of a price tag and disagree about the fine print. We could average the broad tones and keep the lettering from the sharper frame. To decide where to do that, take the Fourier transform of the same small patch in both frames. At one frequency, call the two coefficients $Y_1$ and $Y_2$. If the scene detail agrees, it cancels in the difference $D=Y_2-Y_1$. With independent noise and the same scaling in both transforms, the expected value of $|D|^2$ is just the sum of the two noise powers. A much larger difference suggests motion or misregistration. Blend more strongly where the difference is compatible with noise and favor the reference elsewhere. To avoid visible seams, overlap the patches, taper their edges before transforming and divide the combined result by the total weight at each position. This describes the design rationale behind robust local burst processing~\cite{e4}. An actual method also controls block boundaries and how much noise is reintroduced by rejection.
+At the long setting Sony specifies 72 mm physical focal length and f/4.5 for the RX100 VII~\cite{rx}. The entrance pupil is about 16 mm. A lens actually operating at 200 mm and f/4.5 needs about 44 mm. Divide 200 by 16 and you find that matching the compact's pupil at 200 mm would call for about f/12.5. Keeping the advertised reach, the exposure per unit area and the physical opening all fixed is precisely the impossible request we began with.
 
-To test it, photograph a static fine pattern beside a slowly moving fan. Compare a single short frame, an unweighted aligned average and the robust merge. Look at the blade boundary and the texture separately. If a sharper output has a second faint blade, the merge has preserved a high-frequency component at the wrong time. A static resolution chart alone would never catch it.
-
-\topic{recovering-samples-from-small-movements}{Recovering samples from small movements}
-
-Imagine a monochrome one-dimensional sensor with one sample every four micrometers. A second picture taken from precisely the same place gives another measurement at those positions. Now move the projected image by exactly two micrometers. A stationary scene supplies measurements halfway between the original ones. If we know the shift, we have a grid with two-micrometer spacing but still the original four-micrometer pixel footprint. The optical and pixel averaging in Chapter 22 remain.
-
-This suggests working backward from all the pictures together. Denote the unknown fine image by $x$. To predict frame $k$, first place it at the observed location with a transformation $W_k$, blur it with $B_k$, then integrate, filter by color and sample it with $D_k$. The result should agree with the measured $y_k$ within noise. One possible reconstruction is
-
-\begin{equation}\min_x\sum_k\|y_k-D_kB_kW_kx\|_{\Sigma_k^{-1}}^2+\lambda R(x).\end{equation}
-
-The first term adds the squared discrepancies, weighted by the inverse noise covariance for each frame. The second penalizes unlikely images through a chosen function $R(x)$. The coefficient $\lambda$ here controls how strongly we impose that preference. A strong preference for smoothness can suppress grain and remove real small lettering in the same operation. Look at the measurements that support a fine feature before interpreting it.
-
-The penalty $R$ favors a class of images when evidence is weak. Google researchers describe using natural hand motion and adaptive reconstruction for handheld multi-frame super-resolution~\cite{hm}. A controlled pixel-shift mode can deliberately sample missing colors with whole-pixel shifts. Half-pixel shifts can additionally improve sampling density. Neither restores a frequency absent from every optical transfer. If a leaf turns over between exposures or a reflection moves across water, we can no longer assume that all the frames show the same underlying image.
-
-A generative model can choose a plausible completion among many solutions. If the writing matters, set aside a few RAW frames before reconstruction. Use the finished image and our camera model to predict what those frames should show, then compare the predictions with the readings you set aside. If two textures both reproduce every observation within noise, the data cannot certify which one was present. A photograph of a sign is a good reminder that legibility and truth are different evaluation criteria.
-
-\topic{why-does-my-hdr-photograph-look-overprocessed}{Why does my HDR photograph look overprocessed?}
-
-Open the merged shop photograph and try the single curve we used for the hotel. This time keep the night street dark. Give the whole picture enough exposure in the editor to read the lettering on a black bag. Now bring the whole picture down until you can read the price tags under the display lights. You have two perfectly reasonable edits of different parts of one photograph. How do you join them?
-
-Think of using a soft brush to dodge the bag and burn in the window. In \revisit{17}{tone-mapping-a-photograph-for-a-print}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
-
-Watch what happens if your brush spills across a dark window frame onto the wall. You see a pale border. An automatic method can create the same halo if its estimate of the surrounding light crosses a sharp edge. A photograph with dramatic halos is evidence about processing. It doesn't tell you whether the sensor took one exposure or five.
-
-\sketch{ex-halo}{An idealized strip across a bright window. Smoothing across the edge before enhancing local detail creates a dark rim on one side and a bright rim on the other.}
-
-Here is one way to do the edit mathematically. Express luminance in stops as $l=\log_2(L/L_0)$ above a small positive floor. Let $b$ be a smoothed estimate of the broad lighting and let $d=l-b$ be the remaining detail. Center the calculation on a midtone so that zero is a tone we want to keep. Then choose
-
-\begin{equation}l_{\mathrm{out}}=0.5b+d.\end{equation}
-
-If the street and the interior differ by eight stops in the base layer, they now differ by four. A half-stop variation between adjacent threads that share the same base still has half a stop of contrast. Unfortunately noise in the black bag also lives in the detail layer. Look at the grain before increasing the coefficient of $d$.
-
-Near a hard edge, a simple blur mixes the bright and dark sides. On the dark side it estimates the background too high, so subtracting half of that background leaves a dark rim. On the bright side the opposite error gives a light rim. Durand and Dorsey used a bilateral filter to reduce this leakage~\cite{bilateral33}. It gives a neighbor less influence if it's far away in brightness as well as in position. Your choice of scale still decides whether a broad reflection belongs to the lighting or to the detail.
-
-\study{Three faults that call for different edits}{If you see two outlines of the person in the reflection, review alignment and deghosting. If you see one outline with a glow around it, reduce local contrast or refine the mask. If the outline is fine but the dark coat looks waxy, compare with less denoising. Raising the Shadows slider on the finished file won't recreate fabric texture already smoothed away.}
-
-\topic{what-to-compare-on-a-phone}{What to compare on a phone}
-
-Try a shop window at night with your Pixel 9 Pro. Save a RAW and a processed photograph if the chosen mode allows it. Without changing the framing, make a bracket in an app that gives you control of the shutter time. Keep track of which physical lens is used. A change from a telephoto module to a crop from the main camera can change the noise and detail before the HDR processing even begins.
-
-First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{17}{what-changes-on-an-hdr-display}{display rendering}. If the letters become a solid patch, check which step clipped them.
-
-Even the phone's RAW file may combine several exposures. Google's HDR+ examples suggest what to look for at the shopfront. Longer exposures can help with stationary shadows while shorter ones preserve moving edges~\cite{br}. Check the documentation for your camera mode before assuming it uses that sequence.
-
-\problem{Averaging eight aligned frames uses weights proportional to $(1,1,1,1,0,0,0,0)$. How many equally noisy observations contribute?}{For independent equal noise $M_{\rm eff}=(\sum w_i)^2/\sum w_i^2=4$. SNR doubles over one frame. Counting files would predict $\sqrt8$.}
-
-\topic{the-moving-sensor-grid-in-google-s-pixel-3}{The moving sensor grid in Google's Pixel 3}
-
-Google's account of Super Res Zoom on the Pixel 3 explains how small hand movements supply different sampling positions~\cite{pixel,hm}. Enlarge a photograph of leaves moving against a brick wall. One small shift can line up a patch of brickwork across frames. Where the leaves cross, each frame reveals a different piece of the wall. The camera may have to reject so many matches there that the leaves gain much less detail than the bricks.
-
-Which version of the shopfront would you keep? You might choose a smoother one for a small print and a sharper one to read the price tag. In Chapter 26 we'll test how much of the lettering each version actually preserves.
+Take the 1/250 second file home. Magnify a printed digit on the price tag and put the cursor over a red-filtered site on its edge. We know which bundle of rays reached it. Where did the green number under the cursor come from?

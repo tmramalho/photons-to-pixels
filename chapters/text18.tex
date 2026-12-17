@@ -1,125 +1,245 @@
-\chapter{Designing a sensor that can be built}
+\chapter{HDR photography, from capture to the finished image}
 
-\names{Full-resolution burst, continuous AF, global shutter and HDR}
+\names{Exposure bracketing, HDR merge, staggered HDR, highlight recovery, tone mapping and HDR display}
 
-Read a camera brochure and underline the word \emph{with} whenever you find it. Does the camera deliver its fastest burst with continuous autofocus? With the full sensor width? With the highest RAW precision? A product can quite honestly list four remarkable features that cannot all operate on the same frame. Let's try to build a camera that promises they can.
+Imagine you've been asked to photograph a hotel room. The desk is nearly black. Sheer curtains cover the windows. The client wants the warmth of the room, a glimpse of the view outside and enough detail to tell what the curtains are made of. You can use a tripod but you have ten minutes before the room is occupied. How would you expose it?
 
-On the desk are three photographs we'd like to be able to make at once. The \revisit{17}{which-curtain-folds-did-the-sensor-keep}{curtain} has texture all the way into bright sunlight. The \revisit{14}{a-flash-on-the-alpha-9-iii}{flash portrait} records a common instant. The \revisit{14}{how-the-sensor-can-tell-which-way-to-focus}{focus measurement} keeps the approaching subject sharp. We get just one pixel layout to do all three jobs.
+This room lets us revisit \revisit{16}{when-two-iso-settings-refer-to-different-observations}{the bracket from the empty bench}. We'll hold the gain fixed and change the shutter time, so the bright curtain actually delivers fewer electrons in the short frame. We'll then give the ordinary pixel a competitor that can keep overflow in one longer exposure. Compare what each method lets you do with the Highlights slider.
 
-\topic{can-we-save-space-by-sharing-the-bright-store}{Can we save space by sharing the bright store?}
+Look at the two photographs marked A and B. Cover A and decide which parts of the room you would trust B to describe. Now uncover A. Would you be willing to throw either file away?
 
-Our subject is a runner wearing a white vest. Under every microlens we'll put two small diodes to measure focus. We want to preserve the difference between their views. We also want to keep the white fabric from clipping, so we provide somewhere for extra electrons to go. Why pay for two large overflow stores when we could let both halves spill into the same one?
+\topic{the-same-hotel-room-at-two-shutter-speeds}{The same hotel room at two shutter speeds}
 
-Let's give each half room for 4,000 electrons. Light coming through one side of the lens supplies 18,000, while light through the other supplies 9,000. The first half spills 14,000 and the other spills 5,000. The shared store now has 19,000.
+The source is part of Greg Zaal's HDR panorama of a hotel interior~\cite{room33}. It contains relative light levels well above the white of an ordinary screen. We'll use those values as the light entering a model camera. The room is a real photograph. The shutter settings, electron counts, noise and clipping are our experiment. They tell us nothing about which camera Zaal used.
 
-\sketch{halves}{The first column gives the two original counts. Cover it with a finger. Can the two remaining measurements tell you which exposure took place?}
+\sketch{room-bracket}{A is exposed for the room. In B we give up four stops to hold the view. Look first at the curtains, then at the front of the desk to the left of the yellow chair. Both previews use the same white point.}
 
-Try again with 13,500 on each side. The same two full diodes and the same 19,000 excess electrons are waiting at the end. Brightness has survived perfectly. The separate contributions have disappeared. Even a noiseless converter with an unlimited number of bits would be unable to choose between these pictures. We could look for focus on less saturated neighbors, measure the halves earlier or provide separate paths.
+I'd be tempted to start with A. The chair is about the right brightness and the white bedding looks inviting. The blown window could easily pass for a deliberate high-key treatment. The problem comes when the client asks for the view. In B the view is there, but I wouldn't send anyone a photograph of the room that dark.
 
-\topic{can-we-recycle-last-frame-s-memory}{Can we recycle last frame's memory?}
+Set f/4 and ISO 100 and change only shutter speed, from 1/125 to 1/2000. Keeping the aperture fixed also keeps the depth of field and the shape of out-of-focus highlights consistent. We'll use a 7,000-electron limit for each ordinary site, as in the \revisit{17}{accounting-for-the-window-and-the-jacket}{window calculation}. For this exercise we give every position separate red, green and blue responses so we can study noise without also trying to judge a demosaicing algorithm.
 
-Suppose the whole array stops together and the last row has to wait six milliseconds before its saved signal can be read. We want to begin the next exposure two milliseconds after the first ended. That sounds reasonable because the photodiode itself is free again. But now ask the same question about the extra store.
+What happens if we rescue B with the Exposure slider? Add four stops, then enlarge the darkest part of the desk. To make the comparison visible at book size I've opened up the shadows further by exactly the same amount in both crops.
 
-\sketch{collision}{In this proposed schedule the previous frame occupies the store for six time units. A bright new frame can need it as early as time two.}
+\sketch{room-black}{Both crops receive a further sevenfold lift after exposure matching. The simulated color speckle comes from independent channels. There is no denoising or sharpening.}
 
-The overlap is harmless if the new exposure needs only the diode until the store is released. We cannot promise that about a white vest in direct sun. A design that works perfectly on the engineer's gray test card may lose information at the very moment the photographer bought it for.
+One small patch at the desk supplies about 151 electrons per green sample in A. B gets about 9.4. Assume three electrons rms of read noise. A's typical error is about 13 electrons. In B the error starts at about 4.3 electrons. A four-stop lift means multiplying by two four times, so we multiply both the signal and its error by sixteen. On the scale of A that makes nearly 69 electrons. You can bring the brightness back to precisely the right place and still have an objectionable photograph.
 
-\topic{could-we-just-send-everything-to-the-processor}{Could we just send everything to the processor?}
+\topic{which-curtain-folds-did-the-sensor-keep}{Which curtain folds did the sensor keep?}
 
-We can't recover the two views after the overflow has mixed. Suppose we accept that loss for focus but leave the brightness calculation to the processor. Send it the reading from each half and the contents of the shared store. For a 54 megapixel camera making 60 pictures a second, even one 14-bit result per site asks a great deal of the connection.
+Now try the opposite edit. Take A and pull it down four stops. Compare that with a second simulation of A using the \revisit{17}{following-a-five-transistor-pixel-through-one-exposure}{overflow circuit}. Give the second version the same exposure, the same photon arrivals and the very same edit. We use the teaching model with 7,000 electrons in the first well and room for 123,000 more.
 
-\sketch{traffic}{Each extra full-resolution stream adds another 45.36 billion bits per second before overhead. A burst memory can defer some of that traffic.}
+\sketch{room-white}{Exactly the same light reached both model sensors. On the left the entire bright area has come down from white to a nearly uniform gray. On the right you can see vertical folds and the dark window frame.}
 
-We may have saved silicon at the pixel by creating a problem for the wires, memory and battery. The rest of this chapter is a design exercise in which we put actual dimensions and clock times against these choices. The runner gives us a reason to choose one compromise over another.
+Pick one fold on the right. It would deliver about 42,720 electrons to a green site in our long exposure. The ordinary diode holds the first 7,000. At the end of the exposure the overflow design has kept the other 35,720 as well. Its high-gain reading is already at the ceiling, but the combined low-gain reading can still tell us how bright that fold was.
 
-\topic{specifying-the-runner-s-camera}{Specifying the runner's camera}
+\sketch{ex-fold}{Follow a green sample from the curtain. The high-gain value has reached its ceiling. The low-gain path reads the total. Adding the two readings would count the first 7,000 electrons twice.}
 
-Let's set specific targets for the runner emerging from a dark tunnel into direct sunlight. We need to distinguish texture in a white vest, preserve a shaded face and track the position of the moving limbs. All dimensions and limits in this exercise are design assumptions. We'll change the plan whenever two operations need the same piece of silicon at the same time.
+Look for that same fold in the short bracket. It gives us an expected 2,670 electrons. Multiply by sixteen and we get the same estimate of 42,720, with a little more uncertainty. That's how two photographs can give us much the same highlight information as a more elaborate pixel in one photograph. The desk comes from the long exposure in either case.
 
-Start with a 200 mm lens at f/2.8 and 1/2000 second. Lock the shutter speed so the stride stays sharp and let Auto ISO follow the runner. Near the tunnel mouth a white vest can be in sunlight while the face is still in deep shade. The exposure meter can change its recommendation as the vest fills the frame, but it can't light the face independently.
+What lands in the RAW file? A readout circuit could supply two streams with different black levels and gains, the camera could combine them into a single linear estimate, or the camera could save a compressed representation of that estimate. The 42,720 here is a quantity we inferred in electrons. You should have no expectation of finding the integer 42,720 under the cursor in a RAW editor. Once converted to a common scale the numbers still express relative amounts of light. We call this a \emph{scene-referred} image.
 
-A prefocused photograph of an athlete standing on a mark would make a much easier assignment. Here we also want continuous autofocus as the runner approaches. At this focal length and aperture a small delay can put the sharpest plane on the ears instead of the eyes. We need to know which measurements the camera can keep making while the brightest part of the frame is filling up.
+If the camera saves only a processed image, the rendering baked into that file matters just as much. A very contrasty picture style could send every curtain fold to white after a flawless HDR capture. There would be no way to undo that decision from the flattened white area alone. By contrast a white preview backed by a file that still contains those differences leaves plenty of room to edit.
 
-\topic{our-first-proposal}{Our first proposal}
+Now suppose an open door lets in a breeze. Between A and B the curtain moves six pixels to the right. The short frame may describe the glass where the long frame describes fabric. The arithmetic that gave us 42,720 is still impeccable, but it may describe the wrong object. At that edge, I would rather have the extra storage. In the middle of the desk I might prefer to average several frames.
 
-Take a hypothetical 36 by 24 mm array of $9000\times6000$ sites. That gives us a pitch of 4 micrometers. We want 60 frames per second with a global shutter and a 14-bit reading from each signal path. To keep the vest and the face in the same shot, we'd like room for 100,000 electrons at the bright end and a read noise of 1.5 electrons rms in the shadows, a target of 96.5 dB.
+That is why three quite different controls can all be labeled HDR. A sensor can extend the range it records. A RAW editor can make a wider range from a bracket. And an HDR display can show highlights brighter than ordinary white. We have just used the first two routes. Keep both results. We'll give them the same edit after we learn how to tell when merging is safe.
 
-Try the \revisit{5}{how-many-bits-are-useful}{rounding test}. One uniform 14-bit scale gives a step of 6.10 electrons, or about 1.76 electrons rms of rounding error. That alone exceeds our shadow allowance. We could still use 14 bits for each of several readings if the shadow scale covers a smaller range.
+\sketch{ex-chain}{Follow either route to the common edit. One pathway needs extra storage inside a pixel. The other needs a separate observation of the window. Both can lead to a print or an HDR screen.}
 
-Use two subdiodes under each microlens for horizontal phase. A separate transfer gate for each lets us read them individually for focus or jointly for imaging. Put reset, follower and switches on a closely connected transistor plane where possible. Route buffered samples to logic and memory beneath the imaging plane. Assume high conversion gain of $100\uv$ per electron and a linear 0.80 V swing. The small node handles 8,000 electrons. The desired combined store needs $100000q/0.8=20.0$ fF including the original node.
+On the way back from the hotel, try a much less cooperative subject.
 
-\plot{design}{A design exercise with two subdiodes, a combined overflow path, sample storage and shared conversion. Every arrow needs a specific electrical interface and a time slot.}
+Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
 
-The diagram shows a shared overflow destination. The two subdiodes can have separate transfer controls, but in the proposed layout we have provided only one large store. If both halves are dim, we might read one half and then read the sum after adding the other. Subtracting the first result from the sum recovers the second half. It is worth following this exact sequence on the bright vest before relying on it.
+The sign could have been dark during the one interval the camera used for its brightest tones. Can we tell from a finished photograph when each part was exposed?
 
-\topic{can-we-recover-focus-after-the-halves-spill}{Can we recover focus after the halves spill?}
+\topic{what-makes-a-short-exposure-useful}{What makes a short exposure useful?}
 
-Suppose the left subdiode collects 18,000 and the right 9,000 electrons. If each retains only 4,000 and both spill into a common store, their retained difference is zero. The shared store holds 19,000. The total of 27,000 is recoverable. But how much of that light came through each side of the lens? We've lost the two samples that would help us measure disparity across the vest. Two separate overflow networks preserve more phase data but double some switches and routes. A practical compromise is to use unsaturated features for phase and let the bright composite preserve total intensity.
+Imagine that an ordinary pixel can hold 10,000 electrons. A face in the carriage gives us 200 per millisecond and the bright sky gives us 8,000. At one millisecond both fit. At eight milliseconds the face has a much more comfortable 1,600 electrons but the sky has long since filled the well.
 
-Try the subtraction that worked in the shadows. The total is 27,000 and the left diode holds 4,000. Subtraction gives us 23,000 for the right, although only 9,000 arrived there. Why can't we correct that error using the 19,000 in the shared store? The evenly lit pair from the opening drawing, 13,500 on each half, gives exactly the same three readings. Yet the first illumination had a left-minus-right difference of 9,000 and the second has none. We have shown by construction that these three numbers cannot identify the original pair. Greater converter precision would leave the ambiguity intact.
+If we keep both photographs we can take the face from the long exposure and the sky from the short one. To put them on the same scale divide each count by the number of milliseconds it had to collect light. The face gives 200 either way, within noise. A clipped sky would appear to give only 1,250 in the long exposure. We know to discard that estimate because it came from a full well.
 
-For the runner, there may be ample texture at the shaded seam of the vest or near the eye. We decide to flag sites that have spilled and omit them from the direct phase measurement. Neighboring unsaturated features can still guide the lens. If the application required angular information from a very bright point on an otherwise featureless background, the cost of two overflow paths might be justified.
+\sketch{bracket}{The first two bars describe a bracket. The bottom bar illustrates a sensor that can retain highlights throughout one long integration. All three use the same time axis.}
 
-\topic{which-signals-must-stop-together}{Which signals must stop together?}
+\emph{Exposure bracketing} usually gives the photographer several frames. \emph{Staggered HDR} can schedule different integration lengths within the sensor's row sequence, with much less delay than waiting for one entire file before taking the next. Still, the intervals can have different centers. Even if both end together, the longer one saw something the shorter one missed.
 
-At the end of integration we need a retained diode packet and preserved overflow. A global transfer of only the retained packet to a charge store is insufficient if the overflow node keeps collecting new light. The bright and dark estimates would describe different periods. One design freezes both reservoirs with isolation and shielding. Another simultaneously samples the needed voltages array-wide before clearing the stores.
+\topic{which-side-of-the-letter-belongs-here}{Which side of the letter belongs here?}
 
-Imagine the foot entering a bright patch just as the shutter closes. If the dark reading has stopped and the overflow path remains active, the latter can include a bright outline from an instant that never contributed to the first. No calibration using a motionless wall would reveal this error. One practical design review is to mark the last moment at which every storage region can accept a photogenerated electron.
+Imagine a dark vertical post outside the window moving across the sign as the train goes by. We align the two photographs so the edges of the sign agree. Now look at the place where the post stood in the first exposure. The short exposure sees a post and the long one sees an illuminated letter. Dividing by the exposure times hasn't made them measurements of the same thing.
 
-The sequence of small and combined readings takes finite time. If no isolation freezes illumination, a 5 microsecond extra collection window during a nominal 100 microsecond exposure changes a steady signal by 5\%. Under a strobe it can change it by much more. A global instruction to all rows does not solve a mismatch between gain paths. On the timing diagram, the two cutoff marks for a single pixel have to line up too.
+\sketch{ghost}{The end posts of the sign line up. An object that changed position between the frames appears twice in an average. Each copy is fainter than the original.}
 
-\topic{how-much-room-do-the-samples-take}{How much room do the samples take?}
+We can choose just one frame near a moving edge. That avoids the double image, at the cost of losing the other frame's help with noise or saturation in that part of the photograph. An overflow store avoids this particular disagreement by accumulating light over one interval, though the post can still move during the interval.
 
-Let us try voltage storage first. The two samples around the small-node transfer give us the quiet result for the face. We can amplify this difference at two gains later, as in Chapter 16. The bright vest requires a combined reading and a reference of its own. We will initially allocate four local sample capacitors, so that subsequent conversion can proceed a row at a time.
+\topic{what-if-absolutely-nothing-moves}{What if absolutely nothing moves?}
 
-There are 54 million sites, hence 216 million held voltages. At 100 fF each the total physical capacitance distributed across the die is $21.6\unit{\mu F}$. More useful than that formidable total is the layout of one site. Suppose our process provides 10 fF per square micrometer. We need ten square micrometers per capacitor, or forty altogether. A four-micrometer pitch gives only sixteen square micrometers. A whole extra plane of that area devoted to these capacitors would still be too small.
+Some lamps control brightness by changing how much of each cycle they spend switched on. A short exposure may land entirely in the gap. Even a perfectly exposed file can then show an unlit sign. The camera recorded the interval when the lamp was off. There may be no second copy of the letter anywhere in the data.
 
-What if we shrink them? At room temperature a single 50 fF capacitor has equilibrium noise $\sqrt{k_BT/C}$ of about 288 microvolts rms. Two independent samples give about 407 microvolts after differencing. A preamplified scale of 400 microvolts per electron turns that into about one electron. Our other independent sources could then contribute at most $\sqrt{1.5^2-1^2}=1.12$ electrons before quantization.
+\sketch{flicker}{The two short windows have the same duration. Only the first contains light. The long window covers four full cycles.}
 
-That tempting result has two catches. Four of even these smaller capacitors occupy twenty square micrometers under our assumptions. And with 0.8 volt of swing, the amplified path clips at 2,000 electrons. We would need to keep a less amplified signal for the intermediate range or transition to a noisier path early. The gain we introduced to solve the sampling problem has changed our overlap calculation.
+This is why you may find \emph{LED flicker mitigation} listed separately from HDR. A sensor that can observe for long enough to include a pulse and still avoid filling up while the pulse is on has solved two problems. We need to check both the timing and the charge capacity.
 
-\topic{would-digital-memory-fit-more-easily}{Would digital memory fit more easily?}
+\topic{which-observations-can-be-combined}{Which observations can be combined?}
 
-Suppose we convert the voltages to numbers straight away and give each of our 54 million pixels a small digital memory, or latch, for two 14-bit samples. That is 1.512 Gbit or 189 MB before error correction, routing and an output buffer. A shared ramp may convert the whole array with relatively few ramp cycles per frame. It still needs comparator offset management, distributed counter lines and memory ports. Sharing one converter among 16 sites cuts comparator count but requires frozen analog storage or staggered sampling.
+We can compare timing, split pixels and multiple gains on the same scale by asking how many electrons from each instant contribute to the result. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
 
-Two digital values also force a decision about which two values to retain. If we save just one reset and one signal we have no independent bright pair. We could compute the differences locally and save two calibrated results, but then we need arithmetic, temporary registers and an order of operations that keeps the analog inputs valid long enough. Storing results early often saves analog area by moving another operation into the pixel.
+\topic{one-description-for-several-kinds-of-exposure}{One description for several kinds of exposure}
 
-The exercise so far has used optimistic area estimates. The metal needed to carry a common ramp, the return paths for switching currents and the local power connections are still missing. A proposed floor plan should allocate space to these before making claims about how many sites will fit on a die.
+Think of a graph of light level against time at one point on the sensor. The area under the graph during the open shutter interval determines the expected charge. If a pixel receives only half the light because the site is split between two detectors, we should halve that area. If the shutter opens in several short bursts, we should add just the areas under those bursts.
 
-\topic{what-should-the-camera-body-receive}{What should the camera body receive?}
+At one site let $r(t)$ be the rate in electrons per second that the full pixel would collect. Path $i$ sees a fraction $a_i$ and a shutter weighting $w_i(t)$. Ignoring dark signal for clarity, the expected charge is
 
-Suppose we send the high, middle and low readings separately, each at 14 bits. At 54 MP and 60 fps the three images together require 136.08 Gbit/s before overhead. Combine them on the chip and send one 16-bit value per site and the rate drops to 51.84 Gbit/s. If fluctuations spread the readings fairly evenly across each 1.53-electron step, rounding contributes 0.44 electron rms. If the 1.5-electron requirement includes quantization, the analog chain now has an allowance of $\sqrt{1.5^2-0.44^2}=1.43$ electrons. A segmented code with finer shadow steps can spend bits more efficiently, provided the decoder has a calibrated inverse.
+\begin{equation}\mu_i=a_i\int w_i(t)r(t)\dd t.\end{equation}
 
-We should combine this result with the capacitor calculation. If total uncertainty must stay below 1.5 electrons, and sampling and final rounding contribute approximately 1.02 and 0.44 electrons respectively, the rest of the electronics have $\sqrt{1.5^2-1.02^2-0.44^2}$, about one electron rms, left to spend. Assigning the full 1.5 to each stage separately would have made every block appear to pass.
+For a simple rectangular exposure $w_i$ equals one while collecting and zero otherwise. With constant rate $r$ for a duration $t_i$, the integral gives the familiar $a_i r t_i$. These are expectations. Two independent detectors can have exactly the same expectation without receiving exactly the same number of photons.
 
-There is a scientific cost to fusing early. If a strange line appears where white cloth enters sunlight, separate high, middle and bright codes allow us to examine which path departed from linearity. A single merged value may conceal the reason. It can be sensible to provide a diagnostic mode that reads a smaller region more slowly and exposes every intermediate result.
+A staggered exposure changes $w_i$. Splitting a photosite changes $a_i$ and possibly the accepted ray directions. Alternate conversion gains can measure the same realized charge with different noise and saturation. An overflow store changes what happens as charge accumulates. Even when all paths yield a brighter-looking final image, their samples have different physical meanings~\cite{sim,mi,h117}.
 
-\topic{a-revised-design-for-the-runner}{A revised design for the runner}
+\topic{two-exposures-of-a-stationary-scene}{Two exposures of a stationary scene}
 
-We can keep the split photodiodes, backside illumination, a separate transistor plane and the shared overflow path. We will offer two timing arrangements. In a mode for static interiors we allow a rolling scan and perform the three gain measurements on one selected row at a time. The large sample capacitors can then be shared between rows. A rigid scene tolerates the time offset between its top and bottom.
+Wait until the train stops and try the \revisit{16}{when-two-iso-settings-refer-to-different-observations}{bracket} again. We'll use the \revisit{5}{putting-a-scale-on-a-raw-number}{linear RAW scale} to put each patch in electrons, then divide by its exposure time. Where both frames are valid they should now agree about the arrival rate.
 
-For fast motion we transfer the ordinary packet into a shielded store at a common instant and accept a lower highlight capacity. The camera would have to expose for the vest and accept more noise on the face. If both requirements are absolute for our customer, this revision fails the original brief. We would need to cost a denser storage process, another tier or a different pixel pitch, and find room to freeze the overflow too. Naming the missing photograph is more useful than quietly combining specifications from the two modes.
+To make the change in grain especially easy to see, let's try a wider bracket and a camera with more capacity than the one we used for the face. Give the carriage 16 ms and the sky 0.25 ms. In the ideal static case, the ratio of durations is 64 or six stops. If full well is 32,000 electrons and read noise 2 electrons, the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{engineering span} across the pair is $64(32000/2)$, about 20 stops. The long exposure saturates where the short one has only 500 electrons. The short branch SNR is then $500/\sqrt{504}=22.3$, or 27 dB. It drops from roughly 45 dB on the nearly full long branch. More range can mean a more obvious seam.
 
-\sketch{race-verdict}{An interior can use the extra capacity, and the athlete can have a common stop for the diode. Neither mode preserves the overflow from the same instant across the whole frame.}
+\plot{hdr}{With matched ceilings and a 64 to 1 time ratio, the short exposure enters the composite with far fewer photons at the crossover. The vertical difference is a loss of local precision.}
 
-\topic{testing-the-design-before-committing-to-an-array}{Testing the design before committing to an array}
+Imagine viewing a smooth sky close to the brightness at which the two pictures must exchange roles. Multiplying the short exposure by 64 gives it the correct average brightness in long-exposure units. It also magnifies the fluctuations of a 500-electron observation by 64. We have replaced a nearly full measurement by a much less certain one. This is the same visible change of grain we met in Chapter 17, with a different origin. We now have fewer photons in one of the two observations.
 
-Start with one column connected to a test wire that has the same electrical load as a full column of pixels. Inject a series of known packets. After the largest possible change in signal, how long must we wait before the voltage is accurate enough to read? Next operate a block of columns with a uniform input so many comparators change together, then repeat with random signals. A difference suggests a shared reference or supply limitation. Illuminate only one subdiode and sweep through spill to test the phase boundary. Finally run the whole array at its rated cadence until temperature stabilizes.
+\topic{how-to-combine-two-valid-readings}{How to combine two valid readings}
 
-For each step preserve the intermediate observations. A composite output alone can suppress evidence of a discontinuous gain or a saturating memory. A prototype that exposes separate high, middle and total signals is valuable even when the production interface will transmit only the merged file.
+Where both exposures are linear, we can use both estimates of the rate. The longer observation usually carries more information. To put that idea into a weight, divide the variance of each charge measurement by the square of its duration, since we have divided the observations themselves by duration.
 
-For the shutter test, illuminate the array with a short flash and sweep the flash time across the intended end of exposure. Repeat with a dim field and a field bright enough to force overflow. Plot recorded signal against flash time for early and late rows. Matching cutoffs within each branch test the global timing. Matching cutoffs between branches test the agreement that the moving foot requires.
+For independent, unclipped observations of a static rate $r$, each estimate $N_i/t_i$ has variance $(rt_i+r_i^2)/t_i^2$ where $r_i$ denotes rms read noise. As in Chapter 16, give more weight to the more reliable reading. This time the two photographs have independent photon noise, so use the reciprocal of the \emph{total} variance of each rate estimate. If we need $r$ to calculate the weights, we can start with a rough estimate, combine the readings and use the result to refine the weights. Near black, using each noisy count to set its own weight can bias the answer. Near white, begin reducing the weight of the longer exposure while it is still safely below clipping~\cite{h8,h9,h13}.
 
-Check the mode in which each result was measured. Does full well refer to a combined path while read noise comes from a slow narrow-bandwidth mode? Does the highest frame rate retain the stated bit depth? Does the reported global shutter include overflow? Chapter 32 follows a working example through the instant when both parts of the signal must stop changing. Papers on global storage, stacked readout and wide-range pixels show several compatible subsets~\cite{h108,h113,h112,h82,mi}. Combining their best individual numbers into one sensor would require this entire timing and area analysis again.
+Take two independent exposures. Measure time in units of the shorter exposure, so $t_1=1$ and $t_2=8$. Give each frame the same read noise, $r_1=r_2=3$ electrons. At a scene rate of 50 electrons per short exposure, rate estimates have variances $50+9=59$ and $(400+9)/64=6.39$. Inverse-variance weighting gives the long estimate about 90.2\% of the weight. If the long exposure clips at 500 electrons, this advantage disappears only a little farther up the scale. A hard switch at the observed 500 gives a biased estimate immediately below the threshold.
 
-\study{Checking a claim about simultaneous exposure}{Suppose the shaded half of a test frame responds to a short flash at 98 microseconds but stops responding by 101. The bright half continues to respond until 105 microseconds, identically in all rows. Repeating the test with illumination exchanged makes the delayed cutoff move to the new bright region. This points to different timing in the two signal paths. A row scan alone would have kept the time difference in the same rows when the illumination moved.}
+To see the selection effect, consider a long measurement whose true mean equals the ceiling. If we discard every clipped reading, we keep the frames that happened to come out darker and lose the frames that came out brighter. If the surviving values alone are averaged they underestimate the rate. In a Gaussian approximation the conditional mean below the true mean is shifted by $-\sigma\sqrt{2/\pi}$. Here $\sigma\simeq\sqrt{509}$ gives a shift near 18 electrons. Division by eight still leaves about 2.25 short-exposure electrons of bias for the retained long values.
 
-\problem{A designer offers four 50 fF samples at 10 fF per square micrometer on one 4 micrometer pitch plane. Does it fit?}{The ideal plates alone occupy 20 square micrometers, above 16. A denser or vertical capacitor, fewer stored samples or another tier is required even before considering switches.}
+One way to avoid discarding useful information is to ask what reaching the last code tells us. Suppose the instrument maps every count of 500 or more to 500. On observing 500 we have evidence for a whole range of possible counts. The probability of that observation under a proposed illumination is the sum of the probabilities of every count in the range.
 
-\topic{a-test-chip-that-lets-storage-do-two-jobs}{A test chip that lets storage do two jobs}
+We can use that information to compare possible light levels. The \emph{likelihood} of a proposed level tells us how probable the observed code would be at that level. For the last code we want the probability of reaching or exceeding the limit. For an ideal photon counter clipping all $K\ge F$ to $F$, its likelihood contribution at that code is $1-\sum_{k=0}^{F-1}P(K=k\mid rt)$. For any lower code we use the probability of that exact count. One can add read noise by integrating the analog distribution over the appropriate code intervals. In a real-time camera a calibrated taper well before the shoulder is usually easier. Use an independent short-path predictor or a jointly fitted rate when evaluating selection bias.
 
-Xhakoni's half-megapixel stacked sensor is a useful comparison~\cite{h113}. The paper describes voltage storage, a global shutter and operating modes that reuse available resources for other measurements. Look at the sampling times for the two levels in its wide-range operation. During which part of the stride were the camera's bright and dark measurements both collecting light? Working that out from the timing diagram tells you more about a runner crossing a sunlit doorway than the headline 90 dB alone.
+\topic{what-changes-when-the-train-starts-moving}{What changes when the train starts moving?}
 
-Keep the failed design. In \revisit{32}{where-can-the-electrons-wait}{Chapter 32} we'll put it beside a research pixel in which the overflow can survive the wait. There is another reason the stitching might disappear even if every electron reaches the right store. What if the bright thread and the dark gap beside it have already blended together by the time the light reaches the silicon?
+A tree branch now crosses a pixel in the time between pictures. The long exposure may describe a mixture of branch and sky while the short exposure sees only sky. In our rate calculation we have quietly replaced two different quantities by the same $r$. A weighted average, however carefully computed, cannot correct this mistake. The camera must work out which observations belong to the same moving object and where it can trust only one.
 
-Pick one point on the sunlit thread. In the next drawing we'll follow its light toward the camera.
+The word overlap can be misleading here. A sensor can transmit the data of a short exposure while it is still working on a long exposure elsewhere on the chip. To judge alignment we need to draw the intervals during which light contributed to each picture.
+
+In a staggered or digital-overlap mode, a sensor schedules several integrations and interleaves output lines. The next long integration can overlap readout of previous rows. The receiver sorts the incoming rows back into a long and a short image. On a timing diagram, mark when each row is cleared, when it collects light and when its numbers travel down the wire. To predict where a moving branch will appear, we need the middle of each light-collecting interval.
+
+A convenient reference time is the center of gravity of the exposure window. For a rectangular window this is just halfway between opening and closing. In the general case, average the time with weights proportional to the shutter response, so $\bar t_i=\int tw_i(t)\dd t/\int w_i(t)\dd t$. A feature traveling uniformly at $v$ pixels per second is displaced between the centers by $|v||\bar t_1-\bar t_2|$.
+
+Start the long and short exposures together at 16 and 0.25 milliseconds. Their centers differ by 7.875 milliseconds. A branch moving at 2,000 pixels per second has traveled 15.75 pixels between those centers. If we manage to center the short exposure inside the long one, that displacement vanishes. The long picture still spreads the branch over 32 pixels, the short one over half a pixel. Even perfect registration of the centers leaves us with different detail.
+
+\topic{can-those-two-voltages-also-preserve-highlights}{Can a global shutter give highlights a different exposure?}
+
+Imagine the moving branch again. A camera advertises a global shutter. Can its sunlit edge still look sharper than its shaded side because one of them has seen less time? Start with the \revisit{15}{storing-the-voltages}{two samples in a global shutter pixel}. We saved a starting voltage on one capacitor and a signal on a second so that a shared reader could subtract them later.
+
+Xhakoni~\cite{h113} describes a stacked voltage-domain global shutter implementation with 2.79 micrometer sites. It uses two sample capacitors to obtain both a shadow measurement and a highlight measurement. The price of sharing the storage is that bright and dark parts of the picture may represent different intervals of time.
+
+To unpack this design, draw a long interval on paper and mark a short segment at its right-hand end. There is one photodiode and we have only two places to save voltages. We would usually spend both on a single quiet measurement. The clever possibility is that a site needing a very quiet measurement is precisely the site unlikely to have much overflow. A bright site can use one of those places for a different purpose.
+
+Call the long window $T_0$ and the terminal short window $T_1$. During the early part of $T_0$ the diode integrates and the sense node is kept in reset. A controlled intermediate transfer-gate bias permits excess charge to escape. Overflow arriving before the short interval is discarded. Once reset is released, overflow during $T_1$ can accumulate on FD. At the end of that interval save the FD level on one capacitor. Then complete the transfer of the diode signal and save the resulting level on the other.
+
+\sketch{terminal41}{Imagine two identical glints on an already full diode. Move the first glint in time until it falls inside the final interval. All rows agree on that boundary. The early and late glints still make different contributions to the bright measurement.}
+
+\plot{twohold}{Two stored voltages can encode three illumination regimes. The bright interval is the final part of the long integration. A later reset during row readout provides a separate reference.}
+
+Imagine first that a dim pixel would take twice the entire long exposure to reach the spill threshold. It never spills. The first capacitor therefore holds a reference and the second a signal. Subtraction gives the ordinary quiet long exposure.
+
+Now choose the illumination so that the diode fills halfway through the short interval. No early light has been thrown away. The first capacitor records the later overflow, measured relative to an additional reference obtained during readout. The difference between the two saved samples accounts for the portion remaining in the diode. With the two scales calibrated, both portions can contribute to the reconstructed exposure.
+
+Finally, let the diode fill before the short window even starts. The early excess has flowed away through reset. Once the short window begins, the already full diode sends new charge into FD. That charge can tell us the bright rate over the short interval. We have traded the record of earlier arrivals for a useful measurement that is less likely to saturate. The paper explains how the intermediate region reduces sensitivity to the precise spill threshold, and how disturbances from many comparators switching on a shared ramp can be reduced.
+
+Compare this with \revisit{17}{accounting-for-the-window-and-the-jacket}{the two stores in Chapter 17}. Both can use charge crossing a barrier and both can deliver an HDR image. In the combined-store example the objective is to retain all integrated excess. Here discarding early overflow defines a shorter bright observation. Global timing across sites does not make the temporal weighting of the two branches identical. A moving bright feature that exists only during the first part of the integration exposes the difference.
+
+\topic{could-two-detectors-look-at-the-same-time}{Could two detectors look at the same time?}
+
+Put a small and a large photodiode under one microlens and let them collect over exactly the same interval. The small one receives fewer photons and might therefore be able to observe the sky after its partner fills. But a smaller detector may also store fewer electrons. We have to keep track of both changes.
+
+Suppose the small detector receives one sixteenth as much light as the large one and can hold just as many electrons. The sky can now be sixteen times brighter before the small detector clips. We've gained four stops. But if its storage is also one sixteenth, there is no gain in saturation irradiance. For a detector with capacity $F_i$ that receives a fraction $a_i$ of the light for a time $t_i$, the largest scene rate it can measure is $F_i/(a_i t_i)$. Filters, separate storage or different conversion capacitance can change it. Different optical footprints can introduce color or angular mismatch.
+
+An alternative gives alternate rows or members of a color tile different exposures. The two planes then sample different locations. Near a highlight boundary, reconstructing one plane may require estimating unknown spatial detail. Patterns aligned with the exposure mosaic can produce artifacts even when there is no motion. Compare the spatial lattice of each exposure with the target resolution before adding their reported megapixels.
+
+\topic{why-the-letters-disappear}{Why the letters disappear}
+
+The train draws level with the sign. Although the letters look steady to a passenger, a driver circuit may be controlling brightness by switching the light on for only part of each cycle. This is pulse-width modulation. For the sky, reducing the exposure by a factor of ten simply reduced the expected count by ten. For a flashing letter, the result depends on where the exposure landed in the cycle.
+
+A pulse-width modulated sign might be lit for only 0.2 ms every 5 ms. A 0.1 ms exposure at a random phase overlaps some light with probability approximately $(0.2+0.1)/5=6\%$. Most short exposures see darkness. A 10 ms integration covers two full cycles regardless of phase if the period is stable. A long exposure that preserves bright charge through an overflow path can retain the sign where short bracketing fails. Repeated short windows spaced across the interval can also help. Synchronization to the same dark phase defeats the latter approach.
+
+\plot{flicker}{The normalized signal of a pulsed light versus start phase. For an integer number of periods the mean is phase independent. A short sample can miss the light entirely.}
+
+To see the six percent directly, draw one five-millisecond period and mark the illuminated portion from zero to 0.2 millisecond. A tenth-millisecond exposure starting just before zero can still catch the leading edge. The successful starts extend from minus 0.1 to plus 0.2 millisecond, an interval of 0.3. Only some of these starts collect the whole exposure's worth of light. Seeing a trace of the letter and measuring its brightness accurately are different requirements.
+
+\topic{changing-the-way-a-single-pixel-reports-brightness}{Changing the way a single pixel reports brightness}
+
+So far the alternatives have divided light or time or changed the size of a store. We could instead make the electrical scale progressively less sensitive as the light increases. On a logarithmic scale, each doubling of brightness gives the same extra voltage. This can be useful for applications in which relative changes matter over a very wide range.
+
+Below its usual turn-on threshold, a transistor still passes a small current. In this regime, called weak inversion, equal steps in gate voltage multiply the current by roughly the same factor. Now let a feedback circuit adjust that voltage until the current matches the photocurrent. Each doubling of light calls for the same voltage step, giving us the logarithmic response we wanted. Threshold mismatch becomes a large fixed offset. At low currents the effective resistance rises and response slows. Calibration and hybrid linear-log responses address some of these limits~\cite{h59,h61,h68,h74}.
+
+Another approach is to empty a small store whenever it fills, keeping track of how often that happens. If a store empties five times after accumulating 2,000 electrons on each occasion, and contains a final 370 at the shutter close, the reconstructed count is 10,370. Any variation in the threshold matters five times over. We also need to know whether the detector was blind during each reset.
+
+A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
+
+\topic{returning-to-the-two-files-from-the-hotel}{Returning to the two files from the hotel}
+
+Leave the train and open the \revisit{18}{the-same-hotel-room-at-two-shutter-speeds}{hotel bracket} again. The curtain was still. The short exposure and the overflow measurement agree about the bright fold, and the long exposure tells us about the desk. Both routes have now given us estimates on the same scene scale. We have yet to make a decision about how the room should feel to someone looking at the print.
+
+\topic{tone-mapping-a-photograph-for-a-print}{Tone mapping a photograph for a print}
+
+We have roughly 283 times as much green signal in the bright fold as we do at the desk. In a print we have paper white at one end and the darkest ink we can lay down at the other. Even if our particular paper and viewing light could manage that ratio, would we want the desk so close to black? How bright do we want the yellow chair?
+
+Making those decisions is \emph{tone mapping}. When you set a black point, lift the shadows, choose the contrast through the midtones and ease the highlights into white, you're doing it by hand. Start by picking the subject whose brightness should feel right, then decide how to spend the available contrast on either side of it.
+
+\sketch{room-map}{A conventional rendering of the overflow capture. The three numbers are average expected green signals in five-by-five patches, before readout and editing. You can see detail beyond the 7,000-electron mark on an ordinary page.}
+
+Here is the entire global edit used to make that picture. Normalize the estimated charge $N$ to a working scale of 7,000 electrons and apply the simple compressive curve developed in photographic tone reproduction by Reinhard and colleagues~\cite{tone33}.
+
+\begin{equation}x=N/7000,\qquad y=\frac{x}{1+x}.\end{equation}
+
+Read $y$ as relative linear output light, with one reserved for white. The desk at 151 maps to 0.021. The chair at 3,648 maps to 0.343. The bright fold at 42,720 maps to 0.859. These are the results for representative single inputs. Mapping each sample and averaging afterward can give slightly different numbers. Encoding for an ordinary sRGB screen comes after this step.
+
+\sketch{room-curve}{The red line simply cuts off at white. On the green curve, the dots mark the chair and the curtain. The flatter the curve, the less contrast remains between neighboring tones.}
+
+A stop in the deep shadows still gives almost a doubling of output light. Up at the window, doubling the signal from 42,720 to 85,440 takes us only from 0.859 to 0.924. That gradual flattening is the \emph{highlight roll-off} you see when a white dress approaches paper white without losing all its modeling at once.
+
+We have applied the same formula separately to each color channel for transparency. As all three channels approach white, a saturated neon sign can lose color. A more careful rendering might compress luminance, rescale the color channels together and then fit the result into the colors the printer can reproduce. In \revisit{26}{why-does-my-hdr-photograph-look-overprocessed}{Chapter 26} we'll also use the surroundings of each patch to decide how much contrast to keep.
+
+\sketch{room-merge}{Left, one simulated exposure with overflow storage. Right, a four-stop bracket combined on a common linear scale. Both have exactly the same global tone curve.}
+
+Here the two finished photographs look remarkably alike. They were made from a stationary radiance image. Imagine that the breeze moves the curtain between frames, or that a guest walks past the window. Now you know exactly where to look for the cost of the second exposure. The same edit can reveal a defect in one capture that the other never had.
+
+\topic{what-changes-on-an-hdr-display}{What changes on an HDR display?}
+
+Put a print of the room beside a bright window. The brightest part of the printed view can only reflect the light falling on the paper. A suitable screen can make that window appear brighter than a white document on the same screen. This gives us another option. We can keep the bedding near ordinary white and let light pouring through the curtain rise above it.
+
+For example, suppose the display can show a small highlight at four times the luminance of its reference white. That's two stops of display headroom. You might put the curtain at twice reference white and reserve the last stop for the brightest reflection on a lamp. This is a creative decision about output. It leaves the measured exposure of the desk exactly where it was.
+
+\sketch{ex-hdrout}{These bars show relative luminance targets. The page itself cannot make a highlight four times as bright as its own white. Both renderings start with the same captured data.}
+
+Open a single RAW file with a backlit subject in Lightroom Classic and enable HDR editing~\cite{lrhdr33}. The divider on the histogram marks \emph{graphics white}, the brightness you'd expect from a white page on that display. Values to its right are highlights intended to be brighter than that white. Switch to the standard dynamic range (SDR) preview and decide how much separation you want to retain in those highlights when you bring them back into range. The shutter fired just once before you ever touched this control.
+
+Now make a bracket and use Photo Merge to HDR~\cite{merge33}. Inspect the deghost overlay around moving subjects. This operation changes which observations contribute to the merged file. You could still edit it entirely for a conventional print. Conversely, a single frame with enough retained highlight information can make a very effective HDR display image.
+
+\study{What happened when I sent the picture to a friend?}{An Ultra HDR JPEG can carry a conventional SDR image together with a gain map and metadata~\cite{ultra33}. A compatible viewer uses the available display headroom to reconstruct a brighter rendition. A viewer that only reads the base image can still show the ordinary photograph. An export that discards the map can change the appearance without losing the original exposure in your catalog.}
+
+For a simplified example, suppose a patch is meant to produce 0.75 times reference white in SDR and three times reference white in HDR. The required ratio is four, or two stops. If the screen can reproduce only half of that increase in stops, we apply one stop. That doubles 0.75 to 1.5. Real gain maps also specify offsets, encoding and limits. The map describes the difference between two finished renditions. The word \emph{gain} here has a different job from the voltage gain of a transistor.
+
+\topic{try-it-with-your-camera}{Try it with your camera}
+
+Set up near a window, with a dark textured bag indoors and thin curtains in daylight. Lock focus, aperture, white balance and ISO. Set the shutter so the room looks right, then make successively shorter exposures until the folds stop clipping in the RAW data. Leave a specular glint alone if it has no texture you care about. Making every reflection gray can take the light out of a photograph.
+
+Make three prints or three equally sized exports. Start with the single frame exposed for the room, then use the single frame exposed for the curtains, then merge the bracket. Match the midtones on the bag. Compare the darkest stitching for noise and the curtain for real detail. Repeat with a hand moving across the bright edge. The exposure that makes the best file for a still interior may cease to be your favorite when someone moves.
+
+Lab 11 lets you repeat the hotel experiment and change the shutter interval, read noise and rendering. It also shows which sites clipped in both branches. No display mode can recover a letter that the lamp never illuminated while the camera was looking.
+
+Back on the moving train, a long common integration with overflow capacity would give the sign a chance to complete several cycles and keep the timing of bright and dark measurements together. It would still blur the trees. Shortening the common window would sharpen the branches and bring back the risk of missing the letters. The remaining choice involves how the camera opens and closes that window across the whole frame. Even two pixels set to exactly the same exposure time may start at very different moments.
+
+\problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}
+
+\topic{two-hdr-entries-for-the-isocell-gn2}{Two HDR entries for the ISOCELL GN2}
+
+Samsung lists Smart-ISO Pro with iDCG and Staggered HDR separately for the GN2~\cite{gn}. Read the first entry with the gain diagrams in Chapter 16 in mind, and the second with the exposure bars above. A useful comparison would put a steady gray card, a moving boundary and a pulsed lamp in the same scene. Inspect each part separately. Even if both modes give beautiful results on the card, only the latter two subjects give much evidence about the timing.
+
+Now step outside the hotel and follow a runner in a white vest. The sunlit cloth is bright enough to need \revisit{17}{accounting-for-the-window-and-the-jacket}{overflow storage}. We'd like the lettering to keep its shape, so we ask for \revisit{15}{what-has-to-wait-in-the-last-row}{a global shutter}. The runner is coming toward us. We also want to preserve the \revisit{12}{measuring-focus-from-a-pair-of-views}{two views used for focus}.
+
+Suppose both halves of a split pixel fill and their excess electrons pour into one shared store. We might recover every electron in the photograph. Could we still tell which half it came from? Let's try to design that camera.

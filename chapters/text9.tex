@@ -122,7 +122,7 @@ Run a dark clock experiment in a simulation. Begin with a dark pixel, include th
 
 \topic{can-we-read-the-same-pixel-again}{Can we read the same pixel again?}
 
-Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. We can even connect two amplifiers to the buffer output while those electrons stay on FD. Connect a second capacitor directly to FD, though, and the charge redistributes between them. Turn on reset and we drain the charge away. These operations differ physically even when all are called a read. Chapters 15 and 16 keep a separate ledger for each.
+Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. We can even connect two amplifiers to the buffer output while those electrons stay on FD. Connect a second capacitor directly to FD, though, and the charge redistributes between them. Turn on reset and we drain the charge away. These operations differ physically even when all are called a read. Chapters 16 and 17 keep a separate ledger for each.
 
 Take the example of two reset pulses, one before the exposure and another just before the first sample. Suppose the first clears the photodiode completely and the second establishes a new FD voltage. Only the second FD fluctuation is present in our saved pair. If a separate storage capacitor had saved a copy of the first voltage, however, the old error could still enter the result through that copy.
 

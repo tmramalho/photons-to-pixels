@@ -8,7 +8,7 @@ A crop at 100 percent and a print at arm's length can give different verdicts ab
 
 \begin{equation}\widehat g(f)=\int_{-\infty}^{\infty}g(x)\e^{-i2\pi fx}\dd x .\end{equation}
 
-A shift by $x_0$ multiplies the transform by $\exp(-i2\pi f x_0)$. Scaling the argument to $g(ax)$ gives $\widehat g(f/a)/|a|$. The normalized box $1/p$ on $[-p/2,p/2]$ transforms to $\sinc(pf)$. The normalized Gaussian of standard deviation $\sigma$ transforms to $\exp(-2\pi^2\sigma^2f^2)$. A delta at zero transforms to one. These relationships account for much of the modeling in Chapters 21--26.
+A shift by $x_0$ multiplies the transform by $\exp(-i2\pi f x_0)$. Scaling the argument to $g(ax)$ gives $\widehat g(f/a)/|a|$. The normalized box $1/p$ on $[-p/2,p/2]$ transforms to $\sinc(pf)$. The normalized Gaussian of standard deviation $\sigma$ transforms to $\exp(-2\pi^2\sigma^2f^2)$. A delta at zero transforms to one. These relationships account for much of the modeling in Chapters 22--27.
 
 A point at position $u$ contributes a copy of the point spread function (PSF) $h$, weighted by the brightness $g(u)$. Adding up the contributions from the whole subject gives a convolution when the shape of the blur stays the same across the image. Substituting $z=x-u$ in the transform of $\int h(x-u)g(u)\dd u$ separates the integrals into $\widehat h(f)\widehat g(f)$. If the PSF varies with position, write the general kernel $h(x,u)$ instead. A single product no longer describes the entire field.
 

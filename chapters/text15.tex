@@ -1,283 +1,165 @@
-\chapter{ISO bracketing and multi-gain HDR}
+\chapter{Global shutter and flash}
 
-\names{Exposure bracketing, ISO bracketing, interleaved Dual ISO, Dual Gain Output, DCG-HDR and TCG-HDR}
+\names{Sony Alpha 9 III, global shutter, flash sync, high-speed sync, leaf shutter and in-pixel storage}
 
-The pianist has gone for a coffee. Leave the camera on its tripod, point it at her empty bench and include the cafe sign in the window. Her black jacket is lying on the bench. We have time to make as many exposures as we like. How would you keep the faint stripes in the cloth and the lettering across the street?
+In the last photograph of Chapter 14 the tennis ball's shadow seemed to race ahead of the ball. How late could we read the shadow and still place it correctly? We could leave it until last. If we save its measurement at the same instant as the ball's, we can take another ten milliseconds to get around to reading it. The shadow would still appear directly under the ball in \revisit{14}{can-a-shadow-get-ahead-of-the-ball}{our tennis photograph}.
 
-I'd start with a bracket. Lock focus and leave the 85 mm lens at f/2.8. Make one RAW photograph in which you can read the sign. Then lengthen the exposure until the shadows in the jacket look good. Let the sign blow out in that second frame. When you bring the two files into your editor, you can use the first for the sign and the second for the jacket.
+Let's change cameras without moving from our seat. Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor and a \emph{global shutter}~\cite{a9model}. The Nikon Z8 and the Sony both use stacked silicon. Set both to 1/4000 second, use the same focal length and compare the pictures at the same size. What happens to the white stripe we used in place of the racket?
 
-\sketch{hdr42-bracket}{Two ways to bracket the same scene. In the upper pair the long frame collects twice the light of the short one. Below, only the gain changes between frames. The bars show when the camera collects light.}
+\sketch{gs-stripe}{Read the three strips as narrow crops of the same moving stripe. A faster rolling scan reduces the lean. A global exposure removes the difference in timing between rows. Lengthening that global exposure still lets the stripe move.}
 
-That's an \emph{exposure bracket}. The short picture protects the highlights by collecting less charge. The long one collects more charge from the jacket. On a tripod with a stationary subject, combining those two files can give us an excellent high dynamic range (HDR) photograph. It preserves a wider range of scene brightnesses than either frame could record on its own. \revisit{17}{the-same-hotel-room-at-two-shutter-speeds}{Chapter 17} follows just such a pair through a real edit. We're going to use the empty bench to ask what we could keep if the shutter time were already fixed.
+Dial in 1/4000 second. Each point on the Sony sensor can collect light for the same quarter of a millisecond. A rolling shutter can give every row a quarter of a millisecond too. To tell the two photographs apart we have to ask which quarter of a millisecond each row saw.
 
-\topic{when-two-iso-settings-refer-to-different-observations}{What can I gain by bracketing ISO alone?}
+\sketch{gs-nikon}{Three representative rows at 1/4000 second. The rolling example uses the approximately 3.7 ms full-height RAW stills scan from Chapter 14. The horizontal widths of the green marks are identical. The global shutter aligns both ends.}
 
-Return to \revisit{10}{concert-exposure}{the concert in Chapter 10}. Keep the light levels, but make one change to the camera. Give it a deeper photodiode and the adjustable readout we tested on the jersey. Now we can isolate a failure in the amplifier or converter. At the end we'll put the shallow photodiode back.
+Pause the clock just as all three rows on the Sony finish collecting light. How much of the photograph has reached the card? Very little may have reached the card. Follow the bottom row until it can safely give up its signal.
 
-Open both photographs and look at the folds of the jacket. On our \revisit{10}{what-can-early-gain-buy}{teaching camera} the long exposure gives 16 electrons in a dark stripe and 24 in its neighbor. Shorten it from six to three milliseconds and the same sites give eight and twelve on average. We sacrificed half the shadow light to save the sign in the first photograph.
+\topic{what-has-to-wait-in-the-last-row}{What has to wait in the last row?}
 
-Now put the shutter back at six milliseconds and leave it there for both shots. Make one at a setting that gives unity amplification and the other at eight times that gain. We're taking two separate RAW frames and deliberately changing the analog scale. This is what we'll mean by a \emph{two-frame ISO bracket}. You can try it manually even if the camera has no such menu.
+Return to \revisit{6}{can-every-row-finish-before-we-read-the-first-one}{the two rows waiting for one meter}. Even when all the light collection ends together, the column wire can still carry only one pixel voltage at a time. We could give the lower row a second wire and reader, as in \revisit{14}{what-is-partial-about-a-partial-stack}{a parallel readout}. Extend that argument to thousands of rows and you see the attraction of giving each site a little memory instead.
 
-\sketch{hdr42-ledger}{Compare the two columns in each row. The entries are mean signal codes above black before rounding. The sensitive scale runs out at 4,000. Both files were exposed for six milliseconds.}
+\sketch{stack-freeze41}{Two ways to spend the extra circuit area in a stack. On the left the picture is still changing in the lower rows. On the right all four results are safe before the reader visits the first one. These are possible designs, independent of the wiring in either camera.}
 
-For the moment give the photodiode and the measuring node enough room for 40,000 electrons. The two sides of a letter on the sign supply 24,000 and 32,000 electrons. At ten electrons per step they give 2,400 and 3,200 codes above black, easy to tell apart. At eightfold gain both run into the 4,000-code ceiling. We have lost the lettering in the second file and kept it in the first.
+Look at the lowest site on each side. On the left, the extra readers let us get there sooner. A second ball entering the frame before we do can still appear at the bottom of the photograph. On the right, even a ball entering a microsecond after the common finish is too late. Only the saved signal can reach the reader. In both designs the electronics beneath the array have plenty of work left to do.
 
-In the dark stripe the unity reading averages only 1.6 steps above black before rounding. Eightfold gain brings that to 12.8. What makes the second file useful is the change in uncertainty once we put both on the same scale. For the 16-electron stripe we calculated a spread of nine electrons at unity and 4.24 at eightfold gain. The high setting has given us a better reading of the jacket without lengthening the exposure.
+What could serve as that little memory? We already know of a place right next to the photodiode that can hold charge, the floating diffusion (FD).
 
-Now try combining the files. Pick one pixel on the sign and another on the jacket. Subtract the black level appropriate to each file. A bright sample at 3,200 on the low path represents 32,000 electrons. A shadow sample at 13 on the high path represents about 16.25 electrons. Divide the high codes by eight if you're building the composite in low-gain units. Doing that to a clipped high code would report only 5,000 electrons for the sign. Check for clipping before you rescale.
+\topic{couldn-t-we-move-every-packet-to-fd-at-once}{Couldn't we move every packet to FD at once?}
 
-\study{Check the meaning of ISO BKT}{The Fujifilm X-Pro2 manual describes one picture processed into two additional copies under ISO BKT~\cite{fuji42}. You can get three useful previews of a rendering choice from that operation. They cannot give the converter a second chance to measure a faint voltage. For this experiment we want two separate captures with a measured gain change.}
+That's a perfectly sensible proposal. Put a transfer gate at each photodiode and pulse all the gates together. Suppose we can keep the light out of every FD afterward and leave it electrically isolated. The last row can wait with its voltage already established. We have just sketched a form of global capture.
 
-How much does the second frame help if your camera is almost \revisit{10}{iso-invariance-and-headroom}{ISO invariant} over the interval? If the two shadows already look alike at matched brightness, there's little to gain by choosing one ISO for the shadows and the other for the highlights. Two independent pictures of the bench can still reduce noise by averaging. You could get that benefit by shooting twice at the lower setting. Always compare against that alternative before crediting the ISO bracket.
+\sketch{hold}{At the end of the green bar all three rows finish taking the picture. The blue waiting times differ. Orange marks the use of the shared readout.}
 
-\topic{what-goes-wrong-when-the-pianist-returns}{What goes wrong when the pianist returns?}
+Now let's try to recover the clean correlated measurement from Chapter 9. We wanted to measure FD immediately after reset, then move the electrons in and measure again. At that common transfer instant we would need the starting voltage for every single pixel. Where did we put all those numbers? A column with room for one starting voltage can remember the first row or the last. It can't remember them all.
 
-She's back. This time the jacket is on her shoulder and her fingers are moving across the white keys. Keep the two exposures at six milliseconds. Suppose our second frame starts ten milliseconds after the first and the edge of a finger moves two pixels per millisecond. Each exposure spreads the moving edge over twelve pixels. The centers of those two soft edges are twenty pixels apart.
+\sketch{refs}{Three sites in the same column need their own reset levels. If the meter has just one memory slot and keeps overwriting it, only the last reference survives.}
 
-\sketch{hdr42-motion}{Two photographs of the same key. An equal blend leaves a transparent finger. At the arrow one frame saw skin and the other saw a white key. Aligning the piano cannot settle which belongs there.}
+We could read all the reset voltages before the transfer and keep them in an external memory. Then the first one might have to remain valid for nearly a whole scan before the transfer even happens. We could measure a fresh reset after reading each signal, accepting the noise of a different reset. Or we could add some storage right at the pixel.
 
-Try to fix the problem by aligning the hand. The keyboard now moves. At the instant the fingertip uncovers a key, the first file contains no measurement of the newly visible surface. Software can choose a single frame there, estimate a value from the neighborhood or accept an artifact. Even a perfect motion estimate cannot supply a measurement of a surface that was hidden. A flickering stage light can change the color of a stationary key between frames as well.
+\sketch{storetypes}{Three possible places to keep the photograph while the rest of the camera catches up. Each moves a different operation ahead of the wait.}
 
-Would the \revisit{14}{the-racket-the-ball-and-the-gaps-between-frames}{global shutter} save us? It would keep all the rows of each photograph together in time. Our two photographs would still be ten milliseconds apart. A three-frame bracket adds another chance for something to change. If the dress rehearsal happens only once, can we make the gain decision inside one photograph?
+A shielded charge store is particularly instructive. Pulse all the transfer gates into those stores together. The last row waits with its \emph{packet} intact. When it's finally that row's turn, reset FD, read the reference, move the waiting packet onto FD and read the signal. The two voltage readings can be close together even though the exposure ended quite a while ago.
 
-\topic{two-iso-settings-on-different-rows}{Two ISOs in one frame}
+Imagine the racket picks up a glint of sunlight. Our protected well has to hold the entire bright packet. If it sets the \revisit{5}{first-clipping-limit}{first limit}, the glint clips even when the photodiode could have recorded it. For the black grip we care about a different property. During the wait, even a small leak can obscure the differences between dark tones. These are two ways a global shutter can cost dynamic range. The size of the penalty depends on the circuit, its shielding and how long the packet has to wait.
 
-Imagine painting the rows of the sensor in pairs, two blue, two green, repeating to the bottom. Give the blue rows low gain and the green ones high gain. We can now take a single frame through the performance. Magic Lantern's \emph{Dual ISO} on the Canon EOS 5D Mark III used an arrangement of this kind~\cite{mliso}. The colors in our drawing mark the amplification. The color filter mosaic is still there too.
+\topic{drawing-the-exposure-on-a-time-axis}{Drawing the exposure on a time axis}
 
-\sketch{hdr42-rows}{The narrow bright line crosses only the two high-gain rows. The wider bright patch also reaches low-gain rows. To restore texture in a clipped row, consider what information its neighbors actually have.}
+In \revisit{6}{from-scan-to-motion}{the shutter chapter} we followed one row from start to finish. A flash asks the opposite question. At one particular instant, which rows are still exposed? Put a clock in the scene and use mirrors to show it at the top and bottom of the frame. Go back to our four-millisecond scan at 1/4000 second.
 
-On a smooth wall the neighbors are a useful guide. On a white pinstripe just two rows high the low-gain samples might miss the stripe entirely. Our reconstruction now depends on how brightness varies in space. Near saturation we can have excellent information on selected rows and little idea what lay between them. In a rolling shutter even neighboring rows can have slightly different times. We've exchanged a long gap between frames for a much shorter separation and a need to interpolate.
+\sketch{rowclock}{The same five heights as on the wall in Chapter 6. The orange interval shows what all five rows would see if we gave them the exposure of the middle row. Each tick is one millisecond.}
 
-\topic{two-gain-readings-of-one-exposure}{Can every pixel give us both readings?}
+The top reflection shows the clock around 0.125 ms. The bottom shows it around 4.125 ms. In the orange exposure both show 2.125 ms. This way of labeling a row by the middle of its exposure is especially convenient when motion is uniform.
 
-Take the position under the fingertip and make a more demanding specification. We want to know how much light arrived there during the six milliseconds when that finger struck the key. We want to measure that collection of electrons on both scales. No other row or performance of the chord will do.
+For motion, we want the row midpoints close together. To photograph a scene lit entirely by one short flash, we can tolerate different midpoints provided every row is collecting light during the pulse.
 
-\sketch{iso-histories}{Read from the top down. A second frame changes the time, a different row changes the location, and two readings of one packet keep both fixed. Two bars on the last line represent two measurements of the same arrivals.}
+\plot{shutter}{Exposure windows plotted against row. Global reset starts every row together. If each row ends at a different time without another shutter, exposure varies with row.}
 
-This is the promise to look for in a single-exposure dual-gain HDR mode. Canon describes its EOS C70 \emph{Dual Gain Output} (DGO) sensor as producing two differently amplified readings from each photodiode and combining them~\cite{dgo}. The camera can supply one finished file and present a single ISO control to the photographer. The two internal scales need never appear as selectable ISO numbers.
+Put a finger on the time axis at the instant the flash fires. Trace a vertical line through the plot. Every row you cross inside its exposure window receives the flash. Now give the pulse a little width and try again. What happens to a row that sees only the tail of the pulse?
 
-\sketch{iso-choice}{The upper route makes the choice we learned to make in Chapter 10. The lower route postpones that choice until two readings are available for each site.}
+\topic{when-will-one-flash-reach-the-whole-frame}{When will one flash reach the whole frame?}
 
-The distinction from \revisit{10}{one-setting-per-shot-what-does-dual-base-iso-give}{two native bases} is particularly clear at the window. A base you select for the jacket also applies to the sign. If the high reading and the low reading are both saved, the camera can choose separately at the two positions. It can make that choice after the shutter closes without recognizing a jacket or a sign.
+In the \revisit{6}{why-a-sharp-racket-can-lean-at-1-4000-second}{four-millisecond curtain example}, the earliest row closes at $T$ and the latest opens at 4 ms. Their common open time is $\max(0,T-4\,{\rm ms})$. At 1/125 second we have about four milliseconds in which a very brief flash can light every row. At 1/4000 we have none. A product's specified sync speed allows for real travel times, trigger delay and margins. The same overlap test works for an electronic scan.
 
-\sketch{iso-both}{Cover the last column. At each site, which value would you trust? A processor can also blend the readings where both are reliable.}
+\sketch{sync41}{At 1/125 second a brief flash at 6 ms catches the whole sensor. At 1/4000 a pulse at 2.125 ms catches a narrow strip. High-speed sync spreads light over the passage of the slit. The right column shows the flash contribution alone.}
 
-\topic{how-can-a-pixel-be-read-twice}{How can a pixel be read twice?}
+Move the pulse from the middle toward the end of the scan. The bright band travels down the frame. It stays the same height until it runs into the edge. In our idealized camera an extremely short pulse reaching the middle row at 2.125 ms finds only one sixteenth of the sensor uncovered. With a little ambient light the rest of the photograph is still there, exposed by the room alone.
 
-Here is a useful way to read the next few circuit diagrams. Put your finger on the floating diffusion, marked FD. Follow its connection to the input of the source follower, marked SF. Everything up to that input determines how much voltage one electron produces. After the follower, the column circuit can enlarge a voltage that already exists. The label \emph{dual gain} leaves open which side of that boundary changes. We'll build both arrangements. These examples explain the electrical choices. They don't assume a particular internal layout for the C70.
+On a compatible flash, select \emph{high-speed sync} (HSS, also called Auto FP). The flash can fire a rapid train of pulses during the crossing~\cite{hss41}. If the pulses are sufficiently close together, each passing row gets a similar share. Imagine spreading a fixed amount of light evenly over the full 4.25 ms. Each exposed row uses only 0.25 ms of it, about one seventeenth of the available light. The actual loss depends on the flash and its power setting. In practice you may have to move the flash closer to the player.
 
-\sketch{gainroutes}{Follow one site to the first place its two measurements differ. One design branches after the pixel has made a voltage. The other changes the voltage produced inside the pixel.}
+\topic{where-is-the-shutter-in-a-leaf-shutter-lens}{Where is the shutter in a leaf-shutter lens?}
 
-\topic{three-ways-to-build-the-gain-control}{Where does the second scale begin?}
+Hold a card just in front of the sensor in our drawing and cover its upper half. The top of the image disappears. Move the card to the aperture of an ideal lens and cover half the opening. Now a point on the player's forehead and a point on the shoes can both send light through the remaining half. The whole image gets dimmer. We used this property to \revisit{12}{how-the-sensor-can-tell-which-way-to-focus}{measure focus}. Here it explains why we can interrupt the entire picture from one place inside the lens.
 
-If the picture of the sign is already lost at the measuring node, a second amplifier farther along the wire will inherit that loss. If it is still there at the node and vanishes at the converter, a second amplifier may be all we need. We'll use a small optical bench with a fold giving 20 electrons, a curtain giving 5,000 and a window giving 30,000 to tell these cases apart. We'll return to the exact brightnesses on the cafe sign for the final test.
+A \emph{leaf shutter} opens and closes blades inside the lens, near the aperture. As the opening grows, light from across the field can reach the sensor together. A short flash timed near full opening can light the entire photograph even at quite a high shutter speed. Hasselblad lists flash synchronization up to 1/2000 second for XCD lenses in its lens FAQ~\cite{xcd41}. Check the particular lens and flash. A finite opening time, off-axis rays and a long flash pulse can all matter.
 
-\topic{design-2-keep-two-readings-from-two-amplifiers}{One voltage and two amplifiers}
+The two planes also explain a peculiarity of \revisit{6}{electronic-first-curtain}{electronic first curtain}. The row starts electronically at the silicon. A real blade a little in front of the silicon ends it. At a wide aperture, rays from opposite edges of the lens strike a given pixel at different angles. The blade cuts some off sooner than others. At a very short exposure you may see a sliced-off edge on an out-of-focus highlight. Try the same frame with two physical curtains and compare the shape of the disc.
 
-Remember the \revisit{10}{inside-the-iso-amplifier}{amplifier with switchable feedback}? In Chapter 10 we took a photograph at one setting and another photograph at a different setting. This time connect two copies of the circuit to the same column wire. Leave the large feedback capacitor connected in the lower branch and disconnect it in the upper one. Use the same input capacitance in both.
+\topic{a-flash-on-the-alpha-9-iii}{A flash on the Alpha 9 III}
 
-Trace the wire leaving the follower in the drawing. As in \revisit{8}{how-the-column-acquires-its-charge}{Chapter 8}, the supply provides the current. Suppose a change of 10 millivolts reaches the inputs.
+Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. Why would the flash brighten the winner's face but leave the trophy in shadow, even if the flash lit both equally?
 
-\sketch{split43}{Look at the two loops above the amplifier triangles. Each has an 800 fF input capacitor. With 100 fF in feedback the upper circuit gives eight times the voltage change of the lower one. Both see the same change on the column wire.}
+Look at the timing drawing again. Draw a vertical line through the moment the flash fires. If it crosses only the middle row's green interval, only the middle of the photograph receives the extra light. In a large sensor many neighboring rows will overlap the pulse, so the result is a band. With a common exposure interval the pulse either overlaps that interval for the entire array or misses it. Sony's engineers discuss this very problem in the context of press conferences~\cite{a9story}.
 
-The upper circuit has to move its output by 80 millivolts to balance the input change. The lower one needs only 10. Both are driven by the same transistor. If eight times the voltage takes the upper converter past its last code, we can still use the number from the lower converter. We could also save the two voltages and digitize them in turn.
+\sketch{gs-flash}{A single short pulse falls within the middle row of the rolling example. In the global example all three rows see the pulse. The right-hand strips show the brightness of a uniform wall.}
 
-For this example give FD a capacitance of 4 fF. Its 0.8 V linear swing supports about 19,970 electrons. Connect the follower to the two channels and give each a converter with the same 0.8 V range. The amplifier that multiplies by eight needs only 0.1 V at its input to fill that range. It resolves fine differences in the shadows but clips at about 2,496 electrons. The unity path records up to 19,970 electrons. A 30,000-electron packet already exceeded the assumed node limit. Both branches have inherited that problem.
+Now use your own compatible flash. On the Alpha 9 III you can synchronize a short exposure at a speed far above the ordinary mechanical flash sync speed~\cite{a9flash}. Outdoors, shortening the exposure can reduce the contribution from bright daylight while a carefully timed flash lights the face. There is a limit worth understanding before you rely on this.
 
-For the jacket, the two answers lie well inside the converter ranges. An error of one converter step in the amplified channel represents one eighth as many electrons. For a patch of curtain with 5,000 electrons, that channel has reached its largest code, but the unity channel still has a useful measurement. At the window the limiting element is now the shared floating diffusion. Increasing the range of either converter cannot reconstruct a voltage that the node was unable to produce.
+Suppose the flash gave a perfectly steady pulse lasting half a millisecond. At 1/4000 second the exposure is open for only a quarter of a millisecond. Even with perfect alignment, at most half that idealized pulse contributes. At 1/8000 second it would be a quarter. The entire frame can be evenly lit and still be much too dark.
 
-\sketch{clipping}{Read these as estimates in electrons. The curtain survives on the unity path. For the window the signal has already exceeded the common input range.}
+\sketch{gs-duration}{The orange bar is a hypothetical rectangular flash pulse. The green bars show two exposure windows. Only the overlapping time contributes to the flash exposure. Actual flash intensity rises and falls during the pulse.}
 
-Apply the \revisit{10}{what-can-early-gain-buy}{early and late noise test} at the fork in the wire. Follower noise is already present at both inputs. Amplifying one copy can help against noise added later in that branch, but averaging the copies cannot remove the fluctuation they share.
+In the real camera the captured flash signal is proportional to the area under the flash intensity curve during the common interval. If $F(t)$ is the photoelectron rate due to flash at a particular site, the mean contribution is
 
-\topic{design-3-keep-readings-before-and-after-charge-sharing}{Two conversion gains on one packet}
+\begin{equation} \bar N_{\rm flash}=\int_{t_0}^{t_0+T}F(t)\dd t. \end{equation}
 
-Go back to the \revisit{10}{design-1-choose-one-gain-and-keep-one-reading}{conversion-gain switch}. We used to set it once before a transfer. To make a \emph{DCG-HDR} pixel we'll save a reading with the switch open, close it, then save a second reading. That raises a reasonable objection.
+Changing the flash delay moves the pulse relative to the limits of the integral. Sony's flash timing control lets the photographer adjust that overlap~\cite{a9timing}. It is a practical reason to separate synchronization, which determines whether all the rows can see the pulse, from the amount of light it actually contributes.
 
-Suppose a pixel has collected 1,000 electrons. You want to take two readings of that pixel, one for the shadows and one for the highlights. Do you send 500 electrons to each circuit? And if you send all 1,000 to the first one, what's left for the second?
+A flickering lamp gives us the same lesson. All rows looking at the same interval can avoid the alternating bright and dark bands produced by a rolling scan under a uniformly varying light. Successive global frames can still catch different phases of the light cycle. Watch a burst as well as inspecting one picture.
 
-Use a 1 fF floating diffusion with another 15 fF available through a switch we'll call S. The photodiode is on the left. TX is the gate that lets its packet into FD. At the far right RST connects the circuit to the reset supply. The capacitor plates at the bottom stay at a fixed reference voltage.
+Suppose the sky behind a portrait is two stops too bright at f/2.8 and 1/250. You want to keep the shallow depth of field and the brightness of a face lit almost entirely by flash. Go to 1/1000 at the same ISO. The daylight falls by two stops. If the entire pulse still fits inside that millisecond, the flash exposure hardly changes. For a photographer, that is one of the most useful consequences of having every row exposed at once.
 
-\sketch{dcg43}{Two moments in the same pixel. A gap means the switch is open. Follow the connected top plates in green. The readout senses FD in both drawings. Only S changes between them.}
+If the face gets darker too, repeat at lower flash power with the light closer to the subject, checking the duration and timing for that flash. A pulse with a long tail may already be spilling outside the shutter interval. Also check how much daylight was falling on the face. The ambient part of that exposure fell by two stops as well.
 
-Start with both capacitors at the same reset voltage and open S. Pulse TX once to move the thousand electrons across, then shut it. The upper drawing shows what happens next. The charge can reach the 1 fF capacitance but the 15 fF plate is still out of reach. The drop at FD is about 160 millivolts. How can the camera save that number and leave the packet in place?
+\topic{finishing-together-and-reading-later}{Finishing together and reading later}
 
-\sketch{gatefield}{The blue current comes from the power supply. The green dots represent the signal charge connected to the gate.}
+If every site is to stop collecting at the same instant, we need somewhere to keep its result until the rest of the camera is ready. We can store a packet of electrons, a pair of voltages or a digital word. Each choice moves the boundary between operations that must occur everywhere at once and those that can proceed one row at a time.
 
-The thin orange layer insulates the input of the source follower. The charge on its gate controls a current supplied by the camera. Save the resulting reading in the column circuit. The thousand electrons we want for the next reading are still on FD.
+\topic{storing-the-electrons}{Storing the electrons}
 
-So why would a second reading give a different answer? It wouldn't, apart from noise and drift, unless we changed something in the circuit first.
+Place a shielded memory between the pinned photodiode and the floating diffusion. While the diode collects light, finish reading any previous picture out of that memory. At the end of the exposure, open the first gate in every pixel together. Each packet moves into its own protected store. We can now take the rows in turn. Reset FD, sample its voltage, open a second gate to move the waiting packet onto FD and sample again. Both samples belong to the same reset, so we can still use correlated double sampling~\cite{h108}.
 
-\topic{what-happens-if-we-give-those-electrons-more-room}{What happens if we give those electrons more room?}
+\plot{global}{Two ways to freeze time. A charge memory delays conversion. Two voltage memories retain the levels needed for subtraction. Dotted boundaries indicate row-wise operations after the common sampling event.}
 
-Imagine pouring a cup of water into a tall narrow container. Beside it sits an empty container fifteen times as wide, with the same depth into the page. Open a valve between their bases. Where will the water settle?
+Follow a pixel in the last row. At the instant the shutter closes it moves its packet a short distance, just as the first row does. It may then have to wait almost a complete scan before the next transfer to FD. During this wait a bright feature can move onto the pixel. Light that reaches the storage region now belongs to the wrong time, even if its position is correct.
 
-It spreads across sixteen times the original area, so the water level falls to one sixteenth of its original height. You still have one cup of water.
+The memory must accept the useful full well and transfer it almost completely twice. If a 30,000-electron diode feeds a 12,000-electron memory, the usable single-transfer shutter capacity is at most 12,000. Shielding must suppress light during the wait. Stray photons and diffusion into memory produce parasitic light sensitivity. Later rows can be affected more because they wait longer.
 
-\sketch{share}{Green height represents the voltage drop from reset. The green area represents charge. Compare the total area in the two drawings.}
+\study{A small leakage ratio can be large}{Suppose the memory collects at $10^{-4}$ of the exposed diode's rate. For a 50 microsecond exposure followed by 10 ms storage in the same bright field, contamination relative to the intended signal is $10^{-4}(10\mathrm{\,ms}/50\mathrm{\,\mu s})=2\%$. A spatially moving light can leave a faint secondary trace. Check how the manufacturer defines the rejection ratio and wavelength.}
 
-Now close S in the lower circuit drawing. The connected plates share a single voltage. Their combined capacitance is 16 fF, so the drop seen by the same transistor falls to 10 millivolts. The second number comes from changing the amount of capacitance over which the packet spreads.
+Besides shielding, we need a second high-quality transfer. If each transfer delivers 99.9 percent of its signal to the intended store, two successive transfers deliver about 99.8 percent. For a 10,000-electron packet the deficit is about 20 electrons. A test that alternates a brief bright exposure with dark frames can reveal whether part of that deficit reappears later.
 
-An interesting question is how many of our original electrons are still on the small side. In this ideal picture only about one sixteenth of the excess charge remains there. The number we inferred from the first reading has to be kept somewhere else before we close the switch. Opening it again will leave both containers with shallow water. It won't push the water back into the narrow one.
+\topic{storing-the-voltages}{Storing the voltages}
 
-\topic{why-keep-the-smaller-reading}{Why keep the smaller reading?}
+Move the transfer to FD forward in time so that every pixel performs it together. We would like to keep the noise advantage of correlated sampling, so we have to preserve the starting voltage as well as the level after transfer. Connect each level in turn to a local capacitor through a switch and disconnect it after the capacitor has charged. Such a circuit is called a sample and hold. A lower silicon tier can supply room for the two memories~\cite{h113}.
 
-Try this 16-to-one switch on our jacket and window. Our meter can distinguish changes of about one millivolt and runs out of scale at 500 millivolts. A dark fold gives us just 20 electrons. On FD alone they produce a change of 3.2 millivolts, enough for us to notice. Connect the extra capacitor and we get only 0.2 millivolt. The same detail is now very difficult to measure.
+For a 100 fF hold capacitor at 300 K the reset-noise calculation from Chapter 9 gives an rms voltage uncertainty of about 204 microvolts. If two independent samples each see that contribution, differencing gives 288 microvolts. A gain of 150 microvolts per electron at the storage plane makes this about 1.92 electrons. Amplifying before storage can help, subject to bright-end swing. A leakage current $I$ changes the held voltage by $I\Delta t/C$. If both stored voltages fall by the same amount, subtraction cancels the error. They start at different voltages, though, and that can change how quickly each capacitor leaks.
 
-\sketch{darkcoat}{The useful reading depends on the part of the picture. Both readings of a particular site describe the same collection of light.}
+For example, ten femtoamperes for ten milliseconds on 100 fF changes the voltage by one millivolt. The same leakage in both stored levels might disappear in the subtraction. If one drifts faster than the other by only a tenth of that amount, the residual is about two thirds of an electron at the stated gain. Compare early and late rows in a dark exposure and the dependence on waiting time can become visible.
 
-Now look through the window. This time choose a less brilliant patch that delivers 4,000 electrons. That packet would produce 640 millivolts on the first scale. The meter can only tell us we've gone past 500. Close the switch and we get 40 millivolts, comfortably inside the range we can measure.
+\topic{storing-digital-numbers}{Storing digital numbers}
 
-This works because we allowed FD to hold all 4,000 electrons even when the meter went off scale. If some of the electrons had already spilled down a drain, connecting the extra capacitor now would be too late. We'll test that assumption on the cafe sign before we leave this chapter.
+Give each pixel, or each small group of pixels, a \revisit{5}{the-ramp-converter-measures-a-time}{ramp comparator} and a digital memory. Once the count is safe, slow leakage from a capacitor can't change it. But what was the comparator watching during the sweep? A photodiode still collecting light at a late crossing would have seen a longer interval than one that crossed early. Even a converter at every pixel needs a common end to the exposure.
 
-\topic{when-do-the-electrons-leave}{When do the electrons leave?}
+Sakakibara and colleagues report a full-frame 25.2 MP, 120 fps design with 5.94 micrometer pitch and pixel-parallel 14-bit ADCs~\cite{px}. Its nominal active payload is about 42.3 Gbit/s at those figures. The silicon must supply uniform references to many comparators and handle simultaneous switching without banding. Counter coding that changes a single bit per increment can reduce ambiguity around a transition. Global timing distribution and local mismatch remain engineering challenges.
 
-Go back to our original 1,000 electrons. Here's a larger view of the two switches. Trace the conducting path from FD with your finger. You can get to the extra capacitor. You can't get to the supply.
+To see why a counter code matters, consider the ordinary binary change from 0111 to 1000. Four wires are supposed to change together. If a local memory captures the value while some wires have changed and others have yet to change, it could store a number far from either seven or eight. A Gray code arranges neighboring words to differ in just one bit. With suitable timing this limits the effect of catching a transition, though the receiving circuits still need to handle uncertainty at the sampling edge.
 
-\sketch{joined}{In the second reading the two storage regions are joined and the reset switch still blocks the exit.}
+\study{The 100 MP calculation}{At 30 fps and 14 bits, $100\times10^6\cdot30\cdot14=42$ Gbit/s or 5.25 GB/s. With 8,000 rows the row budget is 4.17 microseconds. With 12,500 columns each column must deliver 240,000 results/s. Two fully serialized conversions per row would have under 2.09 microseconds each including settling. An interface with 80\% payload efficiency needs at least 52.5 Gbit/s of gross link capacity.}
 
-Now close the reset switch too. We have finally given the electrons a way out. Once the voltage settles, we can open the reset switch and measure our new starting voltage. There's no need to inject a carefully counted thousand positive charges.
+\problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}
 
-\sketch{drain}{The dashed arrow shows the direction in which the excess electrons leave. The insulated input of the source follower plays no part in this operation.}
+\topic{the-racket-the-ball-and-the-gaps-between-frames}{The racket, the ball and the gaps between frames}
 
-What if we reset between readings? The second reading would tell us how well we reset the pixel. To learn anything about the highlights we have to wait until we've saved both readings before resetting.
+Bring the Alpha 9 III back to the court. Sony quotes up to 120 frames per second with autofocus and autoexposure tracking~\cite{a9,a9flash}. At that rate the starts of successive frames are about 8.33 milliseconds apart. At 1/4000 second each exposure lasts only 0.25 millisecond. The saved photographs cover just three percent of the elapsed time in this example. That leaves open how often the camera measures focus between frames.
 
-Let's check our answer. A thousand electrons carry about 0.16 femtocoulomb. The first measurement gives $1\unit{fF}\times160\unit{mV}=0.16\unit{fC}$. The second gives $16\unit{fF}\times10\unit{mV}=0.16\unit{fC}$. If we added them, we'd be crediting the scene with twice the light it supplied.
+\sketch{gs-burst}{Every row sees each narrow green interval. An event in the gap can still be absent from the burst. The arrows mark a frame period and an exposure duration.}
 
-There's a detail we've left out of the two drawings. We need a starting voltage for each measurement. Before TX opens, close S and RST, then open RST. Save the voltage with both capacitors connected. This is our low-gain reference. Open S, let any disturbance settle and save the high-gain reference. Only now pulse TX. Read the high-gain signal first, then reconnect S and read the low-gain signal.
+A ball moving across the court at 40 meters per second travels a centimeter during one exposure and about 33 centimeters between frame starts. A shorter exposure sharpens the ball. A faster burst gives you more chances to catch contact. A global shutter keeps the racket straight.
 
-\plot{dualread}{One illustrative charge-sharing sequence. Low and high references must match their own switch states. A saved reference is a voltage sample. The charge packet stays in the pixel until reset.}
+Suppose the player is running toward us as well. The common exposure gives us one instant for which to \revisit{12}{predicting-the-next-position}{predict the distance}. The lens still needs time to move. We could have every row agree perfectly about the shape of the racket and still have the player's ear sharper than her eye.
 
-Read the plot as a record of connections. At the moment the two nodes rejoin, the potential difference between them drives charge through the switch. When the current settles, the two voltages must be the same. To calculate the common value, let all voltages be measured from a common fixed reference. Just before we reconnect the two sides, call the voltage on FD $V_H$ and the voltage on the extra capacitor $V_X$. Their charges are $C_HV_H$ and $C_XV_X$. Allow the switch itself to add a signed amount $Q_{\rm inj}$. The final charge is $(C_H+C_X)V_L$. Equating the totals gives
+At 24.6 million sites and 120 frames per second, reading every site would mean handling 2.95 billion values per second. Even at an illustrative twelve bits per value that's roughly 35.4 billion bits per second before overhead. Local storage lets the camera spread this work out after the exposure.
 
-\begin{equation}V_L=\frac{C_H V_H+C_X V_X+Q_{\rm inj}}{C_H+C_X}.\end{equation}
+Sony's engineers identify the power needed for simultaneous operation as a challenge~\cite{a9story}. The 25.2-megapixel research sensor of Sakakibara and colleagues~\cite{px} shows one way to distribute work across an array. The Alpha 9 III's specifications leave the details of its storage circuit open.
 
-If $V_X=V_0$ and the switch adds no charge, substitute $V_H=V_0-Nq/C_H$. The common reset terms add to $(C_H+C_X)V_0$, leaving a signal drop of $Nq/(C_H+C_X)$. Try our 4,000-electron window. On 1 fF it needs about 0.64 V. After we connect the extra 15 fF the same charge needs only 0.040 V. The second reading fits on the meter even though the first went off scale.
+\topic{what-would-you-change-for-the-next-serve}{What would you change for the next serve?}
 
-\topic{where-did-the-extra-highlight-range-come-from}{Where did the extra highlight range come from?}
+Lay out the contact sheet and circle the two frames on either side of impact. If the ball jumps from one side of the strings to the other with a gap in between, switching from 1/4000 to 1/8000 won't put a frame in that gap. If the ball is an oval streak in each frame, that change may help a great deal. And if you could see the ball clearly but its shadow was too far ahead, you would go back to the timing of the rows.
 
-We let the small node hold the full 4,000 electrons while the first meter clipped. Could it also hold the 30,000 from the brightest part of the window? At 1 fF that would take 4.8 volts. Give the node one volt of swing and only about 6,240 electrons fit. Where do the others wait?
+Zoom in on the best frame. The racket is straight and sharp. Why can't you make out the fingers?
 
-\sketch{residual43}{Follow a bright packet through two transfer pulses. In this example the first pulse leaves charge in the photodiode. Connecting S changes the voltage, but it takes a second pulse of TX to admit the rest. Counts are illustrative.}
+The player is wearing a white shirt in full sun. Her hand is wrapped around a black grip. Give the shadows another stop and you lose the folds of the shirt. Expose for the shirt and you can barely tell the fingers from the grip. It's the same conflict we had at the piano.
 
-Suppose the first pulse of TX moves 6,000 electrons and leaves 24,000 in the diode. Close S. The voltage change on 16 fF now represents only those first 6,000. Pulse TX again to let the other 24,000 join them. Now we get about 0.30 V for the full packet. Takayanagi and colleagues use a second transfer pulse for just this reason~\cite{h26}. The assumed partition here is ours. In the real pixel the barriers and timing determine how much transfers.
+In \revisit{10}{one-setting-per-shot-what-does-dual-base-iso-give}{the rehearsal} we could choose a different base for the evening take. Out here the white shirt and the shaded hand need different treatment in one photograph. Even in the version of our global shutter that saved two voltages, one was the reset level. Taking their difference gives us just one brightness estimate. How would you get two scales for that estimate?
 
-Two conditions matter to a photographer. The residual charge must survive, and the pixel must receive negligible extra light between transfers if both readings are to describe the same instant. A short flash in that gap is a particularly good way to test the second assumption.
-
-\topic{which-voltage-should-be-subtracted}{Which voltage should be subtracted?}
-
-Suppose the 15 fF capacitor started one millivolt above its intended reference. Its weight in the combined voltage is $15/16$. The resulting error of 0.94 millivolt on 16 fF looks like roughly 94 electrons, more than four times the signal from the dark fold. That's why we went to the trouble of saving both references.
-
-Recall the empty bowl in Chapter 9. If opening the switch changes the voltage after we've saved the reset sample, how much of that change will we mistake for light? Write down how much of each disturbance appears in the reference and how much appears in the signal. Subtract the first set of coefficients from the second. Only a disturbance that enters both readings with the same weight cancels in the difference. There is also a chance for cancellation when we join the capacitors again. Did the switch move charge from one side to the other, or did it inject extra charge into the pair?
-
-One way to keep track is to call the opening disturbance $u$ and write its contribution to each saved voltage beside that voltage. A contribution $+u$ on FD and $-u$ on an equal auxiliary capacitance disappears on joining. If the capacitances differ, the two shifts must cancel in \emph{charge}, so the condition is $C_Hu_H+C_Xu_X=0$. Equal voltage shifts of opposite sign are no longer sufficient. Chapter 9's same-reset test is now a test of a weighted sum.
-
-\topic{why-a-third-measurement-can-be-useful}{Why can a third measurement improve a midtone?}
-
-Print the photograph and study the sleeve as it curves from deep shadow into direct light. At one brightness the fabric suddenly looks grainier. Farther along it becomes smooth again. You've checked for clipping and all the folds are there. What could a third gain do for a part of the photograph that already fits on two scales?
-
-Imagine two channels with very different strengths. The quiet one reads down to one electron rms but runs out of room at 1,000 electrons. The wide one goes to 80,000 with 40 electrons rms of read noise. Leave a little safety margin and hand the picture from the quiet channel to the wide one around 950 electrons. At that point the shot noise alone is about 31 electrons. We're about to add a read error larger than that.
-
-\sketch{hdr42-seam}{The vertical markers show where the camera changes readings. Above, the sleeve gets abruptly noisier at the first change. Below, a middle gain covers the troublesome region. Both versions have the same darkest and brightest usable readings.}
-
-To see how visible the change might be, compare the total variance $N+r^2$ with the variance $N$ we'd have from the light alone. Taking their ratio tells us how much the readout has increased the noise power. At a signal $N$ the signal-to-noise penalty relative to an ideal photon count is $10\log_{10}(1+r^2/N)$ dB for read noise $r$ alone. With $N=950$ and $r=40$ that penalty is 4.29 dB. With $N=9{,}500$ the same branch costs just 0.68 dB. Could we put off using it until then?
-
-Add an intermediate measurement with five electrons rms of read noise and a limit of 10,000. Around 950 electrons its penalty is only 0.11 dB. It can carry the image to 9,500, where the widest reading takes over. We have improved the texture in the middle of the print without adding a single stop to the endpoint ratio. If a test chart showed only the darkest and brightest patches, it would miss the reason we built this circuit.
-
-\topic{three-readings-in-one-exposure}{How would we actually capture three gains?}
-
-First extend the two-amplifier drawing. Keep one conversion gain at the pixel. Let a common voltage swing of 0.8 V represent 80,000 electrons and give each converter that same 0.8 V span. To reach full scale at 1,000, 10,000 and 80,000 electrons, the three branches need gains of 80, 8 and 1.
-
-\sketch{threeamps43}{An illustrative three-channel readout. Follow the same column signal into each branch. The feedback capacitances differ, so the three outputs reach their limits at different input voltages. Trace the wire above each triangle back to its minus input.}
-
-For the white number on the jersey, 4,000 electrons give 40 millivolts on the shared wire. The top branch would need 3.2 V and clips. The middle gives 320 millivolts, or 40 percent of the available range. The bottom gives 40 millivolts, or five percent. If the middle output is clean we can use it for that part of the photograph. Look at the input wire again. We have three amplified readings but only one voltage per electron at the pixel.
-
-\sketch{hdr42-three}{Follow the three packets horizontally. A dark fold can be measured on the finest scale. The lit shoulder needs the middle scale. Only the widest scale keeps a 32,000-electron highlight. The percentages tell you how much of each converter's range the signal uses.}
-
-Now take away those extra amplifiers. Can we obtain three conversion gains with just one follower and one column circuit? Go back to the \revisit{10}{changing-the-voltage-produced-by-an-electron}{2 fF node we used for ISO}. Give it two switches. The first, S1, connects another 4 fF. The second, S2, extends that connection to a further 14 fF. This is a simple model of \emph{triple conversion gain} (TCG).
-
-\sketch{tcg43}{One pixel and one output. Each capacitor has its lower plate at the same fixed voltage. Both switches are shown open. Close S1, then S2, to bring more upper plates onto FD. Keep RST open during all three signal readings.}
-
-Start with 1,000 electrons again. Trace the wire from FD until you reach the first open switch. With both open, only the 2 fF is connected. Close S1 and follow the wire again. Now there are two plates on the same node, giving $2+4=6$ fF. Close S2 as well and all three plates contribute, giving $2+4+14=20$ fF. Closing S2 alone while S1 stays open wouldn't change the ideal gain at FD. Can you see where the connection would break?
-
-\sketch{hdr42-tcg}{A possible three-step read of a small packet. Each addition starts at the reset level. Save the result at each step before changing the connections. The larger highlighted region means greater capacitance.}
-
-Multiply each voltage drop by the capacitance in its row. Within rounding the charge is always 0.16 fC. Each voltage, divided by its own volts per electron, gives us the same thousand electrons. These are alternative estimates of the same patch of sleeve.
-
-\sketch{pairs43}{Read downward in time. Follow one color across the transfer to match a reference with its signal. The reset supply is disconnected throughout this sequence. There is one transfer of a small packet.}
-
-To prepare those references, close S1, S2 and RST. Open RST and save the 20 fF reference. Open S2 and save the 6 fF reference. Open S1 and save the 2 fF reference. Transfer the packet, then work back through the connections in reverse order without resetting. Subtract the 2 fF signal from the 2 fF reference and do the same for the other two pairs. In practice the switches inject charge and the wires take time to settle. The six samples need separate storage or timely digitization.
-
-What about a 32,000-electron highlight? It would require 2.56 volts on the smallest node. A circuit with only a volt of swing has to keep the excess elsewhere until the larger capacitance is available. It could use incomplete transfers and later pulses if the charge stays in a protected region. Our little three-step drawing by itself proves only that a small packet can be measured at three gains. It makes a useful test of any proposed timing diagram. Where is every electron while the first reading is being made?
-
-\topic{three-available-gains-or-three-saved-gains}{Reading a triple-gain specification}
-
-Where could the two extra capacitors fit? In the 3 micrometer pixel of Takayanagi and colleagues~\cite{h26}, a wire already runs between pixels to support binning. A wire and a transistor gate both have capacitance. Close the switch marked BIN1 and some of that capacitance joins the sense node. Close BIN2 as well and more joins it. The designers could change the gain without adding two dedicated capacitor structures.
-
-\sketch{bin43}{Equivalent connections for the pixel in Takayanagi and colleagues, Figures 1 and 2. The extra capacitance belongs to the switches and wiring. Other pixels, reset and the bias circuits are omitted. The measured gains are from their Figure 9.}
-
-At unity amplifier gain the three measured scales are 152, 38 and 21 microvolts per electron. The first switch reduces the response by a factor of four. Our example reduced it by three. The switch logic is much the same, but the capacitances are different. So how many readings did the authors keep for one HDR photograph?
-
-Now turn to their Figure 10. For that HDR result the authors used two readings. They paired the highest pixel gain with eightfold amplification, and the lowest pixel gain with unity amplification. From the rounded numbers we expect a scale ratio of $152\times8/21\simeq58$. They report 58.2. Their 1.1-electron dark floor and 40,000-electron upper limit give the reported 91 dB by the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{engineering convention}. They also measured an SNR disturbance at the join. There's a lot more to learn from those two plots together than from the headline range alone.
-
-Compare that wording with Sony's description of the LYTIA L910 in \emph{TCG-HDR} mode~\cite{ly}. Here the manufacturer explicitly says that charge from one exposure is read at three conversion gains. This is the sense in which a photographer might ask for a triple ISO capture. The three numbers on the \revisit{10}{one-setting-per-shot-what-does-dual-base-iso-give}{EOS C400 base menu} answer a different question. And three saved scales can also come from two conversion gains combined with amplifier settings, as we'll see in \revisit{16}{adding-an-intermediate-reading-without-adding-a-third-well}{the LOFIC readout}.
-
-\sketch{iso-keep}{Count the signals available to make each output sample in the stated operation. Even if the camera writes one file in every case, the number of readings going into the image differs.}
-
-A fourth reading could be worthwhile if another interval still showed a visible jump. It would cost time to settle and digitize, room for the samples and another calibration. Before we can blend any of these readings, we have to check that they give the same brightness wherever their ranges overlap.
-
-\topic{calibrating-the-common-part-of-the-two-scales}{Calibrating the common part of the two scales}
-
-Picture a gray ramp running across the image. The high-gain end of the instrument should give way to the low-gain end without a visible line in this ramp. Even a one percent mismatch can show where the transition occurs. A natural calibration is to plot paired readings against each other while both are in range. There is a statistical trap in this apparently straightforward procedure.
-
-Suppose the same packet gives two codes $H=b_H+K_HN+n_H$ and $L=b_L+K_LN+n_L$. Here $b$ is the black level, $K$ is the gain and $n$ is the read error in each channel. Put the low-gain reading on the horizontal axis. Noise in that reading spreads the points sideways, so the cloud of points looks flatter than the true line. After offset correction, fitting $H$ against $L$ by ordinary least squares assumes a noiseless horizontal coordinate. Independent noise in $L$ inflates the denominator of the fitted slope. If the packet variation has variance $s_N^2$, the population slope in this simple model is
-
-\begin{equation}\frac{K_H}{K_L}\frac{K_L^2s_N^2}{K_L^2s_N^2+\sigma_L^2}.\end{equation}
-
-At a single flat level, most of the variation across repeated captures may be shot noise. A large low-gain read term makes the bias severe. Instead collect a series of stable, spaced illumination levels, average many observations in each path, inspect curvature and fit both measurements against a common level variable. If both axes retain substantial errors, use a likelihood fit with their estimated covariance.
-
-For a concrete example take $K_H=4$, $K_L=0.25$ DN/electron, $s_N=20$ electrons and low-path noise 5 DN. The true ratio is 16. The expected naive slope is only 8 because signal and read contributions to horizontal variance are equal. Spread the calibration across levels with $s_N=200$ and the same expression gives 15.84. Averaging over a broad range of usable levels helps here only while both paths remain linear.
-
-After fitting, subtract the two calibrated estimates per exposure. Shared shot noise cancels in their difference, leaving read terms, mismatch and any charge lost between reads. Plot the difference against signal, position and temperature. A smooth tilt suggests a gain ratio error. A discontinuity near full well suggests nonlinearity or conditional transfer. A spatial tile pattern suggests shared readout or a calibration table boundary. We can test each explanation by changing the suspected condition while keeping the rest of the experiment fixed.
-
-\topic{combining-readings-in-a-photograph}{Combining readings in a photograph}
-
-Subtract the appropriate black offset $b_i$ from each valid code $y_i$ and divide by its measured system gain $K_i$. We now have estimates $z_i=(y_i-b_i)/K_i$ in electrons. If two readings have independent read errors of two and six electrons rms, their read variances are four and 36. Giving them weights proportional to the reciprocals of those variances produces weights of 0.9 and 0.1. The weights sum to one so the answer remains on the same electron scale.
-
-Why weight by read variance alone? Conditional on the packet that arrived, the only uncertainty left in these two estimates is the readout. Both contain exactly the same fluctuation of the light. If the read errors themselves are correlated, collect their variances and covariances in a matrix $\Sigma$. The minimum-variance linear weights for unbiased estimates, assuming an invertible covariance matrix, are
-
-\begin{equation}w=\frac{\Sigma^{-1}{\bf 1}}{{\bf 1}^{T}\Sigma^{-1}{\bf 1}},\qquad \widehat N=w^Tz.\end{equation}
-
-Here $\mathbf{1}$ is a column of ones, $z$ collects the estimates and the superscript $T$ transposes a column into a row. For independent errors the matrix is diagonal and the formula reduces to our reciprocal-variance calculation. The denominator normalizes the weights. Appendix D develops the covariance treatment in more detail.
-
-One way to judge the join as a photographer is to apply a steep contrast curve to a clear sky and slowly pan the camera down toward the horizon. A line that moves with a particular brightness deserves investigation. Try another ISO with the shutter and aperture locked. Also compare a linear rendering with the camera's JPEG. A local adjustment around the skyline can create a very similar border. If the line appears only after editing, start by disabling that adjustment.
-
-With three gains there are two places where the photograph has to pass smoothly from one scale to the next. At low light give most weight to the quiet reading. As it approaches its limit, let its weight fall to zero while the middle reading is still comfortably linear. Repeat the procedure between the middle and wide readings. At a signal of 4,000 electrons in our sleeve example the high branch is out. If the remaining read errors of five and 40 electrons are independent, the weights would be $64/65$ for the middle and $1/65$ for the wide branch. A saturated sample never participates just because it had an attractive noise specification in the dark.
-
-\topic{leaving-enough-room-for-the-handoff}{Leaving enough room for the handoff}
-
-A patch that stays just below clipping on average may still clip in several frames of a burst. For a signal near 10,000 electrons, the expected fluctuation is about 100 electrons. A handoff three standard deviations below a hard 10,000-electron limit starts around 9,700. A gain error of two percent can consume another 200 electrons of headroom. Nonlinearity and temperature may demand more. Treating the final code as the handoff point makes a smooth exposure ramp particularly vulnerable to a visible band.
-
-An additional subtlety appears if we decide to keep the high-gain measurement only when that same noisy reading falls below a hard threshold. At a true signal right at the boundary, the low fluctuations tend to be kept while high ones are discarded. That selection pulls the average of the retained high-gain measurements down. Tapering the contribution across a well-characterized linear overlap and checking both mean and variance on a smooth ramp help reveal such biases.
-
-\problem{Two estimates each have 5 electrons rms read noise, with correlation 0.8. What does their equal-weight mean achieve?}{The read variance is $25(1+0.8)/2=22.5$, or 4.74 electrons rms. Both estimates also contain exactly the same shot fluctuations. A second exposure would have different statistics and a different time budget.}
-
-\topic{which-operation-does-the-camera-actually-offer}{Which capture would you choose for the concert?}
-
-For the empty bench I'd happily take a long exposure to clean up the jacket. For the performance I'd look for a mode that gives both measurements of the same packet and runs at the frame rate I need. I'd check it on moving fingers and on the smooth gradient down the sleeve. A timing mismatch and a gain mismatch leave different clues.
-
-So far we've given the camera one generous concession. The bright letter was still present in the charge we handed to the electronics. Let's take that concession away.
-
-\topic{can-the-second-gain-save-the-cafe-sign}{Can the second gain save the cafe sign?}
-
-Keep the lens at 85 mm and f/2.8. Give the pianist her full six milliseconds again. The dark stripe now gets 16 electrons on average. Across the street the two sides of a letter would give us 24,000 and 32,000. We will use round numbers and ignore noise for a moment so we can see exactly where the edge goes.
-
-Start with the two-frame bracket we made at the empty bench. At eightfold gain the measuring range ends at 5,000 electrons. At unity it extends to 40,000. If we install both paths in the same camera, the wide reading keeps the full 8,000-electron difference between the two sides of the letter. The sensitive path gives us the dark stripes at the same moment.
-
-Now put the original 20,000-electron photodiode back. Keep every improvement in the amplifiers. The anti-blooming drain takes 4,000 electrons on one side and 12,000 on the other. Both sites deliver 20,000 to the measuring circuit. Even a perfectly calibrated third reading will agree that the two are equal.
-
-\sketch{letter-test}{Both cameras give a featureless sign on the sensitive channel. Read across to the wider scale. Only the camera that kept the whole packet can use the second reading to recover the edge.}
-
-The short photograph we took at the very beginning would still work. At three milliseconds the two sites hold 12,000 and 16,000 electrons. The distinction is still there. Could we let the jacket collect for all six milliseconds and save what happens to the letter between the third and the sixth?
-
-Follow the two drains. The amounts we threw away differ by exactly 8,000 electrons. The entire missing contrast of the letter went down those wires. In Chapter 16 we'll give that charge somewhere else to go.
+Let's go back to the concert and try a bracket.

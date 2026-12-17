@@ -1,103 +1,131 @@
-\chapter{Why cameras differ in size}
+\chapter{How many pixels are useful?}
 
-\names{Sensor format, crop factor, optical zoom and stabilization}
+\names{Megapixels, pixel pitch, moiré and the optical low-pass filter}
 
-You're across the street from a secondhand camera shop. The window, a white price tag and a pedestrian's reflection fit the composition. Keep the viewpoint and the size of the print fixed. You need 1/250 second to hold the reflection still. If you replace the camera with a pocket zoom, which other settings should you copy?
+On the runner's vest, a thread and the gap beside it made a pattern that repeated every ten micrometers on the sensor. In Chapter 23 we gave that pattern a smooth rise and fall in brightness. Blurring it could soften the stripes, but it couldn't change their spacing to fifteen micrometers. There is one step left. The camera knows the brightness only at the places where it took a sample. What if two different fabrics give identical readings at all those places?
 
-Use \revisit{20}{what-if-the-camera-body-changes-too}{the matched-view experiment}. Suppose the second sensor is half as wide and has the same shape. A 25 mm lens gives roughly the field of the first camera's 50 mm. At f/4 both put about the same light per unit area on axis. Now the smaller camera gets a quarter as much light over the whole picture. Open the 25 mm to f/2 and both entrance pupils are 12.5 mm across. The extra two stops buy back that light if the smaller zoom can open that far. Adjust the ISO for matching brightness. We have already placed a fairly demanding condition on a pocket lens.
+Suppose a camera draws beautiful broad ripples across a fine shirt. You enlarge the picture and the ripples look impeccably sharp. Then you look at the shirt itself, and the only pattern on it is a perfectly regular weave. How can a camera invent a large pattern by having difficulty with a small one?
 
-Pick up a compact camera with a long zoom and look at the front of the lens. Now find a lens with the same advertised reach for a full-frame body. How can a piece of glass you could cover with a thumb do a job that seems to require a much larger lens on the other camera?
+\topic{can-two-fabrics-give-us-the-same-numbers}{Can two fabrics give us the same numbers?}
 
-\topic{which-dimension-did-we-agree-to-keep}{Which dimension did we agree to keep?}
+Lay a transparent strip of paper over a picture of waves. Mark a dot every centimeter and copy the height of the wave at each dot. Give the strip to someone who has never seen the original and ask them to draw the wave. They can draw a perfectly smooth curve through the dots. Would you be prepared to guarantee that it was your curve?
 
-Imagine projecting a slide onto a small card and then onto a larger one. If the image just fills each card, the same tree appears on both, branches and all. But you need a physically wider image of the tree for the larger card. For a camera in a fixed position we make the projected tree wider by increasing the focal length.
+\sketch{aliases}{The upper wave makes three cycles across the page and the lower one makes nine. Compare the heights of the orange dots relative to each centerline.}
 
-\sketch{formats}{A 1.0-type designation is a historical format label. Use the active dimensions in millimeters when drawing the actual rectangles.}
+Between two samples a wave can take the short route to the next height or travel much farther and still arrive at precisely that height. The two pictures above would give our ideal point sampler identical answers. If the original pattern was the finer one, reconstructing the broader one is called \emph{aliasing}. On fabric you may see bands called moiré. With a color mosaic the bands can acquire colors that were never in the cloth.
 
-Say the small sensor is half as wide and half as tall. You can photograph the same tree with half the focal length. Keep the f-number and you can halve the diameter of the entrance pupil too. This second reduction is where the pocket camera gets much of its advantage. The large camera needs a greater diameter and space to redirect the bundle across a larger image.
+\sketch{resample}{Now keep the fabrics exactly where they were and add a measurement halfway between every pair. The new readings disagree.}
 
-What does the smaller camera pay in return? A given square millimeter of sensor receives roughly the same light at the same f-number and shutter time, allowing for transmission and shading. There are only a quarter as many square millimeters. If we compare the same portion of the tree in equal-sized prints, it was made with roughly a quarter of the photons.
+This is an argument for more pixels that doesn't require the lens to draw a separate tiny dot inside every pixel. We are taking more measurements of the continuous image the lens already makes. Even if that image is a little soft, the extra positions can help distinguish two possible explanations for it. Of course the difference must be large enough to rise above the noise.
 
-\sketch{tele}{At the long end of a zoom a modest f-number can still require a large opening. These are entrance pupils, so a ruler across the front element need not give these exact values.}
+\topic{couldn-t-we-remove-the-troublesome-frequencies}{Couldn't we remove the troublesome frequencies?}
 
-\topic{would-cropping-a-wider-photograph-work-just-as-well}{Would cropping a wider photograph work just as well?}
+That is the purpose of an optical low-pass filter, sometimes called an anti-aliasing filter. It spreads light over neighboring sites before sampling. At first it seems odd to pay for a sharp lens and then deliberately blur its image. But once the broad false pattern is in the file we may have no reliable way of telling it from a real broad pattern. Softening the input a little can be a better bargain.
 
-Suppose you're standing at the edge of a field and the camera has run out of optical zoom. A bird occupies half the width and half the height you wanted. You can enlarge the central rectangle to put the bird in the right place in the final composition.
+\sketch{mosaic}{Follow just the red sites. They have a different sampling interval from the full array. A red thread can present a different problem from a neutral one.}
 
-\sketch{cropbox}{Only the dark rectangle contributes to the enlarged image. Resizing the file can increase the output dimensions but leaves the number of original measurements unchanged.}
+\topic{where-did-the-manufacturer-put-the-extra-pixels}{Where did the manufacturer put the extra pixels?}
 
-If a longer lens at the same f-number had projected the bird across twice as many rows and columns, we'd have four times the area collecting light from it. We'd also be more sensitive to small changes in the direction the camera points. A lens or sensor that moves to compensate can help with your hands. It cannot hold a bird's wing in place during an exposure. This is why an impressive stabilization figure and a noisy photograph of a moving animal can coexist.
+Here are two pieces of silicon made with exactly the same spacing. The larger one contains more sites. Put them behind a lens that covers both, leave the camera in place and ask how many readings describe a particular millimeter at the center. You get the same answer.
 
-\topic{sizing-a-portable-camera}{Sizing a portable camera}
+\sketch{pitch}{The second strip extends the grid to the sides. A crop taken from its middle can have the same spacing and width as the first.}
 
-A well-used pocket zoom sits in a drawer. Its body is small, the lens disappears almost completely when you turn it off, and one control takes you smoothly from a group portrait to a distant detail. Now imagine replacing the sensor with one of the much larger chips discussed in Chapter 23. The chip itself looks flat enough to fit inside the case. What else would have to change?
+Fill both frames with the same subject using suitable lenses and the answer changes. On the larger format the subject's image is physically wider. We should decide which comparison we want before looking at the megapixel count. Next we'll calculate the spacings that can cause confusion and see how much the aperture helps.
 
-We will try to keep the field of view, the maximum aperture expressed as an f-number and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
+\topic{separating-a-finer-grid-from-a-larger-frame}{Separating a finer grid from a larger frame}
 
-\topic{scaling-the-wide-end-of-a-zoom}{Scaling the wide end of a zoom}
+Suppose you are choosing between a 24-megapixel camera and a much denser one of the same format. You often work at $f/8$. A table tells you that in green light the central disc of a point image is nearly eleven micrometers across. The denser camera has three-micrometer pixels. Is there any point in putting more than three samples across a single blurred spot?
 
-For a subject far away, the horizontal field is set by the ratio of image width to focal length. A 28 mm lens on a 36 mm wide sensor gives a ratio of $36/28$. Keeping this ratio on a sensor 6.2 mm wide calls for an actual focal length of $28(6.2/36)=4.82$ mm. The number 28 might still appear in an advertisement as an equivalent focal length, but the physical pupil at $f/2.8$ is calculated from 4.82.
+One way to find out is to use the striped fabric from the preceding chapter. We know how to predict the strength of its image just before we sample it. Now we must ask whether the measurements identify the original spacing of the stripes. Even a noiseless array can get this wrong. We will see why by constructing two fabrics that give exactly the same readings on one camera.
 
-Here are five versions of that lens. We match horizontal view and keep $f/2.8$ throughout. The calculation sets aside distortion and changes in focus distance. The different image heights mean the vertical views may differ slightly.
+\topic{how-one-pattern-can-impersonate-another}{How one pattern can impersonate another}
 
-\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Image width (mm)&Focal length (mm)&Pupil (mm)\\\midrule 6.2&4.82&1.72\\13.2&10.27&3.67\\23.5&18.28&6.53\\36.0&28.00&10.00\\43.8&34.07&12.17\\\bottomrule\end{tabular}\end{center}
+Imagine a row of pixels four micrometers apart. There are 250 centers in a millimeter. Project a cosine pattern with 160 cycles per millimeter onto it. Between one center and the next, the phase advances by $160/250=0.64$ of a turn. On a clock face, moving forward 0.64 of a turn puts the hand in the same place as moving backward 0.36 of a turn. The sensor sees the hand only at the end of each move.
 
-Read down the last column. By the time we reach an APS-C width of 23.5 mm we need a pupil nearly four times as wide as the one in our little camera. That may still sound manageable. The harder test is to zoom in without making the lens darker.
+A backward step of 0.36 turn corresponds to 90 cycles per millimeter in the other direction. A cosine is symmetric, so with the appropriate starting phase a 90-cycle pattern can match every recorded number of the 160-cycle pattern. We are comparing amplitudes at the sampling plane. If the two frequencies have experienced different attenuation through the optics, different input contrasts can still produce matching samples.
 
-\topic{what-happens-at-the-long-end}{What happens at the long end?}
+\plot{alias}{A high and a low frequency give identical values on the coarse grid. Between those samples their predictions diverge. A second shifted observation can break the ambiguity if the scene is stable.}
 
-Take a fivefold zoom. Our little lens now has a focal length of 24.1 mm and needs an entrance pupil of 8.6 mm at $f/2.8$. The APS-C version needs about 91.4 mm of focal length and a 32.6 mm pupil. The full-frame version needs a 50 mm pupil. These numbers are the apparent diameters seen through the front optics. Mounts, focusing mechanisms and enough glass to admit the edge bundles still have to fit around the optical design.
+This ambiguity is called aliasing. It can produce the broad false bands known as moiré on a textile or roof. Sharpening the 90-cycle pattern can make the wrong answer look more convincing. On a three-micrometer grid the 160-cycle pattern advances by only 0.48 turn per sample. Within the range of patterns advancing by less than half a turn, it has an unambiguous place.
 
-If we let the APS-C lens narrow to $f/5.6$ at the long end, the pupil diameter requirement falls by half. At a fixed shutter speed the irradiance falls by a factor of four. A familiar change printed on the front of many compact zoom lenses now has a physical explanation. We have traded two stops of exposure at maximum zoom for a less demanding opening.
+\topic{why-half-the-sampling-rate-matters}{Why half the sampling rate matters}
 
-Before doing this calculation for a camera in a shop, check the units on the box. The label \emph{one-inch type} comes from the days of video tubes. A common sensor in that class measures 13.2 by 8.8 mm, giving an active diagonal of about 15.9 mm. Using 25.4 mm for the diagonal would make our estimate of the lens size far too large. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
+For pitch $p$ the row contains $1/p$ samples per unit length. Frequencies separated by $1/p$ add an extra whole turn at every sample and therefore give the same phases. Imagine making a graph of how much of each stripe frequency the image contains. This is the image spectrum. Because adding $1/p$ cycles per unit length gives us the same samples, the spectrum of the sampled image repeats at intervals of $1/p$. Negative frequencies here correspond to the backward steps on our clock. If the original lies strictly between $-1/(2p)$ and $1/(2p)$, these copies stay separate. In the ideal band-limited, noiseless case we can recover the continuous image by taking the central copy and transforming back.
 
-\plot{formats}{Representative active rectangles at common scale. The diagonal naming convention is deliberately omitted. Small variations in aspect ratio change equivalent focal lengths.}
+The positive boundary $f_N=1/(2p)$ is the Nyquist frequency. It corresponds to exactly two samples per cycle. At that precise spacing the result depends on phase. Samples landing on the peaks and troughs alternate strongly. Shift the pattern by a quarter cycle so the samples all land on mean crossings and they report no contrast. That is why we will approach the boundary from below when comparing modulation.
 
-The outer rectangle matters beyond the lens. A shutter has to cover it and a stabilization mechanism may need to move it within a larger illuminated circle. A larger format also leaves less room for those mechanisms in a case of fixed width. Chapter 19's telephoto arrangement can reduce the distance to the focus. Folding a path around a prism can change which dimension of the body carries that distance. Either design must still pass the beam.
+We have met this boundary once already. The \revisit{13}{how-much-of-the-shirt-pattern-survives}{bright and dark shirt stripes} alternated every site. That was exactly one cycle per two pitches. The 84 and 16 we calculated assumed the stripes lined up with the sites. A phase shift would change the numbers even with identical leakage.
 
-\topic{three-ways-to-fit-a-camera-in-a-pocket}{Three ways to fit a camera in a pocket}
+\topic{which-aperture-makes-extra-samples-unnecessary}{Which aperture makes extra samples unnecessary?}
 
-A compact in the style of a Lumix FS10 has a little freedom when it is turned on. Its lens barrel can extend into the air in front of the camera. During use the groups have more room to separate than you might guess from the thickness of the closed case. Moving those groups together can change focal length while maintaining focus on one sensor.
+In the ideal monochrome model with a clear circular lens, we have a sharp mathematical answer to a narrow question. When does the optical cutoff fall to the grid boundary, so that the lens removes frequencies that could fold back across that boundary? Chapter 23 gave the cutoff as $1/(\lambda N)$. Compare it with $1/(2p)$ and rearrange.
 
-A phone is generally expected to remain about the same thickness during use. A common alternative is to install several camera modules, each with a fixed focal length. Software chooses a module or combines information from several to make intermediate pictures. One module may send its light along the body through a folded path. The apparent convenience comes with a new optical problem. Each lens sees the scene from a different place.
+\begin{equation}\frac1{\lambda N}\le\frac1{2p},\qquad N\ge\frac{2p}{\lambda}.\end{equation}
 
-Try holding up a finger in front of a distant window and looking with one eye at a time. The finger changes position relative to the window. To estimate the effect between phone modules, take a sideways separation $B$ and draw the two sight lines to a point at distance $Z$. The difference in small angles is approximately $B/Z$. Multiplying by focal length gives displacement on the image plane. Express focal length in units of pixel pitch to get displacement in pixels.
+For $p=3\um$ at 550 nm this means $f/10.91$ or slower. Contrast at the grid limit is then zero, but frequencies below the cutoff remain. Compare this with $f/4.47$ for an Airy diameter two pitches wide. The answers differ because the questions differ.
 
-That apparent change of position is called \emph{parallax}. Once we match the image scales and align the viewing directions, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
+At $f/8$ the optical cutoff is 227.3 cycles/mm. The Nyquist frequency of a 3 micrometer grid is 166.7 cycles/mm. As we approach that limit from below, the ideal lens retains about 15.9\% modulation, and the ideal pixel box reduces it to about 10.1\%. At 80 cycles/mm the combined response is around one half. Many photographs have useful texture in this lower band. No cliff appears when the Airy disc crosses a chosen diameter.
 
-A third approach is to give up the optical zoom. A fixed-lens APS-C compact in the Ricoh GR class lets the optical designer optimize one field of view, one sensor stack and one image circle within the available space. A fixed prime on a compact full-frame body follows the same general reasoning. Which compromise works depends on whether the picture you want needs the reach of the old zoom, the light collection of a larger pupil or the convenience of always having the camera in your pocket.
+Consider the interval from $f/4.47$ to $f/10.91$. Throughout much of it the Airy disc spans more than two pitches and the lens still transmits frequencies that the grid cannot uniquely represent. These two statements can both be true because the diameter of a central peak and the highest frequency in an intensity image describe different properties of the blur.
 
-\topic{how-much-advantage-does-the-extra-area-buy}{How much advantage does the extra area buy?}
+What about a bird that fills only the central half of the picture's width and height? A 24 MP file leaves 6 MP after that crop. A 96 MP file leaves 24 MP. You may see more feather detail even at an aperture where individual pixels no longer look crisp. Compare the two birds at the same size, with similar sharpening, before deciding the denser sensor has gone soft.
 
-Suppose two formats have the same aspect ratio and one is twice as wide. Match the view and f-number, as in the \revisit{20}{what-if-the-camera-body-changes-too}{portrait comparison}. We now use twice the focal length and twice the pupil diameter. We can explain the gain in two equivalent ways. The wider pupil collects four times as much light from the chosen scene. Or the same irradiance falls on four times the image area. Multiplying these two factors together would count the same photons twice.
+Now lengthen the lens instead, keeping the camera position fixed. Twice the focal length can put the bird across the entire width at capture. At the same f-number the lens also needs twice the entrance pupil diameter. That's why a crop and a long telephoto can give you the same framing yet differ so much in the quality of the feathers. \revisit{25}{what-happens-at-the-long-end}{Chapter 25} follows the cost of that pupil into the camera bag.
 
-For a studio comparison, the GFX100S II's stated active dimensions are 43.8 by 32.9 mm and the IQ4 150 specification gives 53.4 by 40 mm~\cite{gfx,iq}. Their areas are about 1,441 and 2,136 square millimeters. The ratio is 1.48, or 0.57 stop of total incident photons at equal irradiance. The corresponding shot-limited SNR factor is $\sqrt{1.48}=1.22$. Matching depth of field by adjusting aperture changes the result. Changing studio flash energy changes it again.
+\topic{reading-a-table-of-sensor-pitches}{Reading a table of sensor pitches}
 
-\study{A scan-time penalty}{Assume both formats use the same pitch and the same line time. More rows take proportionally longer to scan even though horizontal conversion is parallel. If the output port is the constraint, total pixel count instead sets a lower bound on time. One nominal 151 MP, 16-bit payload occupies about 302 MB uncompressed. Ten exposures need about 3 GB before previews or metadata. That can make tethering and storage more visible than sensor readout in a studio.}
+Look up the pixel pitch in the first table, then find the same row in the second. Each column there represents an aperture. The calculation uses rounded representative pitches, 550 nm light, a perfect pupil, full-width square pixels and an axial sine wave approaching each grid's own Nyquist from below. Entries are percentage modulation remaining before sampling. The notebook recomputes the curves. The 41 and 180 MP examples are design scenarios. No undisclosed camera specification is needed.
 
-The comparison becomes particularly interesting with studio lighting. If the larger camera must stop down to keep the whole object sharp, increasing flash energy can restore some of the advantage. If the flash is already at full power and its pulse fits inside the exposure, a slower shutter will only add ambient light. For a stationary product we could move the lights closer, change the framing or use a wider aperture and combine several focus settings. The camera alone cannot determine the outcome.
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule Format and nominal count&Pitch in micrometers\\\midrule Full frame, 24 MP&6.00\\Full frame, 45 MP&4.40\\Full frame, 100 MP&2.94\\APS-C, 41 MP&3.00\\$43.8\times32.9$ mm, 102 MP&3.76\\$43.8\times32.9$ mm, 180 MP&2.83\\$53.4\times40$ mm, 151 MP&3.76\\\bottomrule\end{tabular}\end{center}
 
-\topic{what-happens-when-your-hand-moves}{What happens when your hand moves?}
+\begin{center}\small\begin{tabular}{@{}rrrrrrr@{}}\toprule Pitch&2.8&4&5.6&8&11&16\\\midrule 6.00&53.3&48.9&43.1&34.6&24.6&10.1\\4.40&49.5&43.6&35.9&24.9&12.7&0\\2.94&42.7&34.1&23.2&9.3&0&0\\3.00&43.1&34.6&24.0&10.1&0&0\\3.76&47.2&40.3&31.4&19.1&6.4&0\\2.83&41.9&33.0&21.8&7.8&0&0\\3.76&47.2&40.3&31.4&19.1&6.4&0\\\bottomrule\end{tabular}\end{center}
 
-A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Either system has to detect the movement, travel far enough to compensate and keep up when your hand changes direction. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
+Start in the $f/8$ column. The six-micrometer row reads 34.6 percent while the three-micrometer row reads only 10.1. If we took those numbers as a score for the camera, we would give the prize to the coarser array. Before doing that, put back the test frequencies. We asked the first array to show 83.3 cycles per millimeter and the second to show 166.7. We changed the subject of the experiment halfway through.
 
-Back at the shop, suppose stabilization lets us go from 1/250 to 1/30 second. That buys the sign about three stops if the lights are steady. The pedestrian's reflection travels roughly eight times as far while the shutter is open. Decide whether the reflection is part of the story before giving the smaller camera credit for those three stops.
+Give both arrays a pattern just below 83.3 cycles per millimeter. The pixel factors approach $\sinc(0.5)=0.637$ and $\sinc(0.25)=0.900$ respectively. The same lens in both measurements contributes about 0.544 at that frequency. Before sampling, the fine array retains close to 49 percent of the modulation where the coarse array retains about 35. The different areas also change how many electrons each site receives. Compare the finished photographs after appropriate filtering and resizing to the same size~\cite{op}.
 
-Take a pair of cameras whose focal lengths and sensor widths differ by a factor of two. The larger image moves twice as far in micrometers for the same rotation, but it also needs half as much enlargement to fill a print. Motion relative to the print is therefore much the same. If the large camera has many more pixels across the width, inspecting both at one display pixel per sensor pixel can give the opposite impression. It is revealing smaller angular errors.
+\plot{grids}{The same $f/8$ lens, holding cycles per millimeter fixed. Solid lines stop at axial Nyquist. Finer grids can retain more contrast over the shared band even as their own Nyquist contrast declines.}
 
-We can now put a number on what stabilization bought us at the shop. With eight times as many photons from the price tag, the signal-to-noise ratio of the lettering can improve by $\sqrt{8}$ when shot noise dominates. Would the same calculation tell you how clearly you could see the pedestrian's expression? By the end of the exposure the light reaching a pixel that started on the eye may be coming from the cheek.
+What does a zero mean in the table? It says that in our model no intensity modulation survives at that row's particular boundary. A photograph of a face, a tree or a building contains a whole range of lower frequencies. Look at their response before deciding whether two of these zeros imply identical photographs.
 
-A phone can tackle this last problem with a sequence of short pictures. It can combine many observations of the stationary lettering and fewer of the moving face. To see what that buys, we need to understand how a camera constructs even one full-color picture from its measured samples before we ask it to combine several.
+\topic{two-medium-format-comparisons}{Two medium-format comparisons}
 
-\problem{A phone crops the middle half of the image width and height for a digital zoom. What is the photon cost for the retained image?}{One quarter of the original area remains. Under uniform illumination the retained signal is down two stops in total, and shot-limited SNR after matching output size halves. Interpolation cannot replace the discarded photons.}
+The repeated pitch of 3.76 micrometers in the table is deliberate. It lets us separate a finer grid on the same piece of silicon from a larger piece of silicon carrying more sites at the old spacing. First consider what happens if we increase the physical format.
 
-On a city walk I might trust a stabilized camera at 1/15 second with a moderate wide angle. Shop signs and the stonework come out sharp. Someone walking through the frame leaves a streak. To get a sharp face I may need 1/240 instead. At the same aperture that costs four stops of exposure. If ISO 200 gave me the brightness I wanted, Auto ISO might now ask for 3200.
+A $14{,}204\times10{,}652$ file contains about 151.3 million samples. Across 53.4 mm the implied horizontal pitch is $3.76\um$. A 43.8 mm wide grid with that pitch has about 11,650 columns. Both sample the image plane at the same density. Given equal framing, a texture with 4,000 cycles across the width needs 74.9 cycles/mm on the first and 91.3 on the second. The same f-number and wavelength favor the larger image. Matching entrance pupil by stopping down the longer lens reduces that advantage.
 
-For the empty street I'd choose the stabilization. For the person I'd rather have a lens that opens from f/4 to f/2, saving two of those stops if the depth of field is acceptable. This is a useful way to read a spec sheet when you're deciding how much camera to carry. Ask what usually moves in the photographs you miss.
+Now keep the smaller of those two formats and increase its count instead. This is a useful test of a hypothetical 180-megapixel design. We can make the comparison without knowing anything about the construction of a future camera.
 
-\topic{the-long-end-of-the-rx100-vii}{The long end of the RX100 VII}
+On the 180 MP grid, $p=\sqrt{43.8\cdot32.9/180000000}$ mm, about 2.83 micrometers. Along a row or a column its Nyquist frequency is 177 cycles/mm. At $f/11$ in green, cutoff is 165.3 cycles/mm. The grid therefore takes more samples than we need to describe even the finest detail the ideal lens transmits in that direction. A 3.76 micrometer grid ends at 133 cycles/mm. The additional band is narrow and weak, yet better antialiasing and reduced box averaging below 133 can still matter.
 
-At the long setting Sony specifies 72 mm physical focal length and f/4.5 for the RX100 VII~\cite{rx}. The entrance pupil is about 16 mm. A lens actually operating at 200 mm and f/4.5 needs about 44 mm. Divide 200 by 16 and you find that matching the compact's pupil at 200 mm would call for about f/12.5. Keeping the advertised reach, the exposure per unit area and the physical opening all fixed is precisely the impossible request we began with.
+To judge the size of the difference at a common frequency, try 100 cycles per millimeter. At $f/11$ the lens passes about 0.28 in green. The pixel factors for 3.76 and 2.83 micrometers are about 0.78 and 0.87. The products are roughly 0.22 and 0.24. For texture already visible on the coarser grid the change may be modest. In a repeating pattern that would otherwise alias, a small improvement in contrast can matter less than recording the right pattern.
 
-Take the 1/250 second file home. Magnify a printed digit on the price tag and put the cursor over a red-filtered site on its edge. We know which bundle of rays reached it. Where did the green number under the cursor come from?
+\topic{what-if-the-stripes-are-red}{What if the stripes are red?}
+
+Return to the \revisit{11}{which-color-does-the-number-825-describe}{Bayer tile}. Replace our white thread with saturated red thread on cloth of the same brightness in the green and blue bands. In the limiting case only the red sites report the pattern. On our three-micrometer grid there is now a red sample every six micrometers along a red row.
+
+The sampling frequency for red is about 166.7 samples/mm. Our 100 cycles/mm lies above half that rate. At those red positions a cosine repeating 100 times/mm gives exactly the same samples as one repeating $166.7-100=66.7$ times/mm, with an appropriate phase. Its apparent spacing is fifteen micrometers. We have found the extra five micrometers without moving a single ray.
+
+\sketch{vest-alias}{The original weave and a coarser impostor agree at every red site. Green measurements could help if the pattern also changed the green signal.}
+
+In a Bayer mosaic the red and blue sites repeat every two pitches in both axes. Each of those subgrids has half the full axial Nyquist. The two sets of green sites together form a checkerboard, called a \emph{quincunx}. If we plot the frequencies that this arrangement can distinguish along the horizontal and vertical axes, the boundary is a diamond. That makes the direction of the stripes important. A neutral pattern can use correlations across the channels. A saturated red textile may supply little evidence to the green samples. Demosaicing algorithms exploit assumptions about edge alignment and smooth color differences. The same chart can yield different results for luminance and color.
+
+With four adjacent sites under the same filter, ask \revisit{4}{does-a-larger-pixel-always-give-a-cleaner-print}{the binning question} from the 24 versus 96 MP comparison. Where were the signals added? For color we have a second question. Which measurements could contradict a false red pattern? A phone can estimate the values that a conventional Bayer pattern would have recorded at the same positions. This is called \emph{remosaicing}. If all four sites had red filters, the new green and blue values still have to be inferred from other sites.
+
+Picture the two green sets as a checkerboard with a sample on every light square. Along each individual row there is a gap of two pitches. The next row fills the alternate positions. Combining those rows can recover horizontal variation well when the pattern changes slowly vertically. A diagonal pattern can challenge that assumption. The direction of the stripes on a resolution target is consequently part of the test specification.
+
+\topic{running-a-comparison-you-can-interpret}{Running a comparison you can interpret}
+
+Use a static, finely textured target and repeat focus several times. Save the original RAW files and use the same processing settings throughout. At each aperture inspect the same part of the fabric, then resize the photographs for equal prints. Use a resizing method that filters out details too fine for the output grid, or the resize itself can create moiré. Note the contrast of the threads, any false patterns and the noise. A 100\% crop enlarges the higher-count file more, changing the question. A full-size comparison can favor high count for alias control even when per-site contrast looks weak. The check should include a moving subject if the slower frame or smaller exposure budget is relevant.
+
+For a practical decision, mark two apertures in your own series. Find where the finest real texture becomes easiest to distinguish from false patterns. Then find which aperture gives adequate detail across the full depth of the subject. These can differ because the first test rewards high in-focus contrast and the second also rewards reduced defocus. Either can be a sensible reason to stop down past the aperture at which a single enlarged pixel first looks softer.
+
+We have compared formats as if every lens we might want were available for every body. The next constraint is easy to feel in a camera shop. Can the glass required for that picture fit in the camera you want to carry?
+
+\problem{At $f/16$ and 550 nm, will a 45 MP full-frame sensor and a 100 MP one be identical because both reach zero at their grid limits?}{No. Their pixel aperture responses, sampling of different colors, noise, motion sensitivity and processing differ. Pure optical detail above about 114 cycles/mm is absent in this model. The remaining differences lie in how well the lower band is measured.}
+
+\topic{recognizing-a-14-204-by-10-652-file}{Recognizing a 14,204 by 10,652 file}
+
+Phase One gives those active dimensions for the IQ4 150MP and a width of 53.4 mm~\cite{iq}. Fujifilm's GFX100S II gives 11,648 columns over 43.8 mm~\cite{gfx}. Both come out close to 3.76 micrometers. In a horizontal print of equal width the larger back has about 22 percent more samples across the subject when framing is matched. In a one-millimeter patch of the image plane there is very little difference. These two answers are consistent. They describe different experiments.
+
+Take the crop you would actually print. A faint weave may disappear when the print gets smaller, while a broad band of false color stays obvious. Suppose the print is fixed and we would like the camera to fit in a coat pocket. How small a lens and sensor could still put enough samples across the right part of the subject?
