@@ -1,6 +1,6 @@
 \chapter{Noise and the limits of a photograph}
 
-\names{Shadow recovery, high ISO noise, exposing to the right and dynamic range in stops}
+\names{Shot noise, read noise, shadow recovery, high ISO noise and pixel binning}
 
 Try taking a photograph of a dark room, then lift the shadows until you can see the books on a shelf. Some of the speckles move from picture to picture, and a pale vertical line may stay in one place. If we could replace every transistor in the camera with a perfect one, how much of that mess would go away?
 
@@ -24,9 +24,7 @@ Cover the camera and take the shortest exposure it allows. There should be hardl
 
 A streak that sits in exactly the same column is a different clue. If one measuring circuit has a small offset, every result it reports can be a little high. Average a hundred pictures and the random variations subside, making the streak embarrassingly easy to see. Subtracting a carefully measured map of the offsets can help where averaging the scene alone fails.
 
-\sketch{range}{A toy camera with a noisy lower end and a hard upper limit. Count the intervals between the numbers to count stops.}
-
-Think about how you would assign this camera a dynamic range. At the bright end two different inputs eventually turn into the same output. At the dark end there is no equally abrupt event. Would you be satisfied if you could just detect the presence of the shelf, or do you need to read the titles? We will calculate what that choice does to a specification in stops.
+You can tell when the lamp on the shelf has clipped. Turn it up and the brightest pixel stays at the same number. At the other end, when have you lost the books in the shadows? Seeing the shelf, counting the books and reading their titles each ask something different of the camera. Let's start by asking how sure we are of a difference between two dark patches.
 
 \topic{how-confident-can-we-be-about-a-shadow}{How confident can we be about a shadow?}
 
@@ -72,7 +70,7 @@ Imagine receiving 25 electrons from a star, 64 from the sky and 7 from dark gene
 
 Take a fold that originally gave 800 electrons. Its shot noise was about 28 electrons, or 3.5 percent. At 100 electrons the fluctuation is smaller in absolute terms, just ten electrons, but it now amounts to ten percent. When you match the brightness, that grain is nearly three times as conspicuous. The EXIF data make this look like an ISO penalty.
 
-There's a third picture worth taking. Keep the fast shutter and lower ISO to 800. It looks dark, but it still has the same hundred electrons on average. We can predict its photon noise already. To predict how it will look after a three-stop lift we need the rest of the camera. We'll make that comparison in \revisit{9A}{which-exposure-did-we-change}{Chapter 9A}.
+There's a third picture worth taking. Keep the fast shutter and lower ISO to 800. It looks dark, but it still has the same hundred electrons on average. We can predict its photon noise already. To predict how it will look after a three-stop lift we need the rest of the camera. We'll make that comparison in \revisit{10}{which-exposure-did-we-change}{Chapter 10}.
 
 \sketch{ex-gym}{Compare A and B to see the price of freezing the jump. Compare B and C to see what the ISO setting does. Normalize all three to the same brightness before judging grain.}
 
@@ -86,38 +84,30 @@ Set aside background and dark charge for a moment. If $S$ is much smaller than $
 
 \study{Why an impressive read-noise improvement can vanish}{At $S=4$, lowering $r$ from 4 to 1 changes SNR from 0.89 to 1.79. At $S=10{,}000$ it changes SNR from 99.92 to 100. In the second case improving optical transmission by one percent would do more. In the first, removing even a few electrons of background can be valuable.}
 
-\topic{how-many-stops-fit-between-shadow-and-highlight}{How many stops fit between shadow and highlight?}
-
-One stop is a factor of two in exposure. If a camera can handle a thousand times more light in its brightest usable pixel than in its darkest usable one, the span is almost ten stops because $2^{10}=1024$. Most of the disagreement about a quoted dynamic range comes from what counts as usable at either end.
-
-Let $F$ be the largest usable linear signal before clipping. When the camera clips, larger inputs all give the same limiting reading. A common engineering ratio is $F/r$. In stops it is $\log_2(F/r)$, in decibels $20\log_{10}(F/r)$. For $F=40{,}000$ and $r=2$, that is 14.29 stops or 86.0 dB. These are amplitude ratios. Do not use $10\log_{10}$ on the same amplitude ratio.
-
-The lower end of that definition is the size of the read uncertainty. We may want much better precision in a real shadow. Suppose we require a signal at least ten times its standard deviation. To find the corresponding signal, go back to the signal-to-noise ratio $S/\sqrt{S+B+D+r^2}$ and set it equal to our target $s$. Collect the terms independent of the useful signal into $V=B+D+r^2$. Squaring gives $S^2=s^2(S+V)$. Only the positive root can describe a useful exposure, so
-
-\begin{equation}S_{\min}=\frac{s^2+\sqrt{s^4+4s^2 V}}{2}.\end{equation}
-
-With $s=10$, no dark or background and $r=2$, the minimum is 103.85 electrons. Only 8.59 stops remain between that threshold and 40,000. Even the maximum single-pixel SNR is about 200, or 46 dB, because the highlight has its own shot noise. These three numbers answer three different questions. Standards specify their thresholds and treatment of saturation carefully~\cite{em,pt}.
-
-To interpret those figures, picture a gray staircase descending from the brightest unclipped step. The engineering figure tells us how far down we get before the signal is comparable to the read uncertainty. The stricter figure tells us how many steps retain ten-to-one precision. The final figure describes the smoothness of the brightest step itself. A large increase in storage capacity can extend the staircase while doing very little for the precision of a particular dark step at the same exposure.
-
-That distinction is also the idea behind \emph{exposing to the right}, or ETTR. If the subject is still and there's room for a longer exposure, giving the shadows another stop of light multiplies their signal-to-noise ratio by about 1.41 when shot noise dominates. Doubling ISO can also move a histogram to the right while leaving that ratio unchanged. In a real landscape watch the brightest color channel in the clouds. I'd leave room for a changing patch of sunlight before spending the last third of a stop on shadow quality.
-
 \topic{does-a-larger-pixel-always-give-a-cleaner-print}{Does a larger pixel always give a cleaner print?}
 
-Keep the print size fixed. If four small sites cover the same patch as one large site, adding independent Poisson counts gives the same variance for the same total light. Where could an advantage for the large site come from? Count how many times we had to consult a measuring circuit. In Part III we'll photograph fine pinstripes and see what is lost if we add up the four numbers too soon.
+Imagine two photographs of a pinstriped jacket, one made at 24 MP and the other at 96 MP. Keep the sensor dimensions, lens, exposure and print size fixed. Four of the smaller sites now cover the area of one large site. On plain cloth, if the original site collected sixteen electrons on average, each new one collects four at the same efficiency. On a stripe, the four numbers may reveal a pattern that the old pixel averaged away.
+
+\sketch{p3-quarter}{Compare the same patch of the jacket at both resolutions. Light that used to reach one site now lands on four. In a uniform patch, equal efficiency gives the same total count on average.}
+
+Try adding the four small readings so we can compare the same patch in both prints. The total mean and the shot variance are both sixteen in either camera. If each read adds three electrons rms of independent uncertainty, the two noise estimates become
+
+\begin{equation} \sigma_{\rm one}=\sqrt{16+3^2}=5\el,\qquad \sigma_{\rm four}=\sqrt{16+4(3^2)}\simeq7.2\el . \end{equation}
+
+\sketch{p3-bin}{Adding four digital readings preserves the four read errors. Combining charge earlier can save three reads if the receiving node can hold the sum and remains equally quiet. Both methods give up the separate positions in the combined result.}
 
 The electronics can change the comparison. If the small sites each have independent read uncertainty $r_s$, their sum has read variance $4r_s^2$. To match a single large site with read uncertainty $r_L$, we need $r_s=r_L/2$. A smaller measuring node can sometimes achieve this. Alternatively a sensor might combine the charges physically before a single read. The two approaches can produce the same number of output pixels and different shadow quality.
 
 What if all four readings come from the same row and its electronics add the same error to each one? The sum contains four copies of the error. An offset of $b$ rms in one reading becomes $4b$ rms in the sum, contributing $16b^2$ to its variance. Another kind of pattern shows up when we photograph an evenly lit surface, called a \emph{flat field}. Some pixels consistently respond more strongly to light than their neighbors. A one percent uncorrected pixel response variation produces a spatial standard deviation of 100 at a mean of 10,000, equal to shot noise there. Repeating a static exposure averages temporal noise but leaves that fixed map.
 
-You can often see the distinction by comparing a single exposure with an average of several. If the grain retreats and a regular stripe emerges, the average has made a persistent difference between rows or columns easier to see. Chapter 9 will turn that observation into a measurement. To understand where a row or column could have acquired its own error, we first need to follow the electrical route from each pixel to the processor.
+If the grain retreats when you average several photographs and a regular stripe emerges on the wall, you may be seeing just such a fixed difference. In Chapter 11 we'll measure how much of the variation stays put.
 
 \study{A choice between two improvements}{Suppose a patch contributes nine electrons and read noise is three electrons rms. We could double the light reaching the patch, or halve the read noise. Ignoring the background, doubling the light gives $18/\sqrt{18+9}=3.46$. Halving the noise gives $9/\sqrt{9+2.25}=2.68$. Now start with one electron. The corresponding values are $2/\sqrt{11}=0.60$ and $1/\sqrt{3.25}=0.55$. Even here an extra stop of real photons is valuable. Whether we can afford the longer exposure is a separate question about movement.}
 
-\problem{What exposure multiplier doubles SNR from a starting signal of 4 electrons with $r=4$ and negligible background?}{Initial SNR is $4/\sqrt{20}$. Set $s=8/\sqrt{20}$ in the threshold equation. The target signal is about 8.93 electrons, a factor of 2.23. The answer lies between the read-limited factor two and shot-limited factor four.}
+\problem{A patch yields four electrons on average and the read noise is four electrons rms. Would twice the light double the SNR? Ignore the background.}{Initially the SNR is $4/\sqrt{4+16}=0.89$. Doubling the light gives $8/\sqrt{8+16}=1.63$. The read error stayed the same, but the shot variance doubled. To double the SNR we need about 8.93 electrons, or 2.23 times the exposure. Try substituting that count in the same expression.}
 
 \topic{looking-for-a-change-in-the-noise-floor}{Looking for a change in the noise floor}
 
 The ASI2600 Pro's gain control is particularly instructive. ZWO describes a change to high conversion gain at a setting of 100~\cite{zpro}. In this mode each electron produces a larger voltage change at the point where the camera measures the charge. Compare points just below and above that setting on the read-noise curve, then look at the capacity and dynamic-range curves. A quieter reading in units of electrons can make a faint object easier to distinguish even though the number of photons from the object has stayed the same. The control value 100 belongs to this camera's gain scale. It has no general equivalence to ISO 100.
 
-Two clues in our dark room still need explaining. The first is that change in noise at a particular dial setting. We'll measure it for ourselves in \revisit{9}{testing-a-gain-transition-on-the-imx571}{Chapter 9} and look for a switch that could cause it in \revisit{9A}{design-1-choose-one-gain-and-keep-one-reading}{Chapter 9A}. The second is the pale stripe on the wall. Take another photograph. The grain has moved, but the stripe runs down exactly the same column. What part of the camera could every pixel in that column have in common?
+We can now estimate the noise in a shadow. To predict whether we can keep that shadow and a sunlit window in one exposure we still need the other end of the scale. What determines the brightest value a camera can distinguish, and does choosing 14-bit RAW move it?

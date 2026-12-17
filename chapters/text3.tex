@@ -92,11 +92,11 @@ A widely used solution changes the vertical doping profile. Start with a p-type 
 
 Trace one exposure across the drawing. First a receiving region beside the diode is prepared to accept electrons. An electrode called the transfer gate lowers a barrier long enough to empty the buried well. With suitable implants and voltages, the buried n region can be depleted of mobile signal electrons. The empty diode then returns to a reproducible potential set largely by its construction. This limiting potential and the fixed surface condition explain the word \emph{pinned}. The amount of signal stored during exposure is free to change.
 
-Raise the barrier again. As the exposure proceeds, electrons accumulate in the well and modify its potential. When it is time to read, the gate opens a route to the separate receiving region marked floating diffusion. Floating means that during measurement no supply fixes its voltage. The amount delivered can therefore change that voltage. Separating the collecting area from the measuring region will give us considerable freedom in Chapter 6.
+Raise the barrier again. As the exposure proceeds, electrons accumulate in the well and modify its potential. When it is time to read, the gate opens a route to the separate receiving region marked floating diffusion. Floating means that during measurement no supply fixes its voltage. The amount delivered can therefore change that voltage. Separating the collecting area from the measuring region will give us considerable freedom in Chapter 8.
 
 \topic{what-happens-at-the-two-ends-of-an-exposure}{What happens at the two ends of an exposure?}
 
-A well has a finite capacity, called its full well. As electrons accumulate, the barrier to escape becomes smaller relative to the stored population. If the easiest route out leads into a neighboring pixel, a small bright light can grow a conspicuous streak, called blooming. Engineers often arrange an easier route to a drain. Chapter 14 explores a design that collects the overflow and measures it too.
+A well has a finite capacity, called its full well. As electrons accumulate, the barrier to escape becomes smaller relative to the stored population. If the easiest route out leads into a neighboring pixel, a small bright light can grow a conspicuous streak, called blooming. Engineers often arrange an easier route to a drain. Chapter 16 explores a design that collects the overflow and measures it too.
 
 At the other extreme, try an exposure with the lens cap on. Suppose defects generate an average of 0.2 electrons per second at the operating temperature. In a minute the mean dark signal is 12 electrons. Even if every pixel has that rate, they will rarely contain exactly 12 at the end. Some defects produce much higher rates, making certain locations conspicuously bright. Temperature influences both the average and the distribution of these hot pixels.
 
@@ -108,12 +108,12 @@ We could measure a long series of dark pictures and subtract the mean for each l
 
 At f/5.6 two threads on the shoulder give us 12,000 and 15,000 electrons. Open to f/4. Both sites now hit their 20,000-electron limit. Lowering ISO might darken the JPEG. At f/4 the threads would have given us about 24,000 and 30,000 electrons if the wells had been deep enough. Once both have delivered 20,000, what difference is left for the camera to show?
 
-If the white patch grows into adjacent dark stitches, excess charge may be spilling into neighboring sites. This is \emph{blooming}. A drain protects the neighbors. In \revisit{14}{accounting-for-the-window-and-the-jacket}{Chapter 14} we'll put the discarded charge to work.
+If the white patch grows into adjacent dark stitches, excess charge may be spilling into neighboring sites. This is \emph{blooming}. A drain protects the neighbors. In \revisit{16}{accounting-for-the-window-and-the-jacket}{Chapter 16} we'll put the discarded charge to work.
 
 \sketch{lace-drain}{The difference between the threads went down the drain.}
 
 \topic{finding-the-photodiode-in-a-circuit-paper}{Finding the photodiode in a circuit paper}
 
-Chen and colleagues used a pinned photodiode with four transistors~\cite{chen11}. The pinning layer helps suppress surface dark current. We'll follow their circuit in Chapters 6 and 7.
+Chen and colleagues used a pinned photodiode with four transistors~\cite{chen11}. The pinning layer helps suppress surface dark current. We'll follow their circuit in Chapters 8 and 9.
 
 Stop back down to f/5.6 to save the sunlit lace. Why does the shaded fold look rougher when you brighten it in the edit?

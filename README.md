@@ -1,73 +1,70 @@
 # From Photons to Pixels
 
 **The physics and engineering of digital image sensors**  
-Fourth edition · v4.2.1 · December 2026
+Fourth edition · v4.3.0 · December 2026
 
 Follow light from a photon absorbed in silicon to the final photograph. The book works through charge transfer, readout noise, stacked CMOS, multiple conversion gain, LOFIC, global shutters, autofocus, lens diffraction, sampling, computational photography, event cameras and photon counting.
 
 ## Read the book
 
-**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/From-Photons-to-Pixels.epub)** · [Release v4.2.1](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.1)
+**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/From-Photons-to-Pixels.epub)** · [Release v4.3.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.3.0)
 
-## Fourth edition
+## Reading the fourth edition
 
-[Chapter 9A](chapters/text9A.tex) closes Part II with a camera test. At f/2.8 and 1/1000, will ISO 6400 give a cleaner jersey than ISO 800 pushed three stops? Compare the shadows and the scoreboard before picking a setting. [Lab 12](labs/12-iso.ipynb) lets you vary the noise and the clipping point.
+A sunlit sign and a shelf in a dim bookshop set up [Chapter 5](chapters/text5.tex). Would a 14-bit file preserve the lettering on both? Follow the measurements from a photodiode to a RAW code, then compare shadow thresholds using the [Photons to Photos charts](https://www.photonstophotos.net/Charts/PDR.htm).
 
-[Chapter 13](chapters/text13.tex) starts with a bracket at an empty piano, then brings the pianist back. Follow a moving finger across the keys to see what changes when two gains come from different frames, neighboring rows or one packet of electrons. Chapter 14 picks up the missing contrast in the cafe sign.
+[Chapter 6](chapters/text6.tex) starts with a racket that looks sharp but leans at 1/4000 second. Pause the curtains and build a rolling exposure one row at a time. Download [Shutter-Lab.html](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Shutter-Lab.html) to run it offline, or use [Lab 05](labs/05-shutter.ipynb) to work through the equations. The slow-motion demonstration by [The Slow Mo Guys](https://www.youtube.com/watch?v=8nyQWmflve4) inspired these experiments.
 
-* Pause the curtains, try a common reset on a uniform wall, and build a leaning stripe one row at a time. Download [Shutter-Lab.html](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Shutter-Lab.html) and open it in a browser to play the scan in slow motion, or run [Lab 05](labs/05-shutter.ipynb) to work through the equations. The slow-motion demonstration by [The Slow Mo Guys](https://www.youtube.com/watch?v=8nyQWmflve4) inspired the experiments in Chapter 5.
+Once the curtains have closed, how does the camera get the picture out? [CCD and CMOS](chapters/text7.tex) follows the same window through both sensors. [Chapters 8](chapters/text8.tex) and [9](chapters/text9.tex) take the measurement apart inside the pixel and the column circuit.
 
-* [CCD and CMOS](chapters/text5.tex) compares curtain travel, electronic first curtain, rolling and global exposure before the Nikon speed comparison. Track the window pixel through the column circuit to the [RAW file](chapters/text8.tex).
-* [Two gains](chapters/text13.tex) and [overflow storage](chapters/text14.tex) follow one six-millisecond exposure. Why does the edge of a letter disappear later than the first pixel fills?
-* A stitch on the runner's vest carries the [design exercise](chapters/text16.tex) through image formation, aperture, diffraction, contrast and sampling to [false color](chapters/text21.tex). The last chapter tests the timing of the highlights at the finish.
-* Labs 04, 05 and 06 reproduce the sign, the shutter comparison and the weave. Past versions remain in the [release history](https://github.com/tmramalho/photons-to-pixels/releases).
+In [Chapter 10](chapters/text10.tex), compare ISO 6400 with ISO 800 pushed three stops. Then take the camera to a concert and decide how much detail you can keep in both the sign and the pianist’s jacket. [Chapter 11](chapters/text11.tex) shows how to measure the camera using your own RAW files.
+
+Readers with notes in [v4.2.1](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.1) can find the former ISO chapter 9A at 10. Add two to former chapter numbers from 10 onward. Part III begins directly with the optics above a pixel in Chapter 12.
 
 ## From capture to the finished picture
 
-* [The concert](chapters/intro3.tex) follows exposure compensation, Auto ISO, the effect of focal length on motion blur and the loss of shadow detail when protecting highlights.
-* [HDR photography](chapters/text15.tex) compares the same room captured with a simulated ordinary pixel, single-exposure overflow storage and a four-stop bracket. It follows the data through highlight recovery, tone mapping, printing and HDR display.
-* [Computational photography](chapters/text23.tex) covers halos, local contrast, deghosting and comparisons between a phone image and its SDR export.
-* [Lab 11](labs/11-hdr-room.ipynb) reproduces the hotel photographs and lets you change the camera model. Download the [executed labs](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Camera-Sensor-Labs.zip) to run it offline with the photograph.
+* [Multi-gain HDR](chapters/text15.tex) follows one packet through two and three conversion gains. In [Lab 04](labs/04-multi-gain.ipynb), operate the switches and pair each signal with its reference. [LOFIC](chapters/text16.tex) follows the electrons that would otherwise escape during exposure.
+* [HDR photography](chapters/text17.tex) compares the same room captured with a simulated ordinary pixel, single-exposure overflow storage and a four-stop bracket. It follows the data through highlight recovery, tone mapping, printing and HDR display.
+* [Computational photography](chapters/text25.tex) covers halos, local contrast, deghosting and comparisons between a phone image and its SDR export.
+* [Lab 11](labs/11-hdr-room.ipynb) reproduces the hotel photographs and lets you change the camera model. Download the [executed labs](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Camera-Sensor-Labs.zip) to run it offline with the photograph.
 
-## Sensor architectures in Part III
-
-Start with [Why one pixel struggles to do everything](chapters/intro3.tex), an introductory chapter before Chapter 10. The concert example connects shadow noise, clipping, scan time and the cost of putting four times as many pixels in the same area. The introduction has its own contents entry.
+## Choosing a sensor architecture
 
 | What would you like to understand? | Where to read |
 | --- | --- |
-| Conventional, partially stacked or fully stacked? What shifts inside a two-layer pixel? | [Chapter 11](chapters/text11.tex) compares Nikon Z6, Z6III and Z8 scan times and Sony Xperia 1 V pixel design. |
-| What does a global shutter change in a real camera? | [Chapter 12](chapters/text12.tex) uses the Sony Alpha 9 III for sports, flash and burst timing. |
-| What does dual base ISO buy? | [Chapter 9A](chapters/text9A.tex) compares the Lumix S1H bases, conversion gain, Cine EI and RAW metadata. |
-| Is a triple-gain pixel always read three times? | [Chapter 13](chapters/text13.tex) compares a two-read research chip with Sony TCG-HDR. |
-| How do 50 MP and 200 MP sensors handle highlights? | [Chapter 14](chapters/text14.tex) compares LYTIA L910 and 901 by capture mode, grouping and motion. |
-| Why does a short highlight exposure change a moving edge? | [Chapter 15](chapters/text15.tex) follows the times kept in an HDR image and the effect of the edit. |
+| Conventional, partially stacked or fully stacked? What shifts inside a two-layer pixel? | [Chapter 13](chapters/text13.tex) compares Nikon Z6, Z6III and Z8 scan times and Sony Xperia 1 V pixel design. |
+| What does a global shutter change in a real camera? | [Chapter 14](chapters/text14.tex) uses the Sony Alpha 9 III for sports, flash and burst timing. |
+| What does dual base ISO buy? | [Chapter 10](chapters/text10.tex) compares the Lumix S1H bases, conversion gain, Cine EI and RAW metadata. |
+| Is a triple-gain pixel always read three times? | [Chapter 15](chapters/text15.tex) compares a two-read research chip with Sony TCG-HDR. |
+| How do 50 MP and 200 MP sensors handle highlights? | [Chapter 16](chapters/text16.tex) compares LYTIA L910 and 901 by capture mode, grouping and motion. |
+| Why does a short highlight exposure change a moving edge? | [Chapter 17](chapters/text17.tex) follows the times kept in an HDR image and the effect of the edit. |
 
 ## Advanced HDR research
 
-**[Read Chapter 30 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 new illustrations lead into worked examples on handover noise, motion blur and conversion speed. In both full editions, select a linked technique in Chapter 30 to jump to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
+**[Read Chapter 32 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 illustrations lead into worked examples on handover noise, motion blur and conversion speed. In both full editions, select a linked technique in Chapter 32 to jump to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
 
-[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.2.1/SHA256SUMS)
+[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.3.0/SHA256SUMS)
 
 ## Inside the book
 
-The specification guide before the references links 72 familiar terms and questions to their chapters. The edition includes 208 explanatory diagrams and photographic plates alongside the original 51 technical figures. Each of the 31 numbered chapters opens with terms you can look up in a camera manual, review or detector data sheet. Illustrated examples lead into the full technical treatment. Each chapter includes a documented implementation and a way to interpret its specifications. Chapter 5 traces one six-pixel exposure through a CCD and an active-pixel CMOS sensor. Chapters 11 and 12 compare scanning faster with saving a common instant. Chapters 13–15 trace highlights through gain switching, overflow storage and HDR rendering. Chapters 17–21 work from image formation to a contrast calculation for a particular fabric and pixel pitch.
+The 32 chapters cover photon detection, camera readout, sensor architectures, optics, complete cameras and emerging detector designs. Each begins with familiar terms and an illustrated example. Eight appendices support the calculations and experiments. The guide before the references links 74 camera terms and questions to their chapters. There are 221 diagrams and photographic plates alongside 51 technical figures.
 
-The reflowable EPUB 3 uses MathML and has its own edition identifier. The [previous release](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.0), [shutter revision](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.1.0), [earlier edition with Chapter 30 links](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.1), [first release of Chapter 30](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.0), [original third edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.0.0), [second edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0) and [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remain available for readers with notes in earlier copies.
+The reflowable EPUB 3 uses MathML and has its own edition identifier. The [ISO revision](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.0), [shutter revision](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.1.0), [earlier edition with Chapter 30 links](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.1), [first release of Chapter 30](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.0), [original third edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.0.0), [second edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0) and [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remain available for readers with notes in earlier copies.
 
-The repository contains the [LaTeX manuscript](Photons.tex), [introductory drawings](sketches.py), [technical figures](figures.py), [twelve Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
+The repository contains the [LaTeX manuscript](Photons.tex), [introductory drawings](sketches.py), [circuit diagrams](schematics.py), [technical figures](figures.py), [twelve Jupyter notebooks](labs/), [EPUB builder](build_epub.py) and [BibTeX bibliography](Sensor-References.bib). To keep the history small, the generated books, rendered diagrams, archives and notebook outputs are excluded.
 
 ## Where to start
 
 | Question | Chapters | Experiment |
 | --- | --- | --- |
 | How does silicon count visible photons? | 1–4 | [Exposure budget](labs/01-photons.ipynb) |
-| Where does read noise come from? | 5–9 | [Readout](labs/02-readout.ipynb) and [photon transfer](labs/03-photon-transfer.ipynb) |
-| Should I raise ISO or brighten the RAW later? | 9A | [ISO and HDR](labs/12-iso.ipynb) |
-| How can one exposure yield three gains? | 10–16 | [Overflow and multiple gain](labs/04-multi-gain.ipynb) and [shutter timing](labs/05-shutter.ipynb) |
-| Do more pixels still help beyond the Airy disc diameter? | 17–21 | [Diffraction](labs/06-diffraction.ipynb) and [edge MTF](labs/07-slanted-edge.ipynb) |
-| What can a burst recover? | 22–25 | [Motion and merging](labs/08-burst.ipynb) |
-| What if pixels report changes or individual arrivals? | 26–29 | [Events](labs/09-events.ipynb) and [counting](labs/10-counting.ipynb) |
-| How does global shutter HDR keep the highlights? | 30 | [Advanced HDR research](chapters/text30.tex) |
+| Where does read noise come from? | 5, 8–11 | [Readout](labs/02-readout.ipynb) and [photon transfer](labs/03-photon-transfer.ipynb) |
+| Should I raise ISO or brighten the RAW later? | 10 | [ISO and HDR](labs/12-iso.ipynb) |
+| How can one exposure yield three gains? | 15–16 | [Overflow and multiple gain](labs/04-multi-gain.ipynb) and [HDR rendering](labs/11-hdr-room.ipynb) |
+| Do more pixels still help beyond the Airy disc diameter? | 19–23 | [Diffraction](labs/06-diffraction.ipynb) and [edge MTF](labs/07-slanted-edge.ipynb) |
+| What can a burst recover? | 24–27 | [Motion and merging](labs/08-burst.ipynb) |
+| What if pixels report changes or individual arrivals? | 28–31 | [Events](labs/09-events.ipynb) and [counting](labs/10-counting.ipynb) |
+| How does global shutter HDR keep the highlights? | 32 | [Advanced HDR research](chapters/text32.tex) |
 
 The worked examples label hypothetical designs and distinguish measured circuit results from product specifications. The text was developed with AI assistance and has not been independently peer reviewed.
 
@@ -88,7 +85,7 @@ python -m pip install -r requirements.txt
 python build.py
 ```
 
-The build renders the illustrations, runs pdfLaTeX three times, typesets Chapter 30 with a local bibliography, assembles the EPUB with MathML and linked citations, validates the books, executes the default lab examples and writes the release files to `dist/`. No camera files or credentials are needed. The EPUB builder uses the first page of the print PDF for the cover.
+The build renders the illustrations, runs pdfLaTeX three times, typesets Chapter 32 with a local bibliography, assembles the EPUB with MathML and linked citations, validates the books, executes the default lab examples and writes the release files to `dist/`. No camera files or credentials are needed. The EPUB builder uses the first page of the print PDF for the cover.
 
 ### Photograph and reproducibility
 
@@ -96,7 +93,7 @@ The radiance input is Greg Zaal’s CC0 panorama for Poly Haven, [interior.exr a
 
 ## Editing
 
-Edit the linked term guide in specifications.tex, the master file `Photons.tex`, the introduction in `chapters/intro3.tex`, the 31 numbered chapter files including Chapter 9A, `chapters/text1.tex` to `chapters/text30.tex`, or the eight appendix files `chapters/extras1.tex` to `chapters/extras8.tex`. For a quick print preview run `python figures.py && python sketches.py` once, then `pdflatex Photons.tex`. Give each section a stable identifier. For example, the heading `\topic{what-ends-the-exposure}{What ends the exposure?}` and the link `\revisit{5}{what-ends-the-exposure}{shutter timing}` share the same key. Keep it when moving or renaming a section within its chapter. If moving across chapters, update the chapter in each reference. The EPUB builder supports the chapter macros used in this edition. When adding new macros, extend its renderer and update the validation counts as needed.
+Edit the linked term guide in specifications.tex, the master file `Photons.tex`, the 32 numbered chapter files, `chapters/text1.tex` to `chapters/text32.tex`, or the eight appendix files `chapters/extras1.tex` to `chapters/extras8.tex`. For a quick print preview run `python figures.py && python schematics.py` once, then `pdflatex Photons.tex`. Give each section a stable identifier. For example, the heading `\topic{what-ends-the-exposure}{What does the shutter have to do?}` and the link `\revisit{6}{what-ends-the-exposure}{shutter timing}` share the same key. Keep it when moving or renaming a section within its chapter. If moving across chapters, update the chapter in each reference. The EPUB builder supports the chapter macros used in this edition. When adding new macros, extend its renderer and update the validation counts as needed.
 
 ## References
 

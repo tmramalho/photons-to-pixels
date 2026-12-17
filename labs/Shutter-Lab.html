@@ -38,7 +38,7 @@ summary{cursor:pointer;font-weight:bold}
 <label>Subject<select id="scene"><option value="stripe">Moving stripe</option><option value="wall">Gray wall</option><option value="single">One short flash</option><option value="train">High-speed sync</option></select></label>
 <label>Exposure timing<select id="mode"><option value="roll">Rolling</option><option value="reset">Common reset</option><option value="global">Global</option></select></label>
 <label>Shutter setting<select id="shutter"><option>125</option><option>500</option><option>1000</option><option selected>4000</option><option>8000</option></select></label>
-<label>Scan time<select id="scan"><option value="4">4 ms · Chapter 5</option><option value="50.8">50.8 ms · Z6</option><option value="14.4">14.4 ms · Z6III</option><option value="3.7">3.7 ms · Z8</option></select></label>
+<label>Scan time<select id="scan"><option value="4">4 ms · Chapter 6</option><option value="50.8">50.8 ms · Z6</option><option value="14.4">14.4 ms · Z6III</option><option value="3.7">3.7 ms · Z8</option></select></label>
 </section>
 <label id="pulseBox" hidden>Flash time <input id="pulse" type="range" min="0" max="1000" value="500"> <output id="flashTime"></output></label>
 <div class="frames">
@@ -51,7 +51,7 @@ summary{cursor:pointer;font-weight:bold}
 <p id="lesson"></p>
 <details><summary>How to read the experiment</summary>
 <p>The model shows a 100-pixel crop across the full height of a 1,000-pixel-wide photograph. The stripe travels right at one pixel per millisecond. The height is compressed. The stripe is two pixels wide, and we integrate the time it covers each horizontal position. Background light is faint. We use a simple display curve and clip bright values.</p>
-<p>Each row finishes after the selected exposure plus its fraction of the scan time. A rolling row starts one exposure earlier. A common reset starts every row at zero. Global capture gives all rows the exposure of the middle row. The common time axis includes waiting before and after this interval. The Nikon labels supply representative scan times from Chapter 11. Changing the timing is a design experiment, independent of the modes a given camera offers.</p>
+<p>Each row finishes after the selected exposure plus its fraction of the scan time. A rolling row starts one exposure earlier. A common reset starts every row at zero. Global capture gives all rows the exposure of the middle row. The common time axis includes waiting before and after this interval. The Nikon labels supply representative scan times from Chapter 13. Changing the timing is a design experiment, independent of the modes a given camera offers.</p>
 <p>The wall collects 400 electrons per millisecond. Its display scale is fixed for comparisons at a given scan time and shutter setting. A short flash is an impulse. The flash symbol lingers briefly for visibility. The calculation uses its exact time. High-speed sync is approximated by spreading the same total energy evenly over the crossing. Figures below the clock always describe the finished frame.</p>
 </details>
 <script>

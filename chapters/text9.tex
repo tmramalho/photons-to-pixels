@@ -1,115 +1,143 @@
-\chapter{Measuring a real sensor}
+\chapter{Reset, transfer and correlated sampling}
 
-\names{Sensor tests, conversion gain, read noise and photon transfer}
+\names{Read noise, correlated double sampling and multiple sampling}
 
-Look at a review that plots read noise in electrons against ISO. Where did the reviewer find the electrons? Once you have a RAW file, the camera has already emptied the pixel, rounded the answer and written it in units of its own choosing. Yet a surprisingly good calibration can begin with a blank wall and a pair of photographs.
+Have you ever made a thirty-second night exposure and then had to wait another thirty seconds before you could shoot again? A camera doing long-exposure noise reduction may take a second, dark frame. One use for that frame is to find hot pixels that would otherwise look like stars. Turn the feature off and you can shoot a sequence of star trails without those long gaps.
 
-\topic{can-we-make-the-wall-disappear}{Can we make the wall disappear?}
+A much faster subtraction can still take place inside every frame. In a typical four-transistor pixel the camera measures the sense node just before transferring the light signal and again just afterward. The two readings can be microseconds apart even when the shutter was open for half a minute. A sensor paper calls this \emph{correlated double sampling}, or CDS. What can those two samples have in common that a whole new dark exposure wouldn't?
 
-Point the camera at a smooth bright surface, throw the lens well out of focus and make two identical exposures. Pick the same small area near the middle in both files. Avoid anything close to clipping. Work on one color of the mosaic before the camera fills in the missing colors.
+Put a mark just before and just after the transfer pulse in \revisit{8}{the-sequence-for-a-single-exposure}{the previous timing sequence}. Suppose the window gives column readings of 1,200.00 and 1,161.75 millivolts. In the next exposure the starting level is two millivolts higher and we happen to collect the same 900 electrons. We expect 1,202.00 and 1,163.75. Subtract within either pair and we recover 38.25 millivolts. Take the first reference and the second signal and we get 36.25. Both readings were accurate. We paired the signal with the wrong zero.
 
-\sketch{flats}{Site two is high in both frames. Subtract each site from its own earlier reading and the persistent difference largely disappears.}
+\sketch{cds-window}{Two exposures with identical signal charge. Subtract along either row to recover the window. The diagonal combines levels that never belonged to the same reset.}
 
-Why go to the trouble of taking pairs? Look at site two. Perhaps a little more light fell there. Perhaps that pixel is more efficient. Either way, if you calculated the spread of numbers along the first row you would count the persistent difference as noise. Subtraction gives us a way to ask only how much each site changed.
+\topic{why-is-zero-different-every-time}{Why is zero different every time?}
 
-Even a perfectly steady wall leaves a speckled difference. Both pictures have independently fluctuating arrival counts. It would be a mistake to measure the spread in this difference and assign it all to the first photograph.
+With the lens cap on, all we want is the same black level every time. A switch connected to a reset supply seems a promising way to get it. Leave it connected long enough and surely the measuring point should come to rest at exactly the supply voltage.
 
-\sketch{pairs}{The upper path estimates the variance of one exposure. The lower path estimates the mean above black. Both paths use the same two files.}
+At the scale of FD, the switch itself is full of mobile charge in thermal motion. Even after the average voltage has settled, the instantaneous voltage wanders a little. Disconnecting the switch preserves one particular value of that wandering voltage. The next time you do it you may catch a slightly different value. Giving the switch more time to settle cannot freeze thermal motion.
 
-Variance means the average squared distance from the mean. Independent random contributions add on that squared scale, even when we subtract the photographs. Two equal contributions give us twice the variance. Divide by two before taking a square root if you want the usual measure of spread for a single frame.
+\sketch{resetnoise}{For easy arithmetic, give the camera a 5 mV signal and try three different starting voltages. Follow each arrow from the initial green reading to the blue reading after transfer. Every trial measures the same drop.}
 
-\topic{how-does-noise-reveal-the-size-of-one-electron}{How does noise reveal the size of one electron?}
+Cover up the green numbers and try working out the size of the signal from the blue ones. They differ by as much as three millivolts. Uncover the green numbers and the result becomes obvious. Whatever accident made the third starting voltage high also made the third finishing voltage high. That shared accident is what \emph{correlated} means here.
 
-A patch of wall produces a mean of 1,000 DN above black. One camera might have collected 1,000 electrons and assigned one DN to each. Another might have collected 4,000 and assigned a quarter of a DN to each. Looking only at the average gives us no way to choose between these explanations. Is a laboratory light meter the only way out?
+\topic{what-if-we-measured-zero-afterward}{What if we measured zero afterward?}
 
-Try taking the picture again. In the first camera, the \revisit{4}{estimating-brightness-from-a-single-count}{square-root rule} alone would cause variations of about $\sqrt{1000}=31.6$ electrons, which are also 31.6 DN. In the second the variation is about 63.2 electrons, but on its digital scale this is only 15.8 DN. The two cameras agree on the average and disagree by a factor of two on the typical fluctuation. We have just used noise as a calibration signal.
+A camera designer might reasonably suggest measuring the signal, emptying FD and measuring zero immediately afterward. The two measurements could be extremely close in time. Would they work just as well?
 
-\sketch{ptc}{Both meters agree about the mean. The quieter file in this example hides a larger number of detected electrons behind each digital step.}
+\sketch{wrongreset}{Use the first trial's final value twice. The second calculation borrows the next trial's reference and loses two millivolts of the signal.}
 
-Repeat our pair at a series of increasing shutter times. The way the variance grows with the average gives us the scale of the camera. If it stops growing near the bright end we may have started clipping. If it refuses to grow in the middle, we should ask whether somebody has already smoothed the data. The interesting part of the experiment is often finding the region where we can trust it.
+Resetting again has replaced the very error we wanted to measure. If the two reset errors are independent, subtracting the new error actually adds uncertainty. A pair of samples can be very close in time and still belong to different resets. This is one reason the order of switch operations matters so much when we add a second gain or a global shutter.
 
-\topic{why-a-slope-reveals-the-gain}{Why a slope reveals the gain}
+\topic{suppose-the-meter-itself-is-unsteady}{Suppose the meter itself is unsteady}
 
-Keep the camera in one operating mode. Let $K$ be the number of DN per electron and $\mu$ the expected number of electrons from a uniform source. After removing the black offset $b$, the expected code is $m=K\mu$. The variance of the charge is $\mu$ in our Poisson model. Multiplying every observation by $K$ multiplies its squared deviations by $K^2$, so the variance in digital units is $K^2\mu$. Replacing one factor $K\mu$ by the measured mean $m$ leaves $Km$.
+We still have the buffer, a long column wire and a circuit putting a number on the voltage. They can contribute fresh errors each time we sample. If we can afford to wait, we can make several observations before the transfer and several afterward.
 
-Include an independent read error $R$ of zero mean and standard deviation $r$ electrons. Writing the observed code as $Y=b+K(N+R)$, with $N$ the random electron count, gives
+\sketch{samples}{Each short mark is a measurement. The one transfer in the middle moves a single packet. Eight samples here still describe one exposure.}
 
-\begin{equation}\operatorname{var}Y=Km+K^2r^2.\end{equation}
+Average the first four, average the last four and take the difference. A brief fluctuation that affects only one sample has less influence. A slow drift affecting all four samples on one side can survive quite well. As we go through the calculation, try to locate each error in this drawing. Was it already present on both sides, did it change during the transfer, or did it arise anew at every mark?
 
-Put the mean above black on the horizontal axis and the variance on the vertical axis. In the straight section of the graph, every extra DN of mean signal adds $K$ units of variance. That rise per step is the gain we wanted. The intercept divided by $K^2$ gives read variance if other contributions are negligible. A log-log plot of \emph{standard deviation} against mean has slope one half in this region. Confusing these two plots is a frequent source of mistaken gains~\cite{pt,em,no}.
+\topic{which-uncertainties-survive-subtraction}{Which uncertainties survive subtraction?}
 
-The name \emph{photon transfer curve} refers to this family of measurements relating fluctuations to illumination. The gain inferred here includes the entire route from collected charge to decoded number. The experiment needs a source stable enough to repeat a level. We do not need to know the number of photons it sent.
+Imagine weighing flour in a bowl whose weight you have forgotten. You put the empty bowl on the scale, record the reading, add flour and weigh it again. The bowl could be light or extremely heavy. As long as it is the same bowl, the difference gives the weight of the flour. Now imagine having to weigh the full bowl first, tip out its contents and then pick a clean bowl at random for the second weighing. Even two bowls from the same set may differ by more than the amount of flour you were trying to measure.
 
-\topic{why-a-single-photograph-can-give-the-wrong-answer}{Why a single photograph can give the wrong answer}
+The difficulty with a pixel is that every reset supplies a slightly different empty bowl. To see how much this matters we will calculate the uncertainty left on a freshly reset floating diffusion, then follow it through the two readings of Chapter 8. Finally we will ask what happens when the scale itself moves between weighings.
 
-Try using the whole wall from one frame to estimate that spread. Count the falloff in the corners or the shadow of a dust speck as noise and we will infer the wrong electron scale. How large could the error be?
+Now the distinction matters in the edit. A hot pixel that generates charge throughout those thirty seconds contributes to the signal sample along with the star. Subtracting the reset voltage leaves both in the picture. A separate dark frame at the same temperature and exposure time can estimate the repeating part of that unwanted signal.
 
-For instance, at 10,000 electrons a persistent two percent variation across the image has a standard deviation of 200 electrons. Shot noise contributes only 100. The spatial variance of a single frame could thus be five times the desired variance. Looking at the same location across many exposures would solve the problem, but we can use far fewer exposures if we exploit pairs.
+It also brings its own noise. If the light frame and dark frame each contain four electrons rms of independent read noise, subtraction leaves about 5.7 electrons rms of read noise. Average sixteen matching dark frames into a single reference, called a \emph{master dark}, and its contribution falls to one electron rms. The light frame still contributes four, so the combined uncertainty is about $\sqrt{4^2+1^2}=4.1$ electrons rms. Neither method can predict the shot noise in the particular star exposure you wanted to keep.
 
-Write pixel $i$ in frame $j$ as $Y_{ij}=b_i+K_iN_{ij}+n_{ij}$. Here each pixel has its own black level $b_i$ and gain $K_i$. The electron count $N_{ij}$ and the read error $n_{ij}$ can change from one shot to the next. We want to measure the changes without counting the fixed differences between pixels. Subtract two independently exposed frames of the same stable field. The fixed expectation cancels for each pixel. If their temporal variances match and there is no temporal correlation,
+\sketch{ex-dark}{The top sequence is repeated at every readout. The lower one costs another full exposure. On a star trail the second shutter interval can show up as a gap.}
 
-\begin{equation}v=\tfrac12\operatorname{var}_i(Y_{i1}-Y_{i2}).\end{equation}
+\topic{why-a-switch-leaves-a-random-voltage}{Why a switch leaves a random voltage}
 
-Compute the mean from the average of the two frames. A slow gradient mostly cancels in the difference, though a changing gradient or lamp ripple will not. Spatially varying gain means the slope estimates a weighted effective gain. Use small uniform regions and compare them across the sensor.
+In a circuit diagram a closed switch is a solid connection. In silicon it is a channel containing carriers in thermal motion. Even when the average current through the switch has fallen to zero, the instantaneous current fluctuates. Those fluctuations move small amounts of charge onto and off the capacitance of the floating diffusion. When we open the switch, we trap whatever deviation happens to be present at that instant.
 
-Suppose one site reads 1,020 and then 1,006 DN, while its neighbor reads 948 and then 962. The sites have quite different averages. In the difference image we see 14 and minus 14. The persistent difference has gone. We need many such locations to estimate variance well, and the factor of one half is essential because both pictures contributed noise.
+A simple physical estimate comes from the energy associated with a voltage fluctuation $v$ on capacitance $C$. It is $Cv^2/2$. Thermal motion continually exchanges energy with the capacitor. A result from statistical mechanics called equipartition tells us that at equilibrium a term proportional to the square of a variable, like this one, stores an average energy of $k_BT/2$. Equating the two averages gives $\mathbb E[v^2]=k_BT/C$. Engineers often refer to this as reset noise or $kTC$ noise, the latter name coming from the same calculation expressed in charge.
 
-\plot{ptc}{An example with 0.5 DN per electron and 3 electrons rms read noise. A spatial response variation creates a quadratic term in the single-frame curve. Pair differencing suppresses it.}
+We can reach the result from the rate at which a circuit responds. Represent the conducting switch by resistance $R$. Imagine sorting the fluctuations by frequency into bands one hertz wide. Counting positive frequencies only, each band contributes a mean-square voltage of $4k_BTR$ before we connect the capacitor. The capacitor follows slow changes and increasingly rejects fluctuations too fast for charge to move through $R$. Weighting each frequency by the squared response of this resistor-capacitor circuit and adding the contributions gives
 
-\topic{making-the-measurements}{Making the measurements}
+\begin{equation}\sigma_V^2=\int_0^\infty\frac{4k_BTR}{1+(2\pi fRC)^2}\dd f=\frac{k_BT}{C}.\end{equation}
 
-Choose a lossless RAW still mode with fixed ISO, shutter type and bit depth. Disable long-exposure subtraction, spatial correction and automatic lighting adjustments where possible. Defocus on an evenly lit matte field. A diffuse daytime source or stabilized lamp avoids the beat patterns of dimmed LEDs. Keep aperture fixed and change integration time. At very short times shutter travel and flicker can spoil the assumption of uniform exposure.
+A smaller resistance improves settling but widens the noise bandwidth by the same factor. In the ideal equilibrium model the final variance is unchanged. In charge units $\sigma_Q=\sqrt{k_BTC}$. At 300 K and 2 fF the rms voltage is 1.44 mV, corresponding to roughly 18 electrons. Published read noise can be far smaller because it describes the result after subtraction.
 
-Think of a level as a pair of photographs with exactly the same settings. Change the exposure only between levels. A useful series might start at 1/4000 second and double the time until you approach clipping, with additional half stops near the top. Check that the light is steady on the shortest timescale. A screen or dimmed lamp that looks uniform to your eye can put a different pattern into each frame.
+Notice the different effects of reducing $C$. The random voltage increases, but the voltage due to one signal electron increases faster. If we quote noise in electrons, a small node helps. Even so, 18 electrons would be an uncomfortable uncertainty for a pixel that just collected 12. The timing of the measurement gives us a much stronger remedy.
 
-Aim for 12--20 levels from near black through saturation, spaced roughly evenly in stops. Take at least one pair per level and repeat the pairs if you can. Make dark frames with the lens cap on at the same settings and temperature. Note the camera firmware, mode, time and any mechanical shutter restrictions. Preserve the original mosaic. Extract a central region and one color plane before white balance, interpolation or tone mapping. Treat the two green phases separately until you verify that their gains agree.
+\topic{subtracting-the-same-fluctuation}{Subtracting the same fluctuation}
 
-On the \revisit{8}{which-color-does-the-number-825-describe}{Bayer tile}, taking every other row and every other column with a fixed starting position isolates one of the four positions. Mixing red and green numbers from a colored source can make the fixed spread enormous. Interpolating the colors first introduces correlations between the noise in neighboring output pixels.
+Suppose we intend to reset a node to 2.4000 volts, and on this particular occasion it comes to rest at 2.4012 volts. A packet of twelve electrons then lowers the level by 0.0006 volt at our illustrative gain of 50 microvolts per electron. We measure 2.4006 volts. Comparing this with the intended reset voltage would suggest a change in precisely the wrong direction.
 
-For each pair, form the two images needed for the calculation in a signed or floating-point format. Subtracting one unsigned integer array from another can turn a small negative result into a very large positive one. From the average image record the patch mean minus the appropriate black level. From the difference image record half the sample variance in the same patch. You now have one point on the graph.
+The four-transistor pixel lets us save 2.4012 while the packet is still in the photodiode. Subtracting 2.4006 from that actual starting level gives the desired 0.0006 volt. The reset error was twice the signal, yet it cancels. We could change its value arbitrarily in this example, provided both observations carry the same error and the circuit stays in its linear range.
 
-\study{Calibrating the camera you carry}{If you shoot landscapes, repeat the measurements at the ISO settings you use at dawn. Alongside each flat pair, make a photograph of a scene containing textured clouds and dark foliage. Keep the lens, aperture and shutter speed fixed. Then use the measured gain and black level to convert one patch of foliage into electrons.}
+\plot{timing}{During the FD reset, TX stays closed and the PPD retains its packet. Sampling windows sit away from clock transients. The cartoon exaggerates voltage changes.}
 
-At a higher ISO the patch might occupy four times as many RAW codes while your estimate of the number of electrons remains nearly unchanged. Now look at the clouds. How many stops could you have lengthened the exposure before their brightest channel saturated at each setting?
+To read the timing drawing, start when the reset connection opens. Allow the follower and column to recover from that switching edge. Take the first reading before raising TX. After TX has risen and fallen, wait for the column again and take the second reading. Moving either sampling window onto a switching edge would include some voltage caused by the controls themselves.
 
-Try a patch at 2,000 codes above black in a linear channel with 8,000 usable codes above black. The ratio is four, leaving two stops if nothing else clips sooner. A patch at 6,400 has only about a third of a stop. Make the calculation for every channel and for the brightest detail you want to keep. This gives a practical meaning to the top end of a photon transfer curve.
+Write $R$ and $S$ for the reset and signal samples in the following equations, with $R$ now denoting a reading. Let $V_0$ be the intended reset voltage, $u$ its random deviation, $A$ the follower gain and $b$ a steady output offset. A packet of $N$ electrons lowers FD's voltage by $G_{\rm FD}N$. The two samples also acquire their own errors $n_R$ and $n_S$ as we measure them.
 
-\topic{fitting-and-checking-the-answer}{Fitting and checking the answer}
+\begin{equation}R=A(V_0+u)+b+n_R,\end{equation}
 
-Plot mean against exposure first. Exclude levels that visibly deviate from linear response. Near clipping the variance turns down because upward fluctuations have nowhere to go. A straight-line fit through that region underestimates the gain. At the low end use repeated dark pairs for a direct estimate of the floor. A tiny change in the slope through the bright points can move the line a long way up or down by the time you extend it back to zero.
+\begin{equation}S=A(V_0+u-G_{\rm FD}N)+b+n_S.\end{equation}
 
-\study{A numerical fit}{Take two well-exposed points $(m,v)=(400,204)$ and $(2400,1204)$ in DN and squared DN. The variance rises by 1,000 while the mean rises by 2,000, so the slope is 0.5 DN/electron. Extend the line back to zero. Its intercept is $204-0.5(400)=4$ squared DN. The square root gives 2 DN of read noise, or $2/0.5=4$ electrons. If the linear response ends 14,000 DN above black, the usable ceiling is 28,000 electrons. It may be an ADC limit. Calling it the intrinsic photodiode capacity would require an independent check.}
+The difference $R-S$ contains $AG_{\rm FD}N+n_R-n_S$. The same $u$ disappeared algebraically. If we reset FD between these measurements we would have two independent reset errors. Subtracting them would add their variances. In a 4T pixel the earlier clearing of the PPD is a separate event. Complete depletion gives a defined empty state. Random residual charge from incomplete transfer would survive the subtraction.
 
-For those two data points, imagine an additional exposure at 1,400 DN above black. The line predicts a variance of 704 squared DN. The difference image should have twice that variance, or a standard deviation of about 37.5 DN. This prediction lets us check a frame that played no part in the fit. A measured value near 26.5 DN would suggest looking first for a missing factor of two in the variance calculation.
+The procedure is called correlated double sampling (CDS). In a new design we check for the correlation by identifying the random fluctuation that both samples carry. A pair of samples from the same transistor can still come from two independent resets~\cite{e2,a11,h99}.
 
-Repeat the fit in several patches and with different pairs. A small range of slopes gives an indication of reproducibility. A slope that changes systematically across the frame suggests an illumination, optical correction or gain issue worth investigating. Plot the difference between the observed variance and the fitted line against brightness. Curvature that was nearly invisible on the original graph often stands out in these residuals.
+\topic{which-other-errors-will-cancel}{Which other errors will cancel?}
 
-\topic{what-to-do-with-the-pattern-we-removed}{What to do with the pattern we removed}
+Suppose two errors each have standard deviation $\sigma$. Let $\rho$ be their correlation coefficient, which measures how much the two tend to move together. A value of one means equal deviations in our equal-variance example. Zero means no linear tendency to move together, and minus one means opposite deviations. Expanding the square of the difference gives
 
-A permanent bright spot in the dark and a site that responds too strongly to light can look similar in a single picture. Make a stack with the lens cap on and another stack with a uniform bright field. A defect that remains in darkness warrants investigation as an offset or a source of dark current. A defect that grows with illumination calls for a response measurement. If the spot appears even with the cap on, compare dark frames of different durations. A signal that builds steadily with time suggests dark current. A constant extra value suggests an electronic offset. Check each color separately.
+\begin{equation}\operatorname{var}(n_R-n_S)=2\sigma^2(1-\rho).\end{equation}
 
-Average $M$ dark frames. The spatial standard deviation of the resulting map contains dark signal nonuniformity (DSNU) and residual temporal noise. Subtract the estimated temporal variance divided by $M$ from the spatial variance before taking the square root. To measure \emph{photoresponse nonuniformity} (PRNU), subtract the dark map from the average of the bright frames. Correct for gradual changes in illumination by dividing by a smooth estimate of the light falling on each site. Find the spatial spread of these corrected responses, again allowing for the noise left after averaging, and express it as a fraction of their mean. A badly chosen smoothing scale can erase real broad sensor structure.
+With $\rho=0.99$ the rms difference is only 0.141 times one sample's rms. With independent samples it is 1.414 times. Both can occur in the same pair of measurements for different noise components.
 
-As an example, suppose a single dark frame has three DN of temporal noise and an average of nine frames shows two DN of spatial spread. Each pixel in the average still carries one DN of temporal uncertainty. In the independent model the fixed spread is therefore $\sqrt{2^2-1^2}=1.73$ DN. If the estimated variance after correction is slightly negative, the data have failed to resolve the fixed contribution. Gather more frames or report a limit.
+For a concrete example, put an unwanted sinusoidal ripple on the supply. If the period is a hundred times the separation of the samples, the two see almost the same ripple. If the period is twice the separation, a crest at the first sample is a trough at the second. Subtraction can make that disturbance twice as large. A full period between samples brings us back to the same place on the oscillation and cancellation is exact again.
 
-\topic{when-neighboring-pixels-cease-to-be-independent}{When neighboring pixels cease to be independent}
+The frequency response expresses all these cases in one line. A delay of $\Delta t$ changes the phase of a sinusoid of frequency $f$ by $2\pi f\Delta t$. Subtract the delayed wave from the original and square the magnitude to find the factor multiplying noise power.
 
-A useful warning sign is a variance lower than expected together with an oddly smooth difference image. Imagine software that replaces every pair of neighboring samples by two copies of their average. Each output has half the original variance. The two outputs are now perfectly correlated, and summing them gives exactly the original sum. A measurement of individual variances would miss half the fluctuation energy. The covariance, which measures the tendency of two locations to vary together, accounts for the other half.
+\begin{equation}|H(f)|^2=|1-\exp(-i2\pi f\Delta t)|^2=4\sin^2(\pi f\Delta t).\end{equation}
 
-Try the same check on your difference image. Pick a pixel and a neighbor one site away. As you move this pair across the image, do the two deviations tend to have the same sign? Measure their covariance, then try neighbors two sites apart. Either charge spreading in the sensor or noise reduction in the camera can make nearby readings move together. For a patch with uniform noise statistics, add the readings in a large block and divide the variance of that sum by the number of pixels. As the block grows, the result approaches the single-pixel variance plus the covariances with neighbors at all offsets. That explains how a gain estimate based on the single-pixel variance alone can come out too low.
+Slow offset drift changes little between samples and is strongly rejected. Noise near $1/(2\Delta t)$ can double in amplitude. Two independent samples of equal variance produce twice the variance after subtraction. The actual noise integral includes the amplifier bandwidth and finite averaging windows. If we assumed equal noise power in every hertz all the way to infinite frequency, the sine factor alone would leave us adding up an infinite amount of noise.
 
-\topic{what-you-can-infer-about-the-silicon}{What you can infer about the silicon}
+\plot{cds}{Normalized power weighting for a pair of instantaneous samples and for two rectangular averages of duration $0.4\Delta t$. The latter adds a squared sinc envelope.}
 
-A sudden drop in read noise at one ISO setting is interesting evidence of a mode change, particularly if it repeats across independent series. To locate a switch at the sense node, however, we would need to distinguish it from a change in column amplification, conversion or processing. The data constrain a circuit explanation without uniquely identifying a layout.
+\topic{what-repeated-readings-can-improve}{What repeated readings can improve}
 
-The companion photon-transfer notebook lets you try the pair method on simulated exposures before using the optional camera-file import. Compare the slope you recover with the gain used to produce the artificial frames. Then repeat the experiment after introducing a fixed pattern. This exercise illustrates why the measurement works. Formal characterization requires the fuller control of test conditions described in EMVA 1288~\cite{em}.
+We can use part of the available row time to take several readings on each plateau in the timing plot. Suppose our unwanted amplifier fluctuations change quickly enough that the individual readings are independent. Taking four measurements of each level and averaging before subtraction halves the amplifier's standard deviation in the result.
 
-There is one quantity that the unknown lamp has kept from us. We have learned how many electrons correspond to a given digital value, yet we cannot tell whether obtaining a thousand electrons required 1,200 or 12,000 incident photons. We'll come back to that question in Chapter 10, when we turn the sensor over and examine everything a ray encounters before reaching the photodiode.
+Average $M$ reset reads and $M$ signal reads. For independent equal-variance white noise, variance falls to $2\sigma^2/M$. A slow common drift, the photon's own randomness and any transfer error are shared. They will not follow that law. Correlated multiple sampling also spends line time and power. Conditional designs can spend extra effort on low signals where read noise matters most~\cite{h92,h98,h100}.
 
-\problem{A temporal filter gives successive frames correlation 0.25. By how much will the ordinary pair estimate miss the rms noise?}{It measures $\sqrt{1-0.25}=0.866$ times the true rms, about 13.4\% low. Compare several frame separations and look for a variance plateau.}
+Consider what the four signal samples actually observe. If a hundred photons happened to produce 58 collected electrons this time, each sample sees the voltage due to those same 58 electrons. However accurately we determine that particular count, the photographic uncertainty about the light level persists. Taking four separate exposures would test the light four times, with a corresponding change in time or total illumination.
 
-\topic{testing-a-gain-transition-on-the-imx571}{Testing a gain transition on the IMX571}
+A defect in a small transistor channel can catch a single electron and release it a short time later. While the electron sits in the trap, it can change the current enough to make the pixel visibly brighter or darker. A time trace jumps between levels, the signature of random telegraph noise. A trap that stays fixed during both samples cancels approximately. One switching between them produces a large outlier. Many traps with different time constants can produce an approximate $1/f$ spectrum. Reporting only the median rms read noise conceals a long tail of visibly unstable sites.
 
-ZWO publishes gain and read-noise information for the ASI2600 series~\cite{zman,zpro}. A useful experiment with the monochrome version is to make separate sets of pairs on either side of setting 100. Hold temperature and readout mode steady. Fit each set independently, including its own dark pairs. A change in slope tells you the electron scale changed. You can then convert each intercept into input noise using its own scale. A combined fit across the switch would describe a camera setting you never used.
+\study{A detector test that separates mechanisms}{Collect 200 dark frames at a fixed gain. Subtract each pixel's temporal mean before estimating its temporal standard deviation. Plot the median and 99.9th percentile. Then average across columns for each row and frame. Independent noise falls in the row mean. A shared row disturbance remains. Inspect traces of the worst pixels for switching levels, slow drift and isolated transients. A single spatial standard deviation cannot make these distinctions.}
 
-Take three numbers away from this experiment for each setting. How many electrons move the RAW value by one step? How large is the read noise in electrons? How many electrons can we record before the response flattens? In a moment we'll use all three to make a choice a photographer has to make in a fraction of a second. The light in the gym is poor and the player is about to jump. Should we raise ISO now or brighten the file later?
+\topic{why-the-transfer-pulse-can-resemble-light}{Why the transfer pulse can resemble light}
+
+There is an awkward interval between the two measurements when we deliberately disturb the circuit. The transfer gate must change voltage to admit the electrons. Because it is so close to FD, it also forms one plate of a small unintended capacitor. It is worth asking what the two samples would show if we went through the motions with no light at all.
+
+Take a pulse that raises TX, moves charge and returns TX low. Even with the PPD empty, capacitive feedthrough can make FD jump. If the rising and falling edges coupled through constant capacitances to the same floating node, the two shifts could cancel. During one edge, however, a channel forms and connects another charge reservoir. During the other, that channel disappears and its remaining mobile charge partitions. The effective network is different at the two times. A small residual step is therefore unsurprising.
+
+Run a dark clock experiment in a simulation. Begin with a dark pixel, include the full TX pulse and wait for a settled signal. Repeat with TX held low. The difference measures the combined effects of transfer clocking, any residual dark packet and changed electrical history. Change the pulse amplitude while keeping the reference and signal sample windows fixed. An approximately linear trend suggests capacitive coupling. A sharp transition may indicate the opening of a charge path. Repeat after a bright frame to distinguish a history-dependent trap contribution.
+
+\topic{can-we-read-the-same-pixel-again}{Can we read the same pixel again?}
+
+Moving charge out of the PPD changes its state. Reading the gate voltage of a well-isolated follower can be repeated while that charge remains on FD. We can even connect two amplifiers to the buffer output while those electrons stay on FD. Connect a second capacitor directly to FD, though, and the charge redistributes between them. Turn on reset and we drain the charge away. These operations differ physically even when all are called a read. Chapters 15 and 16 keep a separate ledger for each.
+
+Take the example of two reset pulses, one before the exposure and another just before the first sample. Suppose the first clears the photodiode completely and the second establishes a new FD voltage. Only the second FD fluctuation is present in our saved pair. If a separate storage capacitor had saved a copy of the first voltage, however, the old error could still enter the result through that copy.
+
+A common oversimplification is to add every reset pulse in a timing diagram as an independent $k_BT/C$ term. For a capacitor repeatedly reconnected to the same source and allowed to equilibrate, each new equilibration replaces the previous voltage state. The measured result depends on which actual reset voltages we saved. A sample on another capacitor can still contain the old voltage after FD has been reset. Appendix D gives a matrix method for keeping these states straight.
+
+\problem{A bias drifts at 2 mV/ms. The sample spacing is 5 microseconds. What survives subtraction at 50 microvolts per electron?}{The residual is 10 microvolts or 0.2 electron in the corresponding voltage domain. Longer spacing may improve settling while increasing this residual.}
+
+\topic{where-to-subtract-the-reset}{Where to subtract the reset}
+
+We have two voltages and a choice about when to subtract them. We can store them on capacitors and send their difference to the \revisit{5}{the-ramp-converter-measures-a-time}{converter}. Or we can digitize both levels and subtract the two codes. In this second approach, called digital CDS, a fixed converter offset cancels. The converter needs room for both voltages and time to measure each one. It also rounds twice. Independent rounding errors add in variance. Analog subtraction avoids the second rounding, though the capacitors can differ and sampling has noise of its own.
+
+Here is a case where rounding alone makes a visible difference. Express two levels as 100.6 and 100.4 converter steps. Rounding first gives 101 and 100, whose difference is one. Subtracting first gives 0.2, which rounds to zero. Now imagine a faint, nearly flat shadow spread across thousands of pixels whose offsets put them at slightly different positions relative to those boundaries. The resulting patterns can help identify where rounding took place.
+
+\topic{how-quiet-was-the-test-chip}{How quiet was the test chip?}
+
+Chen and colleagues combined column amplification with digital correlated multiple sampling in their 4T pixel experiment. They report 2.8 electrons rms of input-referred noise~\cite{chen11}. A fluctuation of that size at the input would account for all the scatter they measured at the output.
+
+Our 900 electrons gave a 38.25 millivolt drop on the column wire. If we double it before conversion, which errors double too? The answer will help us choose an ISO.

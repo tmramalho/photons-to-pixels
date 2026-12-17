@@ -1,123 +1,245 @@
-\chapter{How a lens makes an image}
+\chapter{HDR photography, from capture to the finished image}
 
-\names{Focal length, angle of view, minimum focus and image circle}
+\names{Exposure bracketing, HDR merge, staggered HDR, highlight recovery, tone mapping and HDR display}
 
-Freeze the runner halfway across the line. Sunlight scattered by a single stitch reaches the whole front of our 200 mm lens. Light from the gap beside it reaches the very same glass. How does the lens send those two overlapping bundles of rays to two different places on the sensor?
+Imagine you've been asked to photograph a hotel room. The desk is nearly black. Sheer curtains cover the windows. The client wants the warmth of the room, a glimpse of the view outside and enough detail to tell what the curtains are made of. You can use a tripod but you have ten minutes before the room is occupied. How would you expose it?
 
-Make the stitch a small lamp so we can move it around the room. For a second point use the tip of a pencil held nearer to you. Focus on the lamp and the pencil becomes a blur. Focus on the pencil and the outline of the lamp spreads out. The sensor has stayed in the same place the whole time.
+This room lets us revisit \revisit{15}{when-two-iso-settings-refer-to-different-observations}{the bracket from the empty bench}. We'll hold the gain fixed and change the shutter time, so the bright curtain actually delivers fewer electrons in the short frame. We'll then give the ordinary pixel a competitor that can keep overflow in one longer exposure. Compare what each method lets you do with the Highlights slider.
 
-\topic{why-do-we-need-glass-at-all}{Why do we need glass at all?}
+Look at the two photographs marked A and B. Cover A and decide which parts of the room you would trust B to describe. Now uncover A. Would you be willing to throw either file away?
 
-Imagine a dark box with a small hole in the front and a white card at the back. Put a red light near the ceiling and a green light near the floor. If you put your eye where the bottom of the card is, which lamp can you see through the hole? Draw the straight line from your eye through the opening and continue into the room. It goes up toward the red lamp.
+\topic{the-same-hotel-room-at-two-shutter-speeds}{The same hotel room at two shutter speeds}
 
-\sketch{pinhole}{A point high in the room illuminates a patch low on the card. A low point illuminates a patch high on the card.}
+The source is part of Greg Zaal's HDR panorama of a hotel interior~\cite{room33}. It contains relative light levels well above the white of an ordinary screen. We'll use those values as the light entering a model camera. The room is a real photograph. The shutter settings, electron counts, noise and clipping are our experiment. They tell us nothing about which camera Zaal used.
 
-The small hole has done something quite sophisticated. It has sorted light by direction. Unfortunately the image is dim. Make the hole much larger and the picture brightens, but now you can see both lamps from some places on the card. The two patches start to merge.
+\sketch{room-bracket}{A is exposed for the room. In B we give up four stops to hold the view. Look first at the curtains, then at the front of the desk to the left of the yellow chair. Both previews use the same white point.}
 
-Could we admit light through the whole opening and still make every ray from the red lamp end up together? At the center we can leave the original path alone. Near the top of the opening the red light needs help bending down. Near the bottom it needs a different correction. A properly curved piece of glass can supply both.
+I'd be tempted to start with A. The chair is about the right brightness and the white bedding looks inviting. The blown window could easily pass for a deliberate high-key treatment. The problem comes when the client asks for the view. In B the view is there, but I wouldn't send anyone a photograph of the room that dark.
 
-\sketch{focusing}{Compare the central path with the pinhole drawing. A lens allows additional paths from each lamp to arrive near the same destination.}
+Set f/4 and ISO 100 and change only shutter speed, from 1/125 to 1/2000. Keeping the aperture fixed also keeps the depth of field and the shape of out-of-focus highlights consistent. We'll use a 7,000-electron limit for each ordinary site, as in the \revisit{16}{accounting-for-the-window-and-the-jacket}{window calculation}. For this exercise we give every position separate red, green and blue responses so we can study noise without also trying to judge a demosaicing algorithm.
 
-Look at the place where the two colors cross inside the drawing. Is the image already lost there? The rays still have different directions as they pass one another. The sensor measures light at its own surface and ignores crossings elsewhere. This is also why a speck of dust on the front of a lens seldom makes a sharp black speck in the photograph. Many other routes from each subject point remain open.
+What happens if we rescue B with the Exposure slider? Add four stops, then enlarge the darkest part of the desk. To make the comparison visible at book size I've opened up the shadows further by exactly the same amount in both crops.
 
-\topic{finding-focus-by-moving-the-screen}{Finding focus by moving the screen}
+\sketch{room-black}{Both crops receive a further sevenfold lift after exposure matching. The simulated color speckle comes from independent channels. There is no denoising or sharpening.}
 
-Hold a magnifying glass between a lamp and a sheet of white paper. Move the paper until the image of the lamp is as small and sharp as you can make it. Mark that position. Where will you have to put the paper if you bring the lamp closer?
+One small patch at the desk supplies about 151 electrons per green sample in A. B gets about 9.4. Assume three electrons rms of read noise. A's typical error is about 13 electrons. In B the error starts at about 4.3 electrons. A four-stop lift means multiplying by two four times, so we multiply both the signal and its error by sixteen. On the scale of A that makes nearly 69 electrons. You can bring the brightness back to precisely the right place and still have an objectionable photograph.
 
-Bring the red light closer. Its rays arrive at the lens spreading apart more steeply. With the same bending power the glass will need more space behind it to bring them together. If the sensor stays still, the rays strike it while they're still converging. We can move a simple lens away from the sensor, or rearrange elements inside a more complicated one.
+\topic{which-curtain-folds-did-the-sensor-keep}{Which curtain folds did the sensor keep?}
 
-Now put the red light so far away that the rays coming from it are practically parallel. For a thin lens the distance from the lens to their meeting place is the \emph{focal length}. With a compound lens we need a reference plane, so measuring to the front glass with a ruler can give a very different answer from the number printed on the barrel.
+Now try the opposite edit. Take A and pull it down four stops. Compare that with a second simulation of A using the \revisit{16}{following-a-five-transistor-pixel-through-one-exposure}{overflow circuit}. Give the second version the same exposure, the same photon arrivals and the very same edit. We use the teaching model with 7,000 electrons in the first well and room for 123,000 more.
 
-\sketch{coverage}{The outer circle marks a usable region of the projected image. The larger sensor asks the same lens for light outside that region.}
+\sketch{room-white}{Exactly the same light reached both model sensors. On the left the entire bright area has come down from white to a nearly uniform gray. On the right you can see vertical folds and the dark window frame.}
 
-Now look at the whole sheet of paper. The lens illuminates a roughly circular patch. Photographers call the usable part of that projection the \emph{image circle}. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
+Pick one fold on the right. It would deliver about 42,720 electrons to a green site in our long exposure. The ordinary diode holds the first 7,000. At the end of the exposure the overflow design has kept the other 35,720 as well. Its high-gain reading is already at the ceiling, but the combined low-gain reading can still tell us how bright that fold was.
 
-\topic{tracing-an-image-from-a-point-on-the-subject}{Tracing an image from a point on the subject}
+\sketch{ex-fold}{Follow a green sample from the curtain. The high-gain value has reached its ceiling. The low-gain path reads the total. Adding the two readings would count the first 7,000 electrons twice.}
 
-Replace our two lamps with a tiny white stitch on the runner's vest and a point on the darker cloth beside it. Each sends a broad bundle toward the front of the lens. We want the glass to bring each bundle to its own small spot. We'll start by finding out how much a surface bends a single ray. Requiring all the rays from the stitch to meet will then tell us where the sensor has to go.
+Look for that same fold in the short bracket. It gives us an expected 2,670 electrons. Multiply by sixteen and we get the same estimate of 42,720, with a little more uncertainty. That's how two photographs can give us much the same highlight information as a more elaborate pixel in one photograph. The desk comes from the long exposure in either case.
 
-\topic{how-a-curved-surface-bends-a-wave}{How a curved surface bends a wave}
+What lands in the RAW file? A readout circuit could supply two streams with different black levels and gains, the camera could combine them into a single linear estimate, or the camera could save a compressed representation of that estimate. The 42,720 here is a quantity we inferred in electrons. You should have no expectation of finding the integer 42,720 under the cursor in a RAW editor. Once converted to a common scale the numbers still express relative amounts of light. We call this a \emph{scene-referred} image.
 
-In Chapter 1 we described light by an oscillation that repeats after a wavelength. At any instant we can draw a surface joining all the places where the oscillation has reached the same peak. Such a surface is called a wavefront. A ray in an ordinary uniform material points perpendicular to the wavefront, in the direction the pattern advances.
+If the camera saves only a processed image, the rendering baked into that file matters just as much. A very contrasty picture style could send every curtain fold to white after a flawless HDR capture. There would be no way to undo that decision from the flattened white area alone. By contrast a white preview backed by a file that still contains those differences leaves plenty of room to edit.
 
-Let a tilted wavefront enter a piece of glass from air. The part reaching the glass first begins to travel more slowly while another part is still traveling at the old speed. The wavefront turns. The frequency has to match at the boundary, so the wavelength in a material of refractive index $n$ is the vacuum wavelength $\lambda_0$ divided by $n$. The spacing of peaks measured \emph{along} the boundary also has to agree on both sides. Otherwise the fields would disagree at some point on the surface.
+Now suppose an open door lets in a breeze. Between A and B the curtain moves six pixels to the right. The short frame may describe the glass where the long frame describes fabric. The arithmetic that gave us 42,720 is still impeccable, but it may describe the wrong object. At that edge, I would rather have the extra storage. In the middle of the desk I might prefer to average several frames.
 
-To put a number on that spacing, imagine walking along the glass and counting wave crests. The rate at which the phase changes along your walk, in radians per meter, is the component of the wave vector parallel to the surface. It is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
+That is why three quite different controls can all be labeled HDR. A sensor can extend the range it records. A RAW editor can make a wider range from a bracket. And an HDR display can show highlights brighter than ordinary white. We have just used the first two routes. Keep both results. We'll give them the same edit after we learn how to tell when merging is safe.
 
-\topic{two-rules-for-tracing-rays}{Two rules for tracing rays}
+\sketch{ex-chain}{Follow either route to the common edit. One pathway needs extra storage inside a pixel. The other needs a separate observation of the window. Both can lead to a print or an HDR screen.}
 
-Draw a horizontal line through the center of a thin lens. We will call it the optical axis. A ray at height $y$ traveling at a small angle $\theta$ to the axis moves up by about $d\theta$ when it travels a distance $d$. We have used $\tan\theta\simeq\theta$ with the angle in radians. Restricting the calculation to small angles and rays close to the axis is called the paraxial approximation.
+On the way back from the hotel, try a much less cooperative subject.
 
-For the second rule, send a horizontal ray into a converging lens at height $y$. By definition a ray from a distant on-axis source comes to a focus a distance $f$ behind this ideal thin lens. To come down by $y$ over a distance $f$ its new slope must be $-y/f$. In our linear approximation the lens adds this same change to a ray arriving with a small initial angle. The new angle is $\theta-y/f$.
+Look through a train window at an electronic sign. You can read it with your eyes. In the photograph you can see deep into the dark carriage and count the clouds outside, yet half the letters on the sign are missing. Didn't we just go to considerable trouble to give the sensor more dynamic range?
 
-The rest of the calculation uses only those two rules. If we write the height and angle as a column vector, free travel and passage through a thin lens become the following matrices. The upper row produces the new height and the lower row produces the new angle.
+The sign could have been dark during the one interval the camera used for its brightest tones. Can we tell from a finished photograph when each part was exposed?
 
-\begin{equation}P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.\end{equation}
+\topic{what-makes-a-short-exposure-useful}{What makes a short exposure useful?}
 
-Try the first matrix on a ray that starts at height $y$ with slope $\theta$. Multiply the entries in its top row by $y$ and $\theta$ respectively and add. You get $y+d\theta$. The bottom row gives $0y+1\theta$, so the slope stays the same. You can also follow the next calculation by tracking the height and slope directly. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
+Imagine that an ordinary pixel can hold 10,000 electrons. A face in the carriage gives us 200 per millisecond and the bright sky gives us 8,000. At one millisecond both fit. At eight milliseconds the face has a much more comfortable 1,600 electrons but the sky has long since filled the well.
 
-\topic{calculating-the-image-distance}{Calculating the image distance}
+If we keep both photographs we can take the face from the long exposure and the sky from the short one. To put them on the same scale divide each count by the number of milliseconds it had to collect light. The face gives 200 either way, within noise. A clipped sky would appear to give only 1,250 in the long exposure. We know to discard that estimate because it came from a full well.
 
-Let a ray leave our stitch at height $y_0$ and slope $\theta_0$. The lens is a distance $u$ away. By the time the ray reaches it, the height is $y_0+u\theta_0$. The lens changes the slope to $\theta_0-(y_0+u\theta_0)/f$. Travel another distance $v$ and collect the terms in the final height.
+\sketch{bracket}{The first two bars describe a bracket. The bottom bar illustrates a sensor that can retain highlights throughout one long integration. All three use the same time axis.}
 
-\begin{equation}y_{\rm image}=(1-v/f)y_0+(u+v-uv/f)\theta_0.\end{equation}
+\emph{Exposure bracketing} usually gives the photographer several frames. \emph{Staggered HDR} can schedule different integration lengths within the sensor's row sequence, with much less delay than waiting for one entire file before taking the next. Still, the intervals can have different centers. Even if both end together, the longer one saw something the shorter one missed.
 
-Consider two rays leaving the stitch in different directions. They have the same $y_0$ but different $\theta_0$. To meet on the detector their final height must be independent of $\theta_0$. We can achieve this by choosing $v$ so that the second bracket vanishes. This bracket is also the upper-right element of the matrix product $P(v)L(f)P(u)$, read from right to left in the order the ray encounters the components.
+\topic{which-side-of-the-letter-belongs-here}{Which side of the letter belongs here?}
 
-Divide $u+v-uv/f=0$ by $uv$ and simplify the coefficient of $y_0$. We have obtained the thin-lens equation and the magnification $m=y_{\rm image}/y_0$.
+Imagine a dark vertical post outside the window moving across the sign as the train goes by. We align the two photographs so the edges of the sign agree. Now look at the place where the post stood in the first exposure. The short exposure sees a post and the long one sees an illuminated letter. Dividing by the exposure times hasn't made them measurements of the same thing.
 
-\begin{equation}\frac1u+\frac1v=\frac1f,\qquad m=-\frac vu.\end{equation}
+\sketch{ghost}{The end posts of the sign line up. An object that changed position between the frames appears twice in an average. Each copy is fainter than the original.}
 
-The minus sign tells us that a stitch above the axis lands below it, just as the red lamp did in the pinhole box. A very distant subject gives $v=f$. Bring the subject to $u=2f$ and its image on the sensor is life size. A 50 mm thin lens focused at 1 m places the image at 52.63 mm, giving magnification magnitude 0.0526. The distance moved from infinity is only 2.63 mm. Real internal-focus designs move groups and may change effective focal length at close range.
+We can choose just one frame near a moving edge. That avoids the double image, at the cost of losing the other frame's help with noise or saturation in that part of the photograph. An overflow store avoids this particular disagreement by accumulating light over one interval, though the post can still move during the interval.
 
-\plot{rays}{Two object points, each contributing a bundle. At the correct image plane all rays from one point meet at one height in the paraxial model. The dashed line samples defocus.}
+\topic{what-if-absolutely-nothing-moves}{What if absolutely nothing moves?}
 
-If the stitch is a millimeter across in the one-meter example, its image is about 53 micrometers across, enough to span thirteen sites of four-micrometer pitch. That calculation predicts the geometrical size. It still leaves open whether the boundaries of the stitch will have enough contrast for us to see the individual threads.
+Some lamps control brightness by changing how much of each cycle they spend switched on. A short exposure may land entirely in the gap. Even a perfectly exposed file can then show an unlit sign. The camera recorded the interval when the lamp was off. There may be no second copy of the letter anywhere in the data.
 
-\study{Why the framing changes when you pull focus}{Lock the camera on a tripod and put a mug near the lens with a row of books behind it. Pull focus from the far shelf to the mug. Does a book at the edge of the frame slide partly out of view? That change of framing at one zoom setting is called focus breathing. A videographer can see it during the shot. A stills photographer meets it when aligning a focus stack.}
+\sketch{flicker}{The two short windows have the same duration. Only the first contains light. The long window covers four full cycles.}
 
-Our thin 50 mm lens forms an image of a very distant point about 50 mm behind it. Focus at half a meter and the image distance becomes about 55.6 mm. If we focus by moving the whole lens, even the projection of the defocused background changes size on the fixed sensor. A real internal-focus lens can also change its effective focal length. The number on the barrel alone won't tell you how much to crop when you stack the files.
+This is why you may find \emph{LED flicker mitigation} listed separately from HDR. A sensor that can observe for long enough to include a pulse and still avoid filling up while the pulse is on has solved two problems. We need to check both the timing and the charge capacity.
 
-\study{How big is the stitch?}{Give the runner a row of stitches one millimeter apart across the vest. For a round-number experiment put the vest 20.2 meters from a thin 200 mm lens. In millimeters, $v=fu/(u-f)=202$. The magnitude of the magnification is $202/20{,}200=0.01$. The centers of the stitches land just $0.01$ mm, or ten micrometers, apart. We'll carry this measurement through the next four chapters.}
+\topic{which-observations-can-be-combined}{Which observations can be combined?}
 
-\sketch{vest-scale}{One repeat of the stitching projects to ten micrometers. The lower drawing enlarges the image plane. At three micrometers per pixel, a repeat covers a little more than three sites.}
+We can compare timing, split pixels and multiple gains on the same scale by asking how many electrons from each instant contribute to the result. Our train window will let us change one feature of the scene at a time. We will begin with a stationary landscape and a steady source, set the train moving, then allow the sign to flash. At each step we will ask what our measurements actually have in common.
 
-\topic{why-a-lens-can-be-shorter-than-its-focal-length}{Why a lens can be shorter than its focal length}
+\topic{one-description-for-several-kinds-of-exposure}{One description for several kinds of exposure}
 
-Where would you place the thin lens in a photographic lens with a dozen elements? There may be no single physical position that makes both distance measurements work. In the paraxial description we use two reference planes called principal planes. Measure the object distance to the first and the image distance from the second. They are constructed from the effect of the entire optical system on rays and can lie outside the glass.
+Think of a graph of light level against time at one point on the sensor. The area under the graph during the open shutter interval determines the expected charge. If a pixel receives only half the light because the site is split between two detectors, we should halve that area. If the shutter opens in several short bursts, we should add just the areas under those bursts.
 
-Here is a way to see the consequence with just two thin lenses. Send in a parallel ray of height $y_0$. The first lens gives it slope $-y_0/f_1$. After traveling a separation $d$, its height is $y_0(1-d/f_1)$. The second lens changes the slope by minus this new height divided by $f_2$. Factoring out $-y_0$ from the final slope gives the effective power, or reciprocal focal length.
+At one site let $r(t)$ be the rate in electrons per second that the full pixel would collect. Path $i$ sees a fraction $a_i$ and a shutter weighting $w_i(t)$. Ignoring dark signal for clarity, the expected charge is
 
-\begin{equation}\frac1{f_{\rm eff}}=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\end{equation}
+\begin{equation}\mu_i=a_i\int w_i(t)r(t)\dd t.\end{equation}
 
-Try a converging front element and a diverging rear element. We give the second a negative focal length because it bends a horizontal ray away from the axis. For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm. The parallel beam has shrunk to one quarter of its initial height before the second element. Its final slope is $-y_0/400$, so it focuses 100 mm behind that element. The front-to-focus length totals 250 mm. This ideal telephoto arrangement saves length. It does not shrink the entrance pupil required at a given f-number.
+For a simple rectangular exposure $w_i$ equals one while collecting and zero otherwise. With constant rate $r$ for a duration $t_i$, the integral gives the familiar $a_i r t_i$. These are expectations. Two independent detectors can have exactly the same expectation without receiving exactly the same number of photons.
 
-A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
+A staggered exposure changes $w_i$. Splitting a photosite changes $a_i$ and possibly the accepted ray directions. Alternate conversion gains can measure the same realized charge with different noise and saturation. An overflow store changes what happens as charge accumulates. Even when all paths yield a brighter-looking final image, their samples have different physical meanings~\cite{sim,mi,h117}.
 
-\topic{which-opening-limits-the-light}{Which opening limits the light?}
+\topic{two-exposures-of-a-stationary-scene}{Two exposures of a stationary scene}
 
-Look through the front of a camera lens while changing the aperture. The opening you see may look larger than the physical hole between the diaphragm blades because you are looking at it through glass. The apparent size and position of that opening determine which rays from the subject can enter. Looking back through the rear elements generally gives a different view.
+Wait until the train stops and try the \revisit{15}{when-two-iso-settings-refer-to-different-observations}{bracket} again. We'll use the \revisit{5}{putting-a-scale-on-a-raw-number}{linear RAW scale} to put each patch in electrons, then divide by its exposure time. Where both frames are valid they should now agree about the arrival rate.
 
-The opening that limits the cone of rays from a point on the optical axis is called the aperture stop. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
+To make the change in grain especially easy to see, let's try a wider bracket and a camera with more capacity than the one we used for the face. Give the carriage 16 ms and the sky 0.25 ms. In the ideal static case, the ratio of durations is 64 or six stops. If full well is 32,000 electrons and read noise 2 electrons, the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{engineering span} across the pair is $64(32000/2)$, about 20 stops. The long exposure saturates where the short one has only 500 electrons. The short branch SNR is then $500/\sqrt{504}=22.3$, or 27 dB. It drops from roughly 45 dB on the nearly full long branch. More range can mean a more obvious seam.
 
-A mirror telephoto folds a long path into a short tube. The secondary mirror blocks the center of the pupil. An out-of-focus point then projects a ring. Even at best focus the central obstruction redistributes light into diffraction rings and changes intermediate-frequency contrast. The physical aperture is often fixed. A light 500 mm $f/8$ on a smaller body can give a narrow field without delivering the autofocus flexibility or throughput of a larger refractive prime.
+\plot{hdr}{With matched ceilings and a 64 to 1 time ratio, the short exposure enters the composite with far fewer photons at the crossover. The vertical difference is a loss of local precision.}
 
-You can see the entrance pupil by looking into the front of a zoom stopped to a known aperture. At 24 mm and f/4 its apparent diameter should be about 6 mm. At 70 mm and the same f/4 it has to be about 17.5 mm. If the long end of a different zoom only opens to f/5.6, a photographer in manual mode with Auto ISO may see ISO 800 climb to about 1600 as the lens reaches that end. The light loss comes from the changing maximum aperture. A constant f/4 zoom has no such requirement.
+Imagine viewing a smooth sky close to the brightness at which the two pictures must exchange roles. Multiplying the short exposure by 64 gives it the correct average brightness in long-exposure units. It also magnifies the fluctuations of a 500-electron observation by 64. We have replaced a nearly full measurement by a much less certain one. This is the same visible change of grain we met in Chapter 16, with a different origin. We now have fewer photons in one of the two observations.
 
-\topic{will-the-lens-cover-the-corners}{Will the lens cover the corners?}
+\topic{how-to-combine-two-valid-readings}{How to combine two valid readings}
 
-A \emph{rectilinear} lens keeps straight lines in the scene straight in the photograph. For a distant subject in a direction $\theta$ from the optical axis, the image lands a distance $y\simeq f\tan\theta$ from the center. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
+Where both exposures are linear, we can use both estimates of the rate. The longer observation usually carries more information. To put that idea into a weight, divide the variance of each charge measurement by the square of its duration, since we have divided the observations themselves by duration.
 
-There are two ways a corner can cause trouble. Parts of the barrel can cut off the bundle, making the corner darker. Or the bundle may reach the chip intact but at angles that the pixel stack accepts poorly. In Chapter 10 we saw that a sideways walk of less than a micrometer can matter. The position from which the opening appears to illuminate the image is therefore of practical interest.
+For independent, unclipped observations of a static rate $r$, each estimate $N_i/t_i$ has variance $(rt_i+r_i^2)/t_i^2$ where $r_i$ denotes rms read noise. As in Chapter 15, give more weight to the more reliable reading. This time the two photographs have independent photon noise, so use the reciprocal of the \emph{total} variance of each rate estimate. If we need $r$ to calculate the weights, we can start with a rough estimate, combine the readings and use the result to refine the weights. Near black, using each noisy count to set its own weight can bias the answer. Near white, begin reducing the weight of the longer exposure while it is still safely below clipping~\cite{h8,h9,h13}.
 
-An image-space telecentric lens places its exit pupil effectively at infinity so chief rays approach parallel to the optical axis. It can help an angle-sensitive pixel stack. Object-space telecentricity instead makes magnification insensitive to small object-depth changes. It is useful in measurement and typically requires a large front aperture. Both describe chief rays. Marginal rays must still converge to form the image.
+Take two independent exposures. Measure time in units of the shorter exposure, so $t_1=1$ and $t_2=8$. Give each frame the same read noise, $r_1=r_2=3$ electrons. At a scene rate of 50 electrons per short exposure, rate estimates have variances $50+9=59$ and $(400+9)/64=6.39$. Inverse-variance weighting gives the long estimate about 90.2\% of the weight. If the long exposure clips at 500 electrons, this advantage disappears only a little farther up the scale. A hard switch at the observed 500 gives a biased estimate immediately below the threshold.
 
-The same geometry that determines whether the stitch is in focus tells us what happens to a light behind the runner. Its rays meet at a different distance. At the sensor they cover a disc whose size depends on both the opening of the lens and our position relative to the subject. That gives us a way to answer a familiar portrait question.
+To see the selection effect, consider a long measurement whose true mean equals the ceiling. If we discard every clipped reading, we keep the frames that happened to come out darker and lose the frames that came out brighter. If the surviving values alone are averaged they underestimate the rate. In a Gaussian approximation the conditional mean below the true mean is shifted by $-\sigma\sqrt{2/\pi}$. Here $\sigma\simeq\sqrt{509}$ gives a shift near 18 electrons. Division by eight still leaves about 2.25 short-exposure electrons of bias for the retained long values.
 
-\problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}
+One way to avoid discarding useful information is to ask what reaching the last code tells us. Suppose the instrument maps every count of 500 or more to 500. On observing 500 we have evidence for a whole range of possible counts. The probability of that observation under a proposed illumination is the sum of the probabilities of every count in the range.
 
-\topic{why-the-rx100-vii-has-two-focal-length-scales}{Why the RX100 VII has two focal-length scales}
+We can use that information to compare possible light levels. The \emph{likelihood} of a proposed level tells us how probable the observed code would be at that level. For the last code we want the probability of reaching or exceeding the limit. For an ideal photon counter clipping all $K\ge F$ to $F$, its likelihood contribution at that code is $1-\sum_{k=0}^{F-1}P(K=k\mid rt)$. For any lower code we use the probability of that exact count. One can add read noise by integrating the analog distribution over the appropriate code intervals. In a real-time camera a calibrated taper well before the shoulder is usually easier. Use an independent short-path predictor or a jointly fitted rate when evaluating selection bias.
 
-Sony gives the RX100 VII a 13.2 by 8.8 mm sensor and a 9 to 72 mm zoom. You will also see 24 to 200 mm in its description~\cite{rx}. At the wide end, imagine a triangle with a base of 13.2 mm at the sensor and a height of 9 mm. Enlarge it until its base is 36 mm. The height is now about 24.5 mm. The second scale tells you approximately which full-frame lens would include the same scene. For calculating the size of a distant lamp's image on this particular piece of silicon, use the physical focal length.
+\topic{what-changes-when-the-train-starts-moving}{What changes when the train starts moving?}
 
-Our calculation places the center of each stitch. Try it again with a fold a little closer to the camera. The two distances call for slightly different sensor positions. The sensor has to stay put. How much freedom can the aperture give us?
+A tree branch now crosses a pixel in the time between pictures. The long exposure may describe a mixture of branch and sky while the short exposure sees only sky. In our rate calculation we have quietly replaced two different quantities by the same $r$. A weighted average, however carefully computed, cannot correct this mistake. The camera must work out which observations belong to the same moving object and where it can trust only one.
+
+The word overlap can be misleading here. A sensor can transmit the data of a short exposure while it is still working on a long exposure elsewhere on the chip. To judge alignment we need to draw the intervals during which light contributed to each picture.
+
+In a staggered or digital-overlap mode, a sensor schedules several integrations and interleaves output lines. The next long integration can overlap readout of previous rows. The receiver sorts the incoming rows back into a long and a short image. On a timing diagram, mark when each row is cleared, when it collects light and when its numbers travel down the wire. To predict where a moving branch will appear, we need the middle of each light-collecting interval.
+
+A convenient reference time is the center of gravity of the exposure window. For a rectangular window this is just halfway between opening and closing. In the general case, average the time with weights proportional to the shutter response, so $\bar t_i=\int tw_i(t)\dd t/\int w_i(t)\dd t$. A feature traveling uniformly at $v$ pixels per second is displaced between the centers by $|v||\bar t_1-\bar t_2|$.
+
+Start the long and short exposures together at 16 and 0.25 milliseconds. Their centers differ by 7.875 milliseconds. A branch moving at 2,000 pixels per second has traveled 15.75 pixels between those centers. If we manage to center the short exposure inside the long one, that displacement vanishes. The long picture still spreads the branch over 32 pixels, the short one over half a pixel. Even perfect registration of the centers leaves us with different detail.
+
+\topic{can-those-two-voltages-also-preserve-highlights}{Can a global shutter give highlights a different exposure?}
+
+Imagine the moving branch again. A camera advertises a global shutter. Can its sunlit edge still look sharper than its shaded side because one of them has seen less time? Start with the \revisit{14}{storing-the-voltages}{two samples in a global shutter pixel}. We saved a starting voltage on one capacitor and a signal on a second so that a shared reader could subtract them later.
+
+Xhakoni~\cite{h113} describes a stacked voltage-domain global shutter implementation with 2.79 micrometer sites. It uses two sample capacitors to obtain both a shadow measurement and a highlight measurement. The price of sharing the storage is that bright and dark parts of the picture may represent different intervals of time.
+
+To unpack this design, draw a long interval on paper and mark a short segment at its right-hand end. There is one photodiode and we have only two places to save voltages. We would usually spend both on a single quiet measurement. The clever possibility is that a site needing a very quiet measurement is precisely the site unlikely to have much overflow. A bright site can use one of those places for a different purpose.
+
+Call the long window $T_0$ and the terminal short window $T_1$. During the early part of $T_0$ the diode integrates and the sense node is kept in reset. A controlled intermediate transfer-gate bias permits excess charge to escape. Overflow arriving before the short interval is discarded. Once reset is released, overflow during $T_1$ can accumulate on FD. At the end of that interval save the FD level on one capacitor. Then complete the transfer of the diode signal and save the resulting level on the other.
+
+\sketch{terminal41}{Imagine two identical glints on an already full diode. Move the first glint in time until it falls inside the final interval. All rows agree on that boundary. The early and late glints still make different contributions to the bright measurement.}
+
+\plot{twohold}{Two stored voltages can encode three illumination regimes. The bright interval is the final part of the long integration. A later reset during row readout provides a separate reference.}
+
+Imagine first that a dim pixel would take twice the entire long exposure to reach the spill threshold. It never spills. The first capacitor therefore holds a reference and the second a signal. Subtraction gives the ordinary quiet long exposure.
+
+Now choose the illumination so that the diode fills halfway through the short interval. No early light has been thrown away. The first capacitor records the later overflow, measured relative to an additional reference obtained during readout. The difference between the two saved samples accounts for the portion remaining in the diode. With the two scales calibrated, both portions can contribute to the reconstructed exposure.
+
+Finally, let the diode fill before the short window even starts. The early excess has flowed away through reset. Once the short window begins, the already full diode sends new charge into FD. That charge can tell us the bright rate over the short interval. We have traded the record of earlier arrivals for a useful measurement that is less likely to saturate. The paper explains how the intermediate region reduces sensitivity to the precise spill threshold, and how disturbances from many comparators switching on a shared ramp can be reduced.
+
+Compare this with \revisit{16}{accounting-for-the-window-and-the-jacket}{the two stores in Chapter 16}. Both can use charge crossing a barrier and both can deliver an HDR image. In the combined-store example the objective is to retain all integrated excess. Here discarding early overflow defines a shorter bright observation. Global timing across sites does not make the temporal weighting of the two branches identical. A moving bright feature that exists only during the first part of the integration exposes the difference.
+
+\topic{could-two-detectors-look-at-the-same-time}{Could two detectors look at the same time?}
+
+Put a small and a large photodiode under one microlens and let them collect over exactly the same interval. The small one receives fewer photons and might therefore be able to observe the sky after its partner fills. But a smaller detector may also store fewer electrons. We have to keep track of both changes.
+
+Suppose the small detector receives one sixteenth as much light as the large one and can hold just as many electrons. The sky can now be sixteen times brighter before the small detector clips. We've gained four stops. But if its storage is also one sixteenth, there is no gain in saturation irradiance. For a detector with capacity $F_i$ that receives a fraction $a_i$ of the light for a time $t_i$, the largest scene rate it can measure is $F_i/(a_i t_i)$. Filters, separate storage or different conversion capacitance can change it. Different optical footprints can introduce color or angular mismatch.
+
+An alternative gives alternate rows or members of a color tile different exposures. The two planes then sample different locations. Near a highlight boundary, reconstructing one plane may require estimating unknown spatial detail. Patterns aligned with the exposure mosaic can produce artifacts even when there is no motion. Compare the spatial lattice of each exposure with the target resolution before adding their reported megapixels.
+
+\topic{why-the-letters-disappear}{Why the letters disappear}
+
+The train draws level with the sign. Although the letters look steady to a passenger, a driver circuit may be controlling brightness by switching the light on for only part of each cycle. This is pulse-width modulation. For the sky, reducing the exposure by a factor of ten simply reduced the expected count by ten. For a flashing letter, the result depends on where the exposure landed in the cycle.
+
+A pulse-width modulated sign might be lit for only 0.2 ms every 5 ms. A 0.1 ms exposure at a random phase overlaps some light with probability approximately $(0.2+0.1)/5=6\%$. Most short exposures see darkness. A 10 ms integration covers two full cycles regardless of phase if the period is stable. A long exposure that preserves bright charge through an overflow path can retain the sign where short bracketing fails. Repeated short windows spaced across the interval can also help. Synchronization to the same dark phase defeats the latter approach.
+
+\plot{flicker}{The normalized signal of a pulsed light versus start phase. For an integer number of periods the mean is phase independent. A short sample can miss the light entirely.}
+
+To see the six percent directly, draw one five-millisecond period and mark the illuminated portion from zero to 0.2 millisecond. A tenth-millisecond exposure starting just before zero can still catch the leading edge. The successful starts extend from minus 0.1 to plus 0.2 millisecond, an interval of 0.3. Only some of these starts collect the whole exposure's worth of light. Seeing a trace of the letter and measuring its brightness accurately are different requirements.
+
+\topic{changing-the-way-a-single-pixel-reports-brightness}{Changing the way a single pixel reports brightness}
+
+So far the alternatives have divided light or time or changed the size of a store. We could instead make the electrical scale progressively less sensitive as the light increases. On a logarithmic scale, each doubling of brightness gives the same extra voltage. This can be useful for applications in which relative changes matter over a very wide range.
+
+Below its usual turn-on threshold, a transistor still passes a small current. In this regime, called weak inversion, equal steps in gate voltage multiply the current by roughly the same factor. Now let a feedback circuit adjust that voltage until the current matches the photocurrent. Each doubling of light calls for the same voltage step, giving us the logarithmic response we wanted. Threshold mismatch becomes a large fixed offset. At low currents the effective resistance rises and response slows. Calibration and hybrid linear-log responses address some of these limits~\cite{h59,h61,h68,h74}.
+
+Another approach is to empty a small store whenever it fills, keeping track of how often that happens. If a store empties five times after accumulating 2,000 electrons on each occasion, and contains a final 370 at the shutter close, the reconstructed count is 10,370. Any variation in the threshold matters five times over. We also need to know whether the detector was blind during each reset.
+
+A self-resetting or digital pixel can count threshold crossings. If each reset removes a calibrated packet $Q_0$, then $N\simeq mQ_0+N_{\rm residual}$ for $m$ crossings in electron units. The counter extends capacity. Reset dead time loses photons, threshold spread produces gain error and counter switching can couple to adjacent pixels. A related time-to-threshold design converts brightness into a waiting time. Its relative timing error grows as bright signals shorten the interval~\cite{h30,h78,e6}.
+
+\topic{returning-to-the-two-files-from-the-hotel}{Returning to the two files from the hotel}
+
+Leave the train and open the \revisit{17}{the-same-hotel-room-at-two-shutter-speeds}{hotel bracket} again. The curtain was still. The short exposure and the overflow measurement agree about the bright fold, and the long exposure tells us about the desk. Both routes have now given us estimates on the same scene scale. We have yet to make a decision about how the room should feel to someone looking at the print.
+
+\topic{tone-mapping-a-photograph-for-a-print}{Tone mapping a photograph for a print}
+
+We have roughly 283 times as much green signal in the bright fold as we do at the desk. In a print we have paper white at one end and the darkest ink we can lay down at the other. Even if our particular paper and viewing light could manage that ratio, would we want the desk so close to black? How bright do we want the yellow chair?
+
+Making those decisions is \emph{tone mapping}. When you set a black point, lift the shadows, choose the contrast through the midtones and ease the highlights into white, you're doing it by hand. Start by picking the subject whose brightness should feel right, then decide how to spend the available contrast on either side of it.
+
+\sketch{room-map}{A conventional rendering of the overflow capture. The three numbers are average expected green signals in five-by-five patches, before readout and editing. You can see detail beyond the 7,000-electron mark on an ordinary page.}
+
+Here is the entire global edit used to make that picture. Normalize the estimated charge $N$ to a working scale of 7,000 electrons and apply the simple compressive curve developed in photographic tone reproduction by Reinhard and colleagues~\cite{tone33}.
+
+\begin{equation}x=N/7000,\qquad y=\frac{x}{1+x}.\end{equation}
+
+Read $y$ as relative linear output light, with one reserved for white. The desk at 151 maps to 0.021. The chair at 3,648 maps to 0.343. The bright fold at 42,720 maps to 0.859. These are the results for representative single inputs. Mapping each sample and averaging afterward can give slightly different numbers. Encoding for an ordinary sRGB screen comes after this step.
+
+\sketch{room-curve}{The red line simply cuts off at white. On the green curve, the dots mark the chair and the curtain. The flatter the curve, the less contrast remains between neighboring tones.}
+
+A stop in the deep shadows still gives almost a doubling of output light. Up at the window, doubling the signal from 42,720 to 85,440 takes us only from 0.859 to 0.924. That gradual flattening is the \emph{highlight roll-off} you see when a white dress approaches paper white without losing all its modeling at once.
+
+We have applied the same formula separately to each color channel for transparency. As all three channels approach white, a saturated neon sign can lose color. A more careful rendering might compress luminance, rescale the color channels together and then fit the result into the colors the printer can reproduce. In \revisit{25}{why-does-my-hdr-photograph-look-overprocessed}{Chapter 25} we'll also use the surroundings of each patch to decide how much contrast to keep.
+
+\sketch{room-merge}{Left, one simulated exposure with overflow storage. Right, a four-stop bracket combined on a common linear scale. Both have exactly the same global tone curve.}
+
+Here the two finished photographs look remarkably alike. They were made from a stationary radiance image. Imagine that the breeze moves the curtain between frames, or that a guest walks past the window. Now you know exactly where to look for the cost of the second exposure. The same edit can reveal a defect in one capture that the other never had.
+
+\topic{what-changes-on-an-hdr-display}{What changes on an HDR display?}
+
+Put a print of the room beside a bright window. The brightest part of the printed view can only reflect the light falling on the paper. A suitable screen can make that window appear brighter than a white document on the same screen. This gives us another option. We can keep the bedding near ordinary white and let light pouring through the curtain rise above it.
+
+For example, suppose the display can show a small highlight at four times the luminance of its reference white. That's two stops of display headroom. You might put the curtain at twice reference white and reserve the last stop for the brightest reflection on a lamp. This is a creative decision about output. It leaves the measured exposure of the desk exactly where it was.
+
+\sketch{ex-hdrout}{These bars show relative luminance targets. The page itself cannot make a highlight four times as bright as its own white. Both renderings start with the same captured data.}
+
+Open a single RAW file with a backlit subject in Lightroom Classic and enable HDR editing~\cite{lrhdr33}. The divider on the histogram marks \emph{graphics white}, the brightness you'd expect from a white page on that display. Values to its right are highlights intended to be brighter than that white. Switch to the standard dynamic range (SDR) preview and decide how much separation you want to retain in those highlights when you bring them back into range. The shutter fired just once before you ever touched this control.
+
+Now make a bracket and use Photo Merge to HDR~\cite{merge33}. Inspect the deghost overlay around moving subjects. This operation changes which observations contribute to the merged file. You could still edit it entirely for a conventional print. Conversely, a single frame with enough retained highlight information can make a very effective HDR display image.
+
+\study{What happened when I sent the picture to a friend?}{An Ultra HDR JPEG can carry a conventional SDR image together with a gain map and metadata~\cite{ultra33}. A compatible viewer uses the available display headroom to reconstruct a brighter rendition. A viewer that only reads the base image can still show the ordinary photograph. An export that discards the map can change the appearance without losing the original exposure in your catalog.}
+
+For a simplified example, suppose a patch is meant to produce 0.75 times reference white in SDR and three times reference white in HDR. The required ratio is four, or two stops. If the screen can reproduce only half of that increase in stops, we apply one stop. That doubles 0.75 to 1.5. Real gain maps also specify offsets, encoding and limits. The map describes the difference between two finished renditions. The word \emph{gain} here has a different job from the voltage gain of a transistor.
+
+\topic{try-it-with-your-camera}{Try it with your camera}
+
+Set up near a window, with a dark textured bag indoors and thin curtains in daylight. Lock focus, aperture, white balance and ISO. Set the shutter so the room looks right, then make successively shorter exposures until the folds stop clipping in the RAW data. Leave a specular glint alone if it has no texture you care about. Making every reflection gray can take the light out of a photograph.
+
+Make three prints or three equally sized exports. Start with the single frame exposed for the room, then use the single frame exposed for the curtains, then merge the bracket. Match the midtones on the bag. Compare the darkest stitching for noise and the curtain for real detail. Repeat with a hand moving across the bright edge. The exposure that makes the best file for a still interior may cease to be your favorite when someone moves.
+
+Lab 11 lets you repeat the hotel experiment and change the shutter interval, read noise and rendering. It also shows which sites clipped in both branches. No display mode can recover a letter that the lamp never illuminated while the camera was looking.
+
+Back on the moving train, a long common integration with overflow capacity would give the sign a chance to complete several cycles and keep the timing of bright and dark measurements together. It would still blur the trees. Shortening the common window would sharpen the branches and bring back the risk of missing the letters. The remaining choice involves how the camera opens and closes that window across the whole frame. Even two pixels set to exactly the same exposure time may start at very different moments.
+
+\problem{A 1 ms and a 9 ms exposure end together. A subject moves at 800 pixels/s. What registration error remains before alignment?}{The centers differ by 4 ms, so the expected centroids differ by 3.2 pixels. The blur lengths are 0.8 and 7.2 pixels. Translation alone cannot make their images identical.}
+
+\topic{two-hdr-entries-for-the-isocell-gn2}{Two HDR entries for the ISOCELL GN2}
+
+Samsung lists Smart-ISO Pro with iDCG and Staggered HDR separately for the GN2~\cite{gn}. Read the first entry with the gain diagrams in Chapter 15 in mind, and the second with the exposure bars above. A useful comparison would put a steady gray card, a moving boundary and a pulsed lamp in the same scene. Inspect each part separately. Even if both modes give beautiful results on the card, only the latter two subjects give much evidence about the timing.
+
+Now step outside the hotel and follow a runner in a white vest. The sunlit cloth is bright enough to need \revisit{16}{accounting-for-the-window-and-the-jacket}{overflow storage}. We'd like the lettering to keep its shape, so we ask for \revisit{14}{what-has-to-wait-in-the-last-row}{a global shutter}. The runner is coming toward us. We also want to preserve the \revisit{14}{measuring-focus-from-a-pair-of-views}{two views used for focus}.
+
+Suppose both halves of a split pixel fill and their excess electrons pour into one shared store. We might recover every electron in the photograph. Could we still tell which half it came from? Let's try to design that camera.

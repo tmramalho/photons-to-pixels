@@ -1,0 +1,151 @@
+\chapter{Three cameras designed from constraints}
+
+\names{Night mode, high-speed continuous shooting and high-resolution capture}
+
+Imagine packing one camera for an evening walk, a race the next morning and a visit to a textile studio. You keep returning to three lines in the specifications. How good are the shadows? How fast can it shoot? How much detail does it resolve? This time we're going to write the test for the camera before we choose the sensor.
+
+\topic{what-could-we-average-on-the-walk}{What could we average on the walk?}
+
+Frame a person in front of a bright shop. Wait until the lighting in the shop is interesting and the expression on the person's face is just right. You have a phone that can hold a short history of pictures. Which of them do you want?
+
+You might be happy to use all the pictures of the window provided the lettering stayed still and the highlights never clipped. But if the expression lasts for only one of those frames, an indiscriminate average could replace it with a face that was never there.
+
+\sketch{nightwalk}{One possible reconstruction. The window benefits from six measurements. The face depends on one critical interval.}
+
+Make a second photograph of the empty shop with the same settings. If the night mode gains much more on the window than it did on the face, we have a reason to ask about motion and frame selection before blaming the sensor. A quieter single exposure may be worth more to this photographer than a longer burst.
+
+\topic{which-instant-belongs-to-a-runner}{Which instant belongs to a runner?}
+
+The next morning the runner is briefly airborne. We would like both feet clear of the ground, with the outline of the shoes intact. A very short exposure is good for the shoes. It can also leave a great deal of time between exposures in which the decisive moment can pass unseen.
+
+\sketch{finishline}{The red interval falls between two blue exposures. Shorter spacing between starts gives the green sequence an observation inside it.}
+
+Now ask whether the runner's head and shoes were recorded at the same instant. We have three separate time requirements. One concerns how far a shoe moves during a row's exposure. Another concerns the row times across the body. The third concerns how often we try again. On the box these may appear as maximum shutter speed, shutter type and frames per second.
+
+\topic{what-would-count-as-an-accurate-textile-photograph}{What would count as an accurate textile photograph?}
+
+The cloth can wait for a tripod and a long exposure. Its problem is that the repeating weave is almost exactly the wrong size for our grid. Rotate the sample a little. If a large colored pattern moves dramatically while the visible threads barely turn, we have a clue that the sensor and reconstruction are contributing something of their own.
+
+\sketch{turncloth}{Two sets of ideal point samples of the same fine pattern. A change of direction alters the spacing encountered along each row.}
+
+Put a ruler beside the cloth. Decide which pair of threads must be distinguishable, work out their separation in the image plane and choose an aperture that keeps useful contrast there. Only now do we know how much a finer grid or a better lens might buy. In the designs that follow, keep asking what the camera would have to measure to pass each of these three tests.
+
+\topic{turning-the-photographs-into-requirements}{Turning the photographs into requirements}
+
+Let's put numbers to the camera for the evening walk, the camera for the race and the camera for the textile studio. These are hypothetical designs even where the dimensions resemble an existing product. Keep the operating mode beside each performance figure. A camera that meets its noise target only in slow readout has yet to demonstrate that sensitivity at the finish line.
+
+Keep a column beside each brief for an alternative detector. On the evening walk a \revisit{29}{a-quanta-image-sensor}{photon counter} might help with many short frames, provided it handles the shop lights without losing the highlights. At the finish a \revisit{28}{giving-the-event-stream-a-brightness-scale}{hybrid event stream} could mark a change of position between frames, but the judge still wants to see the number on the vest. In the studio an \revisit{30}{foveon-x3-and-senswir-solve-different-problems}{infrared channel} might identify a dye invisible in three visible bands. It would add little to a job whose only requirement is to reproduce the visible weave. We'll keep a conventional design wherever it already answers the brief.
+
+\topic{the-evening-walk-start-with-the-lens}{The evening walk. Start with the lens}
+
+The camera must fit in a pocket and come to life quickly. We want enough of the street to place the person in context, so take the horizontal field of a 28 mm lens on full frame. We can accept a fixed focal length. That decision avoids the large pupil at the long end of a bright optical zoom and lets us optimize the corner ray angles for a single sensor stack.
+
+To get that field of view, pair a 13.2 by 8.8 mm sensor of $6000\times4000$ sites with a 10.27 mm $f/2$ fixed lens. That gives us a pixel pitch of 2.20 micrometers and an entrance pupil 5.13 mm across. The green Airy diameter is 2.68 micrometers at full aperture. Along a row the sensor can sample up to its Nyquist frequency of 227 cycles/mm, well below the diffraction cutoff of 909 cycles/mm in green light. A real compact wide-angle lens must control corner aberrations well before that ideal cutoff.
+
+The entrance pupil is modest enough to explore a pocket design. The high nominal diffraction cutoff may initially look like an invitation to add more pixels, but the moving person sets a more immediate limit. We should estimate how many photons we can collect before a face travels a noticeable distance across the image.
+
+\topic{how-long-can-we-wait-for-the-face}{How long can we wait for the face?}
+
+Assume an apparent speed of 120 pixels per second at the location of interest. Dividing a tolerated motion of one pixel by that speed gives an exposure of 1/120 second. Suppose a patch of shadow on the face gives nine electrons in that interval. Even a perfect detector with the same collected signal would have a shot-limited SNR of three. We can reduce the electronic penalty by giving the pixel a high conversion gain, but getting substantially past three will require more light or more observations.
+
+Let the input read noise be 1.2 electrons. The actual SNR in the patch is $9/\sqrt{9+1.44}=2.79$. If eight frames can be registered to the static building, the building's equally dim patches can approach $2.79\sqrt{8}=7.88$. A hand may change position and shape enough that only two observations agree. There the best corresponding estimate is about 3.94. We will allow the merge to leave more grain on the hand. Forcing every patch to use all eight observations risks putting another hand into the picture.
+
+In the field, start at about 1/125 with the lens open and make one frame just as the person turns into the shop light. Watch the eyes at playback magnification. If the face looks good but the jacket looks noisy, see what happens a step closer to the window. Twice as much illumination on the subject can buy you the stop you couldn't afford to give up in shutter speed. It also reduces the contrast between the subject and the sign.
+
+\topic{what-will-preserve-the-window}{What will preserve the window?}
+
+For the face we wanted a read noise of 1.2 electrons at high gain. For the reflection in the window, suppose we want to collect 60,000 electrons before the photodiode and its overflow store fill up. By the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{engineering convention} those targets give 94 dB. With a usable swing of 1 V we need 9.61 fF of storage in a pixel that covers just 4.84 square micrometers. We'd try a back-illuminated design with isolation between pixels and a high-density capacitor. Even if we can fit it all in, a uniform 14-bit scale gives us 3.66 electrons per step, three times the read noise. We could reserve finer steps for the shadows or record the high-gain reading separately.
+
+The storage estimate comes from taking $60{,}000q$ and dividing by one volt. It would be a mistake to leave the full 9.61 fF permanently connected if our low-light electronics needed a much higher voltage step per electron. We will try a small isolated node for the jacket, a larger combined node for the reflection and a range of intermediate brightnesses where both readings are reliable enough to compare. We want a moving lamp and the pedestrian beside it to contribute over the same interval.
+
+Each frame contains 24 million samples. Packing them at 14 bits each gives us 42 MB per frame, or 336 MB for the eight pictures we plan to combine. At 30 frames per second that's an average of 1.26 GB/s. But if we want to scan the moving subject in under 8 ms, the camera must take in those same 42 MB at over 5.25 GB/s during the scan. This is a good reason to combine the gain readings on the sensor and put fast memory close by.
+
+For an acceptance test, place a slowly moving hand beside a bright pulsed sign and a patch of faint textured material. Record the individual frames as well as the final picture. Check how many frames contributed along the fingertips, whether letters on the sign disappear at some pulse phases and whether a uniform wall shows a color cast near the corners. A sharp test chart in the middle of the frame could pass while all three defects persist.
+
+\topic{the-race-decide-which-instant-belongs-to-the-picture}{The race. Decide which instant belongs to the picture}
+
+The runner may enter the best part of the composition for only a fraction of a second. The camera can be much larger and the background can be blurred. We want the shape of the stride, sufficient light on the face and enough successive photographs to choose a pose. Here it is useful to work from the subject's angular speed toward the shutter design.
+
+This is a second proposal for the race in \revisit{18}{specifying-the-runner-s-camera}{Chapter 18}. There we tried to support a 54 MP array and several signals per site. Here we are free to choose a 24 MP body and a different lens. Put the two readout budgets side by side only after allowing for the change in pixel count, frame rate and measurements retained at each site.
+
+Take 36 by 24 mm at $6000\times4000$, giving 6 micrometer sites. Use a 400 mm $f/4$ lens with a 100 mm pupil. With the camera held still, a runner crossing our line of sight at 10 m/s from 50 m away moves through an angle of about $10/50=0.2$ radians each second. Multiply that angular speed by the 400 mm focal length and the image travels 80 mm/s across the sensor, or about 13,333 pixels/s. For one pixel of blur we need at most 75 microseconds, approximately 1/13,300 s. A global shutter can start and end every row together. We still have to collect enough light in those 75 microseconds.
+
+At 1/4000 s the runner's image moves 3.33 pixels \emph{during each row's exposure}. Use the \revisit{6}{from-scan-to-motion}{row timing} for a 5 ms scan. By the time the last row starts, the runner has moved about 67 pixels from the position recorded by the first row. A global shutter eliminates that time difference. To reduce the 3.33 pixels of blur we can pan with the runner, accepting a blurrier background. We'd also like frequent phase-detection measurements so autofocus can keep up as the distance changes.
+
+\plot{motion}{One-pixel exposure limits versus focal length at a 6 micrometer pitch. The speed is angular speed relative to the camera. Tracking changes the applicable curve.}
+
+Suppose the photographer follows the face well enough to remove 90 percent of its angular motion. During 1/4000 second the residual movement of the face is now about a third of a pixel. The foot swings relative to the face, so it may still be blurred. A photograph with sharp eyes and blurred shoes is perfectly consistent with an accurately operating global shutter.
+
+There is a separate sampling issue in time. At 120 pictures per second the interval between exposure centers is 8.33 milliseconds. A 75-microsecond exposure uses less than one percent of that interval. A chosen event lasting only a millisecond can fall between pictures even if every picture is brilliantly sharp. For a planned experiment we might synchronize a flash or trigger to the event. For an unpredictable race we need a sequence long enough to give us several opportunities.
+
+My starting point at the rail would be 1/4000, f/4, continuous autofocus and Auto ISO. I'd check the white vest for clipping well before the runners arrive, then decide whether the light is stable enough to lock the exposure. If I want a pan that conveys speed, I might deliberately go to 1/250. That gives four stops to spend on lower ISO or greater depth of field. It also changes which of the runner's movements I want to show. A blur budget is a creative choice as well as a limit on the camera.
+
+\topic{where-to-hold-two-seconds-of-action}{Where to hold two seconds of action}
+
+Both the photodiode and the shielded memory must hold the full packet of 50,000 electrons. With a total noise floor of 3 electrons rms, that gives us 84.4 dB of dynamic range. A 14-bit converter spanning that range contributes about 0.88 electron, leaving 2.87 electrons rms for other sources. Each frame takes the same 42 MB as in the pocket camera, but now we're shooting 120 of them per second. In two seconds we produce 10.08 GB before compression. If the card can write 2 GB/s, only 4 GB will have reached it when we release the shutter button. The buffer must hold the remaining 6.08 GB.
+
+Start with the end of the path and work backward. If memory is provided only in the body, the connection from the sensor still has to carry 5.04 GB each second during the burst. A 2 GB/s connection immediately after the sensor would require the buffer ahead of that connection. The same number of bytes installed on the wrong side of a slow interface cannot save the burst.
+
+At the pixel, the much smaller shielded memory carries a different burden. The last row may be holding its packet for thousands of times longer than a switching transient and more than a hundred times longer than the intended exposure. A tiny light sensitivity in that memory can then become visible.
+
+For 75 microseconds of collection followed by 8 milliseconds of storage, a residual sensitivity of $10^{-4}$ gives a contribution of $10^{-4}(8000/75)=1.07\%$ under continuing steady illumination. To keep that below 0.1 percent we need a ratio smaller than $9.4\times10^{-6}$. The requirement depends on wavelength because some photons travel deeper into the sensor before absorption.
+
+Test with a brief light at the intended exposure, then move a second bright source through the field only during the storage interval. The second source should be invisible. A faint trace growing toward the later rows points to a storage problem. Repeat the run without the second source to distinguish this result from charge left behind by the first transfer. We would also repeat the test at the end of the full two-second burst, after the electronics have warmed.
+
+\topic{the-studio-specify-a-thread-before-specifying-a-camera}{The studio. Specify a thread before specifying a camera}
+
+Our fabric will be inspected on a large display, and the studio can provide a rigid support, controlled illumination and time to repeat a shot. We need to decide how fine a pattern is worth recording. Suppose the customer wants to distinguish a repeating structure that completes 5,000 cycles across the full photograph. This gives us a physical frequency to carry through the optics.
+
+Consider a 53.4 by 40 mm sensor with $14{,}204\times10{,}652$ sites. The dimensions echo a published large format~\cite{iq}. Choose a hypothetical 80 mm lens at $f/5.6$, a rigid support and controlled light. Along a row, the Nyquist frequency is about 133 cycles/mm. The diffraction cutoff in green light is 325 cycles/mm. Even with a perfect lens, diffraction and averaging over each pixel would leave us about 31\% of the original contrast near Nyquist. How much would we keep at the spacing of the actual weave?
+
+Divide 5,000 cycles by 53.4 mm and we get 93.6 cycles/mm. To use the diffraction curve, express that frequency as a fraction of the cutoff, $u=93.6/325=0.288$. At this point the ideal lens retains about 64\% of the contrast, and the pixels retain about 81\% of what reaches them. Together they pass $0.64\times0.81\approx0.52$. A weave with 10\% modulation therefore reaches the samples at about 5.2\%. With a mean of 10,000 electrons, the peaks stand 520 electrons above the mean against shot noise of about 100 electrons rms. We can improve the estimate by fitting several repeats of the weave. A pattern visible only in red is harder to record because the red sites on a Bayer sensor are farther apart.
+
+If the response of the real lens at that frequency is only half our ideal prediction, the 520-electron modulation falls to 260. We could collect four times as much light and recover the same ratio of modulation to shot noise, provided no part of the cloth clips. That would require a mean of 40,000 electrons and enough room for the bright threads above it. It may be cheaper to improve the lens or flatten the fabric. A contrast budget lets us compare the consequences.
+
+\topic{how-much-precision-should-we-pay-for}{How much precision should we pay for?}
+
+Choose a 70,000-electron ceiling, 2-electron floor in a slow mode and a 16-bit output. The target ratio is 90.9 dB or 15.1 engineering stops. The \revisit{5}{how-many-bits-are-useful}{rounding estimate} is 0.31 electron rms. A 1 V small-signal node storing the whole packet would require 11.2 fF and give about 14.3 microvolts per electron. At that conversion gain our entire two-electron noise allowance amounts to just 28.6 microvolts at the node, and the converter already uses part of it. Switching to a smaller capacitance would give each shadow electron a larger voltage step. Reading both gains would let us keep the bright threads as well.
+
+The small noise allowance is most useful on dark cloth. The thread lit to 10,000 electrons already carries a shot uncertainty of a hundred. If our test scene includes black velvet and a bright metallic thread, we should measure the two together before deciding whether selectable gain is adequate. If neither setting preserves both at once, the subject is still enough to consider bracketing.
+
+At five frames/s the active output is approximately 1.51 GB/s. A slower precision mode can spend additional time on multiple sampling, provided vibration and lighting are stable. Four controlled whole-pixel shifts can improve color sampling on static subjects. Smaller shifts between exposures can help distinguish a fine weave from a false pattern. Before adding either, photograph a slanted edge and a fine textile at the chosen aperture, refocus and try again with a shorter flash. If the threads look sharper, movement or focus was already costing us some of the detail we hoped to recover by shifting the sensor.
+
+For a final check, rotate the fabric by a few degrees and repeat the photograph at the same magnification. True weave rotates with the fabric. Broad false bands caused by the sampling lattice can change their spacing and direction dramatically. Compare each single exposure with the shifted sequence and inspect the individual color channels. If a fan moves the fabric during the sequence, an accurate registration of the camera itself may still leave colored threads that were never present.
+
+For the textile I'd turn off Auto ISO, put the camera on a rigid support and make a short focus bracket. Choose the aperture by inspecting the weave and the corners at the intended reproduction size. Check the brightest dye in each RAW channel before accepting the exposure. If a tiny change of distance transforms the pattern, fix the sampling problem before spending time on the color profile.
+
+\topic{comparing-the-proposals-at-a-common-scale}{Comparing the proposals at a common scale}
+
+Place these photographs side by side. In the street the light on the face set our limit. At the race it was the angular speed left after panning. In the studio we had time to spare but could still record a weave that never existed. Now we can ask what each design buys in the finished photograph.
+
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Quantity&Pocket&Motion&Studio\\\midrule Pitch ($\mu$m)&2.20&6.00&3.76\\Target floor (electrons)&1.2&3&2\\Ceiling (thousands)&60&50&70\\Rate (fps)&30&120&5\\Output (GB/s)&1.26&5.04&1.51\\\bottomrule\end{tabular}\end{center}
+
+The first two cameras in the table both make 24-megapixel photographs. Yet they disagree about almost every expensive part of the design. The pocket camera needs a small measuring capacitance and a way to keep bright overflow in very little area. The race camera needs a protected copy of the whole exposure and a way to move ten gigabytes in two seconds. The studio camera, with more than six times as many sites, has a lower sustained active payload than the race camera.
+
+\topic{what-can-we-learn-without-opening-a-camera}{What can we learn without opening a camera?}
+
+A final diagnostic ties the examples together. Imagine two bodies with the same pitch, full well and headline speed. One shows substantially less geometric skew, while the other has a better low-ISO noise floor. The first measurement implies a shorter effective time difference between rows, but cannot distinguish faster column conversion from global storage without an additional observation. The second might result from a slower, higher-precision read, a smaller sense node or different RAW filtering.
+
+Measure scan time with a periodic source whose frequency you control. Then vary the camera's bit depth and capture mode while keeping photon exposure fixed. Repeat the photon transfer measurement and check the response of neighboring pixels. If the scan gets faster when precision falls and the input noise rises, conversion time is a plausible constraint. If row timing stays fixed but long bursts improve with a faster card, the bottleneck is farther downstream. If the RAW becomes smoother and neighbors more correlated at high ISO, a change in spatial processing deserves investigation.
+
+This approach also distinguishes an unanswered question from an unanswerable one. A carefully controlled experiment can reveal behavior under specified conditions. If two internal circuits yield the same joint distribution over all accessible observations, choosing between them needs additional evidence such as a die study, a circuit publication or a manufacturer's disclosure.
+
+\topic{one-more-change-to-all-three-cameras}{One more change to all three cameras}
+
+Suppose all three projects receive a new amplifier that halves their input read noise at unchanged full well. Each gains one engineering stop. Now put the studio design under a flash delivering 10,000 electrons per site. The SNR changes from $10000/\sqrt{10004}$ to $10000/\sqrt{10001}$, less than two hundredths of a percent. The same improvement can be obvious in a deep shadow. The specification is correct in both settings.
+
+Return to the nine-electron patch on the evening walk. Halving 1.2 electrons to 0.6 raises its SNR from 2.79 to $9/\sqrt{9+0.36}=2.94$. Now try a still darker patch with a mean of one electron. Its SNR rises from 0.64 to 0.86. The improvement becomes substantial where the signal is faint enough for the readout to matter, although neither single measurement tells us the brightness very precisely.
+
+In \revisit{1}{imagine-that-we-could-hear-the-light-arriving}{Chapter 1} we listened to the light falling on a wall. We asked why its number changed between pictures. We can now make that experiment quite specific. Take pairs at several exposure times. Measure the variance of their differences, find how many electrons a code represents, and see whether nearby pixels change together. Move a striped sleeve in front of the wall and repeat with different apertures and shutter modes. The variations in the wall tell us about counting and readout. The stripes tell us about the lens and the sampling grid. The motion tells us when the camera looked.
+
+When you next find an unexpected softness, stripe or patch of grain in a photograph, you can choose a second picture that changes one of those conditions. Predict what should move, fade or remain fixed if your explanation is right. A few carefully chosen exposures can settle questions that a long list of specifications leaves open.
+
+\problem{Which design gains the most from doubling frame rate at fixed per-frame performance?}{There is no unique answer without a task. In the motion camera it halves the interval between poses but leaves within-frame blur unchanged. In the pocket camera it shortens the burst if integration still fits. In the studio design it may only fill storage sooner.}
+
+\topic{three-specification-sheets-and-a-field-test}{Three specification sheets and a field test}
+
+Look again at the Pixel 3's reconstruction~\cite{pixel}, the Alpha 9 III's shutter and burst timing~\cite{a9} and the IQ4 150MP's active grid~\cite{iq}. Each gives one concrete starting point for our three photographs. The processor can borrow observations across time, the shutter can make the rows agree on an instant, and a large image can spread a thread across more sites. None of those strengths guarantees the others.
+
+Try the shop window again. Make one picture with a person standing still and another as they turn their head. Keep the lettering in both frames. If the letters are clear and only the moving face suffers, which chapter would you open first? If the letters turn into a rippling pattern even in the empty shop, what would you change about the next exposure? You now have a way of asking the camera a much more specific question than whether its sensor is good.
+
+The race is the assignment I'd take back to the laboratory. The \revisit{18}{a-revised-design-for-the-runner}{design we tried in Chapter 18} could keep the vest's highlights in one mode and finish every row at once in another. For the judge we need both in the same frame. At the instant the runner crosses the line, how can we stop the overflow store from collecting any more charge while it waits to be read?

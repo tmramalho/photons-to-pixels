@@ -1,201 +1,131 @@
-\chapter{Global shutter, flash and focus}
+\chapter{The optical stack above a pixel}
 
-\names{Sony Alpha 9 III, global shutter, flash sync, high-speed sync, leaf shutter and phase-detection AF}
+\names{Vignetting, lens profiles, BSI, microlenses and optical crosstalk}
 
-In the last photograph of Chapter 11 the tennis ball's shadow seemed to race ahead of the ball. How late could we read the shadow and still place it correctly? We could leave it until last. If we save its measurement at the same instant as the ball's, we can take another ten milliseconds to get around to reading it. The shadow would still appear directly under the ball in \revisit{11}{can-a-shadow-get-ahead-of-the-ball}{our tennis photograph}.
+At the \revisit{10}{concert-exposure}{concert} we saved the sign at 1/320 second and the dark stripe on the pianist's jacket gave us eight electrons. Now recompose with the pianist near the edge of the frame. The corner is a stop darker. You switch on the lens profile, the jacket brightens again, and suddenly there's more shadow noise on that side of the photograph. Where did we lose the light?
 
-Let's change cameras without moving from our seat. Sony's Alpha 9 III is a full-frame mirrorless camera with a 24.6-megapixel Exmor RS sensor and a \emph{global shutter}~\cite{a9model}. The Nikon Z8 and the Sony both use stacked silicon. Set both to 1/4000 second, use the same focal length and compare the pictures at the same size. What happens to the white stripe we used in place of the racket?
+Keep the three electrons of read noise we assumed for the pianist's photograph. A patch that gave eight electrons now gives four. Multiply by two in the editor and the patch has the right average again, but the three-electron read error now looks like six on the original scale. Including photon noise, the spread is $2\sqrt{4+9}\simeq7.2$ instead of 4.1. We have a practical reason to follow the light through the last few micrometers of the camera.
 
-\sketch{gs-stripe}{Read the three strips as narrow crops of the same moving stripe. A faster rolling scan reduces the lean. A global exposure removes the difference in timing between rows. Lengthening that global exposure still lets the stripe move.}
+When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
 
-Dial in 1/4000 second. Each point on the Sony sensor can collect light for the same quarter of a millisecond. A rolling shutter can give every row a quarter of a millisecond too. To tell the two photographs apart we have to ask which quarter of a millisecond each row saw.
+\topic{can-light-get-through-the-wiring}{Can light get through the wiring?}
 
-\sketch{gs-nikon}{Three representative rows at 1/4000 second. The rolling example uses the approximately 3.7 ms full-height RAW stills scan from Chapter 11. The horizontal widths of the green marks are identical. The global shutter aligns both ends.}
+The column wire we drew in Chapter 8 has to be made of something. So do the lines that operate the transfer gates, carry power and choose a row. Look straight down on this little neighborhood and you will find gaps through which light can reach the diode. Look from one side and the gaps in the different floors of wiring may no longer line up.
 
-Pause the clock just as all three rows on the Sony finish collecting light. How much of the photograph has reached the card? It could be almost none of it. Follow the bottom row until it can safely give up its signal.
+\sketch{backlight}{Follow the orange ray. Turning the silicon over allows the light to reach the sensitive material before encountering the metal. The colored strip is a filter.}
 
-\topic{what-has-to-wait-in-the-last-row}{What has to wait in the last row?}
+You could put a tiny lens over each opening to gather the incoming bundle and steer it between the wires. This \emph{microlens} still earns its place when you turn the silicon over and remove the wires from the path. You want the light concentrated where the correct diode has a good chance of collecting it.
 
-Return to \revisit{5}{can-every-row-finish-before-we-read-the-first-one}{the two rows waiting for one meter}. Even when all the light collection ends together, the column wire can still carry only one pixel voltage at a time. We could give the lower row a second wire and reader, as in \revisit{11}{what-is-partial-about-a-partial-stack}{a parallel readout}. Extend that argument to thousands of rows and you see the attraction of giving each site a little memory instead.
+Why can't we simply shine light into the back of an ordinary thick wafer? Think of the blue photon from Chapter 2. It may be absorbed almost as soon as it enters, leaving an electron a very long way from the intended collector. A back-illuminated device needs careful thinning and surface treatment. Success depends as much on where the electron goes after absorption as on getting the light through.
 
-\sketch{stack-freeze41}{Two ways to spend the extra circuit area in a stack. On the left the picture is still changing in the lower rows. On the right all four results are safe before the reader visits the first one. These are possible designs, independent of the wiring in either camera.}
+\topic{why-shift-a-perfectly-centered-lens}{Why shift a perfectly centered lens?}
 
-Look at the lowest site on each side. On the left, the extra readers let us get there sooner. A second ball entering the frame before we do can still appear at the bottom of the photograph. On the right, even a ball entering a microsecond after the common finish is too late. Only the saved signal can reach the reader. In both designs the electronics beneath the array have plenty of work left to do.
+Imagine standing in the center of the sensor and looking back through the main lens. The bright opening will usually be centered over you. Walk toward a corner and look again. In many lens designs the opening is now off to one side. A bundle aimed straight down through the middle of a microlens is a poor model for what arrives here.
 
-What could serve as that little memory? We already know of a place right next to the photodiode that can hold charge, the floating diffusion (FD).
+\sketch{chief}{The dashed boundaries mark the intended landing area. Moving the microlens toward the incoming bundle can bring the landing point back over the diode.}
 
-\topic{couldn-t-we-move-every-packet-to-fd-at-once}{Couldn't we move every packet to FD at once?}
+A ray can reach the neighboring pixel before it is absorbed. Alternatively, the ray can be absorbed in the right pixel and the electron can wander into the neighboring one. Both are called \emph{crosstalk}. You can learn something about their photographic effect without knowing which route the signal took.
 
-That's a perfectly sensible proposal. Put a transfer gate at each photodiode and pulse all the gates together. Suppose we can keep the light out of every FD afterward and leave it electrically isolated. The last row can wait with its voltage already established. We have just sketched a form of global capture.
+\sketch{mixing}{Send ten of a bright stripe's hundred electrons to a dark neighbor. The total still agrees with the original exposure.}
 
-\sketch{hold}{At the end of the green bar all three rows finish taking the picture. The blue waiting times differ. Orange marks the use of the shared readout.}
+A camera measuring the whole pair would call this a success. Someone trying to distinguish the stripes would disagree. This explains why we shall need a test with a pattern as well as a test with uniform light.
 
-Now let's try to recover the clean correlated measurement from Chapter 7. We wanted to measure FD immediately after reset, then move the electrons in and measure again. At that common transfer instant we would need the starting voltage for every single pixel. Where did we put all those numbers? A column with room for one starting voltage can remember the first row or the last. It can't remember them all.
+\topic{following-light-through-the-stack}{Following light through the stack}
 
-\sketch{refs}{Three sites in the same column need their own reset levels. If the meter has just one memory slot and keeps overwriting it, only the last reference survives.}
+Suppose two sensors give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
 
-We could read all the reset voltages before the transfer and keep them in an external memory. Then the first one might have to remain valid for nearly a whole scan before the transfer even happens. We could measure a fresh reset after reading each signal, accepting the noise of a different reset. Or we could add some storage right at the pixel.
+There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
 
-\sketch{storetypes}{Three possible places to keep the photograph while the rest of the camera catches up. Each moves a different operation ahead of the wait.}
+\topic{which-photons-enter-the-count}{Which photons enter the count?}
 
-A shielded charge store is particularly instructive. Pulse all the transfer gates into those stores together. The last row waits with its \emph{packet} intact. When it's finally that row's turn, reset FD, read the reference, move the waiting packet onto FD and read the signal. The two voltage readings can be close together even though the exposure ended quite a while ago.
+Consider 100 photons incident over the footprint of one red-filtered site. Suppose 70 pass the filter and coatings, 60 enter active silicon under that site, 50 are absorbed there and 46 carriers reach the intended diode. The external efficiency for this site and wavelength is 46\%. The collection efficiency of the absorbed population in that volume is 92\%. Suppose six more photons pass the red filter but produce electrons in the next pixel, under a green filter. Counting all 52 electrons together hides two mistakes. Six of them have been assigned to the wrong place and to the wrong color.
 
-Imagine the racket picks up a glint of sunlight. Our protected well has to hold the entire bright packet. If it fills first, the glint clips even when the photodiode could have recorded it. For the black grip we care about a different property. During the wait, even a small leak can obscure the differences between dark tones. These are two ways a global shutter can cost dynamic range. The size of the penalty depends on the circuit, its shielding and how long the packet has to wait.
+Imagine drawing a square around our pixel on a plan of the array. Its width is the pixel pitch, the distance from one site center to the next. Inside the square, the photodiode has to leave space for other structures. If the sensitive region covers only half the square, would that limit our efficiency to fifty percent? It would for straight, normally incident rays that simply stop when they encounter anything outside that region. A transparent curved surface above the square can change the answer.
 
-\topic{drawing-the-exposure-on-a-time-axis}{Drawing the exposure on a time axis}
+Geometric fill factor is the projected fraction of a cell occupied by its photosensitive region. Effective optical collection can exceed that fraction because a microlens redirects light. It can also fall below it for oblique incidence. In a camera, measure the response as a function of angle, wavelength, aperture and field position~\cite{h1,a15}.
 
-We worked out the error for one ball and one shadow using the scan time of a real camera. Let's recover the general rule from \revisit{5}{why-start-the-last-row-late}{our four-millisecond wall experiment}. Put a running clock in the scene and use mirrors to show it at the top and bottom of the frame. Each clock face has a quarter millisecond to leave its image.
+\topic{the-route-through-a-front-illuminated-pixel}{The route through a front-illuminated pixel}
 
-\sketch{rowclock}{The same five heights as on the wall in Chapter 5. The orange interval shows what all five rows would see if we gave them the exposure of the middle row. Each tick is one millisecond.}
+The side of the wafer on which transistors and their connections are made is called the front. In a front-side illuminated sensor, or FSI sensor, light approaches from that side. Looking down from the camera lens, we may first encounter a tiny lens covering the site, then a color filter, then a stack of insulating material with several levels of metal lines embedded in it. Only after threading a way between those lines does light reach the silicon.
 
-The top reflection shows the clock around 0.125 ms. The bottom shows it around 4.125 ms. In the orange exposure both show 2.125 ms. This way of labeling a row by the middle of its exposure is especially convenient when motion is uniform.
+The microlens bends the incoming bundle toward an opening in the wiring. A transparent channel with a higher refractive index than its surroundings can help guide light down through the insulator. The difficulty is much like looking through a deep window recess from an angle. Even if the window looks wide open from straight ahead, one wall of the recess can hide much of it from the side. Adding another metal layer for electrical routing can make that problem worse.
 
-For the \revisit{5}{why-start-the-last-row-late}{rolling shutter} in a larger array let $\tau$ be the time between the starts of consecutive rows, $H$ the number of rows and $T$ the integration time for each. Counting from row zero, row $j$ starts at $t_0+j\tau$. Its middle instant is $t_0+j\tau+T/2$. The last row starts $(H-1)\tau$ after the first because there are only $H-1$ gaps between them.
+\topic{what-changes-when-we-illuminate-the-back}{What changes when we illuminate the back}
 
-For a vertical feature moving laterally at speed $v$, the center of its image on row $j$ is $x_0+v(t_0+j\tau+T/2)$. Its within-row smear is $|v|T$. The total lateral lean is $v(H-1)\tau$. At 2,000 pixels/s, 1/4000 s contributes 0.5 pixel of blur while a 20 ms scan contributes 40 pixels of skew.
+In backside illumination, abbreviated BSI, the wiring can stay where fabrication put it. The manufacturer supports the finished structures, thins the silicon from the opposite side and prepares that newly exposed surface to receive light. The color filters and microlenses now face a route into the silicon that avoids the front wiring. Looking from the camera lens, you encounter the absorbing material before the metal.
 
-\plot{shutter}{Exposure windows plotted against row. Global reset starts every row together. If each row ends at a different time without another shutter, exposure varies with row.}
+Why go to the trouble of thinning? Chapter 2 gave us two reasons. An electron generated far from the collecting field can recombine or diffuse sideways. Many blue photons are absorbed very near the new surface, making its electrical quality particularly important. Treating the surface to reduce active defects is called passivation. The designer must also leave enough absorbing thickness for red and near-infrared photons, some of which would traverse a very thin film. Backside illumination specifies a direction of entry. A separate choice, discussed in Chapter 13, is whether to bond an additional wafer of electronics underneath~\cite{h112}.
 
-For the sloping boundaries in the drawing, compare the time coordinates of the first and last row starts to read off the scan time. Narrowing the distance between the start and finish along the time axis shortens each row's exposure. We can change that distance without changing the start times at all. The frame period, the interval between successive pictures of the same row, can include waiting time or overlap the work on another frame. The rate at which files reach the memory card is a separate constraint again.
+\plot{stack}{Sections from the incident-light side downward. In the two-layer pixel example, active pixel devices have moved to a dedicated plane. The photodiode plane can retain transfer structures.}
 
-Try reading the plot in the other direction. Put a finger at a single instant and run it down the rows. Every row you intersect inside an exposure window is receiving light at that moment. What would a flash do there?
+\topic{why-the-corners-of-the-sensor-are-different}{Why the corners of the sensor are different}
 
-\topic{when-will-one-flash-reach-the-whole-frame}{When will one flash reach the whole frame?}
+A lens whose opening is large in relation to its focal length is often called a fast lens because it admits enough light to allow a shorter exposure. The f-number expresses the focal length divided by the apparent diameter of that opening. Chapter 19 develops this geometry. For now consider one point near the corner of the scene. Rays from it can enter through different parts of the lens opening and converge on the same point of the image. A convenient representative is the chief ray, which passes through the center of the aperture stop, the opening limiting the bundle. At the sensor it can be appreciably tilted relative to the surface normal, the line perpendicular to the chip.
 
-In the \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{four-millisecond curtain example}, the earliest row closes at $T$ and the latest opens at 4 ms. Their common open time is $\max(0,T-4\,{\rm ms})$. At 1/125 second we have about four milliseconds in which a very brief flash can light every row. At 1/4000 we have none. A product's specified sync speed allows for real travel times, trigger delay and margins. The same overlap test works for an electronic scan.
+If you look into the lens from the sensor side, the image of the limiting opening is called the \emph{exit pupil}. A corner pixel sees it off to one side. Draw a line back toward its center and you have the image-side chief ray. Draw lines toward its rim to get the spread of directions a microlens must accept.
 
-\sketch{sync41}{At 1/125 second a brief flash at 6 ms catches the whole sensor. At 1/4000 a pulse at 2.125 ms catches a narrow strip. High-speed sync spreads light over the passage of the slit. The right column shows the flash contribution alone.}
+\sketch{pupil-corner}{Looking back toward the lens. The same exit pupil sends a centered bundle to the middle and an inclined bundle to the corner. A split detector can also keep track of which side the rays came from.}
 
-Move the pulse from the middle toward the end of the scan. The bright band travels down the frame. It stays the same height until it runs into the edge. In our idealized camera an extremely short pulse reaching the middle row at 2.125 ms finds only one sixteenth of the sensor uncovered. With a little ambient light the rest of the photograph is still there, exposed by the room alone.
+Measure the angle of the ray from the perpendicular, first in air and then in the layer it enters. Inside a transparent layer of refractive index $n$, Snell's law gives $\sin\theta_{\rm layer}=\sin\theta_{\rm air}/n$ for a flat boundary from air. Picture a right triangle with vertical side equal to the layer thickness $h$. Its horizontal side is the distance the ray travels sideways while crossing the layer. Thus
 
-On a compatible flash, select \emph{high-speed sync} (HSS, also called Auto FP). The flash can fire a rapid train of pulses during the crossing~\cite{hss41}. If the pulses are sufficiently close together, each passing row gets a similar share. Imagine spreading a fixed amount of light evenly over the full 4.25 ms. Each exposed row uses only 0.25 ms of it, about one seventeenth of the available light. The actual loss depends on the flash and its power setting. In practice you may have to move the flash closer to the player.
+\begin{equation}\Delta x=h\tan\!\left[\arcsin(\sin\theta_{\rm air}/n)\right].\end{equation}
 
-\topic{where-is-the-shutter-in-a-leaf-shutter-lens}{Where is the shutter in a leaf-shutter lens?}
+For $h=2\um$, $n=1.5$ and $\theta_{\rm air}=30^\circ$, the walk is $0.707\um$, almost an entire small pixel. Offsetting the microlens toward the incoming chief ray can help. The real stack has curved interfaces, wavelength-dependent indices and a cone of rays. A fast lens supplies a wider cone than a slow lens with the same chief ray. A fixed offset cannot optimize every lens an interchangeable body might accept.
 
-Hold a card just in front of the sensor in our drawing and cover its upper half. The top of the image disappears. Move the card to the aperture of an ideal lens and cover half the opening. Now a point on the player's forehead and a point on the shoes can both send light through the remaining half. The whole image gets dimmer. We'll use that same experiment shortly to find the direction of focus.
+A lens is \emph{telecentric on the image side} if the chief rays arrive perpendicular to the sensor even in the corners. That makes the microlenses' job easier. The rays coming through the rim of the pupil still arrive at an angle, though, and the glass in front of the sensor changes where those rays come to focus. Replacing a camera's cover glass can therefore affect corner sharpness with certain lenses even after ordinary refocusing.
 
-A \emph{leaf shutter} opens and closes blades inside the lens, near the aperture. As the opening grows, light from across the field can reach the sensor together. A short flash timed near full opening can light the entire photograph even at quite a high shutter speed. Hasselblad lists flash synchronization up to 1/2000 second for XCD lenses in its lens FAQ~\cite{xcd41}. Check the particular lens and flash. A finite opening time, off-axis rays and a long flash pulse can all matter.
+Even a well-designed offset corrects only the intended bundle of incoming directions. Stopping the lens down cuts away some of the more oblique rays. If a corner color cast changes with aperture, angle-dependent transmission through the stack is worth investigating alongside the lens itself.
 
-The two planes also explain a peculiarity of \revisit{5}{assembling-a-leaning-edge}{electronic first curtain}. The row starts electronically at the silicon. A real blade a little in front of the silicon ends it. At a wide aperture, rays from opposite edges of the lens strike a given pixel at different angles. The blade cuts some off sooner than others. At a very short exposure you may see a sliced-off edge on an out-of-focus highlight. Try the same frame with two physical curtains and compare the shape of the disc.
+Take the one-stop corner falloff literally. Eight expected electrons have become four. Applying a lens profile multiplies the corner signal by two, bringing its average back to eight. The photon noise becomes twice the square root of four, or four electrons on the corrected scale. The center had only 2.8. Three electrons of read noise at the edge have become six. A smooth blue sky may show this as grain that increases towards the corners.
 
-\topic{a-flash-on-the-alpha-9-iii}{A flash on the Alpha 9 III}
+\sketch{ex-corner}{A profile makes the mean tones match. The whiskers include shot noise and three electrons of read noise. The noisier corner can remain visible after correction.}
 
-Imagine the player has just won. The trophy is motionless. A photographer next to you fires a flash while you are exposing. At a short shutter time a bright stripe may cross a rolling-shutter photograph. Why would the flash brighten the winner's face but leave the trophy in shadow, even if the flash lit both equally?
+To investigate, try the same focal length wide open and two stops down. Lengthen the shutter time by a factor of four to match the center. Compare the uncorrected corner-to-center ratios in each color channel. Lens vignetting often eases when stopped down. A persistent color cast suggests checking the angle of the light at the sensor as well. Two lenses of the same focal length can have different exit pupils, so their rays needn't meet the corner microlenses at the same angles.
 
-Look at the timing drawing again. Draw a vertical line through the moment the flash fires. If it crosses only the middle row's green interval, only the middle of the photograph receives the extra light. In a large sensor many neighboring rows will overlap the pulse, so the result is a band. With a common exposure interval the pulse either overlaps that interval for the entire array or misses it. Sony's engineers discuss this very problem in the context of press conferences~\cite{a9story}.
+\topic{two-ways-to-give-an-electron-the-wrong-address}{Two ways to give an electron the wrong address}
 
-\sketch{gs-flash}{A single short pulse falls within the middle row of the rolling example. In the global example all three rows see the pulse. The right-hand strips show the brightness of a uniform wall.}
+Suppose a photon passes the red filter and then crosses the boundary into the silicon under a green-filtered neighbor. If that neighbor collects the electron, it reports a red photon as part of its green response. This is optical crosstalk. Alternatively, the photon might be absorbed squarely under red and the electron might diffuse across the boundary before collection. That is electrical crosstalk. Both processes can produce exactly the same wrong number in the file.
 
-Now use your own compatible flash. On the Alpha 9 III you can synchronize a short exposure at a speed far above the ordinary mechanical flash sync speed~\cite{a9flash}. Outdoors, shortening the exposure can reduce the contribution from bright daylight while a carefully timed flash lights the face. There is a limit worth understanding before you rely on this.
+A focused spot scanned across a cell measures their combined effect. Varying the wavelength changes the depth of generation, while changing the electrical bias can alter the subsequent drift. Together these measurements can help constrain a model of how much mixing happens at each stage. One intervention can influence both stages.
 
-Suppose the flash gave a perfectly steady pulse lasting half a millisecond. At 1/4000 second the exposure is open for only a quarter of a millisecond. Even with perfect alignment, at most half that idealized pulse contributes. At 1/8000 second it would be a quarter. The entire frame can be evenly lit and still be much too dark.
+One way to keep both the light and the electrons on the right side of the boundary is to etch a narrow trench between pixels. This is \emph{deep trench isolation}. The change in refractive index can turn light back into the pixel, and the trench obstructs electrons diffusing sideways. The choice of filling determines how much light the wall reflects or absorbs. Etching also exposes new surfaces. Unless those walls are treated, defects can release electrons in darkness. Some trenches stop short of the front circuitry. Extending them all the way through can force changes to the wiring and the electric field~\cite{dt}. At a fixed trench width $w$, the rough available area fraction $(1-w/p)^2$ falls rapidly with pitch $p$. At $w=0.10\um$ that estimate falls from 90.3\% at $2\um$ to 76.6\% at $0.8\um$.
 
-\sketch{gs-duration}{The orange bar is a hypothetical rectangular flash pulse. The green bars show two exposure windows. Only the overlapping time contributes to the flash exposure. Actual flash intensity rises and falls during the pulse.}
+\plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. The total signal stays fixed while the contrast of fine patterns falls.}
 
-In the real camera the captured flash signal is proportional to the area under the flash intensity curve during the common interval. If $F(t)$ is the photoelectron rate due to flash at a particular site, the mean contribution is
+\topic{how-much-of-the-shirt-pattern-survives}{How much of the shirt pattern survives?}
 
-\begin{equation} \bar N_{\rm flash}=\int_{t_0}^{t_0+T}F(t)\dd t. \end{equation}
+Let the true signal alternate between 100 and zero along a row, one bright stripe and one dark stripe for every two pixels. Let each site give eight percent of its signal to the neighbor on each side and keep 84 percent. A bright site now records 84. A dark site receives eight from the left and eight from the right, giving 16. The mean remains 50, but the difference has fallen from 100 to 68. On the wall, where every site had the same neighbors as itself, there would have been no change at all.
 
-Changing the flash delay moves the pulse relative to the limits of the integral. Sony's flash timing control lets the photographer adjust that overlap~\cite{a9timing}. It is a practical reason to separate synchronization, which determines whether all the rows can see the pulse, from the amount of light it actually contributes.
+If we know that eight percent leaks each way, restoring a difference of 68 to 100 seems easy. But that correction also magnifies any noise added later. Would we have to apply the same correction to a much broader stripe? Save the numbers 84 and 16 for \revisit{22}{how-neighbors-reduce-the-contrast-of-a-stripe}{the contrast calculation}.
 
-A flickering lamp gives us the same lesson. All rows looking at the same interval can avoid the alternating bright and dark bands produced by a rolling scan under a uniformly varying light. Successive global frames can still catch different phases of the light cycle. Watch a burst as well as inspecting one picture.
+\topic{when-a-ray-drawing-is-insufficient}{When a ray drawing is insufficient}
 
-Suppose the sky behind a portrait is two stops too bright at f/2.8 and 1/250. You want to keep the shallow depth of field and the brightness of a face lit almost entirely by flash. Go to 1/1000 at the same ISO. The daylight falls by two stops. If the entire pulse still fits inside that millisecond, the flash exposure hardly changes. For a photographer, that is one of the most useful consequences of having every row exposed at once.
+A pitch of $0.8\um$ is only about one and a half green wavelengths in air. At that scale the wave from Chapter 1 can spread at an opening and interfere with reflections from nearby structures. A practical calculation needs to determine where the electromagnetic field deposits energy and, separately, where the carriers generated at each location end up.
 
-If the face gets darker too, repeat at lower flash power with the light closer to the subject, checking the duration and timing for that flash. A pulse with a long tail may already be spilling outside the shutter interval. Also check how much daylight was falling on the face. The ambient part of that exposure fell by two stops as well.
+Start with the color pattern that repeats across the array, such as the four sites in a Bayer square. Solving Maxwell's equations for the light in this structure gives us an electric field at each point. To find out where the light actually gives up energy, we also need a property of the material. In a passive nonmagnetic material represented by a complex relative permittivity $\epsilon_r$, the imaginary part describes absorption for the $\exp(-i\omega t)$ convention. With peak field amplitude $E$ and vacuum permittivity $\epsilon_0$, the local time-averaged absorbed power per volume is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$. Dividing by photon energy gives an absorption rate per volume. Weight it by the chance of reaching each diode, or use it as a source in a device calculation of drift and diffusion. High intensity in an electrically inaccessible region contributes little to a photograph.
 
-\topic{finishing-together-and-reading-later}{Finishing together and reading later}
+\topic{how-a-curved-collection-path-helps-autofocus}{How a curved collection path helps autofocus}
 
-If every site is to stop collecting at the same instant, we need somewhere to keep its result until the rest of the camera is ready. We can store a packet of electrons, a pair of voltages or a digital word. Each choice moves the boundary between operations that must occur everywhere at once and those that can proceed one row at a time.
+A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 14 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
 
-\topic{storing-the-electrons}{Storing the electrons}
+Try comparing two views of a perfectly horizontal shelf. Sliding one view sideways hardly changes the edge. Sliding it vertically makes the mismatch obvious. A camera that can compare views in both directions has a better chance of finding detail it can use for focus. Rotating the entire pixel layout by 90 degrees sounds simple. It can change metal lengths, the neighborhood of a source follower and the coupling between TX and FD. A small periodic mismatch can then appear as a repeating texture in otherwise uniform RAW images.
 
-Place a shielded memory between the pinned photodiode and the floating diffusion. While the diode collects light, finish reading any previous picture out of that memory. At the end of the exposure, open the first gate in every pixel together. Each packet moves into its own protected store. We can now take the rows in turn. Reset FD, sample its voltage, open a second gate to move the waiting packet onto FD and sample again. Both samples belong to the same reset, so we can still use correlated double sampling~\cite{h108}.
+Shirahige and colleagues~\cite{af} study a twisted photodiode structure that changes the relationship between the backside collection regions and the front-side storage arrangement. Remember the two green positions in each Bayer square. In this design the pixels that measure vertical displacement occupy one of those positions. The transistors and isolation structures on the front can keep the same pattern at both. A p-type separating region and a controlled opening guide carriers between the two sides. The design problem becomes three-dimensional. Light entering at one lateral position has to reach its designated front-side store along a path that may bend.
 
-\plot{global}{Two ways to freeze time. A charge memory delays conversion. Two voltage memories retain the levels needed for subtraction. Dotted boundaries indicate row-wise operations after the common sampling event.}
+The authors use an optical simulation to determine where light deposits energy and device simulations to investigate whether carriers from those locations actually reach the intended storage node. This division of labor matters. A high simulated optical intensity in one half of a pixel establishes where pairs are generated. It says nothing by itself about whether an electron can pass the opening or becomes trapped near a potential saddle.
 
-Follow a pixel in the last row. At the instant the shutter closes it moves its packet a short distance, just as the first row does. It may then have to wait almost a complete scan before the next transfer to FD. During this wait a bright feature can move onto the pixel. Light that reaches the storage region now belongs to the wrong time, even if its position is correct.
+Imagine illuminating this pixel from a sequence of directions $\theta$, recording the left and right signals $L$ and $R$. We would like to describe how strongly the pixel distinguishes directions even if the total intensity changes. Dividing the difference by the sum gives
 
-The memory must accept the useful full well and transfer it almost completely twice. If a 30,000-electron diode feeds a 12,000-electron memory, the usable single-transfer shutter capacity is at most 12,000. Shielding must suppress light during the wait. Stray photons and diffusion into memory produce parasitic light sensitivity. Later rows can be affected more because they wait longer.
+\begin{equation}D(\theta)=\frac{L(\theta)-R(\theta)}{L(\theta)+R(\theta)}.\end{equation}
 
-\study{A small leakage ratio can be large}{Suppose the memory collects at $10^{-4}$ of the exposed diode's rate. For a 50 microsecond exposure followed by 10 ms storage in the same bright field, contamination relative to the intended signal is $10^{-4}(10\mathrm{\,ms}/50\mathrm{\,\mu s})=2\%$. A spatially moving light can leave a faint secondary trace. Check how the manufacturer defines the rejection ratio and wavelength.}
+For matched halves illuminated by a symmetric cone we expect a zero near the intended chief-ray angle. A steeper local slope gives a larger change for a small angular perturbation. Suppose each half initially has 1,000 electrons. The difference has shot standard deviation $\sqrt{2000}$ and the normalized difference near balance has standard deviation about 0.0224. With a slope of 0.04 per degree, one pair would give about 0.56 degree uncertainty in this simplified angle experiment. In a camera we compare many samples to measure the displacement between two views of the scene. We still need the lens geometry to turn that displacement into a focus adjustment.
 
-Besides shielding, we need a second high-quality transfer. If each transfer delivers 99.9 percent of its signal to the intended store, two successive transfers deliver about 99.8 percent. For a 10,000-electron packet the deficit is about 20 electrons. A test that alternates a brief bright exposure with dark frames can reveal whether part of that deficit reappears later.
+If ten percent of each half leaks symmetrically into the other, the sum stays fixed while the difference shrinks by a factor 0.8. The angular slope falls by the same factor. A conventional flat-field efficiency test could miss nearly the entire failure. An angle sweep on both sides of the array, repeated at several wavelengths, is a better diagnostic.
 
-\topic{storing-the-voltages}{Storing the voltages}
+\problem{Suppose a site keeps half its signal and gives a quarter to each neighbor. What happens to alternating sites of 100 and zero?}{The bright sites retain 50. The dark ones receive 25 from each side. Every site reads 50. Knowing the mixing fractions cannot distinguish this fabric from a gray wall.}
 
-Move the transfer to FD forward in time so that every pixel performs it together. We would like to keep the noise advantage of correlated sampling, so we have to preserve the starting voltage as well as the level after transfer. Connect each level in turn to a local capacitor through a switch and disconnect it after the capacitor has charged. Such a circuit is called a sample and hold. A lower silicon tier can supply room for the two memories~\cite{h113}.
+\topic{a-back-illuminated-pixel-with-two-separate-design-problems}{A back-illuminated pixel with two separate design problems}
 
-For a 100 fF hold capacitor at 300 K the reset-noise calculation from Chapter 7 gives an rms voltage uncertainty of about 204 microvolts. If two independent samples each see that contribution, differencing gives 288 microvolts. A gain of 150 microvolts per electron at the storage plane makes this about 1.92 electrons. Amplifying before storage can help, subject to bright-end swing. A leakage current $I$ changes the held voltage by $I\Delta t/C$. If both stored voltages fall by the same amount, subtraction cancels the error. They start at different voltages, though, and that can change how quickly each capacitor leaks.
+Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 16 we will follow the same device through a bright exposure.
 
-For example, ten femtoamperes for ten milliseconds on 100 fF changes the voltage by one millivolt. The same leakage in both stored levels might disappear in the subtraction. If one drifts faster than the other by only a tenth of that amount, the residual is about two thirds of an electron at the stated gain. Compare early and late rows in a dark exposure and the dependence on waiting time can become visible.
-
-\topic{storing-digital-numbers}{Storing digital numbers}
-
-We could also give each pixel, or each small group of pixels, a comparator and a digital memory. Recall the rising reference voltage in Chapter 8. When the ramp crosses the pixel voltage, the memory saves the counter value. Once the number is safe, a slow loss of charge from an analog capacitor can no longer change it. But what was the comparator watching during the sweep? If the photodiode was still collecting light, a pixel that crossed the ramp late saw a different interval from one that crossed early. Even with a converter at every pixel we still need a common end to the exposure.
-
-Sakakibara and colleagues report a full-frame 25.2 MP, 120 fps design with 5.94 micrometer pitch and pixel-parallel 14-bit ADCs~\cite{px}. Its nominal active payload is about 42.3 Gbit/s at those figures. The silicon must supply uniform references to many comparators and handle simultaneous switching without banding. Counter coding that changes a single bit per increment can reduce ambiguity around a transition. Global timing distribution and local mismatch remain engineering challenges.
-
-To see why a counter code matters, consider the ordinary binary change from 0111 to 1000. Four wires are supposed to change together. If a local memory captures the value while some wires have changed and others have yet to change, it could store a number far from either seven or eight. A Gray code arranges neighboring words to differ in just one bit. With suitable timing this limits the effect of catching a transition, though the receiving circuits still need to handle uncertainty at the sampling edge.
-
-\study{The 100 MP calculation}{At 30 fps and 14 bits, $100\times10^6\cdot30\cdot14=42$ Gbit/s or 5.25 GB/s. With 8,000 rows the row budget is 4.17 microseconds. With 12,500 columns each column must deliver 240,000 results/s. Two fully serialized conversions per row would have under 2.09 microseconds each including settling. An interface with 80\% payload efficiency needs at least 52.5 Gbit/s of gross link capacity.}
-
-\topic{how-the-sensor-can-tell-which-way-to-focus}{How the sensor can tell which way to focus}
-
-The player runs straight toward us. We can keep the racket upright and still miss focus. A point focused in front of the sensor and one focused behind it can both appear as small discs. Which way should the motor turn?
-
-Try covering the left half of the lens opening and taking a picture of an out-of-focus vertical edge, then covering the right half instead. The rays from opposite sides travel at different slopes. They meet at the correct image plane. On one side of that plane the left bundle lands farther to the left, and on the other side the ordering reverses. Compare the positions of the edge in the two pictures and the sign of the shift tells us which way we missed.
-
-\topic{measuring-focus-from-a-pair-of-views}{Measuring focus from a pair of views}
-
-Now replace the two photographs with a single exposure. Put a small lens over two collecting regions as in \revisit{10}{how-a-curved-collection-path-helps-autofocus}{the split pixel}. Can we obtain the two views simultaneously?
-
-\sketch{pupil}{The two colored paths represent different parts of the lens opening. Compare which one is higher at each dashed line.}
-
-Across many pixels we can form two faint views of the same edge. The direction in which one must slide to match the other tells the camera which way to move the lens. This is the idea behind on-sensor \emph{phase-detection autofocus}, or PDAF. It also gives us a new reason to worry about time. A perfectly measured focus correction can be out of date by the time the shutter fires.
-
-\plot{focus}{Separated pupil samples coincide at the focus plane and separate on either side. The sign changes across focus. The geometry shows the centroids of two angular bundles.}
-
-A camera relying on contrast alone often has to try moving the lens to see whether sharpness improves. A calibrated displacement can tell the motor both the direction and the approximate size of its first move.
-
-Follow the center of each bundle of rays. For every millimeter we move along the lens axis, the two centers move sideways by $u_L$ and $u_R$ millimeters. At the plane of sharp focus they coincide. Move a small distance $\Delta z$ along the axis and the horizontal separation, called the \emph{disparity}, is $\Delta x\simeq(u_R-u_L)\Delta z$. At a slope separation 0.12, 20 micrometers of defocus gives 2.4 micrometers of disparity, 0.6 pixel on a 4 micrometer grid. Correlating many samples permits fractional-pixel estimates. Lens pupil position, vignetting, microlens geometry and aberrations change the calibration.
-
-Why use a patch of pixels when each site already gives us two numbers? A disagreement at one site could mean that the two readings sampled different sides of a dark stripe. We need the shape of that stripe across its neighborhood to measure a displacement. One way is to slide the two sets of samples past one another in software, calculating the agreement at each trial shift and interpolating near the best match.
-
-Suppose we save just the sum of the two halves. A pair of readings of 80 and 20 electrons would look exactly like a pair of 20 and 80. Both give a perfectly good 100-electron image sample. The two small images we wanted to slide past each other have disappeared. Once again we have to decide what to preserve before we use the shared reader.
-
-Horizontal disparity requires local variation along the horizontal axis. A uniformly lit wall or purely horizontal stripes give weak information. That's why the split running the other way in Chapter 10 was worth building. It lets the camera compare the heights of those same stripes~\cite{af}. Masked phase sites sacrifice some light and may need interpolation. A dual-pixel design can add the halves for imaging, with noise depending on whether addition occurs before or after independent reads.
-
-\topic{why-low-light-autofocus-hunts}{Why low-light autofocus hunts}
-
-Take a very small shift $d$ of a smooth image profile $I(x)$. To first order the change at a sample is $d\,I'(x)$. A steep edge produces a large, detectable change for a small shift. On a flat wall the derivative is nearly zero. Under independent Gaussian noise of variance $\sigma_i^2$, the information about a small shift scales with the sum of $I'(x_i)^2/\sigma_i^2$ over the patch, with the noise of both views included as appropriate. This explains why hundreds of almost uniform samples can say less than a few well-lit edges.
-
-A wide aperture may help twice, by admitting more light and by increasing the separation of ray directions, until the accepted bundles are limited elsewhere. Repeated railings can still produce several plausible shifts. A moving face can change shape between measurements. The camera tries a lens position, receives ambiguous evidence and tries another, which we experience as hunting.
-
-To investigate a low-light complaint, compare a stationary high-contrast target with a moving face under the same light. Record the time to acquire the stationary target separately from the fraction of moving pictures that are sharp. A faster scan can make a tracking loop more current. It cannot make a perfectly uniform patch reveal a displacement.
-
-\problem{Can a global shutter make a rotating propeller perfectly sharp at 1/30 s?}{It removes row-time skew in the ideal case. Each point still travels during the 33 ms integration. A shorter exposure or a brief dominant flash is needed to freeze that motion.}
-
-\topic{the-racket-the-ball-and-the-gaps-between-frames}{The racket, the ball and the gaps between frames}
-
-Bring the Alpha 9 III back to the court. Sony quotes up to 120 frames per second with autofocus and autoexposure tracking~\cite{a9,a9flash}. At that rate the starts of successive frames are about 8.33 milliseconds apart. At 1/4000 second each exposure lasts only 0.25 millisecond. The camera is observing three percent of the elapsed time in this example, even though it is producing 120 pictures every second.
-
-\sketch{gs-burst}{Every row sees each narrow green interval. An event in the gap can still be absent from the burst. The arrows mark a frame period and an exposure duration.}
-
-A ball moving across the court at 40 meters per second travels a centimeter during one exposure and about 33 centimeters between frame starts. A shorter exposure sharpens the ball. A faster burst gives you more chances to catch contact. A global shutter keeps the racket straight.
-
-At 24.6 million sites and 120 frames per second, reading every site would mean handling 2.95 billion values per second. Even at an illustrative twelve bits per value that's roughly 35.4 billion bits per second before overhead. Local storage lets the camera spread this work out after the exposure.
-
-Sony's engineers identify the power needed for simultaneous operation as a challenge~\cite{a9story}. The 25.2-megapixel research sensor of Sakakibara and colleagues~\cite{px} shows one way to distribute work across an array. The Alpha 9 III's specifications leave the details of its storage circuit open.
-
-\topic{what-would-you-change-for-the-next-serve}{What would you change for the next serve?}
-
-Lay out the contact sheet and circle the two frames on either side of impact. If the ball jumps from one side of the strings to the other with a gap in between, switching from 1/4000 to 1/8000 won't put a frame in that gap. If the ball is an oval streak in each frame, that change may help a great deal. And if you could see the ball clearly but its shadow was too far ahead, you would go back to the timing of the rows.
-
-Now pick the best frame and zoom in on the player's hand. What would you change if the timing was perfect and you still couldn't make out the fingers?
-
-The player is wearing a white shirt in full sun. Her hand is wrapped around a black grip. Give the shadows another stop and you lose the folds of the shirt. Expose for the shirt and you can barely tell the fingers from the grip. It's the same conflict we had at the piano.
-
-In \revisit{9A}{one-setting-per-shot-what-does-dual-base-iso-give}{the rehearsal} we could choose a different base for the evening take. Out here the white shirt and the shaded hand need different treatment in one photograph. Even in the version of our global shutter that saved two voltages, one was the reset level. Taking their difference gives us just one brightness estimate. How would you get two scales for that estimate?
-
-Before adding another transistor, try the simplest experiment. At the concert we have a tripod, an empty bench and a few quiet minutes before the pianist returns. Let's make a bracket.
+We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?

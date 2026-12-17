@@ -705,7 +705,7 @@ for j in range(2):
     txt(x+91,162,['Last reset only','All three preserved'][j],T,10.5)
 end()
 
-# Chapter 30. The sample counts, time windows and workloads are teaching
+# Chapter 32. The sample counts, time windows and workloads are teaching
 # examples. Reported numbers are identified separately in the captions.
 start('hdr30-finish',149)
 for j,title in enumerate(('Rows finish in turn','All rows finish together')):
@@ -1352,7 +1352,7 @@ txt(140,120,'Contact in the gap',R,11,weight=1)
 arr(307,40,374,61,B,1.3);txt(300,39,'0.25 ms',B,11,'right',1)
 end()
 
-# Photographic measurements in Chapter 15. Draw all comparisons at equal scale.
+# Photographic measurements in Chapter 17. Draw all comparisons at equal scale.
 from labs.hdr_room import scene, simulate, display, tone
 from reportlab.lib.utils import ImageReader
 from PIL import Image

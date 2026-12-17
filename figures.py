@@ -268,7 +268,7 @@ for x,y,txt in [(7.98,1.91,'Save FD level'),(8.2,1.22,'Transfer PPD and save'),(
  line([x-2,x],[y,y],R,1)
  lab(x-4.25,y,txt,size=8.3)
 save('twohold')
-# A matched patch, for Chapter 20
+# A matched patch, for Chapter 22
 from scipy.ndimage import map_coordinates
 S=768
 d=.4

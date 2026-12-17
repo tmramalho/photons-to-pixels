@@ -1,131 +1,235 @@
-\chapter{The optical stack above a pixel}
+\chapter{What changes when you turn the ISO dial?}
 
-\names{Vignetting, lens profiles, BSI, microlenses and optical crosstalk}
+\names{ISO, Auto ISO, analog gain, ISO invariance, dual conversion gain, Dual Native ISO and exposure index}
 
-At 1/320 second the dark stripe on the pianist's jacket gave us just eight electrons. Now recompose with the pianist near the edge of the frame. The corner is a stop darker. You switch on the lens profile, the jacket brightens again, and suddenly there's more shadow noise on that side of the photograph. Where did we lose the light?
+A basketball player jumps for the rebound. You've already lost a few frames to motion blur, so this time you set 1/1000 second. Your lens is wide open at f/2.8. The meter wants ISO 6400. You know from experience what an ISO 6400 photograph looks like when you zoom in on a dark jersey. Would you get cleaner shadows if you set ISO 800 instead and brought the file up three stops at home?
 
-Keep the three electrons of read noise we assumed for the pianist's photograph. A patch that gave eight electrons now gives four. Multiply by two in the editor and the patch has the right average again, but the three-electron read error now looks like six on the original scale. Including photon noise, the spread is $2\sqrt{4+9}\simeq7.2$ instead of 4.1. We have a practical reason to follow the light through the last few micrometers of the camera.
+You can try this without asking the player to repeat the jump. During a timeout, aim at a jersey hanging over the back of a chair. Include the white number on the jersey and something very bright, perhaps the illuminated clock above the court. Leave the shutter and aperture alone, switch off Auto ISO and take both RAW photographs.
 
-When the specification says \emph{backside illuminated}, which way round do you mount the lens? The same way as before. The word back comes from the factory. Silicon wafers have a front surface on which transistors and their connections are made. For years we asked light to enter through that busy surface. To see why anyone would go to the trouble of turning the wafer over, look at one pixel from the side.
+Open the two files side by side. At first the ISO 800 frame looks wonderfully clean. It may be so dark you can barely see the stitching. Bring the two jerseys to the same brightness before you decide which one has less noise. Then look at the clock. Can you read the last digit in both?
 
-\topic{can-light-get-through-the-wiring}{Can light get through the wiring?}
+\sketch{iso42-jersey}{Simulated detail at a common display size. The first two crops are the same low-gain file before and after brightening. The last crop shows what earlier amplification can do when the later electronics are noisy. Look for the two faint seams.}
 
-The column wire we drew in Chapter 6 has to be made of something. So do the lines that operate the transfer gates, carry power and choose a row. Look straight down on this little neighborhood and you will find gaps through which light can reach the diode. Look from one side and the gaps in the different floors of wiring may no longer line up.
+Depending on your camera, you might see cleaner stitching at ISO 6400. On another camera you may have to keep checking the filenames to tell the two jerseys apart. The clock can lose detail at ISO 6400 in either case. By the end of the chapter you'll be able to predict which part of the picture is worth checking when you change ISO.
 
-\sketch{backlight}{Follow the orange ray. Turning the silicon over allows the light to reach the sensitive material before encountering the metal. The colored strip is a filter.}
+\topic{which-exposure-did-we-change}{Which exposure did we change?}
 
-You could put a tiny lens over each opening to gather the incoming bundle and steer it between the wires. This \emph{microlens} still earns its place when you turn the silicon over and remove the wires from the path. You want the light concentrated where the correct diode has a good chance of collecting it.
+Why does the advice to use a low ISO so often work? A photographer on a tripod can go from 1/1000 at ISO 6400 to 1/125 at ISO 800. If the jersey stays still, I would take the second picture. We've given the camera eight times as long to collect light. At the game I would happily give up those extra photons for a sharp photograph of the jump.
 
-Why can't we simply shine light into the back of an ordinary thick wafer? Think of the blue photon from Chapter 2. It may be absorbed almost as soon as it enters, leaving an electron a very long way from the intended collector. A back-illuminated device needs careful thinning and surface treatment. Success depends as much on where the electron goes after absorption as on getting the light through.
+Those are the first two pictures in \revisit{4}{a-noise-budget-for-a-photograph}{the gym experiment}. We're now interested in the other comparison, the two pictures at 1/1000. The expected number of electrons under each stitch is the same. The two exposures will differ a little by chance. Repeating the experiment ten times won't systematically give one setting more photons.
 
-\topic{why-shift-a-perfectly-centered-lens}{Why shift a perfectly centered lens?}
+\sketch{iso42-triangle}{Follow either route from the upper left. Going down changes the amount of light. Going across changes the setting used to record it. Only compare grain after matching the output brightness.}
 
-Imagine standing in the center of the sensor and looking back through the main lens. The bright opening will usually be centered over you. Walk toward a corner and look again. In many lens designs the opening is now off to one side. A bundle aimed straight down through the middle of a microlens is a poor model for what arrives here.
+The ISO number lets us predict how the camera will relate a metered exposure to the brightness we expect in the photograph. Double the number and, in the usual metering modes, the camera can aim for the same midtone with half as much light. Lock the aperture and shutter speed instead and you'll usually see the midtone get a stop brighter. Both observations are useful, but neither tells us which circuit moved.
 
-\sketch{chief}{The dashed boundaries mark the intended landing area. Moving the microlens toward the incoming bundle can bring the landing point back over the diode.}
+For still cameras, ISO 12232 distinguishes several ways of specifying sensitivity~\cite{isostd42}. A \emph{recommended exposure index} describes the exposure the manufacturer recommends for metering. A \emph{standard output sensitivity} relates exposure at the sensor to a specified level in the processed image. A saturation measurement asks how much exposure the camera can accept before it runs out of range. You can see why these are different questions by changing the tone curve. You can make a gray jersey lighter without moving the point at which the photodiode fills.
 
-A ray can reach the neighboring pixel before it is absorbed. Alternatively, the ray can be absorbed in the right pixel and the electron can wander into the neighboring one. Both are called \emph{crosstalk}. You can learn something about their photographic effect without knowing which route the signal took.
+That is also why ISO 800 on two cameras need not mean the same number of electrons per RAW code, the same noise, or the same number of stops above middle gray. We can measure all three. Let's start with the code.
 
-\sketch{mixing}{Send ten of a bright stripe's hundred electrons to a dark neighbor. The total still agrees with the original exposure.}
+\topic{what-happens-when-you-turn-the-iso-dial}{Where could we make the picture brighter?}
 
-A camera measuring the whole pair would call this a success. Someone trying to distinguish the stripes would disagree. This explains why we shall need a test with a pattern as well as a test with uniform light.
+Imagine trying to record a quiet conversation. There's a little traffic noise outside the room and a hiss from the recorder. You can turn up a quiet microphone signal before it reaches the noisy recorder, or turn up the finished recording in your headphones. Which would you do?
 
-\topic{following-light-through-the-stack}{Following light through the stack}
+Turning up the headphones makes the words, the traffic and the hiss louder together. A quiet preamplifier at the microphone can put the words well above the recorder's hiss. You still hear the traffic, because it came in with the words. And if someone suddenly shouts, the recorder can overload. This is the comparison that makes the demonstration by minutephysics~\cite{minute42} so useful for photographers.
 
-Suppose two sensors give identical readings when you point them at a uniformly illuminated wall. Mount the same lens on each, focus on a striped shirt at the edge of the frame, and one camera shows a gray patch where the other separates the stripes. Even if both sets of photodiodes have the same efficiency and the same spacing, the difference could lie in the few micrometers between the cover glass and the charge wells.
+\sketch{iso42-chain}{Follow the noise as well as the signal. A disturbance already present at the input grows with the signal. The recorder adds its own error after the analog gain. A digital lift enlarges both errors.}
 
-There are two questions hidden in our flat-wall measurement. Did an incident photon produce an electron somewhere in the array? If it did, did we give that electron the right address? We will trace the light through the layers over one pixel, follow the resulting carriers, and work out how an error in address becomes a loss of contrast. The last example uses that distinction to explain an unusual autofocus pixel.
+In the camera the number of photons that arrived has already varied from one exposure to the next. We also accumulate electrical errors as we go. The little transistor driving the column can contribute noise before a column amplifier. A sampling circuit or converter can add more after it. The amplifier itself has noise. The order matters more than what we happen to call the components.
 
-\topic{which-photons-enter-the-count}{Which photons enter the count?}
+Here's a deliberately small example. A difference between two folds produces a change of two millivolts. At the converter input suppose the reading wanders by about one millivolt rms. A difference twice the size of the uncertainty is going to be difficult to see. Multiply the file by eight after conversion. Now the gap in the file is eight times wider, but the readings wander eight times as far. The folds are still only two standard deviations apart.
 
-Consider 100 photons incident over the footprint of one red-filtered site. Suppose 70 pass the filter and coatings, 60 enter active silicon under that site, 50 are absorbed there and 46 carriers reach the intended diode. The external efficiency for this site and wavelength is 46\%. The collection efficiency of the absorbed population in that volume is 92\%. Suppose six more photons pass the red filter but produce electrons in the next pixel, under a green filter. Counting all 52 electrons together hides two mistakes. Six of them have been assigned to the wrong place and to the wrong color.
+Instead, let a quiet amplifier multiply the voltage by eight before that last source of uncertainty. The difference reaching the converter is now sixteen millivolts. Its own error is still about one millivolt. We have substantially improved our ability to measure the folds, provided the two millivolts were a reliable record of them in the first place.
 
-Imagine drawing a square around our pixel on a plan of the array. Its width is the pixel pitch, the distance from one site center to the next. Inside the square, the photodiode has to leave space for other structures. If the sensitive region covers only half the square, would that limit our efficiency to fifty percent? It would for straight, normally incident rays that simply stop when they encounter anything outside that region. A transparent curved surface above the square can change the answer.
+\sketch{iso42-ruler}{In this intentionally coarse converter, two input voltages round to the same code. Enlarging that code later gives two equal numbers. Amplifying the voltages first can place them on different steps.}
 
-Geometric fill factor is the projected fraction of a cell occupied by its photosensitive region. Effective optical collection can exceed that fraction because a microlens redirects light. It can also fall below it for oblique incidence. In a camera, measure the response as a function of angle, wavelength, aperture and field position~\cite{h1,a15}.
+\topic{inside-the-iso-amplifier}{What does the ISO control actually switch?}
 
-\topic{the-route-through-a-front-illuminated-pixel}{The route through a front-illuminated pixel}
+We can now put a circuit in place of the microphone. Start at the column wire in \revisit{8}{how-the-column-acquires-its-charge}{the 4T camera}. The source follower has already turned the voltage on the measuring node into a voltage the wire can carry. We want to enlarge the change between the reset and signal levels. One way to do that uses a programmable amplifier in the column.
 
-The side of the wafer on which transistors and their connections are made is called the front. In a front-side illuminated sensor, or FSI sensor, light approaches from that side. Looking down from the camera lens, we may first encounter a tiny lens covering the site, then a color filter, then a stack of insulating material with several levels of metal lines embedded in it. Only after threading a way between those lines does light reach the silicon.
+\sketch{pga43}{A simplified column amplifier, shown during measurement. The orange connection selects extra feedback capacitance. The reset switch above it is open. All voltages are changes about a steady operating point.}
 
-The microlens bends the incoming bundle toward an opening in the wiring. A transparent channel with a higher refractive index than its surroundings can help guide light down through the insulator. The difficulty is much like looking through a deep window recess from an angle. Even if the window looks wide open from straight ahead, one wall of the recess can hide much of it from the side. Adding another metal layer for electrical routing can make that problem worse.
+The triangle is an amplifier with two inputs. It changes its output until the voltage at the minus input is very nearly the fixed voltage at the plus input. A capacitor from the output back to the minus input lets the output influence that voltage. We call this connection \emph{feedback}. First select the gain, close the reset switch to establish a starting level, then open it. We'll ignore switching errors for the moment.
 
-\topic{what-changes-when-we-illuminate-the-back}{What changes when we illuminate the back}
+Let the column voltage fall by 10 millivolts after charge transfer. The left plate of the input capacitor follows the column. Its other plate sits at the minus input, which the amplifier holds almost steady. Hardly any current enters that input. To balance the change in charge on that plate, the output must rise enough to put the opposite change on the feedback plate connected to the same point.
 
-In backside illumination, abbreviated BSI, the wiring can stay where fabrication put it. The manufacturer supports the finished structures, thins the silicon from the opposite side and prepares that newly exposed surface to receive light. The color filters and microlenses now face a route into the silicon that avoids the front wiring. Looking from the camera lens, you encounter the absorbing material before the metal.
+The charge change on a capacitor is capacitance times voltage change. In our ideal amplifier the two changes sum to zero, so the ratio of capacitances sets the voltage gain~\cite{tc},
 
-Why go to the trouble of thinning? Chapter 2 gave us two reasons. An electron generated far from the collecting field can recombine or diffuse sideways. Many blue photons are absorbed very near the new surface, making its electrical quality particularly important. Treating the surface to reduce active defects is called passivation. The designer must also leave enough absorbing thickness for red and near-infrared photons, some of which would traverse a very thin film. Backside illumination specifies a direction of entry. A separate choice, discussed in Chapter 11, is whether to bond an additional wafer of electronics underneath~\cite{h112}.
+\begin{equation} C_{\rm in}\Delta V_{\rm in}+C_f\Delta V_{\rm out}=0,\qquad A=\left|\frac{\Delta V_{\rm out}}{\Delta V_{\rm in}}\right|=\frac{C_{\rm in}}{C_f}.\end{equation}
 
-\plot{stack}{Sections from the incident-light side downward. In the two-layer pixel example, active pixel devices have moved to a dedicated plane. The photodiode plane can retain transfer structures.}
+Close the gain switch. The two feedback capacitors add to 800 fF, matching the 800 fF at the input. A ten millivolt change at the input now gives ten millivolts at the output. Disconnect 700 fF of the feedback capacitance before the next reset. Now a 100 fF capacitor has to balance the same charge. It takes an 80 millivolt change at the output. That's where the factor of eight came from. The minus sign describes the reversal in voltage direction. We can choose the subtraction order to report a positive brightness.
 
-\topic{why-the-corners-of-the-sensor-are-different}{Why the corners of the sensor are different}
+These are teaching values. The two switch positions illustrate one way a camera could implement a gain step. You can't infer the actual capacitor values in your camera from its ISO labels. Later in this chapter we'll move a switch into the pixel itself. Watch what happens to noise from the source follower when we move the gain ahead of it.
 
-A lens whose opening is large in relation to its focal length is often called a fast lens because it admits enough light to allow a shorter exposure. The f-number expresses the focal length divided by the apparent diameter of that opening. Chapter 17 develops this geometry. For now consider one point near the corner of the scene. Rays from it can enter through different parts of the lens opening and converge on the same point of the image. A convenient representative is the chief ray, which passes through the center of the aperture stop, the opening limiting the bundle. At the sensor it can be appreciably tilted relative to the surface normal, the line perpendicular to the chip.
+There are several places a real camera can change the scale. Start at the voltage produced by one electron on the floating diffusion. We called its magnitude $G_{\rm FD}$ in \revisit{8}{how-an-electron-becomes-a-voltage}{the pixel circuit}. Follow that change through a source follower of voltage gain $g$, then an adjustable analog gain $A$. If one step of the analog-to-digital converter is $\Delta V$ volts, the system gain in digital numbers per electron is approximately
 
-If you look into the lens from the sensor side, the image of the limiting opening is called the \emph{exit pupil}. A corner pixel sees it off to one side. Draw a line back toward its center and you have the image-side chief ray. Draw lines toward its rim to get the spread of directions a microlens must accept.
+\begin{equation}K=\frac{G_{\rm FD}\,g\,A}{\Delta V}.\end{equation}
 
-\sketch{pupil-corner}{Looking back toward the lens. The same exit pupil sends a centered bundle to the middle and an inclined bundle to the corner. A split detector can also keep track of which side the rays came from.}
+For the window pixel in Chapter 8 each electron gave us 50 microvolts on the node. The follower passed on 85 percent. For easy arithmetic, choose a converter step of 170 microvolts. At unity amplification four electrons move us one code. At fourfold amplification each electron moves us one code. Our 900-electron packet is now worth 900 steps above black instead of 225.
 
-Measure the angle of the ray from the perpendicular, first in air and then in the layer it enters. Inside a transparent layer of refractive index $n$, Snell's law gives $\sin\theta_{\rm layer}=\sin\theta_{\rm air}/n$ for a flat boundary from air. Picture a right triangle with vertical side equal to the layer thickness $h$. Its horizontal side is the distance the ray travels sideways while crossing the layer. Thus
+A change in the size of a converter step can also change $K$. And the manufacturer can multiply the codes digitally, leave instructions for the RAW developer, or combine several of these operations. The label on the dial rarely gives us the breakdown. In particular, an eightfold change in ISO does not guarantee an eightfold change in $A$.
 
-\begin{equation}\Delta x=h\tan\!\left[\arcsin(\sin\theta_{\rm air}/n)\right].\end{equation}
+\study{What if the video camera shows gain in dB?}{On the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{amplitude scale}, 6 dB is about twice the voltage and 18 dB is about eight times. Three extra stops of light also make the signal eight times as large, but now you have eight times as many electrons. Zero dB names a reference setting in that mode. The camera can already be amplifying internally.}
 
-For $h=2\um$, $n=1.5$ and $\theta_{\rm air}=30^\circ$, the walk is $0.707\um$, almost an entire small pixel. Offsetting the microlens toward the incoming chief ray can help. The real stack has curved interfaces, wavelength-dependent indices and a cone of rays. A fast lens supplies a wider cone than a slow lens with the same chief ray. A fixed offset cannot optimize every lens an interchangeable body might accept.
+\topic{what-can-early-gain-buy}{How much noise can early gain remove?}
 
-A lens is \emph{telecentric on the image side} if the chief rays arrive perpendicular to the sensor even in the corners. That makes the microlenses' job easier. The rays coming through the rim of the pupil still arrive at an angle, though, and the glass in front of the sensor changes where those rays come to focus. Replacing a camera's cover glass can therefore affect corner sharpness with certain lenses even after ordinary refocusing.
+Take the jersey into the studio and turn down the light until a particularly dark thread yields 16 electrons on average. We'll use a teaching camera with a fairly noisy last stage so that the differences are easy to see. When we photograph the pianist in Chapter 15, we'll use this readout and put a thread with the same brightness on her jacket.
 
-Even a well-designed offset corrects only the intended bundle of incoming directions. Stopping the lens down cuts away some of the more oblique rays. If a corner color cast changes with aperture, angle-dependent transmission through the stack is worth investigating alongside the lens itself.
+Think of a ruler with the divisions marked in electrons. The electronics before the adjustable amplifier contribute one electron rms of read noise. At unity gain, the uncertainty of the electronics after the amplifier covers eight more divisions rms. Turn up the amplifier by a factor of eight and the divisions arriving at the measuring circuit are eight times farther apart. Its error now covers just one division. That is what it means to refer a noise measurement back to the input.
 
-Take the one-stop corner falloff literally. Eight expected electrons have become four. Applying a lens profile multiplies the corner signal by two, bringing its average back to eight. The photon noise becomes twice the square root of four, or four electrons on the corrected scale. The center had only 2.8. Three electrons of read noise at the edge have become six. A smooth blue sky may show this as grain that increases towards the corners.
+\sketch{iso42-budget}{Read each bar as a sum of variances. The light and early electronics contribute the same amount each time. Only the last contribution shrinks. At right the square root gives the visible spread in electrons.}
 
-\sketch{ex-corner}{A profile makes the mean tones match. The whiskers include shot noise and three electrons of read noise. The noisier corner can remain visible after correction.}
+Let's name the early and late read contributions $r_1$ and $r_2$, both in equivalent electrons at unity gain. For a fixed front end, a linear amplifier and independent errors, the read variance at gain $A$ is
 
-To investigate, try the same focal length wide open and two stops down. Lengthen the shutter time by a factor of four to match the center. Compare the uncorrected corner-to-center ratios in each color channel. Lens vignetting often eases when stopped down. A persistent color cast suggests checking the angle of the light at the sensor as well. Two lenses of the same focal length can have different exit pupils, so their rays needn't meet the corner microlenses at the same angles.
+\begin{equation}r_{\rm in}^2=r_1^2+\frac{r_2^2}{A^2}.\end{equation}
 
-\topic{two-ways-to-give-an-electron-the-wrong-address}{Two ways to give an electron the wrong address}
+\sketch{noise43}{Compare one dark thread at the same exposure. The last two settings give the same mean output. In the digital push the noise added late in the circuit also gets multiplied by eight.}
 
-Suppose a photon passes the red filter and then crosses the boundary into the silicon under a green-filtered neighbor. If that neighbor collects the electron, it reports a red photon as part of its green response. This is optical crosstalk. Alternatively, the photon might be absorbed squarely under red and the electron might diffuse across the boundary before collection. That is electrical crosstalk. Both processes can produce exactly the same wrong number in the file.
+Read across the bottom two rows. The shot fluctuation of four electrons and the early read error of one electron have grown by exactly the same factor as the signal in both. Only the late error differs. Divide the output spreads by eight to compare both files in equivalent electrons. We add independent errors by their variances, so the result is exactly what the equation above predicts.
 
-A focused spot scanned across a cell measures their combined effect. Varying the wavelength changes the depth of generation, while changing the electrical bias can alter the subsequent drift. Together these measurements can help constrain a model of how much mixing happens at each stage. One intervention can influence both stages.
+We include the amplifier's own input noise in the first term when it is approximately constant. The second can include rounding if the step error behaves like independent noise. The model needs measured values at each setting when the circuit changes. A fixed offset or a stripe tied to a column also deserves its own treatment.
 
-One way to keep both the light and the electrons on the right side of the boundary is to etch a narrow trench between pixels. This is \emph{deep trench isolation}. The change in refractive index can turn light back into the pixel, and the trench obstructs electrons diffusing sideways. The choice of filling determines how much light the wall reflects or absorbs. Etching also exposes new surfaces. Unless those walls are treated, defects can release electrons in darkness. Some trenches stop short of the front circuitry. Extending them all the way through can force changes to the wiring and the electric field~\cite{dt}. At a fixed trench width $w$, the rough available area fraction $(1-w/p)^2$ falls rapidly with pitch $p$. At $w=0.10\um$ that estimate falls from 90.3\% at $2\um$ to 76.6\% at $0.8\um$.
+The \revisit{4}{a-noise-budget-for-a-photograph}{noise budget} gives the total variance in our short exposure as $N+r_{\rm in}^2$, with mean signal $N$ in electrons. At unity gain the spread in the dark thread is $\sqrt{16+1+64}=9$ electrons. At eightfold gain it's $\sqrt{16+1+1}=4.24$. If we could remove every last bit of noise after the amplifier, we'd get $\sqrt{17}=4.12$. That's a very small additional improvement.
 
-\plot{cross}{Response to a point at the central site for an illustrative nearest-neighbor mixing kernel. The total signal stays fixed while the contrast of fine patterns falls.}
+Look now at the white number on the jersey. Suppose it gives 4,000 electrons. The two spreads are about 63.8 and 63.3 electrons. The very same change that transformed the dark thread has hardly touched the white number. And the bright clock may have become unreadable. We need to put a price on that.
 
-\topic{how-much-of-the-shirt-pattern-survives}{How much of the shirt pattern survives?}
+\topic{iso-invariance-and-headroom}{When should I stop turning up ISO?}
 
-Let the true signal alternate between 100 and zero along a row, one bright stripe and one dark stripe for every two pixels. Let each site give eight percent of its signal to the neighbor on each side and keep 84 percent. A bright site now records 84. A dark site receives eight from the left and eight from the right, giving 16. The mean remains 50, but the difference has fallen from 100 to 68. On the wall, where every site had the same neighbors as itself, there would have been no change at all.
+Give this camera 4,000 usable converter steps above black and a unity-gain scale of ten electrons per step. Assume the diode and the measuring node can both handle at least 40,000 electrons. With the amplifier at unity we can represent 40,000 electrons. At eightfold gain it takes just 5,000 electrons to reach the last code. At sixteenfold gain a patch of 2,500 electrons does it. Now we've lost the number on the jersey.
 
-If we know that eight percent leaks each way, restoring a difference of 68 to 100 seems easy. But that correction also magnifies any noise added later. Would we have to apply the same correction to a much broader stripe? Save the numbers 84 and 16 for \revisit{20}{how-neighbors-reduce-the-contrast-of-a-stripe}{the contrast calculation}.
+\sketch{iso42-knee}{The two right columns describe different parts of the same picture. Follow the thread noise down the page. Then find the last setting that can still record a white number giving 4,000 electrons. The clock gives 32,000.}
 
-\topic{when-a-ray-drawing-is-insufficient}{When a ray drawing is insufficient}
+Suppose you have no interest in the clock. Of these settings, eightfold amplification looks very attractive. Suppose instead this is the photograph that has to show how little time was left when the player jumped. I would leave the amplifier at unity gain to keep the clock legible, even if the jersey looks a little rougher.
 
-A pitch of $0.8\um$ is only about one and a half green wavelengths in air. At that scale the wave from Chapter 1 can spread at an opening and interfere with reflections from nearby structures. A practical calculation needs to determine where the electromagnetic field deposits energy and, separately, where the carriers generated at each location end up.
+Use the \revisit{5}{first-clipping-limit}{headroom calculation} on the clock. At unity gain it has only $\log_2(40{,}000/32{,}000)=0.32$ stop left. At eightfold gain the white number has that same small margin. A third of a stop more light will use it up. That's why a test that just avoids the blinkies on a seated player can fail when the player stands up under a spotlight.
 
-Start with the color pattern that repeats across the array, such as the four sites in a Bayer square. Solving Maxwell's equations for the light in this structure gives us an electric field at each point. To find out where the light actually gives up energy, we also need a property of the material. In a passive nonmagnetic material represented by a complex relative permittivity $\epsilon_r$, the imaginary part describes absorption for the $\exp(-i\omega t)$ convention. With peak field amplitude $E$ and vacuum permittivity $\epsilon_0$, the local time-averaged absorbed power per volume is $\omega\epsilon_0\operatorname{Im}(\epsilon_r)|E|^2/2$. Dividing by photon energy gives an absorption rate per volume. Weight it by the chance of reaching each diode, or use it as a source in a device calculation of drift and diffusion. High intensity in an electrically inaccessible region contributes little to a photograph.
+In the converter-limited region every doubling of analog gain costs a stop of highlight room. If a 20,000-electron photodiode were the first limit at unity, however, going from unity to twice the gain would still leave 20,000 usable electrons. This is why a rule that trades one stop for one stop needs a circuit and an operating range attached to it.
 
-\topic{how-a-curved-collection-path-helps-autofocus}{How a curved collection path helps autofocus}
+We can also see why some cameras are called \emph{ISO invariant}. Suppose the later stages already contribute very little. At fixed exposure the shadow noise after a careful RAW lift can be almost indistinguishable from the result at the higher setting. You might get this behavior from ISO 800 upward on a camera that behaves quite differently between 100 and 800. It's a description of a comparison over a range, in a particular mode, at a particular brightness.
 
-A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 12 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
+Open the \emph{Shadow Improvement} chart on Photons to Photos~\cite{shadow42}. Unlike the \revisit{5}{reading-photons-to-photos}{range curve}, this one measures the change in shadow performance relative to the camera's base ISO. Compare the heights at the two settings you intend to use. A nearly flat interval is a reason to try the matched RAW test. A jump is a reason to test either side of it. To see why the total range can fall while shadow quality improves, look back at the clock. We cleaned up a dark thread but gave up a much larger stretch at the bright end.
 
-Try comparing two views of a perfectly horizontal shelf. Sliding one view sideways hardly changes the edge. Sliding it vertically makes the mismatch obvious. A camera that can compare views in both directions has a better chance of finding detail it can use for focus. Rotating the entire pixel layout by 90 degrees sounds simple. It can change metal lengths, the neighborhood of a source follower and the coupling between TX and FD. A small periodic mismatch can then appear as a repeating texture in otherwise uniform RAW images.
+\topic{changing-the-voltage-produced-by-an-electron}{Could we turn up the signal before the first transistor?}
 
-Shirahige and colleagues~\cite{af} study a twisted photodiode structure that changes the relationship between the backside collection regions and the front-side storage arrangement. Remember the two green positions in each Bayer square. In this design the pixels that measure vertical displacement occupy one of those positions. The transistors and isolation structures on the front can keep the same pattern at both. A p-type separating region and a controlled opening guide carriers between the two sides. The design problem becomes three-dimensional. Light entering at one lateral position has to reach its designated front-side store along a path that may bend.
+Follow the wire back from the amplifier. One source of error we couldn't do much about was the noise of the source follower ahead of it. Could we give that transistor a larger voltage to begin with? This is the idea behind \emph{dual conversion gain}, often abbreviated DCG. You may see the two settings described as high and low conversion gain, HCG and LCG.
 
-The authors use an optical simulation to determine where light deposits energy and device simulations to investigate whether carriers from those locations actually reach the intended storage node. This division of labor matters. A high simulated optical intensity in one half of a pixel establishes where pairs are generated. It says nothing by itself about whether an electron can pass the opening or becomes trapped near a potential saddle.
+Take two photographs of the same dim sleeve. Each time we transfer 100 electrons to the floating diffusion. In one photograph a switch connects a second capacitor to that node. In the other it stays open. A hundred electrons on the smaller capacitance produce the larger voltage change. If the follower has the same voltage uncertainty each time, it's easier to measure the small packet with the switch open.
 
-Imagine illuminating this pixel from a sequence of directions $\theta$, recording the left and right signals $L$ and $R$. We would like to describe how strongly the pixel distinguishes directions even if the total intensity changes. Dividing the difference by the sum gives
+\sketch{iso42-switch}{Two separate exposures of equal strength. The smaller node has three times the voltage change per electron. On the right, the connected capacitor makes room for three times the charge at a given voltage limit.}
 
-\begin{equation}D(\theta)=\frac{L(\theta)-R(\theta)}{L(\theta)+R(\theta)}.\end{equation}
+With the switch open the effective capacitance $C_H$ includes the floating diffusion and the devices already attached to it. Close the switch and both capacitors undergo the same voltage change. The charge needed for that change is the sum of what each capacitor would take separately. If the additional capacitance is $C_X$, then $C_L=C_H+C_X$ in our idealization.
 
-For matched halves illuminated by a symmetric cone we expect a zero near the intended chief-ray angle. A steeper local slope gives a larger change for a small angular perturbation. Suppose each half initially has 1,000 electrons. The difference has shot standard deviation $\sqrt{2000}$ and the normalized difference near balance has standard deviation about 0.0224. With a slope of 0.04 per degree, one pair would give about 0.56 degree uncertainty in this simplified angle experiment. In a camera we compare many samples to measure the displacement between two views of the scene. We still need the lens geometry to turn that displacement into a focus adjustment.
+\plot{dcg}{Switchable conversion gain. The auxiliary capacitor is initialized with the measuring node. One switch setting is held for the entire reading in this chapter.}
 
-If ten percent of each half leaks symmetrically into the other, the sum stays fixed while the difference shrinks by a factor 0.8. The angular slope falls by the same factor. A conventional flat-field efficiency test could miss nearly the entire failure. An angle sweep on both sides of the array, repeated at several wavelengths, is a better diagnostic.
+For a charge of magnitude $Nq$ the voltage excursion is $Nq/C$. The subscripts name the conversion gain, so the smaller capacitor gets the $H$. Include the capacitance of the open switch itself in a real design. Assume one volt of linear swing and a fixed voltage noise of 100 microvolts rms at the node. The third column below is the largest packet that fits the measuring node. The final column expresses that voltage noise in electrons.
 
-\problem{Suppose a site keeps half its signal and gives a quarter to each neighbor. What happens to alternating sites of 100 and zero?}{The bright sites retain 50. The dark ones receive 25 from each side. Every site reads 50. Knowing the mixing fractions cannot distinguish this fabric from a gray wall.}
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Effective $C$&$\mu$V/electron&Ceiling at 1 V&Noise in electrons\\\midrule 2 fF&80.11&12,483&1.25\\6 fF&26.70&37,449&3.74\\20 fF&8.01&124,830&12.48\\\bottomrule\end{tabular}\end{center}
 
-\topic{a-back-illuminated-pixel-with-two-separate-design-problems}{A back-illuminated pixel with two separate design problems}
+Why include a third row in a table about a two-position switch? A designer can choose how much capacitance to add. Starting at 2 fF, adding 4 fF gives the second row. Adding 18 fF instead gives the third. We can compare the consequences before laying out the switch.
 
-Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 14 we will follow the same device through a bright exposure.
+At 2 fF the signal from a 20-electron fold is 1.60 millivolts. A 30,000-electron window would need 2.40 volts. At 6 fF the window fits at 0.80 volt, while the fold gives about 0.53 millivolt. If the photodiode can hold only 20,000 electrons, the window has already lost information in all three designs.
 
-We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
+Use the \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{same-setting rule} on the table. The ceiling divided by noise is about 10,000 in every row. Pair the smallest noise with the largest ceiling and you would claim ten times as much range. Which shot did that? To claim both benefits for one picture we'd have to keep two readings. \revisit{15}{how-can-a-pixel-be-read-twice}{Chapter 15} shows how a camera can do that.
+
+\topic{design-1-choose-one-gain-and-keep-one-reading}{At what point does the camera choose the gain?}
+
+For one ordinary DCG implementation the camera decides which switch position to use before transferring the charge. Set the switch, reset the node, sample its starting voltage, open the transfer gate and sample the signal. Leave the switch alone throughout. The reference and signal give us one difference, hence one estimate of brightness. Every pixel in our example uses that same setting for the frame.
+
+You may never see a switch in a menu. Turning up ISO can trigger it automatically. Imagine an engineer increasing the column gain in steps and then switching to the smaller sense node. She can turn the column gain back down at the same time so that the image continues to brighten smoothly from one ISO setting to the next. The noise referred to the input can jump downward even while the meter behaves exactly as you expect.
+
+\sketch{iso42-step}{In this hypothetical camera the change from ISO 400 to 800 triples the voltage per electron while the column gain falls. The overall scale still doubles. Follow the contribution of the follower noise at the bottom.}
+
+To read the last row, suppose the follower has unity voltage gain and contributes 75 microvolts rms in both settings. Divide that error by 25 microvolts per electron on the left, then by 75 on the right. Its contribution falls from three electrons to one. The column amplifier multiplies this error and the signal together, so we can leave its gain out of this particular calculation.
+
+On \revisit{5}{which-noise-chart}{the read-noise graphs} such a change could give us a step. A change of amplifier or processing can also give us one. ZWO explicitly identifies the switch to high conversion gain at setting 100 on the ASI2600 Pro~\cite{zpro}. In \revisit{11}{testing-a-gain-transition-on-the-imx571}{Chapter 11} we'll test that camera. Its gain control uses its own scale, so don't read the number as ISO 100.
+
+\topic{one-setting-per-shot-what-does-dual-base-iso-give}{What do two base ISOs give the photographer?}
+
+You've been hired to film a rehearsal. The stage is bright during the afternoon setup and dim during the evening performance. On a Panasonic Lumix S1H the menu offers \emph{Dual Native ISO}. V-Log is a recording profile that uses a logarithmic curve to fit a wide range of brightnesses into the video signal. In that profile the two bases are 640 and 4000. You can select the lower or higher range or let the camera choose~\cite{pan,panset}. Which would you use for the evening?
+
+\sketch{iso-takes}{The afternoon and evening clips each have one selected base. Both the dark jacket and the bright window are recorded at the base in effect during that take.}
+
+A base ISO is a reference operating point for a recording mode. A second base gives the camera another way to handle a different light level. It can involve a change in conversion gain or a different readout path. The name on the menu describes the choice available to us. The circuit diagram describes how the manufacturer implemented it.
+
+You may hear this called \emph{dual gain ISO}. Why build another starting point if we can already turn up an amplifier? Imagine you want a total scale of 150 microvolts per electron in the camera we just drew. We can reach it from the 25-microvolt node with sixfold column gain, or from the 75-microvolt node with twofold gain. The converter sees the same signal in either case. The follower contributes three electrons of uncertainty in the first case and one in the second. This is a useful reason to offer a high range. The smaller node may also fill sooner, which gives us a reason to keep the low range. This example explains a design choice without assuming that Panasonic uses these particular circuits.
+
+For a fair test before the concert, record a few seconds of the same jacket and window at each base. Use steady light, lock aperture, shutter time, frame rate and white balance, and use the same conversion from V-Log to your display for both clips. In the editor, adjust the clips until the jacket looks equally bright in each. Compare the folds and check how much color you kept in the sky. The higher base may be useful long before the whole room looks dark, particularly if the part of the subject you care about lies in deep shadow.
+
+If you followed the meter from 1/80 at ISO 640 to 1/500 at ISO 4000, you'd have changed the light by a factor of 6.25, about 2.64 stops. A fold giving 100 electrons on the first take would average only 16 on the second. Even if read noise fell from four electrons to one, the signal-to-noise ratio would go from $100/\sqrt{116}=9.28$ down to $16/\sqrt{17}=3.88$. Those noise values are illustrative. At a fixed 16 electrons the same read-noise improvement would take you from $16/\sqrt{32}=2.83$ up to 3.88. The two tests can lead you to opposite recommendations.
+
+Now delete the first clip. Could you get its lower-base measurement back from the second? The ability to select a base gives you no such promise. The same reasoning applies to \emph{triple base ISO}. Canon lists 800, 3200 and 12800 for the EOS C400 in Canon Log 2, Canon Log 3 and RAW recording~\cite{c40042}. In a single take you may be using just one of those operating points. Count the alternatives in the menu separately from the measurements the camera keeps.
+
+\topic{what-if-the-iso-number-is-metadata}{What if I can change ISO in my RAW editor?}
+
+The ISO slider in a RAW processor can do an excellent job of making a dark recording look right. It can even reproduce exactly what the camera would have done if the camera's adjustment was itself just an instruction to the renderer. Try dragging it down on two neighboring highlights that both reached the final RAW code. They darken together. No instruction in the file tells the editor how much brighter one originally was.
+
+There are recording systems where an instruction really is the point of the control. In RED's KOMODO documentation, the R3D recording keeps RAW data independent of RGB adjustments such as ISO and saves the look as metadata~\cite{red42}. If you also save a finished video from that shoot, the camera may already have applied those adjustments to its pixels. Always ask which recording you're comparing.
+
+In Sony's \emph{Cine EI} workflow, keep the base fixed and change the exposure index used to monitor the shot~\cite{ei42}. Set the index a stop lower. The monitor looks darker. If you open the iris a stop to restore the face on the monitor, the recorded shadows receive twice the light. If you leave the iris, lighting, filtration and shutter alone, you've made a different monitoring decision with the same light. An automatic base switch would complicate the test, so check the mode first.
+
+Even the base numbers can change when you choose another profile. The S1H lists 100 and 640 in its normal range and 640 and 4000 for V-Log~\cite{panspec42}. You can't deduce the voltage gain from those ratios. Log recording places middle gray and reserves room for highlights according to the intended rendering and exposure practice. Keep the profile fixed when testing a gain transition.
+
+\topic{choosing-an-iso-at-the-camera}{How I would set the camera for the second half}
+
+At the gym I would first choose the shutter time that gives me the motion I want, then an aperture that leaves enough of the play in focus. If I change seats and go from 85 to 200 mm, I check the shutter again. For the same angular movement the image now travels farther on the sensor. If I can get more useful light without sacrificing the picture, that comes first.
+
+Manual exposure with Auto ISO is convenient when a player moves between pools of light. I can hold the shutter and aperture and let the meter choose a starting ISO. A white jersey filling the frame can persuade it to darken the picture. A dark stand behind the player can do the reverse. Use exposure compensation if the mode permits it, then check a test frame for the highlights that matter. The meter has no way to know whether you need the time on the clock.
+
+If the light is steady I often lock ISO as well. I want enough early gain for the shadows, room for a white sleeve moving into the brightest patch, and a preview I can use. When the next stop brings almost no improvement in a matched RAW test, I prefer to keep the headroom. For a JPEG I intend to send straight from the camera, I give more weight to the finished brightness because a large lift later can expose the effects of the tone curve, compression and noise reduction.
+
+\study{A test worth doing once for each camera}{Make pairs at whole ISO stops. Take extra pairs just above and below any abrupt change. Include a gray card, a textured dark fabric, a white towel and a small bright light. Keep the light steady and stay in one RAW mode. Match midtones after black subtraction in a linear workflow, then use the same rendering. Keep sharpening and noise reduction fixed. Check the towel one color channel at a time. The \revisit{11}{what-the-camera-writes-to-the-file}{red flower} shows why the preview alone can mislead you.}
+
+Repeat the important pairs in the electronic shutter or video mode you actually use. Intermediate or extended ISO values can include digital scaling. An extended low setting can even invite more exposure at an unchanged analog setting, followed by a digital reduction. In that case a bright cloud might clip sooner than you expect from the preview. The measured gain, usable clipping point and shadows matter more than whether a setting has a familiar round number. Lab 12 gives you a camera whose noise and limits you can change before doing this test on your own.
+
+\problem{The white number gives 4,000 electrons and you want one stop of safety for the player running into brighter light. Which of our gains of one, two, four, eight or sixteen would you choose?}{Allow for 8,000 electrons. At fourfold gain the ceiling is 10,000. At eightfold it's only 5,000. Four is the largest setting in this list that leaves the requested margin. For the thread, its spread is $\sqrt{16+1+4}=4.58$ electrons. The remaining gap to the eightfold result is small.}
+
+\topic{concert-exposure}{Blown highlights and shadow noise at a concert}
+
+Now take the same test to a concert. You're shooting a pianist against a bank of windows. With an 85 mm lens at f/2.8, 1/160 second and ISO 800, her face looks right. On playback the highlight warning flashes over the cafe sign across the street. You dial in a stop of negative exposure compensation. The sign comes back, the face looks too dark, and when you lift the shadows in the RAW file the pinstripes in her black jacket disappear into the noise.
+
+Before going any further, check the EXIF data for the second frame. Did the shutter go to 1/320, did the aperture close to f/4, or did Auto ISO drop to 400? All three could give you a darker preview. Only two of them normally cut the light reaching the sensor in half. And only one of them will also help freeze her fingers.
+
+You may already know which shot you'd deliver. I'd happily let a reflection on a piano key blow out. If the name of the cafe tells the story of the venue, I want it legible. If it's a distraction I'd happily sacrifice that too. What I want from a better sensor is more freedom to make those choices when I edit.
+
+\sketch{ex-controls}{Compare the second frame with the first. Each row changes one setting. The percentages describe the light collected from a stationary patch of the jacket.}
+
+Make a controlled comparison, the way we did with the jersey. Keep the lens at f/2.8 and the shutter at 1/160. Lower ISO to 400. The preview darkens, but this time the letter is still missing in the RAW file. Restore ISO 800 and try 1/320 instead. Now the letter has a clean edge. What does this tell us about where the first exposure went wrong?
+
+\sketch{p3-scene}{Look at three places in the same photograph. The sensor must distinguish nearby dark tones, keep bright tones distinct and put the moving finger in the right place.}
+
+For the arithmetic we'll round 1/160 and 1/320 second to six and three milliseconds. Assume the pianist holds still for the first pair and the stage lighting is steady. Our example camera has invented but consistent limits. We can change its design and shoot the same photograph again.
+
+\topic{are-the-highlights-really-blown}{Are the highlights really blown?}
+
+Say the exposure is six milliseconds. A dark stripe of the jacket supplies an average of 16 electrons to one pixel. Across the street, two neighboring parts of the sign would supply 24,000 and 32,000 electrons to their respective pixels if we could keep them all. The difference between those bright regions draws the edge of a letter.
+
+Our photodiodes can each hold 20,000 electrons. Once a diode fills, we send the excess to a drain. What will we read at the two bright sites? In both cases we find 20,000. The camera has lost the edge of the letter. We could write the two numbers into a file with twice as many bits, darken the image on a computer or fit a more precise voltage meter. We would still start with two identical numbers.
+
+Try dragging Highlights all the way down. A white patch turns uniformly gray. Lowering the gain could have helped with a clipped amplifier, as it did for the gym clock. Here the edge was missing before the voltage reached that amplifier.
+
+There is a good reason to check a RAW file before trusting the blinkies. Many cameras judge the rendered preview. The white balance and tone curve can push a channel to white even when the underlying samples are distinct. In that case the letters really can come back when you reduce exposure in the editor. \revisit{11}{what-the-camera-writes-to-the-file}{Chapter 11} shows how to tell the two cases apart.
+
+\sketch{p3-limit}{Each bar ends where collection would have ended in a deep enough well. The part beyond the vertical line goes to the drain. Only the green part reaches our meter.}
+
+Let's halve the exposure. At three milliseconds the two white regions supply 12,000 and 16,000 electrons. We have recovered the edge quite easily. We also halved the time available to collect light from the jacket. Its dark stripe now gives us eight electrons on average. Is that enough?
+
+\topic{why-does-lifting-the-shadows-reveal-so-much-noise}{Why does lifting the shadows reveal so much noise?}
+
+Suppose the neighboring stripe reflects 50 percent more light. At the longer exposure the two means are 16 and 24 electrons. At the shorter exposure they are 8 and 12. If the chip could repeat these counts exactly we could separate the stripes in either photograph.
+
+The shorter exposure leaves the face a stop underexposed for our original rendering. Add that stop back in the RAW converter. The face recovers. Does the weave?
+
+Give our camera three electrons of rms read noise. From \revisit{4}{a-noise-budget-for-a-photograph}{the noise budget}, the darker stripe alone has a spread of $\sqrt{8+3^2}\simeq4.1$ electrons. That is already as large as the entire four-electron difference we want to see.
+
+\sketch{p3-shadows}{The dots mark average readings for two adjacent stripes. Each whisker extends one standard deviation to either side. With less light the centers move closer together faster than the whiskers shrink.}
+
+Both stripes fluctuate. Using \revisit{4}{estimating-brightness-from-a-single-count}{the test for two patches}, the spread of their difference is $\sqrt{8+12+2(3^2)}\simeq6.2$ electrons. A single pair is poor evidence for a four-electron edge. A stripe running the length of a sleeve is easier. We can follow it over many pixels. A short frayed thread may disappear altogether.
+
+In \revisit{10}{what-can-early-gain-buy}{the jersey test}, early gain helped a small signal survive noisy electronics. Even a perfect amplifier here would leave us with the shot fluctuations of eight and twelve electrons. We'd like to keep the full six milliseconds for the jacket.
+
+Here's the puzzle. The \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{engineering span} of this camera is 12.7 stops. The brightest part of the sign sends only 2,000 times as much light as the dark stripe, about 11 stops. Why are we struggling with a scene that apparently fits?
+
+The lower reference asks whether we can detect a signal against darkness. The photograph asks whether we can tell two similar dark signals apart. At the exposure that saves the sign we may see a jacket perfectly well and still miss the weave. A camera designer has to ask what detail the photographer wants to preserve at each end of the range.
+
+You might be thinking that you could put an f/2 prime on the camera and shoot at 1/320. Opening up a stop restores the face, the shadow counts and almost exactly the original blown highlights. It also gives you shallower depth of field. If the pianist leans toward you, the hands may fall outside the plane of acceptable focus. A faster lens helps us freeze motion in low light. To reduce the brightness ratio between her face and the window we would need to add light to her, shade the window or wait for dusk.
+
+Now I'd try a different position. Could the bright patch outside fall behind a pillar? If the sign has to stay, could we light the pianist more evenly? If neither is possible we need a camera that can keep more of what we saw. To find out what our own camera can keep, we'll take the sign and jacket into the lab in a slightly different form. A red flower will tell us which highlights survive. A blank wall will let us measure the error in a shadow.

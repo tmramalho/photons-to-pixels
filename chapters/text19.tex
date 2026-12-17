@@ -1,127 +1,123 @@
-\chapter{Diffraction from first principles}
+\chapter{How a lens makes an image}
 
-\names{Diffraction, diffraction limit and the sharpest aperture}
+\names{Focal length, angle of view, minimum focus and image circle}
 
-Compare the two folds of the vest with the runner standing still. Go from f/8 to f/16 and lengthen the exposure by two stops, keeping ISO fixed. Use a tripod. On the fold in exact focus, the centers of successive stitches are \revisit{17}{calculating-the-image-distance}{ten micrometers apart}. We are going to ask what a circular aperture does to the light between them. A row of books at an angle to the camera makes a convenient substitute for the two folds.
+Freeze the runner halfway across the line. Sunlight scattered by a single stitch reaches the whole front of our 200 mm lens. Light from the gap beside it reaches the very same glass. How does the lens send those two overlapping bundles of rays to two different places on the sensor?
 
-If a review says your camera becomes \emph{diffraction limited} at f/8, is there some sense in which f/11 stops working? Focus on a title halfway along the shelf and leave the focus ring alone. At f/11 more titles may be readable than at f/8, even though the very finest print on the book you focused on has softened a little. Both observations are quite reasonable.
+Make the stitch a small lamp so we can move it around the room. For a second point use the tip of a pencil held nearer to you. Focus on the lamp and the pencil becomes a blur. Focus on the pencil and the outline of the lamp spreads out. The sensor has stayed in the same place the whole time.
 
-\topic{what-did-the-ray-drawing-leave-out}{What did the ray drawing leave out?}
+\topic{why-do-we-need-glass-at-all}{Why do we need glass at all?}
 
-In the last chapter we kept the middle of a cone of light and threw away its outside rays. The geometry gave us a smaller blur for a misplaced focus. If that were the whole story, an extremely small hole would give us an extraordinarily detailed image of almost everything. Anyone who has made a pinhole camera knows that the last part of that prediction fails.
+Imagine a dark box with a small hole in the front and a white card at the back. Put a red light near the ceiling and a green light near the floor. If you put your eye where the bottom of the card is, which lamp can you see through the hole? Draw the straight line from your eye through the opening and continue into the room. It goes up toward the red lamp.
 
-Think of the light reaching one point on the sensor as a collection of small oscillations arriving by different routes through the opening. For a single distant point and a single color, a well-focused lens has been shaped so these contributions arrive in step at the center of the image. When one is pushing the electric field upward, so are the others.
+\sketch{pinhole}{A point high in the room illuminates a patch low on the card. A low point illuminates a patch high on the card.}
 
-\sketch{phasors}{An arrow is a compact way to record the size and timing of an oscillation. Two equal contributions can reinforce each other or cancel.}
+The small hole has done something quite sophisticated. It has sorted light by direction. Unfortunately the image is dim. Make the hole much larger and the picture brightens, but now you can see both lamps from some places on the card. The two patches start to merge.
 
-Walk a little to the side on the sensor. The path from one edge of the opening has become longer relative to the path from the opposite edge. Some contributions are now a little late. The farther you walk, the more they disagree. A dark region can appear even though light from every part of the opening reaches it.
+Could we admit light through the whole opening and still make every ray from the red lamp end up together? At the center we can leave the original path alone. Near the top of the opening the red light needs help bending down. Near the bottom it needs a different correction. A properly curved piece of glass can supply both.
 
-\topic{why-does-making-the-opening-smaller-widen-the-spot}{Why does making the opening smaller widen the spot?}
+\sketch{focusing}{Compare the central path with the pinhole drawing. A lens allows additional paths from each lamp to arrive near the same destination.}
 
-Replace the circle by a slit for a moment. Choose a spot just to the right of center on the sensor. Compare the waves arriving there from successive points across the slit. Now repeat the comparison a little farther to the right. The difference in timing grows. Eventually the waves from the two edges arrive a whole cycle apart. For every contribution from the first half we can now find one in the second half that is exactly half a cycle out of step.
+Look at the place where the two colors cross inside the drawing. Is the image already lost there? The rays still have different directions as they pass one another. The sensor measures light at its own surface and ignores crossings elsewhere. This is also why a speck of dust on the front of a lens seldom makes a sharp black speck in the photograph. Many other routes from each subject point remain open.
 
-\sketch{turns}{Match 1 with 5, 2 with 6 and so on. Every matched pair points in opposite directions. The connecting lines mark pairs, not paths taken by light.}
+\topic{finding-focus-by-moving-the-screen}{Finding focus by moving the screen}
 
-Now cover half the slit while you stay at that same place on the sensor. You've removed the entire second set of partners. The point that used to be dark gets brighter, even though you blocked some light. You have to walk farther from the center to find complete cancellation again. That is the part of diffraction I find easiest to remember.
+Hold a magnifying glass between a lamp and a sheet of white paper. Move the paper until the image of the lamp is as small and sharp as you can make it. Mark that position. Where will you have to put the paper if you bring the lamp closer?
 
-\sketch{airyrings}{A circular opening produces rings. These calculated patterns share a spatial scale. Each peak is normalized separately and the faint rings are brightened for visibility.}
+Bring the red light closer. Its rays arrive at the lens spreading apart more steeply. With the same bending power the glass will need more space behind it to bring them together. If the sensor stays still, the rays strike it while they're still converging. We can move a simple lens away from the sensor, or rearrange elements inside a more complicated one.
 
-A round opening changes the arithmetic of the cancellation because there is more area available near the middle than at the edges. It gives us the \emph{Airy disc}, the central patch out to the first dark ring. The image of each point is spread over a neighborhood. Whether that prevents us distinguishing two threads depends on how much darker the space between them remains.
+Now put the red light so far away that the rays coming from it are practically parallel. For a thin lens the distance from the lens to their meeting place is the \emph{focal length}. With a compound lens we need a reference plane, so measuring to the front glass with a ruler can give a very different answer from the number printed on the barrel.
 
-\sketch{spots}{Two illustrative intensity profiles add to give the orange curve. As the centers come closer, the dip between them becomes difficult to see. These smooth profiles illustrate overlap rather than the exact ring pattern.}
+\sketch{coverage}{The outer circle marks a usable region of the projected image. The larger sensor asks the same lens for light outside that region.}
 
-\topic{calculating-the-width-of-the-central-patch}{Calculating the width of the central patch}
+Now look at the whole sheet of paper. The lens illuminates a roughly circular patch. Photographers call the usable part of that projection the \emph{image circle}. A lens can be in excellent focus in the center and still fail to cover a larger sensor. Let's look more carefully at how a real lens directs the light and how we choose the plane on which to record it.
 
-To put distances on the ring drawing, focus on a star so far away that its wavefront is practically flat when it reaches the lens. We'll start by adding contributions from two small openings, then fill in a slit and finally restore the circular pupil. Pay particular attention to the first position at which the contributions cancel. Its distance from the center is the radius we will compare with the pixels.
+\topic{tracing-an-image-from-a-point-on-the-subject}{Tracing an image from a point on the subject}
 
-\topic{adding-the-waves-from-two-parts-of-the-opening}{Adding the waves from two parts of the opening}
+Replace our two lamps with a tiny white stitch on the runner's vest and a point on the darker cloth beside it. Each sends a broad bundle toward the front of the lens. We want the glass to bring each bundle to its own small spot. We'll start by finding out how much a surface bends a single ray. Requiring all the rays from the stitch to meet will then tell us where the sensor has to go.
 
-Return to the electric field in Chapter 1. Two waves of the same frequency can reinforce or cancel each other depending on their phase, the position each has reached in its cycle. A difference of one wavelength in the distance traveled puts the waves back in step. Half a wavelength puts a peak on top of a trough. The amount of energy recorded where they overlap depends on the square of their combined field.
+\topic{how-a-curved-surface-bends-a-wave}{How a curved surface bends a wave}
 
-We can keep track of this with arrows. Assign each wave an arrow whose length represents field amplitude and whose direction represents phase. For a path one quarter wavelength longer, turn the arrow through a quarter turn. Add the arrows tip to tail and measure the length of the result. Two equal arrows pointing the same way give twice the amplitude. Pointing in opposite directions they give zero.
+In Chapter 1 we described light by an oscillation that repeats after a wavelength. At any instant we can draw a surface joining all the places where the oscillation has reached the same peak. Such a surface is called a wavefront. A ray in an ordinary uniform material points perpendicular to the wavefront, in the direction the pattern advances.
 
-At the central image point an ideal lens has compensated for the differences in optical path from all parts of its opening. The arrows agree there. Move a little to the right on the sensor. A contribution from the right edge of the opening now has a small path advantage over one from the left. For two parts separated by $u$ the path difference in the far-field construction is $u\sin\theta$, where $\theta$ is the viewing angle from the axis. At a focal-plane distance $x$ from the center, $\sin\theta\simeq x/f$ in our small-angle model.
+Let a tilted wavefront enter a piece of glass from air. The part reaching the glass first begins to travel more slowly while another part is still traveling at the old speed. The wavefront turns. The frequency has to match at the boundary, so the wavelength in a material of refractive index $n$ is the vacuum wavelength $\lambda_0$ divided by $n$. The spacing of peaks measured \emph{along} the boundary also has to agree on both sides. Otherwise the fields would disagree at some point on the surface.
 
-\topic{finding-darkness-with-pairs-of-points}{Finding darkness with pairs of points}
+To put a number on that spacing, imagine walking along the glass and counting wave crests. The rate at which the phase changes along your walk, in radians per meter, is the component of the wave vector parallel to the surface. It is $(2\pi n/\lambda_0)\sin\theta$, with the angle measured from the perpendicular. Equating the two sides gives Snell's law $n_1\sin\theta_1=n_2\sin\theta_2$. The important feature of a curved surface is that the perpendicular changes from place to place. Parallel rays striking different heights can therefore be turned by just the different amounts needed to bring them together.
 
-Let the slit have width $D$ and uniform illumination. Move away from the center until the total path difference from one edge to the other is one wavelength. The arrows at the two edges now point the same way. It is tempting to predict a bright spot. But we have left out everything between the edges.
+\topic{two-rules-for-tracing-rays}{Two rules for tracing rays}
 
-Divide the slit in half. Pair each point in the left half with the corresponding point half a slit width to its right. The separation of every pair is $D/2$. Since the whole slit spans one wavelength of path difference, the two members of every pair differ by exactly half a wavelength. Their amplitudes cancel. Every point has a partner and the total is zero.
+Draw a horizontal line through the center of a thin lens. We will call it the optical axis. A ray at height $y$ traveling at a small angle $\theta$ to the axis moves up by about $d\theta$ when it travels a distance $d$. We have used $\tan\theta\simeq\theta$ with the angle in radians. Restricting the calculation to small angles and rays close to the axis is called the paraxial approximation.
 
-\plot{slitpair}{Five sample pairs across a uniformly illuminated slit. At the first dark position the phase turns through a full cycle across the opening. Members of a pair are half a turn apart. At the center all contributions would point the same way.}
+For the second rule, send a horizontal ray into a converging lens at height $y$. By definition a ray from a distant on-axis source comes to a focus a distance $f$ behind this ideal thin lens. To come down by $y$ over a distance $f$ its new slope must be $-y/f$. In our linear approximation the lens adds this same change to a ray arriving with a small initial angle. The new angle is $\theta-y/f$.
 
-Set $Dx/f=\lambda$ and we get $x=\lambda f/D=\lambda N$ for the first zero. A wider slit achieves a whole wavelength of edge-to-edge path difference at a smaller displacement on the sensor. This is the physical reason a wide opening produces a narrow central peak. Conversely, stopping down removes the widely separated parts of the wave that would have canceled one another very close to the center.
+The rest of the calculation uses only those two rules. If we write the height and angle as a column vector, free travel and passage through a thin lens become the following matrices. The upper row produces the new height and the lower row produces the new angle.
 
-\topic{writing-the-same-addition-as-an-integral}{Writing the same addition as an integral}
+\begin{equation}P(d)=\begin{pmatrix}1&d\\0&1\end{pmatrix},\qquad L(f)=\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}.\end{equation}
 
-For a point at coordinate $u$ in the slit, the phase relative to the center changes by $2\pi ux/(\lambda f)$, up to a sign convention. A convenient way to write a unit arrow at angle $\phi$ is $\exp(i\phi)=\cos\phi+i\sin\phi$. Its real and imaginary parts are the horizontal and vertical components. Adding the contributions from all positions in a uniformly illuminated slit amounts to integrating these arrows and dividing by the width to normalize the central value.
+Try the first matrix on a ray that starts at height $y$ with slope $\theta$. Multiply the entries in its top row by $y$ and $\theta$ respectively and add. You get $y+d\theta$. The bottom row gives $0y+1\theta$, so the slope stays the same. You can also follow the next calculation by tracking the height and slope directly. Matrices save us the trouble of writing out every intermediate step when a lens contains many elements.
 
-\begin{equation}\frac{1}{D}\int_{-D/2}^{D/2}\e^{-i2\pi ux/(\lambda f)}\dd u=\sinc\!\left(\frac{Dx}{\lambda f}\right).\end{equation}
+\topic{calculating-the-image-distance}{Calculating the image distance}
 
-Here $\sinc t=\sin(\pi t)/(\pi t)$ with the limiting value one at zero. Its first zero occurs when the argument reaches one, precisely our pairing result. Squaring gives the intensity profile. Beyond the first zero the amplitudes cease to cancel exactly and a fainter band appears.
+Let a ray leave our stitch at height $y_0$ and slope $\theta_0$. The lens is a distance $u$ away. By the time the ray reaches it, the height is $y_0+u\theta_0$. The lens changes the slope to $\theta_0-(y_0+u\theta_0)/f$. Travel another distance $v$ and collect the terms in the final height.
 
-A camera lens has an opening in two dimensions. Give each place $(u,v)$ in the opening a complex weight $P(u,v)$ to describe how much amplitude passes and whether the lens adds a local phase shift. Outside the opening this pupil function is zero. A point $(x,y)$ on the detector now receives the sum
+\begin{equation}y_{\rm image}=(1-v/f)y_0+(u+v-uv/f)\theta_0.\end{equation}
 
-\begin{equation}U(x,y)\propto\iint P(u,v)\exp\!\left[-i2\pi\frac{ux+vy}{\lambda f}\right]\dd u\dd v .\end{equation}
+Consider two rays leaving the stitch in different directions. They have the same $y_0$ but different $\theta_0$. To meet on the detector their final height must be independent of $\theta_0$. We can achieve this by choosing $v$ so that the second bracket vanishes. This bracket is also the upper-right element of the matrix product $P(v)L(f)P(u)$, read from right to left in the order the ray encounters the components.
 
-This is the Fourier transform of the pupil with coordinates scaled by $\lambda f$. In this setting a Fourier transform has a very concrete meaning. At each point in the image we add the same set of contributions with a different rate of phase change across the pupil. A defect in the lens changes some of the starting angles of our arrows. Even at the center they may then fail to agree. This scalar, paraxial calculation is the focal-plane form of Fraunhofer diffraction~\cite{go}.
+Divide $u+v-uv/f=0$ by $uv$ and simplify the coefficient of $y_0$. We have obtained the thin-lens equation and the magnification $m=y_{\rm image}/y_0$.
 
-\topic{what-changes-for-a-circular-opening}{What changes for a circular opening?}
+\begin{equation}\frac1u+\frac1v=\frac1f,\qquad m=-\frac vu.\end{equation}
 
-The slit could be divided into two identical halves by a simple translation. In a circle the lengths of the vertical strips vary, so the previous pairing no longer gives exact cancellation at $x=\lambda N$. A more convenient way to add contributions is to take thin concentric rings inside the pupil. Symmetry tells us the answer will depend only on the distance $r$ from the image center.
+The minus sign tells us that a stitch above the axis lands below it, just as the red lamp did in the pinhole box. A very distant subject gives $v=f$. Bring the subject to $u=2f$ and its image on the sensor is life size. A 50 mm thin lens focused at 1 m places the image at 52.63 mm, giving magnification magnitude 0.0526. The distance moved from infinity is only 2.63 mm. Real internal-focus designs move groups and may change effective focal length at close range.
 
-Take one ring at a time. Points near its left and right edges contribute the largest delays in opposite directions. The top and bottom of the ring have no sideways displacement at all. For a ring of radius $\rho$, a point at angle $\phi$ has projected coordinate $\rho\cos\phi$ in the direction of the image point. Write $b=2\pi r/(\lambda f)$. Averaging the arrow $\exp(-ib\rho\cos\phi)$ around the ring gives a function called $J_0(b\rho)$, a Bessel function. We can take this angular average as its definition for this calculation. Multiply by the ring area $2\pi\rho\dd\rho$ and add all the rings out to the aperture radius $a=D/2$.
+\plot{rays}{Two object points, each contributing a bundle. At the correct image plane all rays from one point meet at one height in the paraxial model. The dashed line samples defocus.}
 
-\begin{equation}2\pi\int_0^a \rho J_0(b\rho)\dd\rho=\frac{2\pi aJ_1(ba)}b.\end{equation}
+If the stitch is a millimeter across in the one-meter example, its image is about 53 micrometers across, enough to span thirteen sites of four-micrometer pitch. That calculation predicts the geometrical size. It still leaves open whether the boundaries of the stitch will have enough contrast for us to see the individual threads.
 
-The last step uses the identity $\frac{\dd}{\dd t}[tJ_1(t)]=tJ_0(t)$ for the first-order Bessel function $J_1$. At the center all the arrows agree, so the total amplitude there is proportional to the area $\pi a^2$. Divide by that area and square the magnitude. With $x$ now denoting the dimensionless radius $\pi r/(\lambda N)$, the intensity pattern of a point, called the point spread function or PSF, is
+\study{Why the framing changes when you pull focus}{Lock the camera on a tripod and put a mug near the lens with a row of books behind it. Pull focus from the far shelf to the mug. Does a book at the edge of the frame slide partly out of view? That change of framing at one zoom setting is called focus breathing. A videographer can see it during the shot. A stills photographer meets it when aligning a focus stack.}
 
-\begin{equation}\frac{I(r)}{I(0)}=\left[\frac{2J_1(x)}{x}\right]^2.\end{equation}
+Our thin 50 mm lens forms an image of a very distant point about 50 mm behind it. Focus at half a meter and the image distance becomes about 55.6 mm. If we focus by moving the whole lens, even the projection of the defocused background changes size on the fixed sensor. A real internal-focus lens can also change its effective focal length. The number on the barrel alone won't tell you how much to crop when you stack the files.
 
-The ratio tends to one at the origin. The first positive zero of $J_1$ is approximately 3.8317. Set $\pi r/(\lambda N)=3.8317$ and divide by $\pi$. The radius of the first dark ring is $1.22\lambda N$ and the first-dark-ring diameter is $2.44\lambda N$. A point has light beyond that ring. Encircled energy inside radius $r$ is $1-J_0(x)^2-J_1(x)^2$, about 83.8\% at the first zero.
+\study{How big is the stitch?}{Give the runner a row of stitches one millimeter apart across the vest. For a round-number experiment put the vest 20.2 meters from a thin 200 mm lens. In millimeters, $v=fu/(u-f)=202$. The magnitude of the magnification is $202/20{,}200=0.01$. The centers of the stitches land just $0.01$ mm, or ten micrometers, apart. We'll carry this measurement through the next four chapters.}
 
-\plot{airy}{The Airy pattern on a compressed intensity scale and a radial profile. The rings look prominent in the image because the display lifts faint values.}
+\sketch{vest-scale}{One repeat of the stitching projects to ten micrometers. The lower drawing enlarges the image plane. At three micrometers per pixel, a repeat covers a little more than three sites.}
 
-The central region out to the first dark ring is often called the Airy disc. For convenience the table gives its \emph{diameter} in micrometers for several wavelengths. You can reproduce any entry by multiplying the wavelength in micrometers by 2.44 and the f-number.
+\topic{why-a-lens-can-be-shorter-than-its-focal-length}{Why a lens can be shorter than its focal length}
 
-\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule Aperture&450 nm&550 nm&650 nm\\\midrule $f/2.8$&3.07&3.76&4.44\\$f/4$&4.39&5.37&6.34\\$f/5.6$&6.15&7.52&8.88\\$f/8$&8.78&10.74&12.69\\$f/11$&12.08&14.76&17.45\\$f/16$&17.57&21.47&25.38\\\bottomrule\end{tabular}\end{center}
+Where would you place the thin lens in a photographic lens with a dozen elements? There may be no single physical position that makes both distance measurements work. In the paraxial description we use two reference planes called principal planes. Measure the object distance to the first and the image distance from the second. They are constructed from the effect of the entire optical system on rays and can lie outside the glass.
 
-\topic{can-a-disc-wider-than-a-pixel-still-convey-detail}{Can a disc wider than a pixel still convey detail?}
+Here is a way to see the consequence with just two thin lenses. Send in a parallel ray of height $y_0$. The first lens gives it slope $-y_0/f_1$. After traveling a separation $d$, its height is $y_0(1-d/f_1)$. The second lens changes the slope by minus this new height divided by $f_2$. Factoring out $-y_0$ from the final slope gives the effective power, or reciprocal focal length.
 
-At $f/8$ in green light the diameter is 10.74 micrometers. On a three-micrometer grid it spans about 3.6 pixel pitches. Suppose we translate the star by half a pixel. The central disc still has exactly that diameter, but some sites now receive more of its light and others less. With enough photons those changes let us measure the displacement. Treating every pixel inside the disc as a redundant copy would discard real information.
+\begin{equation}\frac1{f_{\rm eff}}=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\end{equation}
 
-For our vest the first dark ring at f/8 lies about 5.4 micrometers from the center of a point image. The halfway mark to the next stitch is five micrometers away. At f/16 the ring moves out to about 10.7 micrometers. More light from each point now reaches well into the neighboring gap. The dark ring is useful for picturing the scale, but a row of illuminated threads is a whole pattern of overlapping images. We need the brightness of its peaks and troughs.
+Try a converging front element and a diverging rear element. We give the second a negative focal length because it bends a horizontal ray away from the axis. For $f_1=200$ mm, $f_2=-100$ mm and $d=150$ mm, effective focal length is 400 mm. The parallel beam has shrunk to one quarter of its initial height before the second element. Its final slope is $-y_0/400$, so it focuses 100 mm behind that element. The front-to-focus length totals 250 mm. This ideal telephoto arrangement saves length. It does not shrink the entrance pupil required at a given f-number.
 
-Now add a second equally bright star. If the two sources are independent, their relative phase fluctuates and the detector adds their time-averaged intensities. At small separations the two patterns form a single broad hill. As we increase the spacing, a valley emerges. Rayleigh's conventional criterion puts the center of one pattern at the first zero of the other. The separation for that criterion is the \emph{radius}, $1.22\lambda N$, about 5.37 micrometers in our green example.
+A retrofocus design uses a negative front group to provide a back focal distance longer than the focal length, historically useful for clearing a reflex mirror. Zooms vary group separation while other groups compensate to maintain the image plane. The movement of pupils and principal planes with zoom and focus is one reason specifications at infinity do not predict exact close-focus framing.
 
-Determining the center of one known shape, distinguishing two point sources and recording the stripes on a shirt are three different measurements. Only the second motivated the Rayleigh comparison. For stripes we would like to know how much of their contrast survives the overlap of many point images. That will be the central calculation of Chapter 20.
+\topic{which-opening-limits-the-light}{Which opening limits the light?}
 
-A laboratory experiment using a laser and a chart requires one more precaution. The light from neighboring openings can have a stable phase relationship. We then have to add their fields before squaring, just as we did for the two halves of the slit. The resulting valley between two peaks can depend strongly on their phase. Diffusely lit scenes are often well described by adding intensities instead.
+Look through the front of a camera lens while changing the aperture. The opening you see may look larger than the physical hole between the diaphragm blades because you are looking at it through glass. The apparent size and position of that opening determine which rays from the subject can enter. Looking back through the rear elements generally gives a different view.
 
-\study{Which aperture would I actually use for a landscape?}{With a tripod and still air, shoot a near rock and a distant ridge at f/5.6, f/8, f/11 and f/16. Start at 1/125 and let the shutter lengthen to roughly 1/60, 1/30 and 1/15 at constant ISO. Lock focus. Now compare the individual pine trees on the ridge and the lettering on a trail marker close to you.}
+The opening that limits the cone of rays from a point on the optical axis is called the aperture stop. The entrance pupil is its image as seen through the optics in front. The exit pupil is its image through the optics behind. The nominal f-number is $N=f/D_{\rm ent}$. A 600 mm $f/4$ needs a 150 mm entrance pupil. At $f/8$ it needs 75 mm. The front element must admit the required field bundles and often exceeds that diameter. Glass volume, stiffness and correction of chromatic error at a large diameter help explain the weight difference.
 
-Detail near the focus distance can soften as you stop down while detail nearer the camera improves. Decide at the size you'll actually print. For a large print of a still scene you might prefer two focus distances at f/8 to one frame at f/16. If branches move between shots, the extra depth in one exposure can be worth the diffraction loss.
+A mirror telephoto folds a long path into a short tube. The secondary mirror blocks the center of the pupil. An out-of-focus point then projects a ring. Even at best focus the central obstruction redistributes light into diffraction rings and changes intermediate-frequency contrast. The physical aperture is often fixed. A light 500 mm $f/8$ on a smaller body can give a narrow field without delivering the autofocus flexibility or throughput of a larger refractive prime.
 
-Before blaming diffraction for soft pine needles, look at the shutter times. A moving branch had eight times as long to blur at f/16 as at f/5.6. Check a stationary rock in the same plane. Alternatively lock the shutter and allow ISO to rise, knowing that now you're comparing the effects of shadow noise and the noise reduction that follows it too.
+You can see the entrance pupil by looking into the front of a zoom stopped to a known aperture. At 24 mm and f/4 its apparent diameter should be about 6 mm. At 70 mm and the same f/4 it has to be about 17.5 mm. If the long end of a different zoom only opens to f/5.6, a photographer in manual mode with Auto ISO may see ISO 800 climb to about 1600 as the lens reaches that end. The light loss comes from the changing maximum aperture. A constant f/4 zoom has no such requirement.
 
-\topic{when-the-familiar-diameter-needs-modification}{When the familiar diameter needs modification}
+\topic{will-the-lens-cover-the-corners}{Will the lens cover the corners?}
 
-Look through a mirror telephoto lens and you may see a second mirror obscuring the center of the circular pupil. In the arrow calculation we can first add the whole circle and then remove the contributions from the central disc before squaring.
+A \emph{rectilinear} lens keeps straight lines in the scene straight in the photograph. For a distant subject in a direction $\theta$ from the optical axis, the image lands a distance $y\simeq f\tan\theta$ from the center. Covering a rectangular sensor requires an image circle at least its diagonal if all corners are to be illuminated. A 36 by 24 mm format has a diagonal of 43.27 mm. A 43.8 by 32.9 mm format needs about 54.78 mm. Shifts for stabilization require additional margin.
 
-For a central obstruction of fractional radius $\epsilon$, subtract the inner pupil transform from the outer and renormalize. The relative amplitude becomes $2[J_1(x)-\epsilon J_1(\epsilon x)]/[x(1-\epsilon^2)]$. The central core can narrow while more energy moves to rings. A narrow central spot alone can therefore be a misleading measure of perceived contrast.
+There are two ways a corner can cause trouble. Parts of the barrel can cut off the bundle, making the corner darker. Or the bundle may reach the chip intact but at angles that the pixel stack accepts poorly. In Chapter 12 we saw that a sideways walk of less than a micrometer can matter. The position from which the opening appears to illuminate the image is therefore of practical interest.
 
-Close focusing changes the calculation too. As we move a simple lens away from the sensor to focus on a nearby subject, light leaving the same opening has farther to travel. For a thin symmetric lens forming an image $m$ times the size of the subject, the image distance is $f(1+m)$. Replacing $f/D$ by $N(1+m)$ gives the working f-number. At life size a marked $f/8$ behaves approximately like $f/16$ for diffraction in this model. With exit-to-entrance pupil diameter ratio $P_m$ the common paraxial correction is $N(1+m/P_m)$. Some cameras already report a corrected value. Avoid applying the factor twice.
+An image-space telecentric lens places its exit pupil effectively at infinity so chief rays approach parallel to the optical axis. It can help an angle-sensitive pixel stack. Object-space telecentricity instead makes magnification insensitive to small object-depth changes. It is useful in measurement and typically requires a large front aperture. Both describe chief rays. Marginal rays must still converge to form the image.
 
-\topic{what-daylight-does-to-the-rings}{What daylight does to the rings}
+The same geometry that determines whether the stitch is in focus tells us what happens to a light behind the runner. Its rays meet at a different distance. At the sensor they cover a disc whose size depends on both the opening of the lens and our position relative to the subject. That gives us a way to answer a familiar portrait question.
 
-Imagine photographing a star through a succession of narrow color filters. The rings grow as the wavelength increases, and the lens may focus the different colors at slightly different positions. To predict what the camera sees in ordinary white light, add these point images, keeping each one in its actual position. Weight each by the amount of that color reaching the detector and the detector's efficiency at that wavelength. Averaging just the diameters would lose the rings and the shifts between colors. Even the red and green channels of a single RAW can differ in fine contrast because of both optical wavelength and sampling geometry.
+\problem{A 400 mm lens on a camera with 1.5 crop factor gives what pupil and angle at $f/5.6$?}{Its entrance pupil is about 71.4 mm. It frames like a 600 mm lens on full frame for the corresponding dimension. The same-diameter 600 mm lens would be near $f/8.4$.}
 
-Even the phrase first dark ring becomes approximate in white light. The radius where the green pattern vanishes is generally bright in the red and blue patterns. That is another reason to use a measurement that can describe a gradual reduction in contrast across the entire image, even where no completely dark ring remains.
+\topic{why-the-rx100-vii-has-two-focal-length-scales}{Why the RX100 VII has two focal-length scales}
 
-\problem{At 550 nm what f-number makes the first-dark-ring diameter equal to two 3 micrometer pitches?}{$N=6/(2.44\cdot0.55)=4.47$. This is a geometric coincidence between two chosen scales. No discontinuous loss takes place at that aperture.}
+Sony gives the RX100 VII a 13.2 by 8.8 mm sensor and a 9 to 72 mm zoom. You will also see 24 to 200 mm in its description~\cite{rx}. At the wide end, imagine a triangle with a base of 13.2 mm at the sensor and a height of 9 mm. Enlarge it until its base is 36 mm. The height is now about 24.5 mm. The second scale tells you approximately which full-frame lens would include the same scene. For calculating the size of a distant lamp's image on this particular piece of silicon, use the physical focal length.
 
-\topic{at-f-8-on-a-102-megapixel-camera}{At f/8 on a 102 megapixel camera}
-
-Divide the GFX100S II's 43.8 mm width by its 11,648 output columns~\cite{gfx}. You get about 3.76 micrometers per sample. At f/8 in 550 nm light, the ideal Airy diameter is about 10.7 micrometers, or 2.85 sample spacings. Put a point halfway between two columns and move it a little to the right. Several readings change together and their balance changes. A spot spanning nearly three sites still carries position information. The next question is how much contrast survives at the spacing of the titles you want to read.
-
-Use the ten-micrometer repeat on the vest as our test pattern. If one bright thread and the gap beside it occupy a hundredth of a millimeter, a millimeter contains a hundred such pairs. How much of the original difference in brightness survives at that spacing?
+Our calculation places the center of each stitch. Try it again with a fold a little closer to the camera. The two distances call for slightly different sensor positions. The sensor has to stay put. How much freedom can the aperture give us?

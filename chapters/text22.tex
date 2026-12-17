@@ -1,103 +1,143 @@
-\chapter{Why cameras differ in size}
+\chapter{Where contrast disappears}
 
-\names{Sensor format, crop factor, optical zoom and stabilization}
+\names{Lens MTF charts, contrast, resolution and corner sharpness}
 
-You're across the street from a secondhand camera shop. The window, a white price tag and a pedestrian's reflection fit the composition. Keep the viewpoint and the size of the print fixed. You need 1/250 second to hold the reflection still. If you replace the camera with a pocket zoom, which other settings should you copy?
+Take the vest at 100 pairs per millimeter. Replace the abrupt edges of each thread by a smooth rise and fall in brightness. Let the peaks be 120 and the valleys 80 on a linear scale. Their average is 100. Would our camera report 120 and 80, 105 and 95, or something so close to 100 in both places that you would see a plain white vest?
 
-Use \revisit{18}{what-if-the-camera-body-changes-too}{the matched-view experiment}. Suppose the second sensor is half as wide and has the same shape. A 25 mm lens gives roughly the field of the first camera's 50 mm. At f/4 both put about the same light per unit area on axis. Now the smaller camera gets a quarter as much light over the whole picture. Open the 25 mm to f/2 and both entrance pupils are 12.5 mm across. The extra two stops buy back that light if the smaller zoom can open that far. Adjust the ISO for matching brightness. We have already placed a fairly demanding condition on a pocket lens.
+Open a lens maker's \emph{MTF chart} and you may see a set of lines running across a rectangle. Often the horizontal axis measures distance from the middle of the picture. The very similar graph in a lens test may have the fineness of the detail on that axis. Before asking which curve is higher, look at what the person drawing it changed.
 
-Pick up a compact camera with a long zoom and look at the front of the lens. Now find a lens with the same advertised reach for a full-frame body. How can a piece of glass you could cover with a thumb do a job that seems to require a much larger lens on the other camera?
+\topic{what-is-being-transferred}{What is being transferred?}
 
-\topic{which-dimension-did-we-agree-to-keep}{Which dimension did we agree to keep?}
+Imagine printing three rectangles of stripes. The dark ink and the paper are the same in each. Only the spacing changes. Photograph the sheet slightly out of focus. The wide stripes are recognizable from across the room. The narrow ones nearly disappear. Where did the light from every bright stripe go?
 
-Imagine projecting a slide onto a small card and then onto a larger one. If the image just fills each card, the same tree appears on both, branches and all. But you need a physically wider image of the tree for the larger card. For a camera in a fixed position we make the projected tree wider by increasing the focal length.
+\sketch{patterns}{Compare each top rectangle with the one below it. Blurring fills in the dark stripes with light from their neighbors. Mean brightness stays nearly constant.}
 
-\sketch{formats}{A 1.0-type designation is a historical format label. Use the active dimensions in millimeters when drawing the actual rectangles.}
+Choose a bright stripe at 80 units and its dark neighbor at 20. The average is 50 and the excursion on either side is 30. Suppose the image now swings between 65 and 35. The mean is still 50, but the brightness now rises and falls by only 15 on either side of it. The camera has preserved half the modulation. Repeat with more tightly spaced stripes and you have begun to measure the \emph{modulation transfer function}.
 
-Say the small sensor is half as wide and half as tall. You can photograph the same tree with half the focal length. Keep the f-number and you can halve the diameter of the entrance pupil too. This second reduction is where the pocket camera gets much of its advantage. The large camera needs a greater diameter and space to redirect the bundle across a larger image.
+We divide the excursion by the local mean because a lens can make a corner dim without making it soft. If both 80 and 20 are halved by shading, their relative contrast is unchanged. The corner can still look noisier because it received fewer photons.
 
-What does the smaller camera pay in return? A given square millimeter of sensor receives roughly the same light at the same f-number and shutter time, allowing for transmission and shading. There are only a quarter as many square millimeters. If we compare the same portion of the tree in equal-sized prints, it was made with roughly a quarter of the photons.
+\topic{how-can-a-stationary-pixel-blur-the-image}{How can a stationary pixel blur the image?}
 
-\sketch{tele}{At the long end of a zoom a modest f-number can still require a large opening. These are entrance pupils, so a ruler across the front element need not give these exact values.}
+Suppose the lens has given us perfect stripes on the silicon. Each pixel has one output number for all the light that fell on its sensitive area. If bright and dark portions fall within that area they have already been added together by the time the charge reaches the measuring point.
 
-\topic{would-cropping-a-wider-photograph-work-just-as-well}{Would cropping a wider photograph work just as well?}
+\sketch{average}{Orange dividers bound the pixel areas. The narrow strip beneath each row shows the average within each area. A whole period in every pixel gives the same gray everywhere.}
 
-Suppose you're standing at the edge of a field and the camera has run out of optical zoom. A bird occupies half the width and half the height you wanted. You can enlarge the central rectangle to put the bird in the right place in the final composition.
+Now imagine a small sideways movement of the camera during the exposure. That also makes a pixel collect a mixture of nearby positions. For a pattern that varies smoothly like a sine wave, each of these operations can reduce its excursion without changing the period. This is why an engineer might choose a sine wave even if the real subject is a striped shirt.
 
-\sketch{cropbox}{Only the dark rectangle contributes to the enlarged image. Resizing the file can increase the output dimensions but leaves the number of original measurements unchanged.}
+\sketch{contrastloss}{Start with the contrast delivered by the preceding stage. The three factors apply at one chosen spacing and direction in a linear model.}
 
-If a longer lens at the same f-number had projected the bird across twice as many rows and columns, we'd have four times the area collecting light from it. We'd also be more sensitive to small changes in the direction the camera points. A lens or sensor that moves to compensate can help with your hands. It cannot hold a bird's wing in place during an exposure. This is why an impressive stabilization figure and a noisy photograph of a moving animal can coexist.
+A sharpening operation may raise the measured contrast again. But once every pixel has averaged a whole cycle, a featureless gray wall and our pattern give exactly the same measurements. To tell them apart we would need another observation or an assumption about the scene.
 
-\topic{sizing-a-portable-camera}{Sizing a portable camera}
+\topic{predicting-contrast-at-a-chosen-spacing}{Predicting contrast at a chosen spacing}
 
-A well-used pocket zoom sits in a drawer. Its body is small, the lens disappears almost completely when you turn it off, and one control takes you smoothly from a group portrait to a distant detail. Now imagine replacing the sensor with one of the much larger chips discussed in Chapter 21. The chip itself looks flat enough to fit inside the case. What else would have to change?
+Imagine a fabric with a gradually changing weave. At one end the stripes are a millimeter apart on the sensor. At the other they are only a few micrometers apart. Look at the image as you move toward the fine end. The pale threads gradually get darker, the dark threads get lighter, and at some point it becomes difficult to tell whether the stripes are still there. The Airy diameter from Chapter 21 gives us a length to compare with the weave. We would like a prediction for each contrast along the way.
 
-We will try to keep the field of view, the maximum aperture expressed as an f-number and the zoom range while changing the format. Then we will look at three ways to make the camera portable, each of which gives up something different. Finally we will ask which of the advantages of a large sensor survive when the camera is held in the hand.
+We will first do this for stripes whose brightness varies smoothly like a sine wave. There is a good reason for choosing such an unusual piece of fabric. When we blur a sine wave in the same way everywhere, its spacing stays the same. Only its strength and position change. That makes it possible to follow one pattern through the lens, the pixel and the motion of the camera with a few multiplications.
 
-\topic{scaling-the-wide-end-of-a-zoom}{Scaling the wide end of a zoom}
+\topic{measuring-a-change-in-contrast}{Measuring a change in contrast}
 
-For a subject far away, the horizontal field is set by the ratio of image width to focal length. A 28 mm lens on a 36 mm wide sensor gives a ratio of $36/28$. Keeping this ratio on a sensor 6.2 mm wide calls for an actual focal length of $28(6.2/36)=4.82$ mm. The number 28 might still appear in an advertisement as an equivalent focal length, but the physical pupil at $f/2.8$ is calculated from 4.82.
+Suppose an ideal pattern varies between 80 and 120 units of brightness. Its average is 100 and the peak departure from the average is 20. Its modulation is 0.20, or twenty percent. If the image varies from 90 to 110, the modulation has fallen to ten percent. The system has passed half of the original modulation at that stripe spacing.
 
-Here are five versions of that lens. We match horizontal view and keep $f/2.8$ throughout. The calculation sets aside distortion and changes in focus distance. The different image heights mean the vertical views may differ slightly.
+For $I(x)=I_0[1+m\cos(2\pi fx)]$, Michelson modulation is $(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=m$. Call the fraction of contrast that survives at frequency $f$ the magnitude $|H(f)|$. The image then has modulation $m|H(f)|$. The peaks may also move sideways, which we describe as a change in phase. A target of sharp-edged bars also contains sinusoidal components at odd multiples of its basic frequency, called odd harmonics. Its measured contrast is a combination of several transfers~\cite{m4,m5}.
 
-\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Image width (mm)&Focal length (mm)&Pupil (mm)\\\midrule 6.2&4.82&1.72\\13.2&10.27&3.67\\23.5&18.28&6.53\\36.0&28.00&10.00\\43.8&34.07&12.17\\\bottomrule\end{tabular}\end{center}
+One cycle means a complete bright and dark repetition. A frequency of 100 cycles per millimeter, also called 100 line pairs per millimeter, corresponds to a period of ten micrometers. In the equations below $f$ usually denotes this spatial frequency. We will write $f_{\rm lens}$ for focal length when we need both in one expression.
 
-Read down the last column. By the time we reach an APS-C width of 23.5 mm we need a pupil nearly four times as wide as the one in our little camera. That may still sound manageable. The harder test is to zoom in without making the lens darker.
+\topic{why-a-blurred-sine-wave-stays-a-sine-wave}{Why a blurred sine wave stays a sine wave}
 
-\topic{what-happens-at-the-long-end}{What happens at the long end?}
+Consider a very simple blur. Let each point appear as two equal copies, one shifted a distance $d/2$ left and one shifted the same distance right. A broad stripe survives almost unchanged because the two copies largely agree. When the separation $d$ is half the stripe period, the peak of one copy lands on the trough of the other and the result is uniform gray.
 
-Take a fivefold zoom. Our little lens now has a focal length of 24.1 mm and needs an entrance pupil of 8.6 mm at $f/2.8$. The APS-C version needs about 91.4 mm of focal length and a 32.6 mm pupil. The full-frame version needs a 50 mm pupil. These numbers are the apparent diameters seen through the front optics. Mounts, focusing mechanisms and enough glass to admit the edge bundles still have to fit around the optical design.
+We can calculate every intermediate case. Average the two cosines with arguments $2\pi f(x-d/2)$ and $2\pi f(x+d/2)$. Their sine terms cancel and the average becomes $\cos(2\pi fx)\cos(\pi fd)$. The original wave remains, multiplied by a factor that depends on frequency. A negative factor means the light and dark portions have exchanged places. An asymmetric pair could also shift the pattern by part of a cycle.
 
-If we let the APS-C lens narrow to $f/5.6$ at the long end, the pupil diameter requirement falls by half. At a fixed shutter speed the irradiance falls by a factor of four. A familiar change printed on the front of many compact zoom lenses now has a physical explanation. We have traded two stops of exposure at maximum zoom for a less demanding opening.
+A real blurred point is a continuous collection of displaced copies with different weights. If an object point at coordinate $s$ contributes intensity $o(s)$ and the shape of its image is $h(x-s)$, the image intensity is the sum $\int o(s)h(x-s)\dd s$. This operation is called convolution. It assumes that contributions add linearly and that moving the point moves the same shape with it. The second assumption is called shift invariance. It is often a good approximation on a small patch even if the corners of the photograph differ strongly from its center.
 
-Before doing this calculation for a camera in a shop, check the units on the box. The label \emph{one-inch type} comes from the days of video tubes. A common sensor in that class measures 13.2 by 8.8 mm, giving an active diagonal of about 15.9 mm. Using 25.4 mm for the diagonal would make our estimate of the lens size far too large. For comparisons use the actual dimensions of the active crop. A phone's stabilized video, still capture and high-frame-rate mode may each read a different rectangle.
+Using complex arrows for the sine wave again, each shift contributes a phase factor. The weighted sum of these factors is the Fourier transform of $h$. We call it the optical transfer function, or OTF. Its magnitude is the modulation transfer function, MTF, and its angle gives the phase shift. We normalize $h$ to unit integral so that a uniform field, often called the zero-frequency or DC component, has transfer one. Overall light loss is accounted for separately in the exposure.
 
-\plot{formats}{Representative active rectangles at common scale. The diagonal naming convention is deliberately omitted. Small variations in aspect ratio change equivalent focal lengths.}
+\topic{getting-the-diffraction-curve-from-two-circles}{Getting the diffraction curve from two circles}
 
-The outer rectangle matters beyond the lens. A shutter has to cover it and a stabilization mechanism may need to move it within a larger illuminated circle. A larger format also leaves less room for those mechanisms in a case of fixed width. Chapter 17's telephoto arrangement can reduce the distance to the focus. Folding a path around a prism can change which dimension of the body carries that distance. Either design must still pass the beam.
+We could now take the point pattern calculated in Chapter 21 and transform it numerically. For a perfect round pupil there is a more revealing geometrical construction. The field at a point was a sum of waves from all parts of the pupil. Squaring its magnitude means multiplying that sum by its complex conjugate. Every pupil location is paired with every other one in this product.
 
-\topic{three-ways-to-fit-a-camera-in-a-pocket}{Three ways to fit a camera in a pocket}
+Pairs with a small separation produce slowly varying interference terms as we move across the image. Widely separated pairs produce finer oscillations. For any particular frequency we need to know how many pairs have the corresponding separation and direction. Slide a copy of the pupil sideways by that separation. Every point in the overlap identifies a pair that exists within the original opening. This is why the Fourier transform of the intensity pattern amounts to correlating the pupil with a displaced copy.
 
-A compact in the style of a Lumix FS10 has a little freedom when it is turned on. Its lens barrel can extend into the air in front of the camera. During use the groups have more room to separate than you might guess from the thickness of the closed case. Moving those groups together can change focal length while maintaining focus on one sensor.
+\plot{overlap}{Pupil overlap at three normalized spatial frequencies. For a clear aberration-free pupil the shared area divided by one disc's area is the incoherent MTF.}
 
-A phone is generally expected to remain about the same thickness during use. A common alternative is to install several camera modules, each with a fixed focal length. Software chooses a module or combines information from several to make intermediate pictures. One module may send its light along the body through a folded path. The apparent convenience comes with a new optical problem. Each lens sees the scene from a different place.
+At zero displacement the whole area overlaps. One pupil diameter away, the overlap vanishes. For intermediate displacements let $u$ be the separation divided by the diameter. The overlap consists of two identical circular segments. Each is a sector of half-angle $\arccos u$ less the triangle joining its endpoints to the center. Dividing their combined area by the area of the pupil gives
 
-Try holding up a finger in front of a distant window and looking with one eye at a time. The finger changes position relative to the window. To estimate the effect between phone modules, take a sideways separation $B$ and draw the two sight lines to a point at distance $Z$. The difference in small angles is approximately $B/Z$. Multiplying by focal length gives displacement on the image plane. Express focal length in units of pixel pitch to get displacement in pixels.
+\begin{equation}M_{\rm opt}(u)=\frac2\pi\left[\arccos u-u\sqrt{1-u^2}\right],\quad 0\le u\le1.\end{equation}
 
-That apparent change of position is called \emph{parallax}. Once we match the image scales and align the viewing directions, a point at depth $Z$ shifts between views by approximately $f_{\rm pix}B/Z$, where $B$ is baseline and $f_{\rm pix}$ focal length in pixel units. At a 12 mm baseline and 3,000-pixel focal length, the disparity is 36 pixels at one meter and 3.6 pixels at ten meters. Aligning the distant background leaves substantial error on a near hand. A region hidden from one module cannot be supplied by ordinary warping.
+How far should we slide the two circles for the runner's stitches? In Chapter 21 two points on the pupil separated by a distance $d$ accumulated one full cycle of relative phase over an image distance $\lambda f_{\rm lens}/d$. Take the reciprocal to get the number of cycles per unit distance. The shift in pupil coordinates is $\lambda f_{\rm lens}f_s$ for image spatial frequency $f_s$. It equals the diameter at $f_c=1/(\lambda N)$. Above $f_c$ the incoherent optical transfer is zero. The coherent amplitude passband for on-axis plane-wave illumination has half that radius and obeys a different imaging law~\cite{go}.
 
-A third approach is to give up the optical zoom. A fixed-lens APS-C compact in the Ricoh GR class lets the optical designer optimize one field of view, one sensor stack and one image circle within the available space. A fixed prime on a compact full-frame body follows the same general reasoning. Which compromise works depends on whether the picture you want needs the reach of the old zoom, the light collection of a larger pupil or the convenience of always having the camera in your pocket.
+Thus $u=f_s/f_c=\lambda Nf_s$ in consistent units. At halfway to the cutoff, $u=0.5$, the optical modulation is already down to about 0.391. Quoting only the cutoff would tell us very little about the visibility of a weak texture there.
 
-\topic{how-much-advantage-does-the-extra-area-buy}{How much advantage does the extra area buy?}
+\topic{what-the-pixel-averages-away}{What the pixel averages away}
 
-Suppose two formats have the same aspect ratio and one is twice as wide. Match the view and f-number. We now use twice the focal length and twice the pupil diameter. We can explain the gain in two equivalent ways. The wider pupil collects four times as much light from the chosen scene. Or the same irradiance falls on four times the image area. Multiplying these two factors together would count the same photons twice.
+Even before we ask how closely the pixel centers are spaced, the finite sensitive area has an effect. Center a pixel on a light stripe. If its edges extend well into the adjoining dark stripes, the reading will be less than the peak value. If it spans exactly one complete period, it gives the same mean wherever we put it.
 
-For a studio comparison, the GFX100S II's stated active dimensions are 43.8 by 32.9 mm and the IQ4 150 specification gives 53.4 by 40 mm~\cite{gfx,iq}. Their areas are about 1,441 and 2,136 square millimeters. The ratio is 1.48, or 0.57 stop of total incident photons at equal irradiance. The corresponding shot-limited SNR factor is $\sqrt{1.48}=1.22$. Matching depth of field by adjusting aperture changes the result. Changing studio flash energy changes it again.
+Before sampling, a uniformly sensitive rectangular pixel averages intensity over its active width $a_x$ and height $a_y$. Its frequency response is
 
-\study{A scan-time penalty}{Assume both formats use the same pitch and the same line time. More rows take proportionally longer to scan even though horizontal conversion is parallel. If the output port is the constraint, total pixel count instead sets a lower bound on time. One nominal 151 MP, 16-bit payload occupies about 302 MB uncompressed. Ten exposures need about 3 GB before previews or metadata. That can make tethering and storage more visible than sensor readout in a studio.}
+\begin{equation}H_{\rm pix}=\sinc(a_x f_x)\sinc(a_y f_y).\end{equation}
 
-The comparison becomes particularly interesting with studio lighting. If the larger camera must stop down to keep the whole object sharp, increasing flash energy can restore some of the advantage. If the flash is already at full power and its pulse fits inside the exposure, a slower shutter will only add ambient light. For a stationary product we could move the lights closer, change the framing or use a wider aperture and combine several focus settings. The camera alone cannot determine the outcome.
+With full width $a_x=p$, at two pitches per repeat, $f=1/(2p)$, the response is $2/\pi=0.637$. The first zero is at $1/p$. Averaging across the pixel partly suppresses the very fine patterns that can fool a sampling grid. This makes the pixel a weak \emph{antialiasing filter}, an effect we'll see in Chapter 23. A microlens or lateral diffusion can produce a different weighting. Measure the actual pixel response function when precision matters.
 
-\topic{what-happens-when-your-hand-moves}{What happens when your hand moves?}
+A smaller active area can preserve more modulation while collecting fewer photons. An optical low-pass filter can instead split the incoming point into displaced replicas. Two equal copies at positions $\pm d/2$ multiply the OTF by $\cos(\pi df)$. A separation of one pitch puts a zero at two pitches per repeat along that direction. Higher lobes remain. Real low-pass stacks can split along more than one axis and respond differently to wavelength and polarization.
 
-A small angular rotation $\Delta\theta$ moves a distant point by roughly $f\Delta\theta$ on the sensor. For 135 mm and 0.01 degree this is 23.6 micrometers, almost six 4 micrometer sites. Sensor shift can compensate by translating the array. Lens stabilization moves an optical group. Either system has to detect the movement, travel far enough to compensate and keep up when your hand changes direction. Stabilizing the camera does not freeze a person turning their head. For close subjects translation and depth complicate a correction that works for a distant wall.
+\topic{how-neighbors-reduce-the-contrast-of-a-stripe}{How neighbors reduce the contrast of a stripe}
 
-Back at the shop, suppose stabilization lets us go from 1/250 to 1/30 second. That buys the sign about three stops if the lights are steady. The pedestrian's reflection travels roughly eight times as far while the shutter is open. Decide whether the reflection is part of the story before giving the smaller camera credit for those three stops.
+The \revisit{12}{how-much-of-the-shirt-pattern-survives}{striped shirt} gave readings of 84 and 16 in place of 100 and zero. That was one particular spacing. Use $f$ just in this calculation for cycles per pixel, so a frequency in cycles per millimeter must first be multiplied by the pitch in millimeters.
 
-Take a pair of cameras whose focal lengths and sensor widths differ by a factor of two. The larger image moves twice as far in micrometers for the same rotation, but it also needs half as much enlargement to fill a print. Motion relative to the print is therefore much the same. If the large camera has many more pixels across the width, inspecting both at one display pixel per sensor pixel can give the opposite impression. It is revealing smaller angular errors.
+To predict the result for wider stripes, write the ideal values as $x_i$ and the measured values as $y_i$. With leakage $a$ to either side, $y_i=(1-2a)x_i+a(x_{i-1}+x_{i+1})$. For a cosine that completes $f$ cycles per pixel, the two neighbors are shifted by opposite phases $2\pi f$. Adding them cancels the sine terms and gives $2\cos(2\pi f)$ times the original cosine. The ratio of measured to original amplitude is therefore
 
-We can now put a number on what stabilization bought us at the shop. With eight times as many photons from the price tag, the signal-to-noise ratio of the lettering can improve by $\sqrt{8}$ when shot noise dominates. Would the same calculation tell you how clearly you could see the pedestrian's expression? By the end of the exposure the light reaching a pixel that started on the eye may be coming from the cheek.
+\begin{equation}H(f)=1-4a\sin^2(\pi f).\end{equation}
 
-A phone can tackle this last problem with a sequence of short pictures. It can combine many observations of the stationary lettering and fewer of the moving face. To see what that buys, we need to understand how a camera constructs even one full-color picture from its measured samples before we ask it to combine several.
+At $f=0$ this gives one, as expected for the wall. At $f=1/2$, one bright and one dark sample per repeat, it gives $1-4a$. Our answer of 0.68 means a software correction would need to multiply that component by 1.47. It would also amplify any noise added to that component after mixing. Where adjacent sites have different filters, the calculation must couple colors as well as positions.
 
-\problem{A phone crops the middle half of the image width and height for a digital zoom. What is the photon cost for the retained image?}{One quarter of the original area remains. Under uniform illumination the retained signal is down two stops in total, and shot-limited SNR after matching output size halves. Interpolation cannot replace the discarded photons.}
+We can now set the shirt aside and go back to the vest. In the next calculation $f$ again measures cycles per millimeter at the sensor.
 
-On a city walk I might trust a stabilized camera at 1/15 second with a moderate wide angle. Shop signs and the stonework come out sharp. Someone walking through the frame leaves a streak. To get a sharp face I may need 1/240 instead. At the same aperture that costs four stops of exposure. If ISO 200 gave me the brightness I wanted, Auto ISO might now ask for 3200.
+\topic{adding-camera-movement-to-the-calculation}{Adding camera movement to the calculation}
 
-For the empty street I'd choose the stabilization. For the person I'd rather have a lens that opens from f/4 to f/2, saving two of those stops if the depth of field is acceptable. This is a useful way to read a spec sheet when you're deciding how much camera to carry. Ask what usually moves in the photographs you miss.
+A moving camera presents a succession of slightly displaced pictures to the pixel. If the projected image travels at constant speed during a rectangular exposure, all positions along the path receive equal weight. This is the same averaging calculation as a rectangular pixel, only now the width is the distance moved. A movement parallel to long, uniform stripes scarcely changes them. The same movement across the stripes can erase them.
 
-\topic{the-long-end-of-the-rx100-vii}{The long end of the RX100 VII}
+A constant-speed translation by $b$ during a rectangular exposure convolves the image along the travel direction with a box of width $b$. Its centered response is $\sinc(bf)$ for frequencies parallel to travel. Gaussian position jitter with standard deviation $\sigma$ gives $\exp(-2\pi^2\sigma^2 f^2)$. If each stage blurs a small patch in the same way throughout that patch and the responses are linear, we can multiply the transfer functions at each frequency. The magnitude of the product tells us how much modulation survives. Check what's already in each measurement. A measured image of a point made with a real lens already includes diffraction, so applying the Airy pattern again would count it twice.
 
-At the long setting Sony specifies 72 mm physical focal length and f/4.5 for the RX100 VII~\cite{rx}. The entrance pupil is about 16 mm. A lens actually operating at 200 mm and f/4.5 needs about 44 mm. Divide 200 by 16 and you find that matching the compact's pupil at 200 mm would call for about f/12.5. Keeping the advertised reach, the exposure per unit area and the physical opening all fixed is precisely the impossible request we began with.
+\plot{combined}{At $f/8$, 550 nm and 3 micrometer sites, diffraction and pixel integration multiply. A two-micrometer uniform smear adds another sinc. The vertical line marks the limit of unique axial sampling.}
 
-Take the 1/250 second file home. Magnify a printed digit on the price tag and put the cursor over a red-filtered site on its edge. We know which bundle of rays reached it. Where did the green number under the cursor come from?
+\study{One numerical contrast budget}{At 100 cycles/mm and $f/8$ in green, $u=0.44$, so the optical factor is 0.458. A 3 micrometer box gives 0.858. A 2 micrometer smear gives 0.935. Multiply the three fractions and about 0.368 of the initial modulation survives. A scene with 20\% modulation reaches the samples with about 7.4\% modulation before aliasing and noise. The local mean photon level now determines whether that difference is measurable.}
+
+That numerical budget is our vest on a three-micrometer grid. Suppose we also have the eight percent mixing in each direction from the shirt. At $100\times0.003=0.30$ cycles per pixel the extra factor is $1-0.32\sin^2(0.30\pi)\simeq0.791$. Instead of 7.4 percent we have about 5.8 percent modulation. Where the ideal peaks and valleys were 120 and 80, the pattern presented to the sampler now runs from about 94.2 to 105.8. The mean stayed at 100 throughout.
+
+\sketch{vest-contrast}{One ten-micrometer repeat. Follow the peak toward the mean as each stage acts on it. The positions of the peaks stay fixed in this model.}
+
+To isolate the effect of light level, go back one step to the 7.4 percent we had before adding the leakage between pixels. With a mean of 100 electrons the peaks depart from the mean by only 7.4, against a typical shot fluctuation of ten. With a mean of 10,000 the departure is 740 against a fluctuation of a hundred. The optical transfer is identical. The confidence with which we can measure the weave has changed dramatically, and combining evidence across repeated stripes can help further.
+
+Put a 200 mm lens on the camera and photograph a distant street sign. A tiny angular movement of 50 microradians during the exposure draws a ten-micrometer streak at the sensor. On four-micrometer pixels that's two and a half pixels. At 50 mm the same movement draws only 0.625 pixel. The difference is big enough to see in a 100 percent crop.
+
+For the \revisit{6}{from-scan-to-motion}{horizontal motion} we measured in pixels per second, the vertical strokes of the letters lose contrast first. The horizontal strokes hold up better. Before you decide the lens is soft wide open, repeat the frame at a faster shutter speed and rotate the camera for a second series. Use a high-contrast stationary subject and compare several frames. A lens chart gives you one part of this contrast budget. Your hands supplied another.
+
+\topic{why-a-real-lens-can-improve-when-stopped-down}{Why a real lens can improve when stopped down}
+
+Return to the overlap picture. If different parts of the pupil introduce different phase errors, equal separations no longer guarantee equal contributions. Some of our pairs partly cancel. A region near the rim may therefore make the transfer worse at a particular frequency even though it increases the geometrical area of overlap.
+
+We can describe a lens error, or \emph{aberration}, by how far each ray's optical path departs from the one that would bring the waves into step. Call that error $W$ and the transmitted amplitude $A$. The pupil becomes $P=A\exp(i2\pi W/\lambda)$. With simple defocus, $W$ grows roughly as the square of the distance from the pupil center. Spherical aberration adds higher powers of that distance, so light from the rim and the center can favor different focus settings. Try photographing a field of stars. Coma gives an off-center star a tail. With astigmatism a short streak can turn through a right angle as you move through focus. If the corners sharpen together at a different setting from the center, suspect field curvature. Color offers another clue. Lateral chromatic aberration changes the image scale with wavelength, while longitudinal chromatic aberration shifts the best focus for each color.
+
+Closing the stop may reject rays with the largest phase errors while reducing the diffraction cutoff. This explains an aperture of peak measured sharpness. Its location depends on field, frequency and focus. Software correction of lateral color can align channels but cannot refocus every wavelength at once. Could we restore the contrast in software? Dividing by $H$ would also multiply noise tenfold wherever the transfer was only 0.1. Close to zero that correction becomes unusable. Limiting the correction, a form of \emph{regularization}, leaves some blur in exchange for less visible noise.
+
+\topic{reading-a-manufacturer-s-chart}{Reading a manufacturer's chart}
+
+First determine the horizontal axis. A common chart shows distance from image center in millimeters with several fixed frequencies, often 10 and 30 line pairs/mm. Another plots frequency for a single field location. Check whether the curves are calculated or measured, at which aperture, at which focus, with which wavelengths and whether diffraction is included. Sagittal and tangential traces compare radial and circumferential structures under the stated convention. A separation signals orientation dependence. It cannot by itself diagnose one aberration.
+
+For a 3 micrometer grid, two samples per repeat corresponds to about 167 cycles/mm. High contrast at 30 cycles/mm tells you something useful about broad texture, but is a poor constraint at 150. Comparing two format charts at the same cycles/mm can also mislead. Multiply by image height to compare cycles per picture height. Distortion correction and resampling then change the local scale again.
+
+\topic{looking-at-the-same-projected-pattern}{Looking at the same projected pattern}
+
+The narrow end of our imaginary fabric has one more surprise in store. If the pattern gets fine enough you may see broad new stripes emerge where the original weave should have been fading out. These come from the interaction between the periodic structure of the scene and the regular spacing of the measurement sites. The next chapter shows why an accurately calibrated grid can report an entirely different pattern with great confidence.
+
+\plot{tiles}{Lab 06 projects the same field in green light on both grids. Where the bars narrow, false broad bands appear on the coarser grid. Stopping down suppresses both aliases and real detail.}
+
+Follow the upper left pattern from its dark center toward the fine bands. The broad ripples in the tightly spaced region are easier to see than the individual bars that caused them. Compare the lower left, where the finer grid receives the same optical projection. Now compare across each row. Reducing the aperture has suppressed the fine variation reaching the grid itself. You can distinguish these two effects by asking whether the spacing of the visible pattern changes or just its contrast.
+
+\problem{MTF50 is the frequency at which half the original modulation survives. Can we multiply an MTF50 of 75 cycles/mm by a pixel MTF value to predict another camera's MTF50?}{No. Multiply the component transfer curves at common frequencies, then find the new 50 percent crossing.}
+
+\topic{putting-a-nikon-chart-beside-a-sensor-specification}{Putting a Nikon chart beside a sensor specification}
+
+Nikon shows the AF-S DX NIKKOR 35 mm f/1.8G at 10 and 30 line pairs per millimeter~\cite{nik}. At 30, one cycle spans 33 micrometers, nearly nine pitches on the IMX571's 3.76 micrometer grid~\cite{zpro}. Even the finer curve leaves our 100-pair weave untested.
+
+Our calculation left 5.8 percent contrast at a spacing of ten micrometers. What if the camera shows crisp stripes fifteen micrometers apart? Could blur have moved them?
