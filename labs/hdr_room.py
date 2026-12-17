@@ -1,4 +1,4 @@
-"""Reproducible camera model for the photographic plates in Chapter 14.
+"""Reproducible camera model for the photographic plates in Chapter 15.
 The radiance data are Greg Zaal's interior.exr, CC0 (Poly Haven via Blender).
 Use relative linear signals. No exposure metadata or camera performance is inferred.
 """

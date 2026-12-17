@@ -4,7 +4,7 @@
 
 You have a photograph of a tennis player, taken with the silent shutter on a Nikon Z6. The edge of the racket is sharp, but the shaft looks bent. Someone suggests a Z6III because it has a \emph{partially stacked} sensor. A friend who shoots sports recommends a Z8, which has a \emph{stacked} sensor. Then you notice Sony advertising a \emph{two-layer transistor pixel} in a phone. If the Z8 already has layers, what could that last description possibly add?
 
-We can use \revisit{5}{why-a-sharp-racket-can-lean-at-1-4000-second}{the shutter drawing} to make a prediction before looking up a single specification. Halve the time between successive rows and the top-to-bottom displacement halves. A shorter exposure alone leaves it unchanged. Where could we find the time?
+We can use \revisit{5}{assembling-a-leaning-edge}{the drawing of the moving stripe} to make a prediction before looking up a single specification. Halve the time between successive rows and the top-to-bottom displacement halves. A shorter exposure alone leaves it unchanged. Where could we find the time?
 
 Look down \revisit{6}{how-the-column-acquires-its-charge}{one column wire}. The top and bottom pixels cannot independently set its voltage at the same instant. Even if we put two converters at the end, both would see whatever is on that one wire. Give the upper and lower halves separate wires and separate readers, however, and two rows can be measured at once. For a fixed settling and conversion time we could finish twice as many rows per millisecond. We have to find room for the extra circuits and a route to each of them.
 
@@ -44,7 +44,7 @@ To see what those numbers mean, imagine a vertical white stripe that fills the h
 
 On a 1,000-pixel-wide display the stripe's image is moving at one pixel per millisecond. During a row exposure it moves a quarter of a pixel. During the scan it moves about 51, 14 or 4 pixels, respectively. If the racket spans just a quarter of the frame height, use roughly a quarter of each scan interval for its two ends. A rotating racket is more complicated because its tip can move faster than its handle.
 
-The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{15}{what-has-to-wait-in-the-last-row}{Chapter 15} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
+The Z8 can make an impressive difference here, yet a fast enough subject can still reveal the order in which its rows were recorded. In \revisit{12}{what-has-to-wait-in-the-last-row}{Chapter 12} we'll ask how Sony's Alpha 9 III makes a different promise about those rows.
 
 You might reasonably ask whether buying a faster telephoto would solve the problem for less money. At a fixed focal length, moving from f/4 to f/2.8 lets you go from 1/2000 to 1/4000 at the same ISO and exposure. You'll cut the blur along each slice of the racket in half. The lean between slices is still set by the scan. A player whose racket looks sharp but bent is an excellent reason to check the readout speed before spending the money on glass.
 
@@ -168,4 +168,12 @@ Now compare two entries in Sony's catalogue. The 52 MP LYTIA T808 and the 50 MP 
 
 At $0.6\um$ pitch, Sony's experimental two-layer pixel has just $0.36\um^2$ to work with~\cite{tier}. Even on a tripod, you might appreciate being able to widen the amplifier transistor without shrinking the diode.
 
-Suppose that we use the extra room to give a pixel two measurements instead of one. In the quiet room, could we arrange for one to show the folds in a black jacket and the other the lettering on the bright sign outside? That sounds a little like a camera with two base ISOs. Before buying one for the job, find out how many of those measurements you get to keep.
+\topic{can-a-shadow-get-ahead-of-the-ball}{Can a shadow get ahead of the ball?}
+
+Back on court, a ball is flying from left to right. Imagine a side view with the sun directly overhead. Before the serve we photograph the ball held still and check that its shadow falls directly below it in our picture. During the serve the shadow seems to have got ahead of the ball. How fast would the ball have to travel for us to see that in the Z8 photograph?
+
+\sketch{shadow41}{Two instants on the court and one photograph. The camera scans down the picture. When it reaches the shadow, the ball has moved on. The dotted lines mark the position recorded for the ball.}
+
+Suppose the center of the ball is a tenth of the way down the frame and the center of the shadow nine tenths. They are separated by eight tenths of our 3.7 ms scan, or 2.96 ms. A ball moving five picture widths per second moves five pixels per millisecond in our 1,000-pixel output. Its shadow will be nearly fifteen pixels ahead. In any one row the blur will be just 1.25 pixels at 1/4000. We can see the discrepancy precisely because both edges are so sharp.
+
+We could keep adding readers and try to reduce that fifteen-pixel error to one. To get below a pixel at this speed we'd have to scan the entire height in less than a quarter millisecond. There's another use for the silicon behind the pixels. Imagine giving every site somewhere to put away its measurement at the instant we see the ball. How quickly would we have to read the shadow then?

@@ -43,13 +43,13 @@ jobs:
         with:
           name: advanced-hdr
           path: dist
-      - name: Verify checksums and publish v4.0.0
+      - name: Verify checksums and publish v4.1.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
           sha256sum --check SHA256SUMS
-          gh release create v4.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "From Photons to Pixels · Fourth edition (v4.0.0)" \
-            --notes "Follow one window pixel from exposure to RAW, the same clipped sign from dual gain to overflow storage, and one stitch from the lens to the finished photograph. All 30 chapters revised. Includes 13 new diagrams, 11 executed labs and a standalone Advanced HDR Research chapter." \
-            Advanced-HDR-Research.pdf From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS
+          gh release create v4.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "From Photons to Pixels · Fourth edition (v4.1.0)" \
+            --notes "Chapters 11 and 12 now follow the same tennis shot from stacked sensors to global exposure. Eight new diagrams trace traveling curtains, rolling reset, skew, flash sync, local memory and HDR timing. Chapters 13–15 cover gain, LOFIC and HDR. Includes an expanded shutter lab and updated internal links." \
+            Shutter-Lab.html Advanced-HDR-Research.pdf From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS

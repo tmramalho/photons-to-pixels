@@ -395,7 +395,19 @@ for j,label in enumerate(['First','Second','Average']):
         box(90+i*24,y-12,22,24,('#85AEB3' if j==2 else T) if on else (D if i in [0,12] else W))
 end()
 tracks('flicker','Two short exposures of a pulsed lamp',[('Lamp on',[(i,i+.5,T) for i in range(0,9,2)]),('Caught it',[(2.1,2.4,B)]),('Missed it',[(3,3.3,R)]),('Long',[(0,8,G)])],9)
-tracks('rowclock','Rolling exposure, then a common exposure',[('Top',[(0,.25,T)]),('Middle',[(1.5,1.75,T)]),('Bottom',[(3,3.25,T)]),('All three',[(1.5,1.75,R)])],3.5)
+start('rowclock',197)
+head(16,'Where would you set the global exposure?', 'Time in ms')
+for j in range(5):
+    x=117+j*64
+    txt(x,37,j,G,10)
+    line(x,47,x,184,L,.85)
+for j,label in enumerate(['Top','¼ height','Middle','¾ height','Bottom','All rows']):
+    y=56+j*23
+    txt(99,y,label,D,10.5,'right',j==5)
+    line(117,y,404,y,G,.6)
+    box(117+64*(j if j<5 else 2),y-6,16,12,T if j<5 else R)
+end()
+
 start('lean',145)
 for j,title in enumerate(['Rolling','Faster shutter','Global']):
     x=12+j*135;txt(x+63,17,title,T,11,weight=1)
@@ -1340,7 +1352,7 @@ txt(140,120,'Contact in the gap',R,11,weight=1)
 arr(307,40,374,61,B,1.3);txt(300,39,'0.25 ms',B,11,'right',1)
 end()
 
-# Photographic measurements in Chapter 14. Draw all comparisons at equal scale.
+# Photographic measurements in Chapter 15. Draw all comparisons at equal scale.
 from labs.hdr_room import scene, simulate, display, tone
 from reportlab.lib.utils import ImageReader
 from PIL import Image
@@ -1733,4 +1745,216 @@ for k,(a,co) in enumerate([('10 µm weave',T),('15 µm alias',R),('Red samples',
     if k==2:dot(xx+9,166,D,3.4)
     else:line(xx,166,xx+17,166,co,2.1)
     txt(xx+23,166,a,co,10.1,'left',1)
+end()
+
+
+# Timing experiments. Times are in ms. Positive row numbers run down the page.
+start('curtain41',228)
+head(16,'Follow the row beside the pointer')
+for x,color,label in [(17,B,'Front curtain'),(153,W,'Open'),(249,R,'Rear curtain')]:
+    box(x,32,14,11,color,G if color==W else None)
+    txt(x+20,37,label,D,10.5,'left')
+for j,t in enumerate([1,2,3,6]):
+    x=89+81*j
+    txt(x+33,60,f'{t} ms',D,10.5,weight=1)
+    for i,duration in enumerate([8,.25]):
+        y=74+i*77
+        if not j:
+            txt(73,y+20,['1/125 s','1/4000 s'][i],D,11,'right',1)
+            txt(73,y+38,['8 ms','0.25 ms'][i],T,10,'right')
+        box(x-3,y-3,72,62,D,None,2)
+        box(x,y,66,56,W)
+        top=min(56,max(0,14*(t-duration)))
+        bot=min(56,14*t)
+        if top>0:box(x,y,66,top,R)
+        if bot<56:box(x,y+bot,66,56-bot,B)
+        for h in [14,28,42]:
+            if h<top:line(x,y+h,x+66,y+h,'#E78E67',.65)
+            if h>bot:line(x,y+h,x+66,y+h,'#79A1C1',.65)
+        path([(x-10,y+24),(x-4,y+28),(x-10,y+32)],D,fill=True)
+end()
+
+start('curtain-speed41',175)
+txt(98,18,'Width of the slit',D,11,weight=1)
+txt(310,18,'Time at a fixed row',D,11,weight=1)
+line(202,10,202,163,L,1)
+for i in [0,1]:
+    y=60+68*i
+    txt(16,y-8,['Early','Later'][i],G,10,'left')
+    txt(16,y+8,str(i+1)+' mm',D,11,'left',1)
+    x=68
+    a=6*(i+1)
+    box(x,y-26,76,52,W,D)
+    box(x,y-26,76,26-a,R)
+    box(x,y+a,76,26-a,B)
+    for yy in [y-a,y+a]:line(145,yy,166,yy,D,1)
+    line(160,y-a,160,y+a,D,1)
+    line(222,y,396,y,G,.8)
+    xx=228+i*78
+    box(xx,y-7,78,14,T)
+    txt(xx+39,y-20,'0.25 ms',T,10,weight=1)
+    txt(xx,y+20,'Opens',B,9.5)
+    txt(xx+78,y+20,'Closes',R,9.5)
+end()
+
+start('wall41',241)
+head(16,'Same finishes, two ways to start','Time in ms')
+for j in range(5):
+    x=99+47*j
+    txt(x,38,j,G,10)
+    line(x,49,x,226,L,.8)
+txt(341,38,'Electrons',G,9.6)
+txt(389,38,'Wall',G,9.6)
+for i in range(2):
+    yy=53+94*i
+    txt(13,yy+28,['Start all','Stagger'][i],[R,T][i],11,'left',1)
+    txt(13,yy+44,['together','the starts'][i],[R,T][i],11,'left',1)
+    for j in range(5):
+        y=yy+j*16
+        x0=99+47*i*j
+        x1=99+47*(j+.25)
+        line(99,y+7,305,y+7,G,.6)
+        box(x0,y+2,x1-x0,10,R if not i else T)
+        n=round((x1-x0)/47*400)
+        txt(356,y+7,f'{n:,}',D,10,'right')
+    for k in range(80):
+        fraction=k/79 if i==0 else 0
+        v=round(235*((1+16*fraction)/17)**(1/2.2))
+        box(371,yy-1+k,36,2.1,'#'+('%02x'%v)*3)
+line(13,139,407,139,L,1)
+end()
+
+start('strips41',283)
+head(15,'Five views of the whole panel','One photograph')
+txt(46,36,'Midpoint',G,10)
+txt(143,36,'Keep one row',G,10)
+txt(337,36,'Assemble the rows',G,10)
+box(273,58,128,198,D)
+for j in range(5):
+    y=49+j*46
+    txt(73,y+19,f'{j+.125:.3f} ms',D,10.4,'right')
+    x=84
+    box(x,y,118,38,'#B8CACC')
+    for colx in [22,40,58,76,94]:
+        line(x+colx,y,x+colx,y+38,'#9BAFB8',.7)
+    xstripe=19+19*j
+    box(x+xstripe,y,5,38,W)
+    z=y+2+j*7.75
+    box(x,z-2,118,7,T)
+    box(x+xstripe,z-2,5,7,W)
+    c_y=69+j*44
+    arr(x+121,z+1,271,c_y,R,1.2)
+    box(273,c_y-4,128,8,T)
+    box(278+xstripe,c_y-4,5,8,W)
+path([(299.5+19*j,69+j*44) for j in range(5)],W,1,False)
+end()
+
+start('shadow41',219)
+head(16,'The ball travels to the right','Scan from top to bottom')
+for j,(label,sub) in enumerate([('Ball row','Earlier'),('Shadow row','2.96 ms later'),('Rolling shutter','Saved picture')]):
+    x=12+135*j
+    txt(x+62,40,label,D,11,weight=1)
+    box(x,57,124,70,'#C9E4EC')
+    box(x,127,124,60,T)
+    for h in [140,182]:line(x, h,x+124,h,W,1.3)
+    for k in (12,110):line(x+k,140,x+k-8,182,W,.7)
+    bx=x+(90 if j==1 else 40)
+    sx=x+(40 if j==0 else 90)
+    line(x+40,59,x+40,187,D,1,True)
+    if j<2:
+        hr=70 if j==0 else 174
+        line(x,hr,x+124,hr,R,2)
+    dot(bx,70,D,9)
+    dot(bx,70,'#F8ED66',8)
+    c.setFillColor(col(D))
+    c.ellipse(sx-12,H-178,sx+12,H-170,fill=1,stroke=0)
+    if j==2:
+        arr(x+40,155,x+90,155,W,1.5)
+        txt(x+65,146,'15 px',W,10)
+    txt(x+62,201,sub,G,10.5)
+end()
+
+start('stack-freeze41',215)
+for j,heading in enumerate(['Two readers','Four local memories']):
+    x=10+206*j
+    txt(x+96,17,heading,D,11.2,weight=1)
+    box(x,34,191,59,'#D8E8F4',None,4)
+    txt(x+95,46,'Light-sensitive layer',B,10.5)
+    box(x,104,191,80,L,None,4)
+    for k in range(4):
+        a=x+25+47*k
+        active=j==0 and k>1
+        box(a-18,60,36,25,W,B,3)
+        txt(a,72,'Row '+str(k+1),D,9.6)
+        if active:
+            arr(a,53,a,63,R,1.5)
+            dot(a,80,R,2)
+        elif j:
+            arr(a,85,a,112,T,1.3)
+            box(a-16,113,32,19,T,None,2)
+            txt(a,122,'Held',W,9.3)
+            line(a,132,a,141,T,.9)
+            line(a,141,x+96,141,T,.9)
+        else:
+            arr(a,85,a,112,T,1.3)
+            box(a-20,113,40,23,T,None,3)
+            txt(a,124,'Read',W,10)
+    if j:
+        arr(x+96,141,x+96,153,T,1.4)
+        tag(x+96,164,'Read in turn',119,20,W,D)
+    else:
+        txt(x+95,152,'Rows 3 and 4 are still',D,10.1)
+        txt(x+95,167,'collecting light.',D,10.1)
+    txt(x+95,200,['Finish a pair at a time','Finish all four together'][j],T,10.4,weight=1)
+end()
+
+start('sync41',262)
+head(17,'When does the light arrive?', 'Time in ms')
+for j in range(7):
+    x=101+19*j*2
+    txt(x,38,2*j,G,10)
+    line(x,50,x,241,L,.85)
+txt(382,38,'Flash only',G,10)
+for j,(label,t) in enumerate([('Single',8),('Single',.25),('HSS',.25)]):
+    y=58+j*68
+    txt(11,y+12,label,D,11,'left',1)
+    txt(11,y+30,['1/125 s','1/4000 s','1/4000 s'][j],D,10,'left')
+    # A continuous band between the opening and closing times.
+    path([(101,y),(101+19*t,y),(177+19*t,y+46),(177,y+46)],'#A7DCD7',fill=True)
+    for m in [0,t]:
+        line(101+19*m,y,177+19*m,y+46,T,1.4)
+    if j<2:
+        x=101+19*([6,2.125][j])
+        line(x,y-6,x,y+52,R,1.4)
+        dot(x,y+23,R,2.6)
+    else:
+        for x in np.arange(101,181.75,1.9):
+            line(x,y-2,x,y+48,R,.68)
+        txt(262,y+14,'Rapid pulses',R,10.5,weight=1)
+        txt(262,y+31,'throughout travel',D,10)
+    box(357,y,50,46,[Y,D,'#B78664'][j],D)
+    if j==1:box(357,y+21.56,50,46/16,Y)
+    if j<2:line(11,y+57,409,y+57,L,.9)
+end()
+
+start('terminal41',176)
+head(16,'Two glints after the diode has filled','Time →')
+for x in [106,327,400]:
+    line(x,38,x,151,G,.7,True)
+txt(215,39,'Early overflow drains away',G,10.5)
+txt(364,39,'Keep it',T,10.5,weight=1)
+for j,lab in enumerate(['Light','Long interval','Short interval']):
+    y=69+j*32
+    txt(95,y,lab,D,10.5,'right')
+    line(106,y,400,y,G,.8)
+    if j==0:
+        for x in [203,359]:
+            path([(x-9,y),(x-3,y-16),(x+3,y-16),(x+9,y)],R,fill=True)
+    else:
+        x=106 if j==1 else 327
+        box(x,y-8,400-x,16,[G,B,T][j])
+        txt((400+x)/2,y,['','T₀','T₁'][j],W,10.5,weight=1)
+txt(107,161,'Start',G,10.5)
+txt(309,161,'Release reset',G,10.5)
+txt(391,161,'End',G,10.5)
 end()

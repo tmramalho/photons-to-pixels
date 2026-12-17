@@ -1,5 +1,7 @@
 # From Photons to Pixels • Numerical labs
 
+For an interactive introduction to Lab 05 open [Shutter-Lab.html](Shutter-Lab.html) in a browser. It works offline. Pause halfway through the exposure, switch the start timing and compare the two pictures of the wall.
+
 Open any notebook in JupyterLab. Each starts with its own imports and random seed. Source notebooks have cleared outputs. The release ZIP includes the plots from the default run. Run cells in sequence from the top. Simulations and examples are illustrative unless a paper is named. Parameter changes can intentionally invalidate a default numerical assertion.
 
 Install the core packages in a fresh Python 3.12 environment with `python -m pip install -r requirements.txt`. Launch with `jupyter lab`. The notebooks use the inline Matplotlib backend.
@@ -23,4 +25,3 @@ Lab 11 uses Greg Zaal's CC0 HDR panorama from Poly Haven, [distributed with Blen
 Lab 03 runs without external images. Its optional local path requires `python -m pip install rawpy` and your own matched lossless Bayer captures. Use the filenames specified in the notebook. That optional path was not tested with a physical camera. Do not compare a processed JPEG with the simulated RAW statistics.
 
 The code cells were checked in separate Python namespaces with inline plots captured off-screen. The tests cover the default numerical paths. The plots in Lab 06 use a fixed patch in the image plane. Matching a field of view across formats requires the coordinate change in Appendix G.
-

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shutter Lab · From Photons to Pixels</title>
+<style>
+:root{--ink:#112d40;--teal:#006f70;--clay:#ad4827;--blue:#295f91;--mid:#476572;--line:#cbdcd9}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:26px clamp(14px,4vw,56px);max-width:1100px;background:#f7f9f7;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font:bold .72rem system-ui}
+h1{font:normal clamp(2rem,5vw,3.2rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.5em 0 .25em}
+p{margin:.55em 0 1.2em;max-width:80ch}
+#controls,.frames,.stats{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+#controls{grid-template-columns:repeat(4,1fr)}
+label,figcaption,dt{font-size:.86rem;font-weight:650;color:var(--mid)}
+select,button,input{accent-color:var(--teal);font:inherit;cursor:pointer;min-width:0}
+select,button{display:block;padding:.55em .6em;border:1px solid var(--line);color:var(--ink);background:white;border-radius:6px;margin:.32em 0;width:100%}
+button{background:var(--teal);border:none;color:white;font-weight:bold}
+figure{margin:1.25em 0 0;min-width:0}
+canvas{display:block;width:100%;margin-top:7px;border-radius:3px;background:#173747}
+b{color:var(--teal)}
+small{display:block;font-size:.81rem;color:var(--mid);margin-top:.55em}
+.play{display:grid;align-items:center;grid-template-columns:100px 1fr 95px;gap:1em;margin-top:1em}
+.play output{font-variant-numeric:tabular-nums;text-align:right}
+#pulseBox{margin-top:.8em}
+#pulseBox input{vertical-align:middle;width:min(50%,300px)}
+.stats{margin:1em 0;border-top:1px solid var(--line);padding-top:1em}
+dd{margin:0;font:normal clamp(1.1em,3vw,1.7em)/1.5 Georgia,serif;font-variant-numeric:tabular-nums}
+#lesson{border-left:3px solid var(--teal);padding:0 1em;min-height:3em}
+details{border-top:1px solid var(--line);padding-top:14px;font-size:.91em;color:var(--mid)}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:710px){#controls{grid-template-columns:1fr 1fr}.frames,.stats{gap:7px}label,figcaption,dt,small{font-size:.74rem}.play{grid-template-columns:76px 1fr 80px;gap:6px}body{padding-top:16px}.play output{font-size:.82em}figure{margin-top:.6em}dd{font-size:1.05em}header{font-size:.59rem}}
+</style>
+<header><span>From Photons to Pixels</span><span>Lab 05 · Shutter timing</span></header>
+<h1>Which moment did each row see?</h1>
+<p>Drag the clock to watch one frame form. Try a faster shutter, then a faster scan. Which one straightens the moving stripe?</p>
+<section id="controls" aria-label="Camera model">
+<label>Subject<select id="scene"><option value="stripe">Moving stripe</option><option value="wall">Gray wall</option><option value="single">One short flash</option><option value="train">High-speed sync</option></select></label>
+<label>Exposure timing<select id="mode"><option value="roll">Rolling</option><option value="reset">Common reset</option><option value="global">Global</option></select></label>
+<label>Shutter setting<select id="shutter"><option>125</option><option>500</option><option>1000</option><option selected>4000</option><option>8000</option></select></label>
+<label>Scan time<select id="scan"><option value="4">4 ms · Chapter 5</option><option value="50.8">50.8 ms · Z6</option><option value="14.4">14.4 ms · Z6III</option><option value="3.7">3.7 ms · Z8</option></select></label>
+</section>
+<label id="pulseBox" hidden>Flash time <input id="pulse" type="range" min="0" max="1000" value="500"> <output id="flashTime"></output></label>
+<div class="frames">
+<figure><figcaption>1 · At this instant</figcaption><canvas id="now" width="450" height="315" role="img" aria-label="The subject as it looks now"></canvas><small id="source"></small></figure>
+<figure><figcaption>2 · Sensor rows</figcaption><canvas id="state" width="450" height="315" role="img" aria-label="Rows waiting, collecting light or finished"></canvas><small><span style="color:#295f91">Blue waits.</span> <b>Teal exposes.</b> <span style="color:#ad4827">Rust has finished.</span></small></figure>
+<figure><figcaption>3 · Recorded so far</figcaption><canvas id="captured" width="450" height="315" role="img" aria-label="Progressive row by row image"></canvas><small>Black rows have no light yet. The clock stops at the end of one frame.</small></figure>
+</div>
+<div class="play"><button id="play">Replay</button><input id="time" aria-label="Frame time" type="range" min="0" max="10000" value="10000"><output id="clock"></output></div>
+<dl class="stats"><div><dt id="rowLabel">Top / bottom time</dt><dd id="durations"></dd></div><div><dt id="metric">Lean across frame</dt><dd id="lean"></dd></div><div><dt id="third">Blur at top</dt><dd id="blur"></dd></div></dl>
+<p id="lesson"></p>
+<details><summary>How to read the experiment</summary>
+<p>The model shows a 100-pixel crop across the full height of a 1,000-pixel-wide photograph. The stripe travels right at one pixel per millisecond. The height is compressed. The stripe is two pixels wide, and we integrate the time it covers each horizontal position. Background light is faint. We use a simple display curve and clip bright values.</p>
+<p>Each row finishes after the selected exposure plus its fraction of the scan time. A rolling row starts one exposure earlier. A common reset starts every row at zero. Global capture gives all rows the exposure of the middle row. The common time axis includes waiting before and after this interval. The Nikon labels supply representative scan times from Chapter 11. Changing the timing is a design experiment, independent of the modes a given camera offers.</p>
+<p>The wall collects 400 electrons per millisecond. Its display scale is fixed for comparisons at a given scan time and shutter setting. A short flash is an impulse. The flash symbol lingers briefly for visibility. The calculation uses its exact time. High-speed sync is approximated by spreading the same total energy evenly over the crossing. Figures below the clock always describe the finished frame.</p>
+</details>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), ctx=id=>el(id).getContext('2d');
+const now=ctx('now'), state=ctx('state'), photo=ctx('captured');
+const W=450,H=315, clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+for (const opt of el('shutter').options){opt.value=opt.text;opt.text='1/'+opt.value+' s'}
+function interval(r,mode,S,T){
+ const first=mode==='global'?S/2:r*S;
+ return [mode==='reset'?0:first,first+T];
+}
+function pulseIn(a,b,p){return +(a<=p && p<b)}
+function render(){
+ const S=Number(el('scan').value), T=1000/Number(el('shutter').value), span=S+T;
+ const scene=el('scene').value, mode=el('mode').value, t=el('time').value*span/10000;
+ const p=el('pulse').value*span/1000, stripe=scene==='stripe', wall=scene==='wall',single=scene==='single';
+ const x0=(100-span)/2, [a,b]=interval(0,mode,S,T),[u,v]=interval(1,mode,S,T);
+ const top=b-a, bottom=v-u, lean=(u+v-a-b)/2;
+ const fmt=n=>String(Number(n.toFixed(3))),put=(id,s)=>el(id).textContent=s;
+ el('pulseBox').hidden=!single;
+ put('flashTime',fmt(p)+' ms'); put('clock',t.toFixed(3)+' ms');
+ put('source',stripe?'One pixel per millisecond to the right.':wall?'Steady light from a uniform wall.':single?'The flash indicator lingers for visibility.':'Light spread across the scan.');
+ now.fillStyle=stripe?'#29464e':wall?'#a1a1a1':single?Math.abs(t-p)<span/40?'#fff2db':'#182435':'#d9bb9a';
+ now.fillRect(0,0,W,H);
+ if(stripe){
+   now.fillStyle='#fff';now.fillRect((x0+t-1)*W/100,0,2*W/100,H);
+ }
+ const img=photo.createImageData(W,H), d=img.data;
+ let energy=0;
+ for(let j=0;j<H;j++){
+   const [start,end]=interval(j/(H-1),mode,S,T), stop=Math.min(t,end), light=Math.max(0,stop-start);
+   state.fillStyle=t<start?'#295f91':t<end?'#006f70':'#ad4827';state.fillRect(0,j,W,1);
+   energy+=single?pulseIn(start,end,p):(end-start)/span;
+   const level=wall?light/span:single?(t>=p?pulseIn(start,end,p):0):light/span;
+   const shade=Math.round(242*Math.pow(level,1/2.2)),base=0.025*light/T;
+   for(let i=0;i<W;i++){
+     let val=shade;
+     if(stripe){
+       const x=(i+.5)*100/W-x0;
+       const overlap=Math.max(0,Math.min(stop,x+1)-Math.max(start,x-1));
+       val=Math.round(252*Math.sqrt(Math.min(1,base+overlap/T)));
+     }
+     const k=(j*W+i)*4;
+     d[k]=val;d[k+1]=val;d[k+2]=val;d[k+3]=255;
+   }
+ }
+ photo.putImageData(img,0,0);
+ put('durations',fmt(top)+' / '+fmt(bottom)+' ms');
+ put('metric',stripe?'Lean across frame':wall?'Bottom / top light':'Mean energy caught');
+ put('lean',stripe?fmt(lean)+' px':wall?fmt(bottom/top)+' ×':(100*energy/H).toFixed(1)+'%');
+ put('third',stripe?'Blur at top':wall?'Bottom electrons':'All rows open');
+ put('blur',stripe?fmt(top)+' px':wall?fmt(400*bottom):fmt(Math.max(0,b-u))+' ms');
+ let lesson;
+ if(stripe)lesson=mode==='global'?'All rows see the same motion. Try 1/125 second and look at the width of the stripe.':mode==='reset'?'The later rows collect for longer. Each added millisecond moves the stripe another pixel before that row finishes.':'The lean is the distance traveled between the centers of the first and last row exposures. Change only the shutter setting to see how the blur changes.';
+ else if(wall)lesson=mode==='reset'?'The last row stays exposed while it waits. Switch to rolling and keep the same finishes. Each row now collects the same amount of light.':'The wall is evenly exposed. Select common reset to see what happens when the last row starts too soon.';
+ else if(single)lesson=mode==='global'?'Move the flash through the exposure. The whole frame catches the pulse or the whole frame misses it.':'Move the pulse to shift the bright band. With a 4 ms scan, try 1/125 second and time the flash for 6 ms.';
+ else lesson='Every open row catches a fraction of the available energy. The shorter the time it spends open, the smaller its share.';
+ put('lesson',lesson);
+}
+let anim=0;
+function pause(){
+ cancelAnimationFrame(anim);anim=0;
+ el('play').textContent=el('time').value==='10000'?'Replay':'Play';
+}
+function play(){
+ if(anim){pause();return}
+ if(el('time').value==='10000')el('time').value=0;
+ const start=performance.now()-Number(el('time').value)*.6;
+ el('play').textContent='Pause';
+ function frame(t){
+   el('time').value=clamp((t-start)/.6,0,10000);render();
+   if(el('time').value==='10000'){pause();return}
+   anim=requestAnimationFrame(frame);
+ }
+ anim=requestAnimationFrame(frame);
+}
+el('play').onclick=play;
+for(const e of document.querySelectorAll('select,input'))e.oninput=()=>{pause();render()};
+render();
+</script>
+</html>

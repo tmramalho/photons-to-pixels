@@ -4,7 +4,7 @@
 
 Read a camera brochure and underline the word \emph{with} whenever you find it. Does the camera deliver its fastest burst with continuous autofocus? With the full sensor width? With the highest RAW precision? A product can quite honestly list four remarkable features that cannot all operate on the same frame. Let's try to build a camera that promises they can.
 
-On the desk are three photographs we'd like to be able to make at once. The \revisit{14}{which-curtain-folds-did-the-sensor-keep}{curtain} has texture all the way into bright sunlight. The \revisit{15}{a-flash-on-the-alpha-9-iii}{flash portrait} records a common instant. The \revisit{15}{how-the-sensor-can-tell-which-way-to-focus}{focus measurement} keeps the approaching subject sharp. We get just one pixel layout to do all three jobs.
+On the desk are three photographs we'd like to be able to make at once. The \revisit{15}{which-curtain-folds-did-the-sensor-keep}{curtain} has texture all the way into bright sunlight. The \revisit{12}{a-flash-on-the-alpha-9-iii}{flash portrait} records a common instant. The \revisit{12}{how-the-sensor-can-tell-which-way-to-focus}{focus measurement} keeps the approaching subject sharp. We get just one pixel layout to do all three jobs.
 
 \topic{can-we-save-space-by-sharing-the-bright-store}{Can we save space by sharing the bright store?}
 
@@ -70,7 +70,7 @@ The sequence of small and combined readings takes finite time. If no isolation f
 
 \topic{how-much-room-do-the-samples-take}{How much room do the samples take?}
 
-Let us try voltage storage first. The two samples around the small-node transfer give us the quiet result for the face. We can amplify this difference at two gains later, as in Chapter 13. The bright vest requires a combined reading and a reference of its own. We will initially allocate four local sample capacitors, so that subsequent conversion can proceed a row at a time.
+Let us try voltage storage first. The two samples around the small-node transfer give us the quiet result for the face. We can amplify this difference at two gains later, as in Chapter 14. The bright vest requires a combined reading and a reference of its own. We will initially allocate four local sample capacitors, so that subsequent conversion can proceed a row at a time.
 
 There are 54 million sites, hence 216 million held voltages. At 100 fF each the total physical capacitance distributed across the die is $21.6\unit{\mu F}$. More useful than that formidable total is the layout of one site. Suppose our process provides 10 fF per square micrometer. We need ten square micrometers per capacitor, or forty altogether. A four-micrometer pitch gives only sixteen square micrometers. A whole extra plane of that area devoted to these capacitors would still be too small.
 

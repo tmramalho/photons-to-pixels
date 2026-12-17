@@ -106,8 +106,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.0.0."/></div>')
-page('intro','How to read this book','<p class="tag">Fourth edition, v4.0.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.1.0."/></div>')
+page('intro','How to read this book','<p class="tag">Fourth edition, v4.1.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -199,9 +199,9 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:be73d72d-36a6-4a3f-851b-3ee9fb598e7b</dc:identifier>
-<dc:title>From Photons to Pixels (Fourth Edition, v4.0.0)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.0.0.</dc:description>
+<dc:identifier id="uid">urn:uuid:d71686a7-abb0-4dff-8771-3d2303762f8a</dc:identifier>
+<dc:title>From Photons to Pixels (Fourth Edition, v4.1.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.1.0.</dc:description>
 <dc:date>2026-12-17</dc:date><meta property="dcterms:modified">2026-12-17T00:00:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:

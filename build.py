@@ -127,7 +127,7 @@ with ZipFile(base+".epub") as z:
     data = b''.join(z.read(k) for k in z.namelist() if k.endswith(".xhtml"))
     tex = ''.join(p.read_text() for p in Path('chapters').glob('*.tex'))
     assert data.count(b"<figure>") == tex.count(r'\plot{') == 51
-    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 184
+    assert data.count(b'<figure class="walk">') == tex.count(r'\sketch{') == 192
     names=re.findall(rb'<figure[^>]*><img src="([^"]+)"',data)
     assert len(names)==len(set(names))==tex.count(r'\plot{')+tex.count(r'\sketch{')
     assert all('EPUB/'+n.decode() in z.namelist() for n in names)
@@ -160,7 +160,7 @@ def chapter_excerpt():
     preamble = Path("Photons.tex").read_text().split(r'\begin{document}')[0]
     # The extract travels alone. Link to the matching release by physical PDF
     # page and show its printed page number for viewers that ignore fragments.
-    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.0.0/"+base+".pdf"
+    url = "https://github.com/tmramalho/photons-to-pixels/releases/download/v4.1.0/"+base+".pdf"
     for ch,sec in sorted(set(backrefs)):
         idx = f"{ch}-{sec}"
         printed = page_labels[ch,sec]
@@ -173,7 +173,7 @@ def chapter_excerpt():
 \renewcommand{\revisit}[3]{\csname back#1-#2\endcsname{#3}}
 \let\booknames\names
 \renewcommand{\names}[1]{\booknames{#1}\noindent{\small\itshape
-A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.0.0.\par}\medskip}
+A global shutter ends all rows together, even if the camera reads them later. A second gain can measure charge that survived. LOFIC stores excess charge during exposure. Can both stores preserve the same instant? Teal links open the book. Raised numbers give its pages in v4.1.0.\par}\medskip}
 """
     content = preamble + r"""
 \hypersetup{pdftitle={Advanced HDR research (From Photons to Pixels, Chapter 30)}}
@@ -209,13 +209,16 @@ A global shutter ends all rows together, even if the camera reads them later. A 
 assets.append(chapter_excerpt())
 
 
+shutil.copyfile("labs/Shutter-Lab.html",dist/"Shutter-Lab.html")
+assets.append("Shutter-Lab.html")
+
 labs = sorted(Path("labs").glob("*.ipynb"))
 assert len(labs)==11
 with ZipFile(dist/"Camera-Sensor-Labs.zip","w",ZIP_DEFLATED) as z:
     for p in labs:
         print("Checking",p)
         z.writestr(str(p),execute(p))
-    for name in ["labs/README.md","labs/requirements.txt","labs/hdr_room.py","labs/interior.exr"]:
+    for name in ["labs/README.md","labs/requirements.txt","labs/hdr_room.py","labs/interior.exr","labs/Shutter-Lab.html"]:
         z.write(name)
 with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
     for name in ["README.md","Photons.tex","specifications.tex","references.tex","Sensor-References.bib","figures.py","sketches.py","build_epub.py","build.py","requirements.txt",".gitignore"]:
@@ -226,7 +229,7 @@ with ZipFile(dist/"Photons-to-Pixels-Source.zip","w",ZIP_DEFLATED) as z:
     used.update('intro-'+k for k in re.findall(r'\\sketch\{([^}]+)\}',tex))
     for name in sorted(used):
         z.write('fig/'+name+'.pdf')
-    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt","labs/hdr_room.py","labs/interior.exr"]:
+    for pattern in ["chapters/*.tex","labs/*.ipynb","labs/*.md","labs/*.txt","labs/hdr_room.py","labs/interior.exr","labs/Shutter-Lab.html"]:
         for p in sorted(Path().glob(pattern)):
             z.write(p)
 assets += ["Camera-Sensor-Labs.zip","Photons-to-Pixels-Source.zip"]

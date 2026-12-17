@@ -74,7 +74,7 @@ On a linear image, a fit can use the variance $K m+b$ of Chapter 9, where here $
 
 The original HDR+ paper describes a burst of similarly exposed RAW frames, alignment and a robust frequency-domain merge~\cite{e4}. Underexposing each frame enough to protect bright regions preserves highlights. Combining many weak observations improves the precision of shadows. Later bracketing variants can add longer exposures where motion permits~\cite{br}. The name of an app setting alone does not identify the capture sequence.
 
-There is an important difference from \revisit{12}{combining-readings-in-a-photograph}{combining two gains}. If a particular shadow collected three electrons this time, both gain channels inherit that three. Another exposure of the shop can collect five. With a steady patch we can use that new draw to estimate the underlying brightness. With the moving reflection we first have to establish that it is the same patch.
+There is an important difference from \revisit{13}{combining-readings-in-a-photograph}{combining two gains}. If a particular shadow collected three electrons this time, both gain channels inherit that three. Another exposure of the shop can collect five. With a steady patch we can use that new draw to estimate the underlying brightness. With the moving reflection we first have to establish that it is the same patch.
 
 For $M$ equal short exposures each with mean $S$ and read variance $r^2$, a sum has SNR $MS/\sqrt{M(S+r^2)}$. One exposure $M$ times as long has SNR $MS/\sqrt{MS+r^2}$ if it remains linear. With eight frames of four electrons each and $r=2$, the burst yields 4.0 and the long frame 5.33. With strong motion or clipping the long frame may fail entirely. The burst trades extra reads for selectable evidence about time.
 
@@ -120,7 +120,7 @@ A generative model can choose a plausible completion among many solutions. For a
 
 Open the merged shop photograph and try the single curve we used for the hotel. This time keep the night street dark. Give the whole picture enough exposure in the editor to read the lettering on a black bag. Now bring the whole picture down until you can read the price tags under the display lights. You have two perfectly reasonable edits of different parts of one photograph. How do you join them?
 
-Think of using a soft brush to dodge the bag and burn in the window. In \revisit{14}{tone-mapping-a-photograph-for-a-print}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
+Think of using a soft brush to dodge the bag and burn in the window. In \revisit{15}{tone-mapping-a-photograph-for-a-print}{the hotel room} every pixel of a given brightness followed the same curve. Your mask now lets you make two equally bright pixels different. That is the essential freedom of \emph{local tone mapping}. It can reveal texture that would otherwise demand too much contrast from the paper.
 
 Watch what happens if your brush spills across a dark window frame onto the wall. You see a pale border. An automatic method can create the same halo if its estimate of the surrounding light crosses a sharp edge. A photograph with dramatic halos is evidence about processing. It doesn't tell you whether the sensor took one exposure or five.
 
@@ -140,7 +140,7 @@ Near a hard edge, a simple blur mixes the bright and dark sides. On the dark sid
 
 Try a shop window at night with your Pixel 9 Pro. Save a RAW and a processed photograph if the chosen mode allows it. Without changing the framing, make a bracket in an app that gives you control of the shutter time. Keep track of which physical lens is used. A change from a telephoto module to a crop from the main camera can change the noise and detail before the HDR processing even begins.
 
-First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{14}{what-changes-on-an-hdr-display}{display rendering}. If the letters become a solid patch, check which step clipped them.
+First match the brightness of a gray patch on the shopfront and compare the texture of the stationary bag. Then look at the edge of the passing person. Finally view the processed photo on the phone and compare it with a conventional SDR export. If only the neon appears less luminous in the export while the letters remain legible, investigate the \revisit{15}{what-changes-on-an-hdr-display}{display rendering}. If the letters become a solid patch, check which step clipped them.
 
 A phone's RAW file may already combine several exposures. Treat it as one output of the camera until the mode's documentation says what went into it. Google's published HDR+ examples show why longer frames can help stationary shadows while shorter ones handle motion~\cite{br}. They give us a useful hypothesis to test on the shopfront without assuming a particular sequence inside this phone.
 

@@ -106,7 +106,7 @@ One approach solves Maxwell's equations over a repeating color tile. In a passiv
 
 \topic{how-a-curved-collection-path-helps-autofocus}{How a curved collection path helps autofocus}
 
-A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 15 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
+A camera can estimate whether focus is too near or too far by comparing two pictures made through different parts of its lens. Chapter 12 will explain how the shift between those pictures encodes focus. For now, picture a microlens with two collecting regions beneath it. Light entering from one side of the camera lens preferentially reaches one region, while light from the other side favors the other. We need those signals to stay separate all the way through readout.
 
 A split-pixel camera would ideally sense both horizontal and vertical phase without changing the electrical behavior of alternate sites. Rotating the entire pixel layout by 90 degrees sounds simple. It can change metal lengths, the neighborhood of a source follower and the coupling between TX and FD. A small periodic mismatch can then appear as a repeating texture in otherwise uniform RAW images.
 
@@ -126,6 +126,6 @@ If ten percent of each half leaks symmetrically into the other, the sum stays fi
 
 \topic{a-back-illuminated-pixel-with-two-separate-design-problems}{A back-illuminated pixel with two separate design problems}
 
-Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 13 we will follow the same device through a bright exposure.
+Takayanagi and colleagues describe a 2.8 micrometer back-illuminated pixel with a large overflow store~\cite{h35}. Trace the route to the diode in their cross section, then find the extra capacitance in the circuit diagram. Back illumination concerns how light reaches the detector. The overflow store concerns where the charge goes once the detector fills. A specification giving just BSI leaves that second question open. In Chapter 14 we will follow the same device through a bright exposure.
 
 We have now seen how much can depend on the depth at which two neighboring paths cross. This suggests a more radical use of depth. Could we put the transistors that compete with the photodiode for area on a different piece of silicon, and still connect them closely enough to behave like one pixel?
