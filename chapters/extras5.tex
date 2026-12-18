@@ -1,33 +1,43 @@
 \chapter{Units and conversion tables}
 
-Use the units to check what you've calculated. A count of sites has no units, a count rate tells you how many events occur per second, and an areal density tells you how many sites fit in a given area. We use $q$ for the magnitude of the electron charge, so the charge on one electron is $-q$.
+At 100 mm and f/4 the entrance pupil is 25 mm across. An exposure of 1/500 second lasts two milliseconds. If the image of a moving subject travels across the focal plane at 4 mm per second, it moves $4\times0.002=0.008$ mm, or eight micrometers, during that exposure. On a sensor with a four-micrometer pitch, the blur extends over two pixels.
+
+The units tell us something useful about that last answer. The distance traveled and the pixel pitch are both lengths, so their ratio is a count. A speed in pixels per second would tell us how quickly the image moves, and a density in pixels per square millimeter would tell us how many sites occupy a piece of silicon. All three quantities occur in sensor specifications.
+
+The symbol $q$ below is the magnitude of the electron charge. An electron itself carries charge $-q$.
 
 \begin{center}\small\begin{tabular}{@{}ll@{}}\toprule Constant&Value\\\midrule $q$&$1.602176634\times10^{-19}$ C\\$h$&$6.62607015\times10^{-34}$ J s\\$c$&$299{,}792{,}458$ m/s\\$k_B$&$1.380649\times10^{-23}$ J/K\\$hc$&$1239.84$ eV nm\\$k_BT/q$ at 300 K&25.85 mV\\$\epsilon_{\rm Si}$ near ambient&approximately $11.7\epsilon_0$\\\bottomrule\end{tabular}\end{center}
 
-In a photograph made at 100 mm, f/4 and 1/500 second, the entrance pupil is 25 mm across and the exposure lasts two milliseconds. An image moving across the focal plane at 4 mm per second travels eight micrometers in that interval. With a four-micrometer pitch that's two pixels of blur. These are the conversions behind the shorthand in a shooting log.
-
-\study{Times in a photograph}{Use $T$ for a row's light collection, $\tau$ for the spacing between starts and $(H-1)\tau$ for the scan across $H$ equally timed rows. Use the interval between successive captures of the same row for frame period. Readout can continue after exposure. Convert milliseconds to seconds before multiplying by pixels per second.}
+\study{Times in a photograph}{A row collects light for a time $T$. If consecutive rows start $\tau$ seconds apart, the first and last of $H$ rows start $(H-1)\tau$ seconds apart. The frame period is the time from the start of one exposure to the start of the next for the same row. Readout can continue after the row has finished collecting light. This is how an exposure measured in microseconds can coexist with a frame period measured in milliseconds.}
 
 \topic{quick-calculations}{Quick calculations}
 
-For a sense node of capacitance $C$ in femtofarads, the conversion gain $G$ in microvolts per electron is $160.218/C$. A one-volt excursion accommodates approximately $6241.5C$ electrons. A femtoampere sustained for one millisecond moves about 6.24 electrons. A femtojoule at wavelength $\lambda$ in nanometers contains $5.034\lambda$ photons. One square micrometer is $10^{-12}\unit{m^2}$ or $10^{-8}\unit{cm^2}$.
+For a sense node of capacitance $C$ in femtofarads, one electron produces a voltage change of $160.218/C$ microvolts. A one-volt excursion accommodates approximately $6241.5C$ electrons. For example, a 2 fF node gives about 80 microvolts per electron and reaches one volt at about 12,483 electrons.
 
-For a pixel pitch $p$ in micrometers, the Nyquist frequency along a row or column is $500/p$ cycles/mm. For incoherent light of wavelength $\lambda$ in micrometers and a lens at f-number $N$, the diffraction cutoff is $1000/(\lambda N)$ cycles/mm. Multiply a frequency in cycles/mm by active image height in mm for cycles per picture height. Two line widths form one line pair. A sensor $w$ mm wide with $M$ columns has pitch approximately $1000w/M$ micrometers if the quoted width refers to the same active grid.
+A femtoampere sustained for one millisecond moves about 6.24 electrons on average. A femtojoule of light at wavelength $\lambda$ in nanometers contains $5.034\lambda$ photons. One square micrometer is $10^{-12}\unit{m^2}$ or $10^{-8}\unit{cm^2}$, a particularly important conversion when an area is given in pixel units and a leakage current is quoted per square centimeter.
+
+A sensor $w$ mm wide with $M$ columns has pitch $p=1000w/M$ micrometers if the width refers to that active grid. Its Nyquist frequency along a row or column is $500/p$ cycles/mm. For incoherent light of wavelength $\lambda$ in micrometers and an ideal circular lens aperture at f-number $N$, the diffraction cutoff is $1000/(\lambda N)$ cycles/mm.
+
+The conversion to cycles per picture height depends on the height of the active image. A pattern of 50 cycles/mm spans 1,200 cycles on a 24 mm high image. Since a cycle includes both a dark line and a light one, that's 1,200 line pairs or 2,400 line widths per picture height.
 
 \begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule Ratio&Stops&Amplitude dB\\\midrule 2&1&6.02\\4&2&12.04\\10&3.32&20.00\\100&6.64&40.00\\1,000&9.97&60.00\\10,000&13.29&80.00\\100,000&16.61&100.00\\\bottomrule\end{tabular}\end{center}
 
-A stop of exposure doubles the expected count. In the shot-limited regime the SNR grows by $\sqrt2$, or 3.01 dB. The same exposure change in a read-limited regime doubles SNR, or 6.02 dB. In engineering dynamic range a doubling of the ratio of usable charge to noise is one stop by definition.
+A stop more exposure doubles the expected electron count. When the light's own fluctuations dominate, the SNR grows by $\sqrt2$, or 3.01 dB. When a fixed read noise dominates, the SNR nearly doubles, a gain of 6.02 dB. For engineering dynamic range the ratio in the table is the usable charge divided by the rms noise floor. Each doubling of that ratio is one stop.
 
 \topic{raw-throughput}{RAW throughput}
 
-For $M$ megapixels, $b$ bits per sample, $k$ planes and $f$ frames/s, allow $Mb k f/8000$ GB/s for the image data. Divide by 8 for bytes and 1,000 for decimal gigabytes. A 100 MP mosaic RAW at 14 bits takes 175 MB (167 MiB) packed or 200 MB in 16-bit words. Three full RGB planes triple the storage. Allow extra bandwidth for headers, alignment, blanking and link coding.
+A 100 MP mosaic RAW file contains one sample at each of 100 million sites. At 14 bits per sample the packed data occupy 1,400 million bits, or 175 MB (about 167 MiB). A system that reserves a 16-bit word for each sample needs 200 MB instead. Three full RGB planes would triple the corresponding storage.
 
-\topic{how-to-keep-a-radiometric-calculation-honest}{How to keep a radiometric calculation honest}
+For $M$ megapixels, $b$ bits per sample, $k$ planes and $f$ frames per second, the image data alone require $Mb k f/8000$ GB/s. The denominator accounts for eight bits per byte and a thousand decimal megabytes per gigabyte. Headers, alignment, blanking and link coding increase the rate required of the hardware.
 
-Mark where each quantity applies. A lamp may be rated in watts per steradian, a wall in watts per square meter per steradian and the light at the sensor in watts per square meter. A small pupil seen face-on subtends roughly its area divided by distance squared. Double the distance and a point source sends a quarter as much light through it. A pixel looking at a uniform wall now sees four times the area, so its signal can stay almost constant.
+\topic{how-to-keep-a-radiometric-calculation-honest}{Why a distant lamp and a distant wall behave differently}
 
-\topic{typical-notation-conflicts}{Typical notation conflicts}
+A lamp's radiant intensity can be given in watts per steradian, a wall's radiance in watts per square meter per steradian, and the irradiance at the sensor in watts per square meter. These describe different stages of the journey from the source to a pixel.
 
-$N$ often means f-number in optics and realized electron count in electronics. $f$ can mean focal length or frequency. $K$ in DN per electron is reciprocal to the electrons-per-DN system gain used in some camera documentation. $P$ can mean a pupil function or probability. Identify the units before reusing a number across chapters.
+A small pupil viewed face-on subtends a solid angle approximately equal to its area divided by distance squared. At twice the distance, only a quarter as much light from a point source enters the lens. With the same lens aimed at a uniformly lit wall, a pixel covers roughly four times as much wall area at twice the distance. That larger area compensates for the smaller solid angle, so the pixel signal can remain nearly constant.
 
-\problem{A camera delivers 48 MP at 60 fps using 12-bit samples. Its interface has 75\% payload efficiency. What gross rate is required?}{Active payload is 34.56 Gbit/s. Divide by 0.75 for 46.08 Gbit/s before any additional planes.}
+\topic{typical-notation-conflicts}{When a symbol has more than one meaning}
+
+The units usually resolve the ambiguity. $N$ is often an f-number in optics and an electron count in electronics. A value of $f$ in millimeters is a focal length, while $f$ in hertz is a frequency. $K$ in DN per electron is the reciprocal of the electrons-per-DN gain in some camera documentation. $P$ may denote a pupil function or a probability, depending on the quantity being described.
+
+\problem{A camera delivers 48 MP at 60 fps using 12-bit samples. Its interface has 75\% payload efficiency. What gross rate is required?}{Each frame contains $48\times12=576$ million useful bits. At 60 frames per second that's 34.56 Gbit/s. Only three quarters of the transmitted bits carry image data, so the link has to provide $34.56/0.75=46.08$ Gbit/s for this one plane.}

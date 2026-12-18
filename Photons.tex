@@ -7,7 +7,7 @@
 \definecolor{ink}{HTML}{112D40}
 \definecolor{teal}{HTML}{006E73}
 \definecolor{rust}{HTML}{AD4528}
-\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Fourth Edition, v4.4.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,pdftitle={From Photons to Pixels (Fourth Edition, v4.5.0)},bookmarksdepth=2,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
 \setcounter{tocdepth}{0}
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\um}{\,\mu\mathrm m}
@@ -53,7 +53,17 @@
 \noindent\includegraphics[width=\linewidth]{fig/part#4.pdf}\clearpage}
 \newcommand{\chapters}[2]{\newcount\ci\ci=#1\loop\input{chapters/text\the\ci.tex}\advance\ci by1\relax\ifnum\ci<#2\relax\repeat}
 % Stable keys are shared with the EPUB and independent of heading order.
-\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\phantomsection
+% Keep short closing sections with their conclusions in the print edition.
+\newcommand{\closingsection}[2]{\expandafter\def\csname reserve:#1\endcsname{#2}}
+\closingsection{looking-for-a-change-in-the-noise-floor}{17}
+\closingsection{testing-a-gain-transition-on-the-imx571}{21}
+\closingsection{two-hdr-entries-for-the-isocell-gn2}{27}
+\closingsection{recognizing-a-14-204-by-10-652-file}{15}
+\closingsection{two-ways-of-reaching-the-single-carrier-regime}{18}
+\closingsection{interpreting-iso}{18}
+\closingsection{why-detailed-device-simulation-is-iterative}{24}
+\newcommand{\topic}[2]{\par
+\ifcsname reserve:#1\endcsname\Needspace{\csname reserve:#1\endcsname\baselineskip}\else\Needspace{5\baselineskip}\fi\phantomsection
 \label{topic:\thechapter:#1}\addcontentsline{toc}{section}{#2}\section*{#2}}
 \newcommand{\revisit}[3]{\hyperref[topic:#1:#2]{\textcolor{teal}{#3}}}
 \begin{document}
@@ -66,29 +76,29 @@
 \bigskip
 {\sffamily\Large\noindent The physics and engineering\\of digital image sensors\par}
 \vfill
-{\noindent\sffamily FOURTH EDITION   /   4.4.0\hfill DECEMBER 2026}
+{\noindent\sffamily FOURTH EDITION   /   4.5.0\hfill DECEMBER 2026}
 \clearpage\color{ink}
 \chapter*{How to read this book}
 \markboth{How to read this book}{}
-You know what happens when you photograph a person against a bright window. You can spot-meter the face and let the view blow out. You can expose for the view and lift the face later. If the subject sits still, you might bracket. What interests me is why two cameras can give you such different results when you make exactly the same choice.
+A face in front of a bright window can look perfectly natural to you and almost black on the back of the camera. Often you already know which photograph you want. You expose for the view because you know how much you can lift a face in a RAW file from this camera. On another camera the same edit might leave streaks across the cheek, or the face might look fine but the blue in the sky might be gone.
 
-Bring a few photographs you know well. A RAW file you had to push by three stops, a portrait with just one eye in focus and a photograph made under artificial light will do nicely. Keep the camera settings recorded in the file's EXIF data handy. We'll start from the settings you chose, follow the light into silicon and come back to the file to see whether the difference would survive an edit or a print.
+This book is about what happens between those two decisions, the one you make when you set the exposure and the one you make later in the edit. I assume you're familiar with using a camera. I don't assume you've studied semiconductor physics or know how to read a circuit diagram.
 
-\study{If you've come straight from a shoot}{If ISO 6400 looks noisy, compare \revisit{4}{a-noise-budget-for-a-photograph}{the shutter speeds} and \revisit{10}{iso-invariance-and-headroom}{the two RAW files}. For highlights that blink on the camera but recover in a RAW editor, see \revisit{11}{what-the-camera-writes-to-the-file}{the red flower}. For a sharp but distorted racket, compare \revisit{14}{what-would-change-in-the-tennis-photograph}{three Nikons} with \revisit{15}{what-has-to-wait-in-the-last-row}{a global shutter}. For a portrait with a sharp ear and a soft eye, try \revisit{12}{a-test-for-the-next-shoot}{the focus tests}. For a soft landscape, try \revisit{22}{can-a-disc-wider-than-a-pixel-still-convey-detail}{the aperture series}.}
+Most of the examples begin with a photograph. When a change in the camera would make a visible difference, the text describes both versions and gives the settings and numbers that account for it. Where the numbers come from a model, we can do something that's usually impossible with a real camera. We can change just one part of its design and see how the same photograph would come out.
 
-\study{If you want to follow one HDR photograph}{Begin with \revisit{16}{when-two-iso-settings-refer-to-different-observations}{two shots of the same sign} and follow \revisit{17}{accounting-for-the-window-and-the-jacket}{what the photodiode saves}. Try lifting the shadows and pulling down the highlights in \revisit{18}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room}. Then compare \revisit{18}{what-changes-on-an-hdr-display}{a print and an HDR screen} and look at \revisit{26}{why-does-my-hdr-photograph-look-overprocessed}{the halos around a shop window}. Lab 11 contains the room and both simulated camera designs.}
+\study{Exposure and noise}{A shelf in a bookshop gives us a way to work out \revisit{5}{how-many-stops-fit-between-shadow-and-highlight}{how much of a scene fits in one file}. The difference between a photograph at ISO 6400 and \revisit{10}{iso-invariance-and-headroom}{a brighter rendering of a file from ISO 800} depends on which part of the camera introduces the noise. A \revisit{11}{what-the-camera-writes-to-the-file}{red flower} shows why a warning on the rear screen can leave room for recovery.}
 
-\study{From a camera label to a circuit}{Use the linked specification guide before the references to find a term. Each chapter starts with familiar names and visits a real camera, test chip or sensor. The numbered citations take you to the published evidence.}
+\study{Motion and focus}{The strings on a tennis racket can be sharp even when the shaft looks bent. The \revisit{6}{two-curtains}{movement of the shutter curtains} helps explain why. The same swing looks different on \revisit{14}{what-would-change-in-the-tennis-photograph}{three Nikons} and on a camera with \revisit{15}{what-has-to-wait-in-the-last-row}{a global shutter}. A sharp ear and a soft eye in a portrait lead to a different question about \revisit{12}{a-test-for-the-next-shoot}{how a camera decides where to focus}.}
 
-\study{Reading from the beginning}{First find the limits of a single exposure on the \revisit{5}{reading-photons-to-photos}{Photons to Photos charts}. Then watch the \revisit{6}{two-curtains}{curtains} travel and follow 900 electrons from a \revisit{7}{where-does-the-bright-patch-go-in-a-ccd}{bright window} to the RAW file. We'll choose an ISO, measure the camera and take it to a concert. At the finish line, a single \revisit{20}{calculating-the-image-distance}{stitch on a vest} gives us a test for every stage from the lens to the final print.}
+\study{From an HDR sensor to an HDR picture}{A \revisit{16}{when-two-iso-settings-refer-to-different-observations}{sign outside a concert venue} helps explain why cameras sometimes measure the same light twice. The next chapter follows \revisit{17}{accounting-for-the-window-and-the-jacket}{the charge that would otherwise escape}. In \revisit{18}{the-same-hotel-room-at-two-shutter-speeds}{a sunlit hotel room} we can see what survives the edit and how the result looks in \revisit{18}{what-changes-on-an-hdr-display}{a print and on an HDR screen}.}
 
-\study{Working with the equations}{Keep the photograph in mind as you work through the numbers. Each chapter includes a question and a worked answer. Appendices A through D extend the derivations, E collects units and F is a glossary.}
+\study{Lenses and detail}{A \revisit{20}{calculating-the-image-distance}{stitch on a runner's vest} gives us something small enough to follow from the lens to the final image. The \revisit{22}{can-a-disc-wider-than-a-pixel-still-convey-detail}{aperture examples} show why diffraction can reduce contrast well before it makes a detail disappear.}
 
-\study{Reading the drawings}{In a cross section, the vertical direction represents depth. In a potential diagram it can represent energy. Electrons tend to move downhill in potential energy. In a circuit, a continuous wire marks a common electrical potential however far it travels.}
+\study{Reading a drawing}{In a cross section, height indicates a position inside the chip. In an energy diagram an electron tends to move downhill, which could take it toward either surface. An ideal wire in a circuit has the same voltage everywhere along it.}
 
-\study{Keeping track of scale}{Ten thousand three-micrometer pixels fit across a chip three centimeters wide. We use nanometers for wavelengths, micrometers for pixels and millimeters for lenses. Each unit is a thousand times the previous one.}
+\study{Finding a camera feature}{Each chapter begins with familiar names from camera menus. The specification guide before the references links those terms to the chapters that explain them. Numbered citations lead to the sources.}
 
-\study{Trying the experiments}{Appendix G introduces thirteen notebooks. The simulations run without camera files. Appendix H guides you to the research. The cameras we design are exercises. For published devices we distinguish measured results from our calculations.}
+\study{Working through an example}{The chapters include questions with worked answers. Appendices A through D develop the mathematics. E and F cover units and terminology. G explains the results of the thirteen accompanying notebooks, and H introduces the research papers.}
 \begingroup
 \makeatletter
 \renewcommand*{\l@chapter}{\@dottedtocline{0}{0em}{1.65em}}
@@ -97,17 +107,17 @@ Bring a few photographs you know well. A RAW file you had to push by three stops
 \small\tableofcontents
 \endgroup
 \mainmatter
-\division{I}{Detecting light}{Shooting a portrait at f/4, you can brighten a face by opening the aperture, slowing the shutter or raising ISO. Which change will leave you with the cleanest skin tones in the print?}{1}
+\division{I}{Detecting light}{A wider aperture, a longer exposure and a higher ISO can all make a face look brighter. The difference between them begins with how many photons arrive at the sensor and what happens to each one.}{1}
 \chapters{1}{5}
-\division{II}{Reading charge}{The sensor can record a sharp but leaning racket, a bright window with no view and a wall with a faint stripe. Which of those problems could we solve by changing the way we read the photograph?}{2}
+\division{II}{Reading charge}{A window has lost its view, a moving racket leans and a dark wall shows a faint stripe. Each photograph carries a clue about what happened as the camera collected, measured and recorded the light.}{2}
 \chapters{5}{13}
-\division{III}{Modern sensor architectures}{Expose for the pianist and the window blows out. Expose for the window and noise buries the shadow detail in her jacket. What would let us hold both at a shutter speed fast enough to freeze her hands?}{3}
+\division{III}{Modern sensor architectures}{At a shutter speed fast enough to freeze the pianist's hands, the sign outside is too bright for the exposure that shows the stripes in her jacket. The designs in this part change how much charge a pixel can keep, when it stops collecting and how the camera measures it.}{3}
 \chapters{13}{20}
-\division{IV}{Lenses and spatial detail}{One stitch on the runner's vest is in bright sun. A second lies in the shadow of a fold. Can the lens still separate them when we stop down, and will the camera record the right spacing?}{4}
+\division{IV}{Lenses and spatial detail}{Two stitches on a runner's vest lie on opposite sides of a fold. Whether both appear in the photograph depends on the image the lens forms, how much contrast survives at that spacing and where the stitches fall on the pixel grid.}{4}
 \chapters{20}{25}
-\division{V}{The complete camera}{The pocket zoom, the phone and the studio camera can all fill the same print. What happens to detail in the shadows, the texture of a coat and the glow of a sign along the way?}{5}
+\division{V}{The complete camera}{A pocket zoom, a phone and a studio camera can all make a print of the same size. The comparisons in this part follow the texture of a coat, the noise in a shadow and the glow around a sign through to that print.}{5}
 \chapters{25}{29}
-\division{VI}{Beyond the frame}{Pan with a cyclist, expose for a faint star or light a difficult fabric. What could we learn if a pixel recorded the time of a change, an individual photon or several colors at once?}{6}
+\division{VI}{Beyond the frame}{A moving wheel, a faint star and a fabric that changes color under a different lamp each expose a limit of a conventional photograph. Some sensors record the instant of a change, count individual photons or distinguish more wavelengths at each position.}{6}
 \chapters{29}{34}
 \clearpage\appendix
 \renewcommand{\questionheight}{9\baselineskip}
@@ -118,7 +128,7 @@ Bring a few photographs you know well. A RAW file you had to push by three stops
 \clearpage\phantomsection\addcontentsline{toc}{part}{Camera specifications by name}
 \renewcommand{\partnamehere}{CAMERA SPECIFICATIONS}
 \chapter*{Camera specifications by name}\markboth{Camera specifications by name}{}
-Choose a term from a menu, review or data sheet. The number on the right links to the chapter where you can follow it into the camera.\par\medskip
+The terms below appear on menus, in reviews and on data sheets. Each entry links to the chapter that explains how the feature works.\par\medskip
 \input{specifications}
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{References}
 \renewcommand{\partnamehere}{REFERENCES}

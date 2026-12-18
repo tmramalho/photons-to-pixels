@@ -1,47 +1,67 @@
 \chapter{Probability and uncertainty}
 
-A count of 100 electrons might be the packet we measured or the mean of many trials. Shot noise describes how the packets vary around that mean.
+A pixel that collected exactly 100 electrons in one photograph might give 93 in the next and 116 in the one after that. When 100 is the \emph{mean} of a Poisson count, a spread of ten electrons rms is a prediction about those repeated photographs. It tells us nothing about whether an individual packet contains a fraction of an electron.
+
+For a camera measurement, the important distinction is often between fluctuations that are new in every frame and errors shared by many frames. The distinction determines how much a longer sequence can improve the result.
 
 \topic{when-independent-arrivals-are-a-good-approximation}{When independent arrivals are a good approximation}
 
-Independence is a physical assumption worth checking. An ideal coherent state of light has Poisson counting statistics. Thermal radiation can arrive in bunches. An exposure usually combines many modes of the light field, each with its own fluctuations. You can think of two independent polarization states as one example of distinct modes. For $M$ independent equally populated thermal modes with total mean $\mu$, the variance, or mean squared departure from the mean, is $\mu+\mu^2/M$. Dividing the extra term by the first gives $\mu/M$, the mean occupancy per mode. When this is small, independent counting is a useful approximation. Compare separated patches to check for a \revisit{1}{a-source-that-looks-steady}{lamp fluctuating across the field} before attributing excess variance to bunching.
+An ideal coherent state of light gives Poisson counts. Thermal radiation can arrive in bunches. A photographic exposure usually combines many independent modes of the light field. Two independent polarization states are one example of distinct modes. Different ranges of arrival time and propagation direction can also contribute independent fluctuations.
 
-\topic{thinning-and-splitting}{Thinning and splitting}
+For $M$ independent, equally populated thermal modes with total mean $\mu$, the variance is $\mu+\mu^2/M$. The extra term relative to the Poisson term is $\mu/M$, the mean number per mode. For a mean count of 100 spread over 10,000 such modes, the predicted variance is 101 instead of 100. The rms rises from ten to about 10.05. With only ten modes at the same total mean, the variance would be 1,100.
 
-Suppose $K$ photons arrive and each has an independent probability $\eta$ of producing a collected electron. For a given $K$, the number $N$ we collect follows a binomial distribution. From frame to frame, both the collection process and the arriving count can vary. The law of total variance separates those contributions,
+A \revisit{1}{a-source-that-looks-steady}{lamp fluctuating across the field} can also give an unexpectedly large variance. If widely separated patches brighten and dim together from frame to frame, variations in the illumination deserve investigation before the excess is attributed to photon bunching.
+
+\topic{thinning-and-splitting}{What happens to noise when some photons are lost}
+
+A detector collects an electron from each incident photon independently with probability $\eta$. For a fixed number $K$ of arriving photons, the collected count $N$ is binomial, with mean $\eta K$ and variance $\eta(1-\eta)K$. Across photographs, the arriving count can itself vary. The law of total variance adds the average variance at a given $K$ to the variance of the conditional mean $\eta K$,
 
 \begin{equation}\operatorname{var}N=\eta(1-\eta)\mathbb E K+\eta^2\operatorname{var}K.\end{equation}
 
-For a Poisson source with mean $\mu$, the variance and the mean of $K$ are both $\mu$, so the two terms add up to $\eta\mu$. If exactly $K$ photons arrive every time, only the collection term $\eta(1-\eta)K$ remains. Now let each photon reach one of two detectors with probabilities $p_1$ and $p_2$, or miss both. With a fixed total, a photon that goes to the first detector is unavailable to the second. The counts have a negative covariance of $-Kp_1p_2$. When the total varies, frames with more arrivals tend to feed both detectors. This adds $p_1p_2\operatorname{var}K$ to the average of the first term. For Poisson arrivals the contributions cancel exactly. A lamp that flickers can make the covariance positive.
+For exactly 200 photons every time and a collection probability of one half, the mean is 100 and the variance is 50. For a Poisson source with a mean of 200, fluctuations in the incident count add $0.5^2\times200=50$ more. The mean is still 100 but the variance is now 100. In general the two terms for Poisson light add up to $\eta\mu$, where $\mu$ is the mean incoming count.
 
-\topic{dark-subtraction-and-finite-calibration}{Dark subtraction and finite calibration}
+A similar distinction matters when two detectors share the light. Each photon can reach the first detector with probability $p_1$, reach the second with probability $p_2$ or miss both. At fixed $K$, every photon that goes to the first detector is unavailable to the second. Their covariance is negative, $-Kp_1p_2$.
 
-Measure one pixel in electrons. Let $X$ be its reading in the photograph, with expected signal $S$, mean dark charge $D$ and rms read noise $r$. Form a master dark $\bar Y$ by averaging $M$ independent dark frames taken under matching conditions. Assume Poisson counts and independent read errors after correcting fixed offsets. The variance of $X-\bar Y$ is
+With a varying total, bright frames tend to feed both detectors. This adds $p_1p_2\operatorname{var}K$ to the average of that negative covariance. For Poisson arrivals the two contributions cancel exactly. For a flickering lamp, the incident variance can exceed the mean and the two readings can rise and fall together.
+
+\topic{dark-subtraction-and-finite-calibration}{The error shared by every corrected photograph}
+
+A master dark frame estimates a pixel's average reading in darkness. If that estimate happens to be two electrons too high, every photograph corrected with it will be two electrons too low at that pixel. More photographs of the subject will do little for this particular error.
+
+In electron units the photograph's reading $X$ has expected light signal $S$, mean dark charge $D$ and rms read noise $r$. A master dark $\bar Y$ averages $M$ independent dark frames at the same temperature, exposure time and readout settings. With fixed offsets corrected, independent Poisson counts and independent read errors, the variance of the corrected reading $X-\bar Y$ is
 
 \begin{equation}S+D+r^2+\frac{D+r^2}{M}.\end{equation}
 
-If the same master dark is reused for a sequence, this last term is shared across corrected frames. Averaging those frames cannot remove it. To see why, imagine the master dark overestimates the signal at one pixel. Every corrected photograph will be too dark at that pixel. If we start with two independent photographs, subtracting the same uncertain reference gives their corrected readings a positive covariance.
+The first three terms belong to the photograph. Subtraction removes the expected dark charge but leaves its shot noise. The last term is the uncertainty contributed by the reference. If $D=12$, $r=2$ and $M=16$, the reference contributes one squared electron. Two otherwise independent photographs corrected with that same master dark then have a covariance of one squared electron. In an average of a hundred corrected photographs, the first three terms fall by a factor of a hundred while the reference term stays at one.
 
-A flat-field correction is a division. Let $\widehat S=X/F$ with random flat estimate $F$ near one. Linearizing at the means gives
+A flat field corrects a difference in sensitivity by division. Here $X$ denotes the signal before this division and $F$ is the estimated relative sensitivity, usually close to one. For $\widehat S=X/F$, a small error in $X$ is scaled by $1/\bar F$. A small error in $F$ has the opposite effect, scaled by $-\bar X/\bar F^2$. These two slopes give the first-order variance
 
 \begin{equation}\operatorname{var}\widehat S\simeq\frac{\sigma_X^2}{\bar F^2}+\frac{\bar X^2\sigma_F^2}{\bar F^4}-\frac{2\bar X\operatorname{cov}(X,F)}{\bar F^3}.\end{equation}
 
-An independent 0.2\% flat uncertainty contributes 20 electrons rms at a mean of 10,000. At 250,000 it contributes 500, equal to the ideal shot noise. A high-capacity sensor requires better multiplicative calibration to realize its theoretical highlight precision.
+For an independent flat estimate the covariance term vanishes. A relative uncertainty of 0.2\% contributes about 20 electrons rms at a signal of 10,000. At 250,000 it contributes 500 electrons rms, as much as the ideal shot noise. The calibration error grows in proportion to the signal while the shot noise grows only as its square root. A higher-capacity sensor may therefore need a considerably better flat to realize its advantage in the highlights.
 
-\topic{a-better-question-than-detection-at-one-sigma}{A better question than detection at one sigma}
+\topic{a-better-question-than-detection-at-one-sigma}{How many empty sites will look like stars?}
 
-If an empty site has Gaussian read noise of standard deviation $r$, a false detection occurs whenever the noise alone crosses our chosen threshold $kr$. For a threshold $k$ standard deviations above zero the probability is $\tfrac12\operatorname{erfc}(k/\sqrt2)$. Here erfc is the complementary error function. At five standard deviations the probability is about $2.87\times10^{-7}$. Across 100 million tests expect nearly 29 false positives. Independence is unnecessary for the expected count, though dependence changes clustering. Real sensors also have non-Gaussian tails. A reliable astronomical detection often combines spatial shape and repeated observations.
+An empty site with Gaussian read noise of standard deviation $r$ crosses a threshold $kr$ above zero with probability $\tfrac12\operatorname{erfc}(k/\sqrt2)$. The complementary error function $\operatorname{erfc}$ describes the area in the tail of the Gaussian. At one standard deviation about 16 percent of empty sites cross the threshold. At five standard deviations the probability falls to about $2.87\times10^{-7}$.
 
-\topic{how-many-frames-are-enough}{How many frames are enough?}
+In a 100-megapixel frame that still means nearly 29 false detections on average if every site is empty and tested once. The expected count follows by adding the individual probabilities even when the errors are correlated. Correlation changes how the detections cluster. Non-Gaussian tails can also increase their number. A candidate with the spatial shape of a star that reappears at the same position on the sky in independent frames gives stronger evidence than an isolated bright pixel.
 
-For $M$ independent Gaussian samples the unbiased variance estimator has relative standard deviation $\sqrt{2/(M-1)}$. We usually report the square root of that estimate, the sample standard deviation. Its relative uncertainty is approximately $1/\sqrt{2(M-1)}$. One hundred frames give about 7\% fractional uncertainty in the per-pixel rms. Pooling thousands of independent pixels improves an array-average estimate, but can conceal outliers. Spatial correlation lowers the effective number of samples. Use blocks or rows as resampling units when estimating uncertainty from a patterned image.
+\topic{how-many-frames-are-enough}{How precisely a burst measures noise}
 
-\topic{fisher-information-for-a-position}{Fisher information for a position}
+A report of two electrons rms for a single pixel is itself an estimate. For $M$ independent Gaussian samples, the unbiased sample variance has a standard deviation relative to the true variance of $\sqrt{2/(M-1)}$. The usual rms estimate is the square root of that sample variance. A small fractional change in variance produces about half as large a fractional change in its square root, so the relative uncertainty in the rms estimate is approximately $1/\sqrt{2(M-1)}$.
 
-How precisely can we locate a star if we know the shape of its blurred image? Let $\lambda_i(x_0)$ be the expected count in pixel $i$ when the star is centered at $x_0$. A pixel tells us most about position when a small shift changes its count by a large amount compared with its noise. Fisher information measures that sensitivity. For independent Poisson counts we differentiate the log likelihood with respect to position, square the result and take its expectation,
+A hundred frames give about 7\% uncertainty, or about 0.14 electron on a two-electron result. Four hundred frames reduce that to about 0.07 electron. Pooling independent sites can estimate an array average much more precisely but can conceal unusually noisy sites. If a whole row moves up and down together, treating its thousands of pixels as independent observations would overstate the precision. Resampling whole rows or blocks large enough to contain the common disturbance preserves more of that correlation.
+
+\topic{fisher-information-for-a-position}{How accurately a blurred star can be located}
+
+The brightest pixel in a star image need not tell us the most about the star's position. A small shift near the center of a symmetric peak may barely change its height. On the flanks, the same shift can make the pixels on one side appreciably brighter and those on the other side dimmer.
+
+For a star centered at $x_0$, the expected count in pixel $i$ is $\lambda_i(x_0)$. Its derivative gives the change in expected count per unit shift. For independent Poisson counts, each squared derivative is divided by that pixel's variance, $\lambda_i$, so a change that stands out above the noise carries more weight. The sum is the Fisher information for position,
 
 \begin{equation}\mathcal I(x_0)=\sum_i\frac{(\partial\lambda_i/\partial x_0)^2}{\lambda_i}.\end{equation}
 
-An unbiased estimator has variance at least $1/\mathcal I$ under regularity conditions. If the image has a Gaussian profile of standard deviation $\sigma$ and we can measure $N$ independent photon positions exactly, with no background, the mean position has variance $\sigma^2/N$. A feature two pixels wide can be localized much more precisely than two pixels. Distinguishing two unknown nearby emitters is a different estimation problem, with additional nuisance parameters.
+This expression comes from the slope of the log likelihood as the proposed position changes. For an observed count $n_i$ the slope contributed by one pixel is $(n_i-\lambda_i)(\partial\lambda_i/\partial x_0)/\lambda_i$. Its mean is zero. Squaring and averaging replaces $(n_i-\lambda_i)^2$ by $\lambda_i$. Independence makes the cross terms between different pixels vanish.
 
-\problem{How many independent calibration electrons are needed for 0.1\% relative shot uncertainty on a flat?}{$1/\sqrt N=0.001$ requires a million electrons. At 25,000 per exposure this is 40 exposures before read noise, gradients and source fluctuations.}
+Under the usual regularity conditions, the variance of an unbiased position estimate is at least $1/\mathcal I$. In the ideal case of a Gaussian image of standard deviation $\sigma$, no background and $N$ independently measured photon positions known exactly, the mean position has variance $\sigma^2/N$. If $\sigma$ is two pixels and 400 photons are recorded, the standard deviation of the center is just 0.1 pixel. Finite pixels and background change the information available. Deciding whether the light came from two closely spaced stars adds unknown positions and intensities, so the precision for one known profile cannot be used as a two-star resolution limit.
+
+\problem{A flat-field calibration needs 0.1\% relative shot uncertainty at each site. How many independent photoelectrons does that require, and how many exposures if each supplies 25,000?}{The shot fluctuation is $\sqrt N$ for a mean total of $N$, so $1/\sqrt N=0.001$ requires one million electrons per site. At 25,000 per exposure that takes 40 exposures. Read noise, gradients in the flat and lamp fluctuations may require further observations or a different calibration setup.}

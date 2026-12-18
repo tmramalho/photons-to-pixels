@@ -1,47 +1,67 @@
 \chapter{Semiconductor calculations}
 
-If we know how many impurities were added on each side of a junction, what can we say about the collecting well? We'll work along one line across the junction at uniform temperature and assume equilibrium unless stated otherwise. We also assume the carriers are dilute enough for the exponential formulas below to apply. This is the nondegenerate regime. Real pinned photodiodes are three-dimensional structures with several implants. The approximations are most useful for checking orders of magnitude and signs.
+Two threads on the sunlit shoulder of the dress in \revisit{3}{what-happens-at-the-two-ends-of-an-exposure}{Chapter 3} merged into one white patch when the aperture changed from $f/5.6$ to $f/4$ at the same shutter speed. If the photodiode filled, the size of its collecting region helped determine when that happened. The doping on either side of a junction gives us a way to calculate one dimension of that region, the distance over which the electric field extends into the silicon.
 
-In the photograph of the lace in \revisit{3}{what-happens-at-the-two-ends-of-an-exposure}{Chapter 3}, the exposure that clips the shoulder depends in part on the size and shape of a collecting region. Here we calculate how far an electric field can extend into the silicon. The result is a length. To predict the number of stops before clipping we would also need the geometry, charge distribution and readout limits of the actual pixel.
+The calculation follows a straight line across an abrupt junction at uniform temperature. Each side has a uniform concentration of dopants, and the carrier concentrations are low enough for the exponential formulas below to apply. This is the \emph{nondegenerate} regime. A real pinned photodiode has several implants and a three-dimensional geometry. Predicting its clipping point in stops would also require its charge distribution and the limits of the readout.
 
-\topic{equilibrium-and-built-in-voltage}{Equilibrium and built-in voltage}
+\topic{equilibrium-and-built-in-voltage}{The voltage already present at equilibrium}
 
-Let $n$ and $p$ be the electron and hole densities. In intrinsic silicon both equal $n_i$. The position of the Fermi level $E_F$ relative to the intrinsic level $E_i$ sets the balance between them. At temperature $T$ we have $n=n_i\exp[(E_F-E_i)/k_BT]$ and $p=n_i\exp[(E_i-E_F)/k_BT]$. Multiplication gives $np=n_i^2$. Away from the junction on the n side, almost every donor supplies a free electron, so $n\simeq N_D$. On the p side the hole density is approximately the acceptor density $N_A$, so $n\simeq n_i^2/N_A$. The ratio of the two equilibrium densities is $N_DN_A/n_i^2$. At equilibrium $E_F$ is constant across the junction. A change in electric potential $\phi$ shifts $E_i$ by $-q$ times that change. Taking the logarithm of the density ratio therefore gives us the built-in voltage,
+Far from the junction, the n side has many more mobile electrons than the p side. Electrons tend to diffuse toward the p side. At equilibrium, an electric field opposes that flow just strongly enough for the net current to vanish. The ratio of the two electron densities tells us how large a voltage difference is needed to maintain this balance.
+
+The electron and hole densities are $n$ and $p$. In intrinsic silicon they both equal $n_i$. At temperature $T$, the position of the Fermi level $E_F$ relative to the intrinsic level $E_i$ determines how the two populations differ from this value. The relations are $n=n_i\exp[(E_F-E_i)/k_BT]$ and $p=n_i\exp[(E_i-E_F)/k_BT]$. Here $k_B$ is Boltzmann's constant. The exponents have opposite signs, so the product $np$ remains $n_i^2$.
+
+In the neutral n region nearly every donor supplies an electron, giving $n\simeq N_D$. In the neutral p region, $p\simeq N_A$ because the acceptors supply holes. The product rule then gives an electron density there of only $n_i^2/N_A$. The ratio of electron densities, n side to p side, is therefore $N_DN_A/n_i^2$.
+
+At equilibrium $E_F$ is constant across the junction. A rise in electric potential $\phi$ lowers the electron energy $E_i$ by $q$ times that rise, where $q$ is the magnitude of the electron charge. The exponential expression for $n$ therefore gives the same density ratio as $\exp(qV_{\rm bi}/k_BT)$, with $V_{\rm bi}$ the potential rise from p to n. The logarithm recovers the voltage,
 
 \begin{equation}V_{\rm bi}=\frac{k_BT}{q}\ln\frac{N_AN_D}{n_i^2}.\end{equation}
 
-With $N_A=10^{16}$, $N_D=10^{15}$ and an illustrative $n_i=10^{10}$ in inverse cubic centimeters, $V_{\rm bi}$ at 300 K is $0.02585\ln(10^{11})=0.655$ V. The built-in potential is internal. Equilibrium contact potentials prevent using the junction as a free voltage supply.
+For $N_A=10^{16}$, $N_D=10^{15}$ and an illustrative $n_i=10^{10}$, all in inverse cubic centimeters, the density ratio is $10^{11}$. At 300 K, $k_BT/q$ is about 0.02585 V. The built-in voltage is $0.02585\ln(10^{11})=0.655$ V. It exists inside the device. At equilibrium the potentials at the contacts balance it around an external circuit, so the junction cannot power a load.
 
-\topic{integrating-poisson-s-equation}{Integrating Poisson's equation}
+\topic{integrating-poisson-s-equation}{The width of the depletion region}
 
-For this calculation we'll turn the junction in Chapter 3 around so that the p side is on the left. Set $x=0$ where the doping changes from p to n. The depleted region extends a distance $x_p$ to the left and $x_n$ to the right. Treat the fixed ions as the only charge in that region, with density $\rho=-qN_A$ on the left and $\rho=+qN_D$ on the right. Outside it, assume neutrality and zero field. Write $\epsilon_s$ for the permittivity of silicon. Integrating $\dd E/\dd x=\rho/\epsilon_s$ inward from the edges gives
+In the geometry of Chapter 3, the p side is on the left and the n side on the right. The origin $x=0$ is the boundary where the doping changes. The field extends a distance $x_p$ to the left and $x_n$ to the right. The aim is to find both distances from the known voltage.
+
+The depletion approximation counts only fixed ions inside this region. Their charge density is $\rho=-qN_A$ on the left and $\rho=+qN_D$ on the right. Outside, the mobile carriers balance the ions and the field is taken to be zero. The field's slope is $\dd E/\dd x=\rho/\epsilon_s$, where $\epsilon_s$ is the permittivity of silicon. A constant slope on each side gives two straight lines. The left line begins at zero at $-x_p$, and the right one ends at zero at $x_n$,
 
 \begin{equation}E_p(x)=-qN_A(x+x_p)/\epsilon_s,\end{equation}
 
 \begin{equation}E_n(x)=qN_D(x-x_n)/\epsilon_s.\end{equation}
 
-Both expressions must give the same field at the junction, so $N_Ax_p=N_Dx_n$. Negative field is consistent with a positive potential rise from p to n. Draw $-E$ against position. The area under the triangle of base $W=x_n+x_p$ gives the total voltage across the depletion region. A reverse bias $V_R$ adds to the built-in voltage, so
+At the junction both expressions describe the same field, so $N_Ax_p=N_Dx_n$. In this example, ten times as many fixed ions occupy each unit volume on the p side. The depleted strip on that side needs only a tenth of the width of the strip on the n side to balance its charge.
+
+The field points left and is negative. Since $E=-\dd\phi/\dd x$, the potential rises to the right. The area under the graph of $-E$ gives the voltage rise. Each half of the graph is a triangle with its own base and the same peak height. Their areas add to the built-in voltage plus any applied reverse bias $V_R$,
 
 \begin{equation}V_{\rm bi}+V_R=\frac{q}{2\epsilon_s}(N_Ax_p^2+N_Dx_n^2).\end{equation}
 
-Substitute $x_p=WN_D/(N_A+N_D)$ and $x_n=WN_A/(N_A+N_D)$. Solving yields Chapter 3's width. The magnitude of charge on either side per unit area is $qN_Dx_n$. Differentiate it with respect to reverse voltage to obtain $C/A=\epsilon_s/W$. Absorbing the constant factors into $C_0$ gives $C(V_R)=C_0(1+V_R/V_{\rm bi})^{-1/2}$ for this particular abrupt model.
+The two distances add to the total width $W$. Charge balance divides that width into $x_p=WN_D/(N_A+N_D)$ and $x_n=WN_A/(N_A+N_D)$. With these distances in the voltage equation, the width is $W=\sqrt{(2\epsilon_s/q)(V_{\rm bi}+V_R)(1/N_A+1/N_D)}$. For our concentrations at zero applied bias and $\epsilon_s\simeq1.04\times10^{-12}\unit{F/cm}$, this gives about $0.97\um$. Roughly $0.09\um$ lies on the p side and $0.88\um$ on the n side.
 
-\study{When the small-signal approximation fails}{For a 1 pF zero-bias junction with $V_{\rm bi}=0.7$ V, the charge difference between zero and 2.1 V reverse bias is $2C_0V_{\rm bi}(\sqrt4-1)=1.4$ pC. Using the final capacitance of 0.5 pF throughout would predict 1.05 pC. The floating diffusion in a real pixel also has wiring and gate terms that do not follow the same law.}
+The charge magnitude per unit area on either side is $qN_Dx_n$. The rate at which this charge increases with reverse voltage gives the small-signal capacitance per unit area. Since $x_n$ is proportional to $\sqrt{V_{\rm bi}+V_R}$, differentiation gives $C/A=\epsilon_s/W$. In terms of the zero-bias capacitance $C_0$, this abrupt junction has $C(V_R)=C_0(1+V_R/V_{\rm bi})^{-1/2}$. A wider depletion region means a smaller capacitance.
 
-\topic{transport-toward-a-collecting-region}{Transport toward a collecting region}
+\study{Why the final capacitance can underestimate the charge}{A junction with $C_0=1$ pF and $V_{\rm bi}=0.7$ V has only 0.5 pF of capacitance at 2.1 V reverse bias. Over a swing from zero to 2.1 V the capacitance is larger than that for almost the entire trip. The area under the capacitance curve gives the charge difference, $2C_0V_{\rm bi}(\sqrt4-1)=1.4$ pC. Using the final capacitance throughout would give only 1.05 pC. Wiring and gate capacitances on a real floating diffusion contribute additional terms with different voltage dependences.}
 
-An electric field drives drift, while a difference in concentration drives diffusion. With electron mobility $\mu_n$ and diffusion coefficient $D_n$, the conventional current density due to electrons is
+\topic{transport-toward-a-collecting-region}{How far a carrier can travel}
+
+The field calculation tells us where drift can separate an electron and a hole. Light can also free an electron just outside that region. Diffusion may still bring it to the junction before it recombines.
+
+For electron mobility $\mu_n$ and diffusion coefficient $D_n$, the conventional current density carried by electrons has a drift term and a diffusion term,
 
 \begin{equation}J_n=q\mu_n nE+qD_n\frac{\partial n}{\partial x}.\end{equation}
 
-At equilibrium the two terms cancel. Substituting the expression for $n$ from the first section and $E=-\partial\phi/\partial x$ gives $D_n/\mu_n=k_BT/q$, the Einstein relation in this regime. Now let a short flash create extra electrons on the p side. Once the flash ends, the excess electron density $\delta n$ spreads by diffusion and decays by recombination with lifetime $\tau$. In a neutral region this gives
+The positive sign on the second term can seem surprising. Where density increases toward the right, electrons diffuse toward the left. Negative charge moving left gives conventional current to the right. At equilibrium this current cancels the drift current. The exponential dependence of $n$ on potential gives $\partial n/\partial x=-qnE/(k_BT)$. The two terms therefore cancel when $D_n/\mu_n=k_BT/q$, the Einstein relation in this regime.
+
+A brief flash on the p side disturbs that balance. In a neutral region with negligible field, the excess electron density $\delta n$ spreads by diffusion. Recombination removes a fraction of the remaining excess per unit time, with lifetime $\tau$. Once the flash ends, the two processes give
 
 \begin{equation}\frac{\partial\delta n}{\partial t}=D_n\frac{\partial^2\delta n}{\partial x^2}-\frac{\delta n}{\tau}.\end{equation}
 
-If we keep a small spot lit instead, the concentration settles into a steady profile. Away from the spot it falls by a factor of $e$ over the diffusion length $L=\sqrt{D_n\tau}$. As a numerical example, $D_n=25\unit{cm^2/s}$ and $\tau=10$ ns give $L=5\um$. The same diffusion coefficient gives an rms one-dimensional displacement $\sqrt{2Dt}=2.24\um$ after one nanosecond. In an extremely small pixel, geometry and drift fields must steer charge on this scale.
+Under continuous illumination of a small spot, the concentration can settle to a steady profile. Away from the spot the time derivative is then zero. In a long uniform region the declining solution has the form $\exp(-x/L)$, with diffusion length $L=\sqrt{D_n\tau}$. For $D_n=25\unit{cm^2/s}$ and $\tau=10$ ns, the excess falls to about 37 percent of its initial value over $5\um$.
 
-\topic{why-detailed-device-simulation-is-iterative}{Why detailed device simulation is iterative}
+For a packet released at one instant, the same diffusion coefficient gives an rms displacement along one axis of $\sqrt{2Dt}=2.24\um$ in just one nanosecond. That is comparable to the pitch of a small pixel. The field and the geometry can make the difference between charge reaching its intended collector and a bright thread contributing to the signal in the neighboring dark gap.
 
-A fixed electrostatic solution predicts where a small packet should go. Filling the well changes $n$ and therefore the charge density $\rho=q(p-n+N_D^+-N_A^-)$ appearing in Poisson's equation. A simulation alternates between finding the field produced by the charge and calculating how carriers move, appear and recombine in that field. To estimate image lag, start with a known packet, apply the actual sequence of gate voltages and count the electrons left behind after transfer. A static diagram with a favorable slope can miss a short-lived barrier during the clock edge.
+\topic{why-detailed-device-simulation-is-iterative}{How the stored charge changes the field}
 
-\problem{If both uniform doping densities increase by a factor of four at fixed total potential drop, what happens to depletion width?}{The reciprocal-density sum falls by four. Width halves and junction capacitance per area doubles. At fixed applied bias the built-in voltage would also change.}
+The field calculated for an empty well can predict the initial motion of a small packet. As the well fills, the new electrons change the charge density $\rho=q(p-n+N_D^+-N_A^-)$ that produced the field. Here the superscripts denote ionized donors and acceptors. A device simulation repeatedly updates the field for the current charge distribution and calculates how carriers move, appear and recombine in that field.
+
+For image lag, the important result is how much of a known packet remains after the transfer gate has gone through its actual voltage sequence. A temporary barrier during the clock transition can delay part of the packet. A diagram of the fully open gate could show a clear path and still miss the electrons that will turn up in the next frame.
+
+\problem{Two junctions have the same total potential drop. Both uniform doping densities in the second are four times those in the first. How do their depletion widths and capacitances per unit area compare?}{Each reciprocal density falls to a quarter. Width depends on the square root of their sum, so the second width is half as large. The capacitance per unit area $\epsilon_s/W$ doubles. Equal applied reverse bias alone would give a slightly different answer because the higher doping also increases the built-in voltage.}

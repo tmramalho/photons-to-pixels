@@ -61,7 +61,7 @@ def strips(key,title,rows):
 edge=[10,10,30,70,90,90]
 strips('contrast','How abruptly does the edge change?',
        [('Soft',edge,G),('Sharp',[10]*3+[90]*3,T)])
-strips('shift','Find the edge in both views',
+strips('shift','The same edge in two views',
        [('L',edge,T),('R',[10,10,18,46,78,90],R)])
 
 start('af-peak',179)
@@ -222,7 +222,7 @@ txt(210,157,'Shift to the right in pixels',G,10)
 end()
 
 start('af-edges',153)
-head(16,'Which way can we measure?','Try a sideways shift')
+head(16,'Which way can we measure?','Horizontal shift')
 for i,label in enumerate(['Vertical edge','Horizontal edge','Railings']):
     x=76+134*i
     box(x-62,32,124,110,W)
@@ -240,7 +240,7 @@ end()
 
 start('af-quad',171)
 head(16,'Four readings under one microlens')
-for j,label in enumerate(['Four regions','Compare columns','Compare rows']):
+for j,label in enumerate(['Four regions','Column pair','Row pair']):
     x=76+134*j
     box(x-62,31,124,129,W)
     txt(x,46,label,D,10,weight=1)
@@ -303,7 +303,7 @@ end()
 start('af-time',173)
 head(16,'How old is the distance estimate?','6 m/s toward us')
 box(11,31,398,130,W)
-for a,b,label,col in [(0,10,'Read and decide',B),(10,25,'Move lens',T),(25,30,'Wait',R)]:
+for a,b,label,col in [(0,10,'AF calculation',B),(10,25,'Lens motion',T),(25,30,'Delay',R)]:
     x=36+a*11.6
     box(x,71,(b-a)*11.6-1,28,col)
     txt(x+(b-a)*5.8,85,label,W,10,weight=1,width=(b-a)*11.6-4)
@@ -332,7 +332,7 @@ line(tx(0),ty(10),tx(30),ty(10),R,1.5,True)
 for t in [-20,0]:dot(tx(t),ty(10-.006*t),T,4)
 dot(tx(30),92,R,5)
 dot(tx(30),92,W,3)
-txt(312,77,'Hold last reading',R,10,weight=1)
+txt(312,77,'Last reading',R,10,weight=1)
 txt(244,150,'Aim for the next exposure',T,10,weight=1)
 arr(382,92,382,150,B,1.4)
 txt(352,122,'18 cm',B,10,weight=1)

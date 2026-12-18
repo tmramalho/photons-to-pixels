@@ -160,7 +160,7 @@ def well(key,frames):
             for i in range(n):dot(off+(i%12)*14,y+71-i//12*10,T,3.7)
         if open_:arr(165,y+48,255,y+48)
     end()
-well('well',[('1   Collect behind the barrier',0,14,0),('2   Lower the barrier and pull charge right',1,4,10),('3   Raise the barrier again',0,0,14)])
+well('well',[('1   Charge collects on the left',0,14,0),('2   The barrier falls and charge moves right',1,4,10),('3   The barrier rises again',0,0,14)])
 start('wander',138);head(16,'Two landing sites','Top view')
 for i in range(2):
     box(12+i*200,32,196,92,W);tag(111+i*200,78,'A' if not i else 'B',45,34,L)
@@ -207,9 +207,9 @@ def packets(key,states,mode=False):
         if j:line(14,y,406,y,G,.6)
     end()
 toprow=[7,60,25];lowrow=[12,900,40];empty=['','','']
-packets('ccdshift',[('1   End of exposure',[toprow,lowrow,empty],''),('2   Shift both rows down one place',[empty,toprow,lowrow],'')])
-packets('ccdread',[('3   First shift left',[empty,toprow,[900,40,'']],12),('4   Reset the output and shift left again',[empty,toprow,[40,'','']],900)])
-packets('active',[('1   Connect the lower row',[toprow,lowrow,lowrow],''),('2   Disconnect it and connect the upper row',[toprow,lowrow,toprow],'')],True)
+packets('ccdshift',[('1   End of exposure',[toprow,lowrow,empty],''),('2   Both rows move down one place',[empty,toprow,lowrow],'')])
+packets('ccdread',[('3   First shift left',[empty,toprow,[900,40,'']],12),('4   After reset, the next packet moves left',[empty,toprow,[40,'','']],900)])
+packets('active',[('1   The lower row drives the columns',[toprow,lowrow,lowrow],''),('2   The upper row takes its place',[toprow,lowrow,toprow],'')],True)
 start('gatefield',156);head(16,'Where the 1,000 electrons went')
 tag(74,78,'',119,74)
 txt(74,54,'FD',T,12,weight=1)
@@ -239,8 +239,8 @@ def pixel(k,frames):
         txt(378,y+107,'Column',B,10)
         if j:line(14,y,406,y,G,.5)
     end()
-pixel('collect',[('1   Accumulate light and reset FD',0,1,0,'900 electrons','Reset'),('2   Disconnect reset and read the starting level',0,0,1,'900 electrons','Reference')])
-pixel('transfer',[('3   Open the path from the diode to FD',1,0,1,'Emptying','Filling'),('4   Close the path and read FD again',0,0,1,'Empty','900 electrons')])
+pixel('collect',[('1   Charge builds up while FD resets',0,1,0,'900 electrons','Reset'),('2   The column samples the starting voltage',0,0,1,'900 electrons','Reference')])
+pixel('transfer',[('3   The transfer gate conducts',1,0,1,'Emptying','Filling'),('4   The column samples the signal voltage',0,0,1,'Empty','900 electrons')])
 start('column',127);head(16,'Two rows share one column wire')
 for i in range(2):
     y=52+i*48;tag(84,y,['Top buffer','Bottom buffer'][i],133);line(150,y,182,y)
@@ -256,7 +256,7 @@ for i,(a,b) in enumerate([(101,96),(99,94),(102,97)]):
         dot(x(v),y,co);txt(x(v),y-11,v,co,10)
     txt(403,y,'5 mV',T,11,'right',1)
 end()
-steps('wrongreset',('The two readings share the same reset','101 mV','96 mV','5 mV'),('Replace the reference with the next reset','99 mV','96 mV','3 mV'))
+steps('wrongreset',('The two readings share the same reset','101 mV','96 mV','5 mV'),('A reference from the next reset','99 mV','96 mV','3 mV'))
 tracks('samples','Eight samples, one transfer',[('Reference',[(i,i+.5,T) for i in range(4)]),('Transfer',[(4,5,R)]),('Signal',[(i,i+.5,B) for i in range(6,10)])],10)
 start('quant',135);head(15,'Same input, two rulers','0 to 1 volt')
 for j,n in enumerate([4,8]):
@@ -279,7 +279,7 @@ for j,(l,ns) in enumerate([('First',[101,116,99,102]),('Second',[99,114,101,98])
     y=42+33*j;txt(85,y,l,G,11,'right')
     for i,v in enumerate(ns):tag(134+76*i,y,v,69,27,L if j==2 else Y if i==1 else W)
 end()
-steps('pairs',('Two fluctuation measurements','Frame A','Subtract B','Spread²','Divide by 2'),('The matching brightness measurement','Frame A','Add B','Divide by 2','Less black'))
+steps('pairs',('Noise variance from two frames','A and B','A − B','Variance','Half of it'),('The matching brightness measurement','A and B','A + B','Mean','Above black'))
 bars('ptc',[('Camera A',31.6,'31.6 DN'),('Camera B',15.8,'15.8 DN')],32,'rms fluctuation','Both average 1,000 DN above black')
 
 # Optical stack, gain and shutter architectures
@@ -330,7 +330,7 @@ for j in range(2):
             if (not j and z==3) or (j and i%2==0 and z%2==0):dot(a+10,b+9,R)
 end()
 bars('queue',[('1 second',4,'4 frames'),('2 seconds',8,'8 frames'),('3 seconds',12,'12 frames'),('4 seconds',16,'16 frames',R)],16,'16 free slots at start','Writing 10, draining 6 per second')
-steps('gainroutes',('Two amplifier paths','One voltage','Two gains','Two codes'),('Change the conversion gain between reads','Read small node','Join capacitor','Read again'))
+steps('gainroutes',('Two amplifier paths','One voltage','Two gains','Two codes'),('Two conversion gains at the same node','First voltage','More capacitance','New voltage'))
 
 start('share',245)
 for j in range(2):
@@ -388,7 +388,7 @@ steps('overflowpath',('A permitted route during the exposure','Diode','Past TX',
 steps('countonce',('Separate measurement of excess only','7,000 held','+ 35,000 excess','42,000'),('Combined measurement already includes the diode','42,000 total','+ 7,000 again','49,000  ×'))
 tracks('spillclock','When is the extra capacity available?',[('Light',[(0,6,B)]),('Diode fills',[(0,1,T)]),('Overflow',[(1,6,R)]),('Readout',[(6.1,7,G)])],7)
 tracks('bracket','Exposure windows for two regions',[('Short',[(0,1,R)]),('Long',[(1.5,9.5,T)]),('Single HDR',[(0,8,B)])],10)
-start('ghost',135);head(16,'Align the background and watch the subject')
+start('ghost',135);head(16,'One background, two subject positions')
 for j,label in enumerate(['First','Second','Average']):
     y=44+j*34;txt(74,y,label,G,11,'right')
     for i in range(13):
@@ -415,8 +415,8 @@ for j,title in enumerate(['Rolling','Faster shutter','Global']):
     for i in range(8):
         y=33+i*12;box(x,y,125,11,W);box(x+(22+i*10 if j<2 else 57),y,14 if j==0 else 5,11,D)
 end()
-tracks('hold','Global end, sequential readout',[('Expose all',[(0,2,T)]),('Hold row 1',[(2,2.5,B)]),('Hold row 2',[(2,4,B)]),('Hold row 3',[(2,5.5,B)]),('Read rows',[(i,i+.85,R) for i in [2.5,4,5.5]])],6.5)
-steps('storetypes',('Charge storage','Diode','Shielded well','FD later'),('Voltage storage','FD now','Save two levels','Subtract later'),('Digital storage','Measure now','Save code','Transmit later'))
+tracks('hold','Global end, sequential readout',[('All rows',[(0,2,T)]),('Row 1 held',[(2,2.5,B)]),('Row 2 held',[(2,4,B)]),('Row 3 held',[(2,5.5,B)]),('Readout',[(i,i+.85,R) for i in [2.5,4,5.5]])],6.5)
+steps('storetypes',('Charge storage','Diode','Shielded well','FD later'),('Voltage storage','FD now','Two samples','Difference'),('Digital storage','Conversion','Stored code','Output later'))
 start('pupil',151);head(16,'Where do the two halves of the pupil agree?')
 txt(22,39,'R',R,11,weight=1)
 txt(22,120,'L',T,11,weight=1)
@@ -478,7 +478,7 @@ for i,(l,r) in enumerate([('50 mm at f/2',20),('100 mm at f/2',40),('100 mm at f
     x=74+136*i;dot(x,72,D,r);txt(x,72,str(r*1.25).replace('.0','')+' mm',W,9.6);txt(x,123,l,G,10.5)
 end()
 steps('equiv',('Smaller format, same position','25 mm','f/2','12.5 mm pupil'),('Twice the width and height','50 mm','f/4','12.5 mm pupil'))
-start('phasors',145);head(16,'Add the signed fields before measuring intensity')
+start('phasors',145);head(16,'The fields add before intensity is measured')
 for i,l in enumerate(['In step','Opposed']):
     y=55+55*i;txt(15,y,l,D,11,'left',1)
     arr(110,y,154,y,T,2.8);txt(176,y,'+',G,16)
@@ -596,7 +596,7 @@ for j in range(2):
     path([(x+86+v,85.5-25.5*np.tanh(v/(15-9*j))-j*18*np.sin(v/9)*exp(-(v/22)**2)) for v in np.arange(-86,87)],T if not j else R,2)
     txt(x+86,135,['Gentle transition','Bright and dark halos'][j],D,10.6)
 end()
-start('texture',147);head(15,'Compare with the actual thread positions')
+start('texture',147);head(15,'Thread positions in three images')
 for j,s in enumerate(['Original','Soft','Shifted']):
     y=34+j*37;txt(88,y+12,s,G,11,'right')
     stripes(99,y,303,26,8,[.88,.33,.88][j],pi*j/2 if j==2 else 0)
@@ -768,7 +768,7 @@ def inventory30(key,title,rows):
     end()
 inventory30('hdr30-fill','As the vest supplies more electrons',[
     ('3,000 in',3000,0,0),('7,000 in',4000,3000,0),('42,000 in',4000,6000,32000)])
-inventory30('hdr30-stop','Transfer the last packet everywhere',[
+inventory30('hdr30-stop','All rows transfer their last packet',[
     ('Before',4000,6000,32000),('After',0,6000,36000)])
 start('hdr30-wait',148)
 head(17,'One exposure, three read times','Time →')
@@ -780,14 +780,14 @@ for i,n in enumerate(('Top','Middle','Bottom')):
     box(244+60*i,y-9,36,18,B)
     txt(262+i*60,y,'Read',W,10)
 line(209,28,209,121,D,1.8,True)
-txt(147,132,'Collect light',T,11,weight=1)
-txt(281,132,'Hold both stores',R,11,weight=1)
+txt(147,132,'Exposure',T,11,weight=1)
+txt(281,132,'Both held',R,11,weight=1)
 end()
 start('hdr30-read',175)
 head(16,'Where is the signal now?','Electrons')
 for x,title in [(203,'Under the cap'),(341,'On the vest')]:
     txt(x,43,title,D,11,weight=1)
-for i,(label,a,b) in enumerate([('After shutter','20 in pocket','6,000 in pocket'),('First reading','20 on FD','6,000 on FD'),('Still separate','0 in capacitor','36,000 in capacitor'),('Join the nodes','20 total','42,000 total')]):
+for i,(label,a,b) in enumerate([('After shutter','20 in pocket','6,000 in pocket'),('First reading','20 on FD','6,000 on FD'),('Still separate','0 in capacitor','36,000 in capacitor'),('Nodes joined','20 total','42,000 total')]):
     y=68+28*i
     txt(13,y,label,D,10.8,'left',width=116)
     for x,s in [(203,a),(341,b)]:
@@ -795,12 +795,12 @@ for i,(label,a,b) in enumerate([('After shutter','20 in pocket','6,000 in pocket
 end()
 start('hdr30-order',157)
 head(16,'Two differences, opposite sample order','Time →')
-for y,label,items in [(53,'CDS',('Reset FD','Read reset','Move packet','Read signal')),
-                      (115,'DRS',('Join nodes','Read signal','Reset both','Read reset'))]:
+for y,label,items in [(53,'CDS',('FD reset','Reference','Transfer','Signal')),
+                      (115,'DRS',('Joined','Signal','Both reset','Reference'))]:
     txt(12,y,label,D,11,'left',1)
     for i,s in enumerate(items):
         x=91+91*i
-        tag(x,y,s,78,29,(Y if s=='Read reset' else L) if i%2 else W)
+        tag(x,y,s,78,29,(Y if s=='Reference' else L) if i%2 else W)
         if i:arr(x-51,y,x-40,y,D,1.3)
     line(182,y+16,182,y+24,G,1)
     line(182,y+24,364,y+24,G,1)
@@ -953,7 +953,7 @@ for n in range(0,11,2):
 end()
 start('hdr30-last',150)
 head(16,'Three changes to the experiment','What to inspect')
-for j,lab in enumerate(('Move the target','Raise the light','Delay the flash')):
+for j,lab in enumerate(('Target in motion','Brighter light','Later flash')):
     x=78+132*j
     box(x-61,35,122,102,W,None,5);txt(x,51,lab,D,11,weight=1,width=116)
     if j==0:
@@ -1009,11 +1009,11 @@ def state30(key,rows):
         if j<len(rows)-1:line(14,y+109,406,y+109,L,.9)
     end()
 state30('hdr30-isolate',[
-    ('1   Empty the diode','End of exposure','push',('4,000 leave','Full','4,000 enter','Isolated')),
-    ('2   Protect the old signal','Waiting for row','hold',('New arrivals','6,000 held','36,000 held','Isolated'))])
+    ('1   The last packet leaves the diode','End of exposure','push',('4,000 leave','Full','4,000 enter','Isolated')),
+    ('2   The two signals wait in storage','Waiting for row','hold',('New arrivals','6,000 held','36,000 held','Isolated'))])
 state30('hdr30-route',[
-    ('1   Move the pocket charge','Small reading','small',('Isolated','6,000 leave','36,000 held','6,000 arrive')),
-    ('2   Connect both regions','Wide reading','wide',('Isolated','Bridge','Connected','Connected'))])
+    ('1   The pocket empties into FD','Small reading','small',('Isolated','6,000 leave','36,000 held','6,000 arrive')),
+    ('2   The two regions are joined','Wide reading','wide',('Isolated','Bridge','Connected','Connected'))])
 
 # Part III. Illustrative exposures in the concert hall, not measured camera data.
 start('p3-scene',165)
@@ -1104,8 +1104,8 @@ for x in (298,342):
 arr(160,104,260,104,R)
 txt(210,88,'Same area',R,10.5,weight=1)
 end()
-steps('p3-bin',('Read separately, then add','4 packets','4 readings','6 e⁻ noise'),
-      ('Add the charge before reading','4 packets','1 reading','3 e⁻ noise'))
+steps('p3-bin',('Sum of four separate readings','4 packets','4 readings','6 e⁻ noise'),
+      ('One reading of the combined charge','4 packets','1 reading','3 e⁻ noise'))
 bars('p3-queue',[('24 MP',16,'16 ms',T),('96 MP',32,'32 ms',R),('96 MP, faster',16,'16 ms',B)],32,'Full scan','Four, four and two µs per row')
 
 
@@ -1159,18 +1159,18 @@ end()
 
 # Design 1 is a choice. Designs 2 and 3 preserve a pair.
 start('iso-choice',220)
-head(16,'Dual base ISO','Choose one base')
+head(16,'Dual base ISO','One base selected')
 for y,s in [(48,'Low base'),(84,'High base')]:tag(69,y,s,111,27,L if y==84 else W)
 arr(127,84,171,67,T)
-tag(220,66,'Expose',94,29,W)
+tag(220,66,'Exposure',94,29,W)
 arr(270,66,297,66,T);tag(353,66,'One setting',108,29,L)
 line(14,109,406,109,G,.65)
-head(127,'Dual Gain Output','Keep both signals')
+head(127,'Dual Gain Output','Both signals retained')
 tag(67,173,'One exposure',113,31,W)
 for y,s in [(156,'Low gain'),(192,'High gain')]:
     arr(125,173,163,y,T);tag(217,y,s,104,28,L)
     arr(271,y,304,173,T)
-tag(356,173,'Combine',100,31,D,W)
+tag(356,173,'Merged',100,31,D,W)
 end()
 start('iso-takes',149)
 head(16,'Lumix S1H in V-Log','Two takes')
@@ -1209,7 +1209,7 @@ for j,desc in enumerate(['Two frames','Two rows','One packet']):
 end()
 start('iso-keep',192)
 head(17,'How many scales describe each site?')
-for j,(label,action,n) in enumerate([('S1H','Choose a base','One'),('Canon C70','DGO mode','Two'),('Takayanagi','Figure 10 in the paper','Two'),('Sony L910','TCG-HDR mode','Three')]):
+for j,(label,action,n) in enumerate([('S1H','Selected base','One'),('Canon C70','DGO mode','Two'),('Takayanagi','Figure 10 in the paper','Two'),('Sony L910','TCG-HDR mode','Three')]):
     y=50+j*39
     txt(14,y,label,D,11,'left',1)
     tag(188,y,action,163,29,W)
@@ -1248,7 +1248,7 @@ txt(117,158,'Shadow',G,10.5,'left');txt(401,158,'Highlight',G,10.5,'right')
 arr(173,158,332,158,G,1.2)
 end()
 start('ly-crop',190)
-head(16,'Keep the central quarter of the area','Geometric crop')
+head(16,'The central quarter of the image','Geometric crop')
 for j,(x,model,count) in enumerate([(110,'901    ·    200 MP','50 MP'),(310,'L910    ·    50 MP','12.5 MP')]):
     txt(x,42,model,D,11,weight=1)
     n=32 if j==0 else 16
@@ -1434,7 +1434,7 @@ def settings(key,title,labels,xpos,rows):
 settings('ex-portrait','Three ways to brighten a portrait',
          ['50 mm','Lens','Shutter','ISO','Photons'],[56,139,223,295,370],
          [['Start','f/4','1/250','400','500'],['Slower','f/4','1/125','400','1,000'],
-          ['Wider','f/2.8','1/250','400','1,000'],['Raise ISO','f/4','1/250','800','500']])
+          ['Wider','f/2.8','1/250','400','1,000'],['Higher ISO','f/4','1/250','800','500']])
 settings('ex-controls','One stop darker on the rear screen',
          ['Change','Aperture','Shutter','ISO','Light'],[61,147,225,295,366],
          [['Original','f/2.8','1/160','800','100%'],['Shutter','f/2.8','1/320','800','50%'],
@@ -1525,7 +1525,7 @@ for i,(s,v) in enumerate([('High gain     A','7,000'),('Low gain     A + B','42,
     box(179,y-8,35,16,T)
     if i:box(214,y-8,178.6,16,B)
     txt(391 if i else 222,y+17 if i else y,v,D,10.4,'right' if i else 'left',1)
-txt(210,182,'Use the combined reading for this highlight.',T,10.5,weight=1)
+txt(210,182,'The combined reading preserves the highlight.',T,10.5,weight=1)
 end()
 start('ex-hdrout',185)
 head(16,'One photograph, two output choices','Relative luminance')
@@ -1615,7 +1615,7 @@ for j,(s,xx) in enumerate([("What survives",77),("Sensitive scale",222),("Wide s
 for i,(s,v) in enumerate([('All charge kept','24,000   32,000'),('Both wells full','20,000   20,000')]):
     y=69+48*i
     txt(77,y,s,D,11,weight=1)
-    for j,(xx,co,t) in enumerate([(222,G,'20,000   20,000'),(350,T if not i else G,v)]):
+    for j,(xx,co,t) in enumerate([(222,G,'5,000   5,000'),(350,T if not i else G,v)]):
         box(xx-60,y-16,120,32,co,None,4)
         txt(xx,y,t,W,10.6,weight=1)
 txt(210,151,"The edge survives only in the green pair.",T,10.8,weight=1)
@@ -1753,7 +1753,7 @@ end()
 
 # Timing experiments. Times are in ms. Positive row numbers run down the page.
 start('curtain41',228)
-head(16,'Follow the row beside the pointer')
+head(16,'Exposure of the marked row')
 for x,color,label in [(17,B,'Front curtain'),(153,W,'Open'),(249,R,'Rear curtain')]:
     box(x,32,14,11,color,G if color==W else None)
     txt(x+20,37,label,D,10.5,'left')
@@ -1810,7 +1810,7 @@ txt(341,38,'Electrons',G,9.6)
 txt(389,38,'Wall',G,9.6)
 for i in range(2):
     yy=53+94*i
-    txt(13,yy+28,['Start all','Stagger'][i],[R,T][i],11,'left',1)
+    txt(13,yy+28,['Together','In sequence'][i],[R,T][i],11,'left',1)
     txt(13,yy+44,['together','the starts'][i],[R,T][i],11,'left',1)
     for j in range(5):
         y=yy+j*16
@@ -1830,7 +1830,7 @@ end()
 start('strips41',283)
 head(15,'Five views of the whole panel','One photograph')
 txt(46,36,'Midpoint',G,10)
-txt(143,36,'Keep one row',G,10)
+txt(143,36,'One row per instant',G,10)
 txt(337,36,'Assemble the rows',G,10)
 box(273,58,128,198,D)
 for j in range(5):
@@ -1904,7 +1904,7 @@ for j,heading in enumerate(['Two readers','Four local memories']):
             txt(a,124,'Read',W,10)
     if j:
         arr(x+96,141,x+96,153,T,1.4)
-        tag(x+96,164,'Read in turn',119,20,W,D)
+        tag(x+96,164,'Row readout',119,20,W,D)
     else:
         txt(x+95,152,'Rows 3 and 4 are still',D,10.1)
         txt(x+95,167,'collecting light.',D,10.1)
@@ -1945,7 +1945,7 @@ head(16,'Two glints after the diode has filled','Time →')
 for x in [106,327,400]:
     line(x,38,x,151,G,.7,True)
 txt(215,39,'Early overflow drains away',G,10.5)
-txt(364,39,'Keep it',T,10.5,weight=1)
+txt(364,39,'Retained',T,10.5,weight=1)
 for j,lab in enumerate(['Light','Long interval','Short interval']):
     y=69+j*32
     txt(95,y,lab,D,10.5,'right')
@@ -1958,7 +1958,7 @@ for j,lab in enumerate(['Light','Long interval','Short interval']):
         box(x,y-8,400-x,16,[G,B,T][j])
         txt((400+x)/2,y,['','T₀','T₁'][j],W,10.5,weight=1)
 txt(107,161,'Start',G,10.5)
-txt(309,161,'Release reset',G,10.5)
+txt(309,161,'Reset ends',G,10.5)
 txt(391,161,'End',G,10.5)
 end()
 
@@ -1997,7 +1997,7 @@ for i,(speed,charge) in enumerate([('1/1000','100 electrons'),('1/125','800 elec
         x=148+j*177
         box(x-75,y-25,150,50,W,T if i else B,4)
         txt(x,y-9,charge,T if i else B,11,weight=1)
-        txt(x,y+10,'Lift 3 stops' if not (i+j) else 'No lift',D,10.5)
+        txt(x,y+10,'3-stop lift' if not (i+j) else 'No lift',D,10.5)
 arr(226,83,247,83,B)
 arr(148,111,148,135,T)
 txt(325,146,'Same shutter time above.',G,10.3)
@@ -2009,7 +2009,7 @@ start('iso42-chain',199)
 head(16,'One difference between two folds','Converter error in rust')
 for j in range(2):
     y=74+j*82
-    txt(12,y-32,['Lift the file after conversion','Amplify before conversion'][j],D,11,'left',1)
+    txt(12,y-32,['Digital lift after conversion','Analog gain before conversion'][j],D,11,'left',1)
     for i,(x,w,first,second) in enumerate([(58,93,'At the input','2 mV'),(201,134,'At the converter',['2 ± 1 mV','16 ± 1 mV'][j]),(358,99,'Same scale',['16 ± 8','16 ± 1'][j])]):
         box(x-w/2,y-20,w,40,W,None,4)
         txt(x,y-8,first,G,9.8)
@@ -2181,7 +2181,7 @@ scale_table('hdr42-three','Three amplifiers after one common voltage',
     [63,166,262,359],[103,92,90,96],lambda j,k:Y if k and j>k else L if k==j and j else W)
 
 start('hdr42-tcg',190)
-head(16,'Read the same 1,000 electrons three times')
+head(16,'Three readings of the same 1,000 electrons')
 for j,(lab,v) in enumerate([('High','80 mV'),('Middle','27 mV'),('Low','8 mV')]):
     y=66+45*j
     txt(66,y,lab,D,10.7,'right',1)

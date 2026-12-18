@@ -106,8 +106,8 @@ def render(s,num):
     return result
 
 cover=graphic('cover',R/(base+'.pdf'))
-page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.4.0."/></div>')
-page('intro','How to read this book','<p class="tag">Fourth edition, v4.4.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
+page('cover','Cover',f'<div class="cover"><img src="{cover}" alt="From Photons to Pixels. The physics and engineering of digital image sensors. Fourth edition, v4.5.0."/></div>')
+page('intro','How to read this book','<p class="tag">Fourth edition, v4.5.0 · December 2026</p><h1>From Photons to Pixels</h1><p class="subtitle">The physics and engineering of digital image sensors</p><h2>How to read this book</h2>'+render(book.split(r'\markboth{How to read this book}{}')[1].split(r'\begingroup')[0],'0'))
 def link(name,title):return f'<li><a href="{name}.xhtml">{html.escape(title)}</a></li>'
 nav='<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+link('intro','How to read this book')
 def chapter(n,appendix=False):
@@ -136,7 +136,7 @@ for line in book.splitlines():
         nav+=''.join(chapter(i) for i in range(lo,hi))
         nav+='</ol></li>'
 nav+='<li><span>Technical appendices</span><ol>'+''.join(chapter(i,True) for i in range(1,9))+'</ol></li>'
-guide='<h1>Camera specifications by name</h1><p>Choose a term from a menu, review or data sheet to find the chapter where you can follow it into the camera.</p>'
+guide='<h1>Camera specifications by name</h1><p>The terms below appear on menus, in reviews and on data sheets. Each entry links to the chapter that explains how the feature works.</p>'
 for line in (R/'specifications.tex').read_text().splitlines():
     if not line.strip():continue
     term,n,question=args(line)
@@ -197,10 +197,10 @@ order=''.join('<itemref idref="'+ids[name+'.xhtml']+'"/>' for name in spine)
 opf=f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="uid">urn:uuid:1c3ebcf1-be0b-4e90-a59c-df1027f4f127</dc:identifier>
-<dc:title>From Photons to Pixels (Fourth Edition, v4.4.0)</dc:title><dc:language>en</dc:language>
-<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.4.0.</dc:description>
-<dc:date>2026-12-17</dc:date><meta property="dcterms:modified">2026-12-17T00:00:00Z</meta>
+<dc:identifier id="uid">urn:uuid:740cfb90-dffe-4285-b35e-cb652ad76561</dc:identifier>
+<dc:title>From Photons to Pixels (Fourth Edition, v4.5.0)</dc:title><dc:language>en</dc:language>
+<dc:description>The physics and engineering of digital image sensors. Fourth edition, v4.5.0.</dc:description>
+<dc:date>2026-12-18</dc:date><meta property="dcterms:modified">2026-12-18T00:00:00Z</meta>
 </metadata><manifest>{manifest}</manifest><spine>{order}</spine></package>'''
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:
     z.writestr('mimetype','application/epub+zip',compress_type=zipfile.ZIP_STORED)

@@ -1,37 +1,59 @@
 \chapter{Fourier optics at the workbench}
 
-Use cycles per unit distance throughout. With this convention the transform has an explicit $2\pi$ in its phase. Spatial angular frequency in radians per length differs by that factor. Mixing them changes the predicted cutoff.
+A photograph made on a 36 mm sensor fills a print 360 mm wide. A pattern of five line pairs per millimeter on the print occupied one tenth as much width at the sensor. The camera therefore had to record fifty line pairs per millimeter before any resampling for the printer. This is one reason a crop viewed at 100 percent and a print held at arm's length can give different impressions of the same lens.
 
-A crop at 100 percent and a print at arm's length can give different verdicts about the same lens. To predict the print, work back from the paper. A 360 mm print made from a 36 mm sensor magnifies tenfold. Fine lines at five pairs per millimeter on paper require fifty pairs per millimeter at the sensor before any resampling.
+A line pair is one cycle. The frequencies here are in cycles per unit distance. A sinusoid advances through $2\pi$ radians in each cycle, which accounts for the explicit $2\pi$ in the transform. Using a frequency in radians per millimeter in a formula expecting cycles per millimeter would shift the predicted cutoff by that factor.
 
-\topic{transform-pairs}{Transform pairs}
+\topic{transform-pairs}{What a shift or a blur does to a pattern}
+
+For a one-dimensional brightness profile $g(x)$, the Fourier transform gives the strength and phase of each spatial frequency $f$. With the convention used here it is
 
 \begin{equation}\widehat g(f)=\int_{-\infty}^{\infty}g(x)\e^{-i2\pi fx}\dd x .\end{equation}
 
-A shift by $x_0$ multiplies the transform by $\exp(-i2\pi f x_0)$. Scaling the argument to $g(ax)$ gives $\widehat g(f/a)/|a|$. The normalized box $1/p$ on $[-p/2,p/2]$ transforms to $\sinc(pf)$. The normalized Gaussian of standard deviation $\sigma$ transforms to $\exp(-2\pi^2\sigma^2f^2)$. A delta at zero transforms to one. These relationships account for much of the modeling in Chapters 22--27.
+Moving a pattern by $x_0$ changes the profile to $g(x-x_0)$. Its transform gains a factor $\exp(-i2\pi f x_0)$. At 50 cycles/mm a shift of 0.01 mm is half a period. The factor is then $-1$, so the bright and dark stripes exchange places while their contrast stays the same.
 
-A point at position $u$ contributes a copy of the point spread function (PSF) $h$, weighted by the brightness $g(u)$. Adding up the contributions from the whole subject gives a convolution when the shape of the blur stays the same across the image. Substituting $z=x-u$ in the transform of $\int h(x-u)g(u)\dd u$ separates the integrals into $\widehat h(f)\widehat g(f)$. If the PSF varies with position, write the general kernel $h(x,u)$ instead. A single product no longer describes the entire field.
+A change of magnification changes the spacing itself. The transform of $g(ax)$ is $\widehat g(f/a)/|a|$. For an image enlarged twofold, $a=1/2$, so a peak originally at 50 cycles/mm moves to 25 cycles/mm. The factor $1/|a|$ accounts for the change of width in the integral.
 
-\topic{why-intensity-transfer-is-a-pupil-correlation}{Why intensity transfer is a pupil correlation}
+Three other transform pairs explain much of the contrast modeling in Chapters 22--27. An ideal point of unit strength at the origin, represented by a delta function, transforms to one at every frequency. A uniform average over a width $p$ has height $1/p$ on $[-p/2,p/2]$ and zero elsewhere. Its transform is $\sinc(pf)$, with $\sinc(t)=\sin(\pi t)/(\pi t)$ and value one at zero. A normalized Gaussian blur of standard deviation $\sigma$ transforms to $\exp(-2\pi^2\sigma^2f^2)$.
 
-The pupil function $P$ describes both amplitude and phase across the aperture. In normalized coordinates its Fourier transform $U$ gives the image field for a point source. We need the intensity, so multiply $U$ by its complex conjugate $U^*$. Expand that product as an integral over two pupil positions $u$ and $v$. The exponential depends only on $u-v$. Taking the Fourier transform of the intensity selects pairs of pupil points with a particular separation $s$. The sign of $s$ depends on the transform convention. The normalized result is
+The uniform average reaches zero when the width covers exactly one full period. A Gaussian loses contrast progressively without reaching an exact zero at any finite frequency. For the 50 cycles/mm print detail, a pixel averaging over $4\um$ covers 0.2 cycle and passes $\sinc(0.2)\simeq0.935$ of the incoming modulation.
+
+A point at position $u$ contributes a copy of the point spread function (PSF) $h$, weighted by the subject brightness $g(u)$. If the blur has the same shape everywhere, the image is the sum of these shifted copies, $\int h(x-u)g(u)\dd u$. This is a convolution. In its Fourier transform, the change of variable $z=x-u$ separates the phase into factors depending on $z$ and $u$. The two integrals give the product $\widehat h(f)\widehat g(f)$. This is why the lens and pixel transfer factors can multiply at a given frequency. If the corners blur differently from the center, the more general kernel $h(x,u)$ depends on both positions and one product cannot describe the entire field.
+
+\topic{why-intensity-transfer-is-a-pupil-correlation}{Why pairs of points in the pupil determine contrast}
+
+The pupil function $P$ describes both amplitude and phase across the opening. In scaled coordinates the point-source field $U$ in the image is a Fourier transform of $P$. The detector responds to intensity, $U U^*$. The asterisk denotes complex conjugation.
+
+The field at one image position already contains a sum over the entire pupil. Multiplying it by its conjugate therefore pairs every pupil position $u$ with every other position $v$. The two phase factors have opposite signs, so their product depends on the separation $u-v$. All the pairs with the same separation contribute to the same spatial frequency in the intensity.
+
+The Fourier transform of this intensity PSF gives the optical transfer function (OTF) for incoherent imaging. In pupil coordinates with signed displacement $s$ corresponding to the image frequency, its value relative to zero frequency is
 
 \begin{equation}H(s)=\frac{\int P(u+s)P^*(u)\dd u}{\int|P(u)|^2\dd u}.\end{equation}
 
-In two dimensions $s$ is a vector. For a uniformly clear real aperture the numerator is overlap area. For an aberrated pupil, different parts of that overlap contribute complex vectors with different phases. Cancellation lowers the magnitude. A pure pupil tilt adds a common phase to the overlap and shifts the PSF without changing its MTF.
+The sign assigned to $s$ depends on the Fourier convention. In two dimensions it is a vector. For a clear, uniformly illuminated pupil with no phase error, each pair inside the opening contributes equally. The numerator is then the area common to the pupil and a displaced copy. The denominator is the full pupil area. When the displacement reaches the diameter of a circular pupil, no area remains in common and the contrast falls to zero.
 
-\topic{sampling-and-the-fft}{Sampling and the FFT}
+An aberration can give the pairs in that overlap different phase differences. Their complex contributions then partly cancel. A pure tilt is special. A linear phase ramp gives every pair at the same separation the same phase difference. The image of the point moves, while the magnitude $|H|$, the modulation transfer function, stays unchanged.
 
-A fast Fourier transform (FFT) treats $M$ samples spaced by $p$ as one period of length $Mp$. One more cycle across that length corresponds to a frequency step of $1/(Mp)$. With a 1,024-site crop at 4 micrometers, the bin spacing is 0.244 cycles/mm and Nyquist is 125 cycles/mm. Zero-padding to 4,096 points evaluates the same finite-window spectrum at closer frequencies. It does not create a larger physical field or reveal an unrecorded pattern.
+\topic{sampling-and-the-fft}{What a finite crop adds to the calculation}
 
-FFT convolution treats opposite edges as adjacent. For a finite kernel of length $K$ and data of length $M$, pad to at least $M+K-1$ for a full linear convolution. A diffraction PSF has infinite tails, so choose a truncation and check convergence. Use a centered impulse as a unit test. A bright spot wrapping into the far corner often means an origin or shift convention is inconsistent.
+A fast Fourier transform (FFT) computes the discrete transform of $M$ samples. Its frequency grid corresponds to one period of length $Mp$ for sample spacing $p$. One more cycle across that width changes the frequency by $1/(Mp)$. A crop of 1,024 sites at $4\um$ covers 4.096 mm, so the bins are 0.244 cycles/mm apart and the Nyquist frequency is 125 cycles/mm.
 
-\topic{how-to-simulate-an-optical-image}{How to simulate an optical image}
+Padding the crop with zeros to 4,096 samples gives a spacing near 0.061 cycles/mm. This can make the shape of a peak easier to read because the same finite-window spectrum is evaluated at more frequencies. The photograph still covers 4.096 mm. Two nearby peaks blurred together by that limited field of view have gained no new evidence for their separation.
 
-Draw the test target on a grid fine enough to put several samples across the smallest pixel and across the shortest period the optics transmit. Multiply the target's spectrum by the optical transfer function (OTF) and by the transform of the pixel aperture. Take the inverse transform to return to image coordinates. Sample at site centers with a specified offset. Draw photon counts from nonnegative mean intensities only after optical integration. Add read noise and conversion effects afterward. Blurring an already independent noisy image would correlate its shot fluctuations differently.
+The periodic interpretation also places opposite edges next to one another during FFT convolution. Without enough empty space around the data, a bright point near the right edge can spill into the left edge. A finite signal of length $M$ and a kernel of length $K$ produce a full linear convolution of length $M+K-1$. Padding both arrays to at least that length prevents the ends of this result from overlapping. The same condition applies along each dimension of an image.
 
-An equivalent procedure uses a sufficiently fine grid and explicit box integration over each site. Do not also multiply by the box sinc if you already integrated over sites. To simulate color, form separate spectral images weighted by the optical transfer and detector sensitivity before applying the mosaic. In a broadband simulation an individual channel combines a weighted range of wavelengths.
+A diffraction PSF has tails extending indefinitely. A useful check on a chosen truncation is whether including more of the tails still changes the predicted contrast appreciably. A single bright point in the center provides a separate check on the coordinate convention. Its image should reproduce the centered PSF. A spot split among the corners often means the FFT treated a different array element as the origin.
 
-\study{An alias calculation in two dimensions}{A square grid of pitch $p$ repeats the spectrum on a square lattice. The point $(0.42,0.42)$ cycles/pixel is inside the square Nyquist region although its radial frequency is 0.594. A point $(0.56,0)$ is outside and folds to $(-0.44,0)$. The circular region of radius 0.5 is conservative in every direction. Green quincunx and red or blue Bayer lattices have different reciprocal cells.}
+\topic{how-to-simulate-an-optical-image}{Where noise enters an optical simulation}
 
-\problem{A chart is imaged at twice the magnification. What happens to a 60 cycles/mm image pattern from that chart?}{It becomes 30 cycles/mm at the new sensor plane. The same object detail may now be easier for the lens and grid to transmit, subject to working aperture and changed aberrations.}
+A simulation of the printed stripes needs a finer grid than the sensor that will eventually record them. Several samples across both the narrowest pixel and the shortest period passed by the optics allow the model to describe detail that may later produce an alias. Beginning with the final sensor samples would lose the distinction between some of the real and false patterns before the lens had any effect.
+
+On the fine grid the target spectrum is multiplied by the OTF and by the transform of the pixel aperture. The inverse transform gives the expected signal as a function of position. Sampling at the actual site centers, with the chosen offset between the pattern and the grid, gives the expected signal for each site. An equivalent calculation applies only the optical blur in frequency space and explicitly integrates the result over each pixel. Including the box sinc as well as that explicit integration would average each site twice.
+
+A color model carries out the optical calculation at different wavelengths. Each site combines the spectral contributions according to its filter and detector response. Even a site called red usually collects light over a range of wavelengths, each of which can have a different PSF.
+
+Only after integration does each nonnegative expected count become the mean of a random photon count in the usual independent Poisson model. Read noise and conversion follow. If the simulation instead drew independent noisy counts on the fine grid and blurred the numbers afterward, the same random fluctuation would spread into several output pixels. That would introduce correlations absent from the intended model.
+
+\study{Why diagonal stripes can survive a higher frequency}{A square grid of pitch $p$ repeats the spectrum on a square lattice. In cycles per pixel, each component of $(0.42,0.42)$ lies below 0.5, so the point is inside the square Nyquist region even though its radial frequency is 0.594. The point $(0.56,0)$ lies outside. Subtracting one cycle per pixel from the first coordinate gives $(-0.44,0)$, which produces the same samples. A circle of radius 0.5 fits inside the square and gives a conservative limit in every direction. The green quincunx and the red or blue Bayer grids have different reciprocal cells.}
+
+\problem{A chart produces a pattern of 60 cycles/mm at the sensor. At twice the magnification, what frequency must the camera record for the same chart detail?}{Each repeat occupies twice the width, so only 30 cycles fit in a millimeter. The lower frequency is usually easier for the lens and sampling grid to transmit. A prediction of the actual contrast also has to allow for any change in working aperture and aberrations at the new distance.}

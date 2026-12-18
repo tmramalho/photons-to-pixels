@@ -86,9 +86,9 @@ end()
 
 start('electronic43',156)
 head(16,'Electronic shutter','One row over time')
-for i,(title,action,count) in enumerate([('1   Clear','Drain old charge',0),
-                                          ('2   Expose','Collect electrons',6),
-                                          ('3   Transfer','Save this packet',0)]):
+for i,(title,action,count) in enumerate([('1   Reset','Old charge leaves',0),
+                                          ('2   Exposure','Charge builds up',6),
+                                          ('3   Transfer','Charge moves to FD',0)]):
     x=10+134*i
     box(x,31,130,115,W)
     txt(x+65,45,title,D,11,weight=1)
@@ -252,7 +252,7 @@ start('tcg43',189)
 head(16,'Three conversion gains','Before closing either switch')
 box(10,29,400,121,W)
 pixel(94,['2 fF','4 fF','14 fF'])
-for x,t in [(77,'FD alone   2 fF'),(207,'Add 4   →   6 fF'),(344,'Add 14   →   20 fF')]:
+for x,t in [(77,'FD alone   2 fF'),(207,'S1 only   6 fF'),(344,'Both closed   20 fF')]:
     tag(x,168,t,126,23,L,T)
 end()
 
@@ -260,7 +260,7 @@ start('residual43',202)
 head(16,'Where are the 30,000 electrons?')
 for x,n in [(61,'Operation'),(167,'Diode'),(250,'On node'),(353,'Voltage drop')]:
     txt(x,42,n,G,10,weight=1)
-for i,(op,n,c,v) in enumerate([('Before TX',0,1,'0'),('First TX',6000,1,'0.960'),('Close S',6000,16,'0.060'),('Second TX',30000,16,'0.300')]):
+for i,(op,n,c,v) in enumerate([('Before TX',0,1,'0'),('First TX',6000,1,'0.960'),('S closed',6000,16,'0.060'),('Second TX',30000,16,'0.300')]):
     y=67+35*i
     box(11,y-15,398,33,W)
     txt(22,y,op,D,11,'left',1)
@@ -288,7 +288,7 @@ for i,(*_,tone) in enumerate(rows):
     x=413-5*i
     y=66+26*i
     path([(392,y),(x,y),(x,287-y),(392,287-y)],tone,1.25)
-tag(201,143.5,'Pulse TX once   ·   1,000 electrons',376,22,L,T)
+tag(201,143.5,'One TX pulse transfers 1,000 electrons',376,22,L,T)
 end()
 
 start('bin43',239)
