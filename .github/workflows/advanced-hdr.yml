@@ -1,4 +1,4 @@
-name: Publish the fourth edition
+name: Publish the fifth edition
 on:
   push:
     branches: [main]
@@ -43,13 +43,13 @@ jobs:
         with:
           name: advanced-hdr
           path: dist
-      - name: Verify checksums and publish v4.5.0
+      - name: Verify checksums and publish v5.0.0
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
           sha256sum --check SHA256SUMS
-          gh release create v4.5.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "From Photons to Pixels · Fourth edition (v4.5.0)" \
-            --notes "All 33 chapters and eight appendices have been revised for continuous reading. Chapter 5 works through four exposures of a bookshop to show when RAW precision matters. Chapter 16 follows one packet from its first voltage measurement to three paired readings and connects the result to LOFIC. Chapter numbering is unchanged from v4.4. The PDF, EPUB, standalone HDR chapter, diagrams and 13 executed labs are included below." \
+          gh release create v5.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "From Photons to Pixels · Fifth edition (v5.0.0)" \
+            --notes "A new telling of all 33 chapters, from a portrait a stop too dark to the last few electrons crossing a global shutter. Three new drawings follow the missing exposure in a bookshop, the charge on the plates of a triple-gain pixel and the light that reaches a dark spot when we cover half a lens. The chapter numbers and section links carry over from v4.5. The PDF, EPUB, standalone HDR chapter and 13 executed labs are included below." \
             Shutter-Lab.html Advanced-HDR-Research.pdf From-Photons-to-Pixels.pdf From-Photons-to-Pixels.epub Camera-Sensor-Labs.zip Photons-to-Pixels-Source.zip Sensor-References.bib SHA256SUMS

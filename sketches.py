@@ -2215,3 +2215,62 @@ for j,lab in enumerate(['Extra capacitance available only at readout','An overfl
     txt(347,y+65,'Available to read',G,10.3)
     if not j:line(11,y+77,409,y+77,L,1.5)
 end()
+
+# The shop sign and the binding. A stop has the same width everywhere.
+start('bookshop50',166)
+head(17,'Which exposures will work?','At f/4 and fixed ISO')
+x0,x1,x2,x3=40,40+168*np.log2(500/400),208,376
+box(x1,34,x2-x1,87,Y)
+for x,s in zip((x0,x1,x2,x3),('1/500','1/400','1/250','1/125')):
+    line(x,34,x,127,L if x in (x0,x3) else Y,.8,True)
+    txt(x,137,s,G,10.5)
+line(17,121,402,121,G,1)
+arr(x1,48,14,48,T,4); dot(x1,48,T,4)
+txt(105,48,'Full contrast on the sign',T,11,'left',1)
+arr(x2,104,403,104,B,4); dot(x2,104,B,4)
+txt(196,104,'Clean shadows on the shelf',B,11,'right',1)
+txt((x1+x2)/2,76,'0.68 stop',R,11,weight=1)
+arr(117,76,x1+2,76,R,1);arr(185,76,x2-2,76,R,1)
+txt(209,155,'Exposure time in seconds',D,10.4)
+end()
+
+# Each bar is the whole signal, regardless of which plates carry its charge.
+start('charge50',205)
+head(17,'Where the thousand electrons went','Excess charge in e⁻')
+for x,colr,label in [(16,T,'Original 2 fF'),(149,B,'Added 4 fF'),(277,R,'Added 14 fF')]:
+    box(x,35,10,10,colr)
+    txt(x+15,40,label,D,10.8,'left')
+for j,(state,voltage,values) in enumerate([
+    ('FD alone','80 mV',[1000]),('S1 closed','26.7 mV',[333,667]),('Both closed','8 mV',[100,200,700])]):
+    y=76+j*50
+    txt(14,y-8,state,D,10.8,'left',1)
+    txt(14,y+8,voltage,G,10.6,'left')
+    x=100
+    for v,color in zip(values,(T,B,R)):
+        w=v*.305
+        box(x,y-15,w,30,color);txt(x+w/2,y,f'{v:,}',W,11,weight=1,width=w-4)
+        x+=w
+end()
+
+# In-focus, monochromatic, uniformly illuminated slit. Both curves have
+# the ORIGINAL peak as their unit, including the effect of lost light.
+start('slit50',236)
+head(16,'How much light reaches the gap?','Green light at 550 nm')
+box(44,34,355,153,W)
+for v in (0,.25,.5,.75,1):
+    y=187-153*v
+    line(44,y,399,y,L if v else G,.85)
+    txt(37,y,f'{100*v:.0f}%',G,9.7,'right')
+for n in range(3):
+    x=44+154*n
+    line(x,34 if n < 2 else 140,x,190,G,.75,n!=0)
+    txt(x,201,('0','4.4','8.8')[n],D,10.5)
+for k,color,lab,y in [(1,T,'Whole slit',49),(.5,R,'Half covered',71)]:
+    pts=[(44+154*u,187-153*(k*np.sinc(k*u))**2) for u in np.linspace(0,2.30,460)]
+    path(pts,color,2.1);line(224,y,248,y,color,2.4);txt(257,y,lab,color,10.7,'left',1)
+yy=187-153/(pi*pi)
+dot(198,187,T,3.3); dot(198,yy,R,3.3); dot(352,187,R,3.3)
+txt(210,119,'10.1% of the original peak',R,10.8,'left',1)
+arr(235,131,202,yy-4,R,1.3)
+txt(211,221,'Distance from the center in micrometers',D,10.8)
+end()

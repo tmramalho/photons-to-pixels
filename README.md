@@ -1,21 +1,23 @@
 # From Photons to Pixels
 
 **The physics and engineering of digital image sensors**  
-Fourth edition · v4.5.0 · December 2026
+Fifth edition · v5.0.0 · December 2026
 
 Why does the same shadow look clean in one RAW file and streaky in another? Why can a fast shutter leave a sharp but bent tennis racket? This book connects familiar photographs to the physics of light, the circuits in the sensor and the decisions the camera makes on the way to the final picture.
 
 ## Read the book
 
-**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/From-Photons-to-Pixels.epub)** · [Release v4.5.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.5.0)
+**[Download the PDF](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/From-Photons-to-Pixels.pdf)** · **[Download the EPUB 3](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/From-Photons-to-Pixels.epub)** · [Release v5.0.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v5.0.0)
 
-## Reading the fourth edition
+## Reading the fifth edition
 
-This revision keeps the chapter and section links from [v4.4](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.4.0). The photographs, circuit sequences and worked answers are self-contained. The notebooks in the release include the results of each calculation.
+How does a photographer lose five stops of dynamic range in a bookshop? Why do 900 of the 1,000 electrons we were watching seem to disappear halfway through a measurement of a pianist’s jacket? How can covering half a lens put **more** light into a dark part of the picture?
+
+The fifth edition rewrites all 33 chapters around the questions that arise as we follow a photograph through a camera. The equations, circuits and worked examples are part of the investigation. New drawings in [Chapter 5](chapters/text5.tex), [Chapter 16](chapters/text16.tex) and [Chapter 22](chapters/text22.tex) follow those three puzzles. If you have notes in [the fourth edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.5.0), the chapters and section links retain their places. Page numbers have changed.
 
 A sunlit sign and a shelf in a dim bookshop set up [Chapter 5](chapters/text5.tex). Would a 14-bit file preserve the lettering on both? The chapter works through four exposures, follows the signal from photodiode to RAW code and explains how to interpret the [Photons to Photos charts](https://www.photonstophotos.net/Charts/PDR.htm).
 
-[Chapter 6](chapters/text6.tex) starts with a racket that looks sharp but leans at 1/4000 second. The moving curtains determine when each row sees the racket. [Shutter-Lab.html](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Shutter-Lab.html) runs offline and [Lab 05](labs/05-shutter.ipynb) works through the equations. The slow-motion demonstration by [The Slow Mo Guys](https://www.youtube.com/watch?v=8nyQWmflve4) inspired these experiments.
+[Chapter 6](chapters/text6.tex) starts with a racket that looks sharp but leans at 1/4000 second. The moving curtains determine when each row sees the racket. [Shutter-Lab.html](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Shutter-Lab.html) runs offline and [Lab 05](labs/05-shutter.ipynb) works through the equations. The slow-motion demonstration by [The Slow Mo Guys](https://www.youtube.com/watch?v=8nyQWmflve4) inspired these experiments.
 
 After the curtains close, the camera has to measure the charge in every pixel. [Chapter 7](chapters/text7.tex) follows a lit window through a CCD and a CMOS sensor. [Chapter 8](chapters/text8.tex) shows how the 900 electrons from the window produce a voltage. [Chapter 9](chapters/text9.tex) explains how two voltage readings can cancel a source of noise.
 
@@ -23,7 +25,7 @@ After the curtains close, the camera has to measure the charge in every pixel. [
 
 [Chapter 12](chapters/text12.tex) closes Part II with a runner whose eye stays inside the AF box while the hair above her ear comes out sharp. The light from two sides of the lens produces two slightly different images. A shift of six tenths of a pixel tells the camera which way to focus. [Lab 13](labs/13-autofocus.ipynb) lets you change the light level, the tracking delay and the runner’s speed.
 
-Part III now opens with [the optical stack](chapters/text13.tex), including the fabrication of a multidirectional autofocus pixel. [Stacking silicon](chapters/text14.tex) leads into [Global shutter and flash](chapters/text15.tex). A short discussion of how old a focus measurement is when the shutter fires connects the two parts.
+Part III opens with [the optical stack](chapters/text13.tex), including the fabrication of a multidirectional autofocus pixel. [Stacking silicon](chapters/text14.tex) leads into [Global shutter and flash](chapters/text15.tex). A short discussion of how old a focus measurement is when the shutter fires connects the two parts.
 
 If you have notes in [v4.3.0](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.3.0), Chapters 1–11 keep their numbers. Chapter 12 became 13 and all the later numbers increased by one. The ISO chapter from [v4.2.1](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.1) is still Chapter 10.
 
@@ -32,7 +34,7 @@ If you have notes in [v4.3.0](https://github.com/tmramalho/photons-to-pixels/rel
 * [Multi-gain HDR](chapters/text16.tex) follows one packet through two and three conversion gains. [Lab 04](labs/04-multi-gain.ipynb) shows how the three signal voltages pair with the three references. [LOFIC](chapters/text17.tex) follows the electrons that would otherwise escape during exposure.
 * [HDR photography](chapters/text18.tex) compares the same room captured with a simulated ordinary pixel, single-exposure overflow storage and a four-stop bracket. It follows the data through highlight recovery, tone mapping, printing and HDR display.
 * [Computational photography](chapters/text26.tex) covers halos, local contrast, deghosting and comparisons between a phone image and its SDR export.
-* [Lab 11](labs/11-hdr-room.ipynb) reproduces the hotel photographs and lets you change the camera model. Download the [executed labs](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Camera-Sensor-Labs.zip) to run it offline with the photograph.
+* [Lab 11](labs/11-hdr-room.ipynb) reproduces the hotel photographs and lets you change the camera model. Download the [executed labs](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Camera-Sensor-Labs.zip) to run it offline with the photograph.
 
 ## Choosing a sensor architecture
 
@@ -47,13 +49,13 @@ If you have notes in [v4.3.0](https://github.com/tmramalho/photons-to-pixels/rel
 
 ## Advanced HDR research
 
-**[Read Chapter 33 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 illustrations lead into worked examples on handover noise, motion blur and conversion speed. Each linked technique in Chapter 33 leads back to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
+**[Read Chapter 33 on its own](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Advanced-HDR-Research.pdf)** · *Advanced HDR research* follows one exposure through a global shutter pixel with LOFIC. It then compares Canon's timed charge storage, Sony's triple conversion gain and overflow pixel, and Sony's chip-on-wafer readout. The 24 illustrations lead into worked examples on handover noise, motion blur and conversion speed. Each linked technique in Chapter 33 leads back to the section that introduced it. The standalone chapter links to the full PDF, with raised numbers giving the printed pages for readers that open the book at the cover. The chapter cites Sakai and colleagues' 2017 technical report and three abstracts in the 2026 IEEE IEDM program.
 
-[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v4.5.0/SHA256SUMS)
+[Executed notebooks](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Camera-Sensor-Labs.zip) · [Source with rendered figures](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Photons-to-Pixels-Source.zip) · [BibTeX](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/Sensor-References.bib) · [SHA-256 checksums](https://github.com/tmramalho/photons-to-pixels/releases/download/v5.0.0/SHA256SUMS)
 
 ## Inside the book
 
-The 33 chapters cover photon detection, camera readout, sensor architectures, optics, complete cameras and emerging detector designs. Each begins with familiar terms and an illustrated example. Eight appendices support the calculations and experiments. The guide before the references links 79 camera terms and questions to their chapters. There are 241 diagrams and photographic plates alongside 51 technical figures.
+The 33 chapters cover photon detection, camera readout, sensor architectures, optics, complete cameras and emerging detector designs. Each begins with familiar terms and an illustrated example. Eight appendices support the calculations and experiments. The guide before the references links 79 camera terms and questions to their chapters. There are 244 diagrams and photographic plates alongside 51 technical figures.
 
 The reflowable EPUB 3 uses MathML and has its own edition identifier. The [ISO revision](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.2.0), [shutter revision](https://github.com/tmramalho/photons-to-pixels/releases/tag/v4.1.0), [earlier edition with Chapter 30 links](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.1), [first release of Chapter 30](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.1.0), [original third edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v3.0.0), [second edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v2.0.0) and [first edition](https://github.com/tmramalho/photons-to-pixels/releases/tag/v1.0.0) remain available for readers with notes in earlier copies.
 

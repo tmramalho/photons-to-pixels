@@ -90,7 +90,7 @@ for y,s,t in [(4.3,'RST',[1.5,2.4]),(3.25,'TX',[5.05,6.1]),(2.25,'Sample',[3.6,4
 lab(.65,1,'FD');line([1.5,2.4,2.6,3,5.05,5.2,6.1,6.2,6.55,9.7],[1.59,1.59,1.37,1.45,1.45,1.6,.81,.49,.58,.58],R);lab(3.95,1,'reset');lab(8,1.13,'signal');arr(1.5,.18,9.75,.18,D);save('timing')
 axes('Frequency × sample spacing','Power weighting');x=np.linspace(0,4,450);v=4*np.sin(np.pi*x)**2;a.plot(x,v,label='Instantaneous');a.plot(x,v*np.sinc(.4*x)**2,label='Averaged');a.legend(ncol=2,loc='upper center',bbox_to_anchor=(.5,1.2));save('cds')
 f,aa=plt.subplots(1,2,figsize=(5,2.3),sharey=True)
-for a in aa:a.axhline(.67,color=R,ls='--');a.set(ylim=(0,1))
+for a in aa:a.axhline(.68,color=R,ls='--');a.set(ylim=(0,1))
 aa[0].plot([0,16],[0,1]);aa[0].set(xlabel='Ramp count',ylabel='Full-scale fraction');aa[1].step([1,2,3,4,5],[.5,.75,.625,.6875,.6875],where='post');aa[1].set(xticks=range(1,5),xlabel='SAR decision');save('adc')
 axes('Mean signal (DN)','Variance (DN²)');x=np.logspace(-1,4,100);v=.5*x+2.25;a.loglog(x,v+(.02*x)**2,label='Single frame, 2% PRNU');a.loglog(x,v,ls='--',label='Pair difference / 2 (variance)');a.legend();save('ptc')
 frame(5)

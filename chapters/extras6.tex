@@ -1,95 +1,97 @@
 \chapter{A working glossary}
 
+A photographer says the highlights are gone. An engineer asks where they went. There's often a good deal of camera design hidden in the difference between two words we might use quite interchangeably at the computer. I've kept some of those words together here, since in practice it's often the distinction that one wants to look up.
+
 \topic{from-the-camera-to-the-print}{From the camera to the print}
 
-\study{Underexposure and a dark rendering}{A photograph can look dark simply because of the way it was rendered. With underexposure the sensor received too little light to show the detail you wanted at the quality you needed. The difference becomes clearer when the shadows are brought to \revisit{4}{a-noise-budget-for-a-photograph}{the same brightness}.}
+\study{Underexposure and a dark rendering}{A dark face in a picture may simply need a different rendering. If the sensor received too little light to show the detail we wanted at the quality we needed, we've underexposed it. Lifting two versions of the shadow to \revisit{4}{a-noise-budget-for-a-photograph}{the same brightness} gives us a good opportunity to tell the difference.}
 
-\study{Overexposure, clipping and blinkies}{Overexposure can push several shades of a bright cloud past the same limit, leaving a patch with no texture. That's clipping. The blinking warning on a camera often comes from a preview. \revisit{11}{what-the-camera-writes-to-the-file}{The red flower in Chapter 11} shows how much information can remain in individual RAW channels.}
+\study{Overexposure, clipping and blinkies}{Overexposure can push several shades of a bright cloud up against the same ceiling, leaving us one featureless patch of white. The loss of the distinctions is clipping. The blinking warning on a camera often describes a preview, which is why the \revisit{11}{what-the-camera-writes-to-the-file}{red flower in Chapter 11} can have so much to offer in the individual RAW channels after the warning appears.}
 
-\study{ETTR and headroom}{Headroom is the extra exposure available before a particular highlight clips. Exposing to the right means using that room to collect more light, as far as motion and depth of field allow. A small reflection you are happy to lose needn't set the exposure for the whole frame. The \revisit{5}{first-clipping-limit}{window in Chapter 5} has about a third of a stop to spare.}
+\study{ETTR and headroom}{In the \revisit{5}{first-clipping-limit}{bookshop photograph} we could have given the sign another third of a stop before its brightest paint clipped. That allowance is our highlight headroom. Exposing to the right means spending it on collecting more light, insofar as motion and depth of field permit. Which highlights count is up to the photographer. A glint on a passing car needn't dictate the exposure for a whole street.}
 
-\study{Exposure compensation and Auto ISO}{Exposure compensation asks the camera for a brighter or darker result than the meter recommends. In manual mode with Auto ISO the camera can respond by changing \revisit{10}{choosing-an-iso-at-the-camera}{the ISO setting}. At fixed aperture and shutter speed that can change the preview, noise floor or clipping point while the light reaching the sensor stays the same.}
+\study{Exposure compensation and Auto ISO}{Exposure compensation asks for a brighter or darker result than the meter would ordinarily give us. In manual mode with Auto ISO, the camera may oblige by changing \revisit{10}{choosing-an-iso-at-the-camera}{the ISO setting}. With aperture and shutter speed fixed we can see a change in the preview, the noise floor or the clipping point while the light on the sensor stays exactly as it was.}
 
-\study{Shadow recovery}{Brightening a shadow makes small recorded differences visible along with their noise. In \revisit{18}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room}, the visibility of stitching after the brightness is matched tells us how much detail the capture preserved.}
+\study{Shadow recovery}{Brightening a shadow brings both its detail and its noise into view. In \revisit{18}{the-same-hotel-room-at-two-shutter-speeds}{the hotel room} a good measure of how much we recovered is what we can see of the stitching when the two versions are equally bright.}
 
-\study{HDR capture and HDR display}{High dynamic range (HDR) capture preserves detail over a wide range of scene brightness. That information can go into a print or a rendering that places selected highlights above ordinary white on an \revisit{18}{what-changes-on-an-hdr-display}{HDR display}. A gain map describes how brightness can vary across the image as the rendering moves from standard dynamic range (SDR) toward HDR.}
+\study{HDR capture and HDR display}{High dynamic range (HDR) capture preserves distinctions over a wide range of scene brightnesses. We might put the result on paper or use an \revisit{18}{what-changes-on-an-hdr-display}{HDR display} that can make certain highlights brighter than ordinary white. A gain map lets the adjustment vary across the picture as we go from a standard dynamic range (SDR) rendering toward an HDR one.}
 
-\study{Tone mapping and roll-off}{A \revisit{18}{tone-mapping-a-photograph-for-a-print}{global curve} gives the same output for a given input everywhere. The shoulder of the curve controls how gradually highlights approach white. A \revisit{26}{why-does-my-hdr-photograph-look-overprocessed}{local edit} can give the same input different brightnesses depending on its surroundings.}
+\study{Tone mapping and roll-off}{Tone mapping fits the tones of a photograph to what we can show. With a \revisit{18}{tone-mapping-a-photograph-for-a-print}{global curve}, equal inputs give equal outputs wherever we find them. The shoulder of the curve determines how gently the highlights approach white. A \revisit{26}{why-does-my-hdr-photograph-look-overprocessed}{local adjustment} can give the same tone a different value according to its surroundings.}
 
 \topic{detector-and-readout}{Detector and readout}
 
-\study{ADC, analog-to-digital converter}{The converter assigns each interval of input voltage a number. A 12-bit converter can report 4,096 different codes. How finely it can distinguish real tones also depends on noise, timing and linearity (Chapter 5).}
+\study{ADC, analog-to-digital converter}{In our cameras the ADC assigns a number to each of a succession of small intervals of voltage. Twelve bits give us 4,096 possible numbers. How many distinctions in the scene we'll be able to see with them depends on the noise, timing and linearity of the measurement (Chapter 5).}
 
-\study{Anti-blooming}{An anti-blooming drain lets excess electrons leave a full pixel before they spill into its neighbors. An overflow store can preserve them for a measurement, as in Chapter 17.}
+\study{Anti-blooming}{Once a pixel is full, a drain can give the extra electrons somewhere to go before they spill into a neighbor and make a bright spot grow. Chapter 17 finds a photographic use for the charge we'd ordinarily send down that drain.}
 
-\study{BSI and FSI}{In front-side illumination (FSI) light enters the silicon from the side with the wiring. In backside illumination (BSI) it enters from the opposite side. Either arrangement can have the pixels and readout circuits on one chip (Chapter 13).}
+\study{BSI and FSI}{Light entering silicon on the side with the wiring gives us front-side illumination (FSI). With backside illumination (BSI) it comes in from the opposite face. We'd have to look a little deeper into the cross section to decide whether there's a separate chip for the readout in either case (Chapter 13).}
 
-\study{CCD}{A charge-coupled device moves packets of electrons from one potential well to the next by changing gate voltages in sequence. The packet can travel a considerable distance before it is measured (Chapter 7).}
+\study{CCD}{In a charge-coupled device a sequence of gate voltages moves a packet of electrons from one potential well to the next. The electrons that made a star's image near the top of the picture can have a very long journey across the sensor before anyone measures them (Chapter 7).}
 
-\study{CDS and CMS}{Correlated double sampling takes the difference between a reference and a signal reading. A fluctuation that affected both equally cancels. Correlated multiple sampling uses more readings to reduce the effect of some of the remaining noise (Chapter 9).}
+\study{CDS and CMS}{Correlated double sampling gives us the difference between a reference and a signal, which is particularly helpful if both happened to be wrong by the same amount. Correlated multiple sampling uses additional readings to quiet some of the noise that survives this subtraction (Chapter 9).}
 
-\study{CMOS APS}{A complementary metal-oxide-semiconductor active pixel sensor has a local circuit that buffers or amplifies the detector signal. A column line can carry a voltage representing the packet while the charge remains in the pixel (Chapters 7 and 8).}
+\study{CMOS APS}{An active pixel sensor made in complementary metal-oxide-semiconductor technology has a local circuit to buffer or amplify the signal. In a familiar design the voltage on a column line tells us about the charge while the electrons themselves are still in the pixel (Chapters 7 and 8).}
 
-\study{Conversion gain}{This is the change in voltage per collected electron at a specified node. A figure in digital numbers per electron also includes the rest of the measurement chain.}
+\study{Conversion gain}{For an individual node this tells us how far its voltage moves for each electron that arrives. A gain quoted in digital numbers per electron takes in the rest of the journey to the file as well.}
 
-\study{DCG and TCG}{Dual and triple conversion gain provide two or three voltage scales for measuring charge at the pixel. A camera with three readings can also obtain them from two pixel capacitances and different amplifier settings. The number of readings alone doesn't identify the circuit.}
+\study{DCG and TCG}{Dual and triple conversion gain give us two or three voltage scales on which to measure charge in the pixel. We'd need to see the timing to tell how many readings the camera keeps. Conversely, we can get three readings from just two capacitances with a little help from an amplifier (Chapter 16).}
 
-\study{FD, floating diffusion}{The floating diffusion is a small region where arriving electrons change the voltage. All capacitances connected to it, including those of wires and transistor gates, affect the voltage change.}
+\study{FD, floating diffusion}{The small region on which arriving electrons change the voltage owes some of its capacitance to everything we connect to it. Even the wire to a transistor gate has a say in the size of the change.}
 
-\study{Full well}{Full well describes how much charge a site can usefully hold under a stated test. A photodiode, a storage node and the file can reach their limits at different exposures. The earliest one determines \revisit{5}{first-clipping-limit}{how much of a highlight survives}.}
+\study{Full well}{Full well tells us how much charge a site can usefully hold under stated conditions. Since a photodiode, a storage node and the file can all fill up at different exposures, it's the first of those limits that decides \revisit{5}{first-clipping-limit}{how much of a highlight survives}.}
 
-\study{LOFIC}{A lateral overflow integration capacitor stores excess charge as it leaves the photodiode. A later reading can include both the saved excess and the charge still in the diode.}
+\study{LOFIC}{A lateral overflow integration capacitor catches excess charge as it leaves the photodiode. By the time we come to read the pixel we may have a full diode and a record of how much brighter the subject was than it took to fill it.}
 
-\study{PPD}{A pinned photodiode collects electrons below the silicon surface. A layer that fixes the surface potential helps suppress dark current. The device is designed to empty fully during transfer.}
+\study{PPD}{In a pinned photodiode a layer that fixes the surface potential helps suppress dark current while the signal electrons collect beneath the surface. Ideally the last of them can come out on transfer, leaving the diode ready to begin again.}
 
-\study{SF, SEL, TX, RST}{In a four-transistor pixel the transfer gate (TX) admits charge to the sense node. The source follower (SF) senses its voltage and the row-select transistor (SEL) connects the output to the column. The reset transistor (RST) restores the node to its starting condition.}
+\study{SF, SEL, TX, RST}{In the four-transistor pixel the transfer gate (TX) admits charge to the sense node, whose voltage the source follower (SF) senses. The row-select transistor (SEL) gives the column access to the output. The reset transistor (RST) returns the node to its starting condition.}
 
-\study{TSV and hybrid bond}{A through-silicon via carries an electrical connection through a chip. A hybrid bond joins two surfaces at both the metal contacts and the insulation between them. Both methods can appear in the same assembly.}
+\study{TSV and hybrid bond}{A through-silicon via takes an electrical connection through a chip. A hybrid bond joins the metal contacts and the surrounding insulation of two facing surfaces. A signal on its way through a stack can encounter both.}
 
 \topic{measurement}{Measurement}
 
-\study{DN and LSB}{A digital number identifies an output code. A change of one least significant bit means one nominal step. Its size in volts or electrons depends on the gain and converter range.}
+\study{DN and LSB}{A digital number identifies an output code. One least significant bit takes us one nominal step up the scale. How large that step looks in electrons or volts depends on the gain and the range of the converter.}
 
-\study{DSNU and PRNU}{Dark signal nonuniformity describes how much the dark reading varies from place to place. Photoresponse nonuniformity describes differences in sensitivity that become visible under uniform illumination.}
+\study{DSNU and PRNU}{Differences from place to place in a dark reading give us dark signal nonuniformity. Under even lighting we can also see the effect of differences in sensitivity, called photoresponse nonuniformity.}
 
-\study{Input-referred noise}{An error measured at the output can be expressed as the size of the input change that would produce it. The gain from that point and the bandwidth of the measurement both matter.}
+\study{Input-referred noise}{If a measured error at the output could have been produced by two extra electrons at the input, we can express the error as two electrons. A comparison between cameras needs to allow for the gain from that input and the bandwidth over which the measurement was made.}
 
-\study{NEQ and NPS}{The noise power spectrum shows how noise is distributed over spatial frequency. Noise-equivalent quanta tell us how many counts an ideal detector would need to match the measured signal-to-noise ratio at a particular frequency.}
+\study{NEQ and NPS}{The noise power spectrum tells us how the noise is distributed over spatial frequency. Noise-equivalent quanta answer a related question. How many counts would an ideal detector need to equal our measured signal-to-noise ratio at the frequency we care about?}
 
-\study{Quantum efficiency}{Quantum efficiency is the expected number of electrons collected per photon arriving at a specified boundary. An external measurement includes the losses between that boundary and the sensitive silicon.}
+\study{Quantum efficiency}{The expected number of collected electrons per arriving photon depends on where we count the photons. External quantum efficiency includes the losses on the way from the stated boundary to the sensitive silicon.}
 
-\study{RTS}{A random telegraph signal jumps between discrete levels. A trap that repeatedly captures and releases a carrier can make one pixel stand out against an otherwise quiet background.}
+\study{RTS}{A random telegraph signal jumps between distinct levels. A trap that keeps catching and releasing a carrier can give one pixel this conspicuous behavior in an otherwise quiet part of the picture.}
 
 \topic{imaging-and-time}{Imaging and time}
 
-\study{Bayer mosaic}{Each conventional four-site tile has two green filters, one red and one blue. Demosaicing uses the surrounding samples to estimate the missing color values at each position.}
+\study{Bayer mosaic}{Across each conventional group of four sites we have two green filters, one red and one blue. A full-color picture needs three values at every position, so demosaicing calls on neighboring samples to estimate the missing ones.}
 
-\study{Chief ray}{The chief ray from a point in the scene passes through the center of the aperture stop. Its angle at the sensor helps determine where a microlens should sit over the photodiode.}
+\study{Chief ray}{The ray from a scene point through the center of the aperture stop is its chief ray. Its angle at the sensor is one reason the microlens in a corner of the picture might sit a little to one side of its photodiode.}
 
-\study{EVS}{An event-based vision sensor reports when the brightness at a site has changed enough since its last reference, often on a logarithmic scale. A silent pixel could be steadily bright or steadily dark.}
+\study{EVS}{An event-based vision sensor can remain silent in dazzling sunshine. A site reports when the brightness has changed enough since its last reference, often on a logarithmic scale. It may have just as little to say in steady darkness.}
 
-\study{Entrance pupil}{This is the aperture stop as it appears through the front of the lens. The nominal f-number is the focal length divided by that apparent diameter.}
+\study{Entrance pupil}{To a subject in front of the lens, the glass may make the aperture stop look considerably larger than it is. That image is the entrance pupil. Its apparent diameter is the one we divide the focal length by to get the nominal f-number.}
 
-\study{MTF, OTF, PSF}{The point spread function (PSF) describes the image of a point of light. Its normalized Fourier transform is the optical transfer function (OTF). The magnitude of the OTF gives the modulation transfer function (MTF), the fraction of contrast retained at each spatial frequency.}
+\study{MTF, OTF, PSF}{A picture of a single point of light gives us the point spread function (PSF). Its normalized Fourier transform, the optical transfer function (OTF), describes how the system treats patterns of different spacings and directions. Its magnitude, the modulation transfer function (MTF), tells us what fraction of the contrast survives at each spatial frequency.}
 
-\study{PDAF}{\revisit{12}{how-the-sensor-can-tell-which-way-to-focus}{Phase-detection autofocus} compares views through different parts of the lens pupil to estimate which way to move focus and by how much.}
+\study{PDAF}{From the displacement between views through different parts of the pupil, \revisit{12}{how-the-sensor-can-tell-which-way-to-focus}{phase-detection autofocus} estimates how far to move focus and in which direction.}
 
-\study{Contrast AF}{Contrast autofocus searches for the lens setting that makes detail in the selected area \revisit{12}{contrast-and-direction}{stand out most clearly}.}
+\study{Contrast AF}{Contrast autofocus searches for the position of the lens at which the selected detail \revisit{12}{contrast-and-direction}{stands out most clearly}.}
 
-\study{Eye AF and tracking}{The camera \revisit{12}{eye-af-and-distance}{locates an eye} and tries to keep the same target selected. Continuous focus updates the lens setting as the distance changes.}
+\study{Eye AF and tracking}{A camera can \revisit{12}{eye-af-and-distance}{locate an eye} and continue to pick out that same eye as it moves. For a sharp photograph the continuous focus system also has to keep the setting of the lens up to date.}
 
-\study{QIS and SPAD}{A quanta image sensor resolves small photon counts using sensitive sites and repeated observations. In a single-photon avalanche diode, a carrier can trigger a cascade that produces a detectable electrical pulse.}
+\study{QIS and SPAD}{A quanta image sensor uses sensitive sites and repeated observations to resolve very small counts. In a single-photon avalanche diode a carrier can set off a cascade large enough to produce a readily detectable pulse.}
 
-\study{Rolling and global shutter}{A rolling shutter gives successive rows slightly different exposure times on the clock, even if all exposures have the same duration. A global shutter exposes all rows over the same interval. Readout can still happen row by row.}
+\study{Rolling and global shutter}{A rolling shutter gives all the rows a turn at exposing the picture. Each may have exactly the same length of time and see the subject at a slightly different moment. With a global shutter the rows share the same interval, though they may still have to wait their turns for readout.}
 
-\study{Mechanical and electronic shutter}{A mechanical focal-plane curtain controls when light reaches the sensor. With \revisit{6}{electronic-first-curtain}{electronic first curtain}, a row reset starts the exposure and a mechanical curtain ends it. In fully electronic operation the sensor controls both ends.}
+\study{Mechanical and electronic shutter}{In a mechanical focal-plane shutter the curtains govern when the light gets through. With \revisit{6}{electronic-first-curtain}{electronic first curtain} a row reset starts the exposure and a mechanical curtain ends it. In fully electronic operation the sensor takes care of both ends.}
 
 \topic{interpreting-iso}{ISO and the limits of a reading}
 
-\study{ISO invariance}{A lower-ISO and a higher-ISO file made with the same light can have almost identical shadows after their brightness is matched. This behavior can hold over \revisit{10}{iso-invariance-and-headroom}{part of the ISO range} and fail across a change of readout mode.}
+\study{ISO invariance}{Two files made with the same light at different ISO settings can have almost identical shadows once we've matched their brightness. A camera can behave this way over \revisit{10}{iso-invariance-and-headroom}{part of the dial} and change quite abruptly as it enters another readout mode.}
 
-\study{Dual ISO and triple gain}{Similar names describe gains that change \revisit{16}{when-two-iso-settings-refer-to-different-observations}{between frames}, \revisit{16}{two-iso-settings-on-different-rows}{between rows} or \revisit{16}{three-readings-in-one-exposure}{within one site's measurement}. Only the last arrangement can provide multiple scales for the very same light at each pixel.}
+\study{Dual ISO and triple gain}{The most revealing part of a description of multiple gains is where the change takes place. It could be \revisit{16}{when-two-iso-settings-refer-to-different-observations}{between frames}, \revisit{16}{two-iso-settings-on-different-rows}{between rows} or \revisit{16}{three-readings-in-one-exposure}{within the measurement of one site}. Only in the last case do we get several scales for the very same light at every site.}
 
-\study{Dual base ISO and dual gain output}{With dual base ISO the photographer selects \revisit{10}{one-setting-per-shot-what-does-dual-base-iso-give}{one operating point} for the exposure. With dual gain output the camera combines \revisit{16}{design-2-keep-two-readings-from-two-amplifiers}{two readings} of that exposure into one image.}
+\study{Dual base ISO and dual gain output}{Dual base ISO offers the photographer a choice of \revisit{10}{one-setting-per-shot-what-does-dual-base-iso-give}{one operating point} for the exposure. With dual gain output the camera can draw on \revisit{16}{design-2-keep-two-readings-from-two-amplifiers}{both readings} in making a single picture.}
 
-\study{Clipping and lost detail}{A white patch in a preview can still contain texture in the RAW file. A wider readout can preserve differences that the photodiode still holds. \revisit{16}{can-the-second-gain-save-the-cafe-sign}{The cafe sign} shows why charge that has already escaped needs a solution during exposure.}
+\study{Clipping and lost detail}{A white patch in a preview can still be full of texture in the RAW file. A wider readout can preserve distinctions that still exist in the photodiode. For \revisit{16}{can-the-second-gain-save-the-cafe-sign}{the letter on the cafe sign}, the last opportunity we had to save the detail came while the shutter was still open.}
